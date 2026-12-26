@@ -548,4 +548,3 @@ final class Sidebar extends LabWidget {
         reading("Mass residual",()->fmt("%.2g g",1000*medium("residualKg")));
     }
 }
-

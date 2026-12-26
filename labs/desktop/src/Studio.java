@@ -456,4 +456,3 @@ final class Studio extends LabWidget {
         }
     }
 }
-

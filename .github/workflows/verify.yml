@@ -90,3 +90,48 @@ jobs:
         if: runner.os == 'macOS'
         working-directory: labs/macos
         run: ./test.sh --source
+
+      - name: Exercise desktop replays, controls and CLI parity on macOS
+        if: runner.os == 'macOS'
+        working-directory: labs/desktop
+        run: |
+          python3 -B build.py --test
+          python3 -B parity.py
+
+      # Hosted Windows runners check the extracted runtime and worker without a GPU.
+      - name: Build and test the portable Windows application
+        if: runner.os == 'Windows'
+        working-directory: labs/desktop
+        shell: pwsh
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          python -B build.py --test --target windows-x86_64
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $client = 'build\dist\Gastronomica-Lab-0.5.0-windows-x86_64'
+          Expand-Archive -LiteralPath "$client.zip" -DestinationPath build\dist
+          & "$client\Lab.cmd" --test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B parity.py $client
+
+      - name: Build and test the portable Linux application
+        if: runner.os == 'Linux'
+        working-directory: labs/desktop
+        run: |
+          python3 -B build.py --test --target linux-x86_64
+          client=build/dist/Gastronomica-Lab-0.5.0-linux-x86_64
+          tar -xzf "$client.tar.gz" -C build/dist
+          "$client/gastronomica-lab" --test
+          python3 -B parity.py "$client"
+
+      # A virtual display exercises GL and window lifecycle. Physical GPU checks run locally.
+      - name: Exercise the Linux renderer and window under Xvfb and Mesa software GL
+        if: runner.os == 'Linux'
+        timeout-minutes: 5
+        working-directory: labs/desktop/build/dist/Gastronomica-Lab-0.5.0-linux-x86_64
+        env:
+          LAB_SOFTWARE: 'true'
+          LP_NUM_THREADS: '2'
+        run: |
+          xvfb-run -a -s '-screen 0 1440x900x24 -nolisten tcp' ./gastronomica-lab --probe evidence
+          xvfb-run -a -s '-screen 0 1440x900x24 -nolisten tcp' ./gastronomica-lab --window-test evidence

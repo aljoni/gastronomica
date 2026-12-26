@@ -259,4 +259,3 @@ abstract class LabWidget extends JPanel {
         return s;
     }
 }
-
