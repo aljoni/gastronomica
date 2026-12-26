@@ -165,7 +165,8 @@ def distribute(target, output, jar):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--target", choices=[*TARGETS, "all"])
+    parser.add_argument("--target", choices=[*TARGETS, "candidates", "all"],
+                        help="candidates builds x86-64 Windows and Linux. all adds unqualified Linux ARM64.")
     parser.add_argument("--out", type=Path, default=B / "dist")
     parser.add_argument("--test", action="store_true")
     parser.add_argument("--run", nargs=argparse.REMAINDER)
@@ -175,7 +176,12 @@ def main():
         if "windows" not in args.target and not hasattr(tarfile,"data_filter"):
             parser.error("Use Python 3.12+ for filtered Linux runtime extraction.")
         args.out.mkdir(exist_ok=True, parents=True)
-        for name in (TARGETS if args.target == "all" else [args.target]):
+        names = TARGETS if args.target == "all" else [args.target]
+        if args.target == "candidates":
+            names = [key for key in TARGETS if key.endswith("-x86_64")]
+        for name in names:
+            if name == "linux-arm64":
+                print("WARNING: Linux ARM64 is an unqualified engineering build. See INSTALL.txt.", flush=True)
             distribute(name, args.out, jar)
     if args.test or args.run is not None:
         platform = ("macosx-universal" if sys.platform == "darwin" else

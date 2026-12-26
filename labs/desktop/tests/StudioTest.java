@@ -154,6 +154,25 @@ public final class StudioTest implements Controls {
     }
 
     public static void main(String[] args) throws Exception {
+        String affected="OpenGL ES 3.1 Mesa 24.2.8-1~bpo12+rpt4";
+        Scene.checkLinuxRenderer("llvmpipe (LLVM 19.1.7, 256 bits)",affected,true);
+        Scene.checkLinuxRenderer("softpipe",affected,true);
+        Scene.checkLinuxRenderer("GPU",affected,false);
+        for (boolean software : new boolean[]{false,true}) {
+            try {
+                Scene.checkLinuxRenderer("V3D 7.1.7.0",affected,software);
+                throw new AssertionError("Accepted a renderer which crashed during qualification");
+            } catch (com.jogamp.opengl.GLException expected) {
+                require(expected.getMessage().contains("V3D"),"Report rejected driver");
+            }
+        }
+        try {
+            Scene.checkLinuxRenderer("unknown hardware","4.5",true);
+            throw new AssertionError("Accepted hardware with software-only requested");
+        } catch (com.jogamp.opengl.GLException expected) {
+            require(expected.getMessage().contains("Software"),"Reject unexpected renderer");
+        }
+        System.out.println("PASS Linux context guard with synthetic device strings");
         SwingUtilities.invokeAndWait(() -> new StudioTest().run());
     }
 }

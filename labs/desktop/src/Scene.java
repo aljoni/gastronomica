@@ -142,10 +142,25 @@ public final class Scene implements GLEventListener {
         return answer[0];
     }
 
+    // EGL can select a hardware device despite a request for software rendering.
+    // Check the current context before compiling shaders or submitting any draws.
+    static void checkLinuxRenderer(String renderer, String version, boolean softwareOnly) {
+        String device=renderer.toLowerCase(java.util.Locale.ROOT);
+        if (softwareOnly && !(device.startsWith("llvmpipe") || device.startsWith("softpipe")))
+            throw new GLException("Software rendering requested but Mesa selected "+renderer+
+                    ". Stopping before drawing.");
+        if (device.contains("v3d") && version.contains("Mesa 24.2.8"))
+            throw new GLException("V3D on Mesa 24.2.8 failed the Lab drawing probe. "+
+                    "This driver combination is unsupported.");
+    }
+
     @Override public void init(GLAutoDrawable drawable) {
         GL2ES3 gl=drawable.getGL().getGL2ES3();
         driver=gl.glGetString(GL_VENDOR)+" · "+gl.glGetString(GL_RENDERER)+" · "+gl.glGetString(GL_VERSION);
         System.out.println(driver);
+        if (System.getProperty("os.name","").startsWith("Linux"))
+            checkLinuxRenderer(gl.glGetString(GL_RENDERER),gl.glGetString(GL_VERSION),
+                    Boolean.parseBoolean(System.getenv("LAB_SOFTWARE")));
         int major=limit(gl,GL_MAJOR_VERSION), minor=limit(gl,GL_MINOR_VERSION);
         if (major<3 || (!gl.isGLES() && major==3 && minor<3))
             throw new GLException("OpenGL 3.3 or OpenGL ES 3 is required. Reported "+driver);

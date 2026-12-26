@@ -48,9 +48,9 @@ directory in the logged-in desktop. It captures only the Lab views and the
 two application windows under Verification. A desktop with an actual GPU
 driver is needed. Remote terminal results alone do not establish GPU support.
 
-The ARM64 package is experimental. The Pi 5 headless hardware probe with
+ARM64 is an engineering build only. The Pi 5 headless hardware probe with
 Mesa 24.2.8 failed inside Gallium. Do not use it on production hardware.
 On a separate test desktop, LAB_SOFTWARE=true ./gastronomica-lab requests
-software rendering from Mesa. Expect much slower presentation. An OpenGL
+Mesa software rendering. Lab rejects an unexpected device before drawing. Expect much slower presentation. An OpenGL
 ES context can be requested separately with LAB_GLES=true. Neither switch
 changes simulation fidelity or the computer's system configuration.
