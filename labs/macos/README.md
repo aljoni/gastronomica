@@ -1,4 +1,6 @@
-# Gastronomica Lab 0.4.0
+# Gastronomica Lab 0.5.0 · Apple Silicon
+
+The native Metal application retains the 0.4 controls, renderer and version 4 experiments. Windows and Linux use the [portable application](../desktop/README.md) and the same Java worker.
 
 A native Apple Silicon cooking station for **Gastronomica Core 0.7.0**. SwiftUI and Metal display the state calculated by the Java library. A synthesiser responds to the same observations. All work is local.
 
