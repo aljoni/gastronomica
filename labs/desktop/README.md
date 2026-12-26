@@ -4,13 +4,17 @@ This desktop client uses the same Java worker, Core 0.7.0 and [recorded experime
 
 ## Run a portable build
 
+[Windows x86-64](https://github.com/aljoni/gastronomica/releases/download/lab-v0.5.0/Gastronomica-Lab-0.5.0-windows-x86_64.zip) · [Linux x86-64 experimental preview](https://github.com/aljoni/gastronomica/releases/download/lab-v0.5.0/Gastronomica-Lab-0.5.0-linux-x86_64.tar.gz) · [SHA-256](https://github.com/aljoni/gastronomica/releases/download/lab-v0.5.0/SHA256SUMS)
+
+Windows passed interactive tests on a GeForce GTX 670. The Linux preview ran with Mesa llvmpipe on a virtual X11 display. A physical Linux GPU, interactive desktop and audible playback are unverified. The archived packages retain their original candidate labels. See [build provenance](../../docs/RELEASE.md#lab-050-build-provenance).
+
 Check the archive against the supplied SHA-256 manifest before extraction. Keep the complete folder together. The applications include Java 21 and run offline without administrator access. Both need a local graphical session and a working OpenGL 3.3 driver with at least 2,048-pixel textures and renderbuffers. A 96-cell, 22-column strip needs 2,112 texture rows.
 
 | Platform | Start |
 |---|---|
-| Windows x86-64 | Extract the ZIP to a writable directory. Double-click `Lab.cmd` or run `.\Lab.cmd` in PowerShell. This review build is unsigned. Leave system protections enabled. |
-| Linux x86-64 | Extract the tarball with `tar -xzf Gastronomica-Lab-0.5.0-linux-x86_64.tar.gz`. Enter the extracted directory and run `./gastronomica-lab`. Use X11 or XWayland, fonts and fontconfig, with ALSA for sound. |
-| Linux ARM64 | **No graphical release candidate.** The Pi 5 probe crashed inside Mesa. The Java smoke test covers replay only. |
+| Windows x86-64 | Extract the ZIP to a writable directory. Double-click `Lab.cmd` or run `.\Lab.cmd` in PowerShell. The ZIP is unsigned. Leave system protections enabled. |
+| Linux x86-64 · **experimental preview** | Extract the tarball with `tar -xzf Gastronomica-Lab-0.5.0-linux-x86_64.tar.gz`. Enter the extracted directory and run `./gastronomica-lab`. Use X11 or XWayland, fonts and fontconfig, with ALSA for sound. |
+| Linux ARM64 | **No graphical download.** The Pi 5 probe crashed inside Mesa. The Java smoke test covers replay only. |
 
 On Linux, place the directory at its permanent location before running `./desktop-entry install` for an optional per-user application menu entry. Run `./desktop-entry remove` from the same directory before moving or removing the application. On either platform, close Lab and remove only its extracted directory. Keep any experiments or verification captures you chose to store there.
 

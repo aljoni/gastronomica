@@ -2,11 +2,11 @@
 
 Versions identify the components independently. This repository starts with a single import of existing work. Earlier entries describe preserved deliverables and evidence. There are no reconstructed commits or backdated tags.
 
-## Lab 0.5.0 · local review candidate
+## Lab 0.5.0 · The Cross-Platform Update
 
 - Add a [Windows and Linux desktop client](labs/desktop/README.md) with interactive pan and oven controls, diagnostic fields, replay, exports, procedural audio and OpenGL rendering derived from the Metal materials. Preserve the native Apple Silicon application.
-- Check portable runtimes, worker agreement with the CLI, application windows and [matched renders](docs/CROSS-PLATFORM.md). Windows passed an interactive GTX 670 check. Linux x86-64 used Mesa software rendering. Hold back ARM64 Linux graphics after a Pi 5 driver crash.
-- Keep Core and CLI 0.7.0, the existing scientific models, recordings and data formats unchanged. The release tags and public downloads still refer to the baking release.
+- Check portable runtimes, worker agreement with the CLI, application windows and [matched renders](docs/CROSS-PLATFORM.md). Windows passed an interactive GTX 670 check. The Linux x86-64 experimental preview was checked with Mesa software rendering. Hold back ARM64 Linux graphics after a Pi 5 driver crash.
+- Keep Core and CLI 0.7.0, the existing scientific models, recordings and data formats unchanged. [Download Lab 0.5.0](https://github.com/aljoni/gastronomica/releases/tag/lab-v0.5.0). The earlier [baking release](https://github.com/aljoni/gastronomica/releases/tag/core-v0.7.0) remains available.
 
 ## Core and CLI 0.7.0 · Lab 0.4.0
 

@@ -1,6 +1,6 @@
 # Lab 0.5.0 · Cross-platform qualification
 
-**Local candidate · 26 December 2026 · Core and CLI 0.7.0.** The same experiment runs in two graphical clients. Apple Silicon keeps the original Swift and Metal application. Windows and Linux share one Java client. The earlier [baking release](https://github.com/aljoni/gastronomica/releases/tag/core-v0.7.0) remains the public release.
+**Lab 0.5.0 · 26 December 2026 · Core and CLI 0.7.0.** The same experiment runs in two graphical clients. Apple Silicon keeps the original Swift and Metal application. Windows and Linux share one Java client. The earlier [baking release](https://github.com/aljoni/gastronomica/releases/tag/core-v0.7.0) remains available alongside the [Lab 0.5.0 downloads](https://github.com/aljoni/gastronomica/releases/tag/lab-v0.5.0).
 
 [Install and operate the desktop client](../labs/desktop/README.md) · [Native build](../labs/macos/docs/Build.md) · [Compare captures](GALLERY.md#cross-platform-lab) · [Reproduce the comparison](../labs/desktop/Rendering.md)
 
@@ -9,11 +9,13 @@
 | Target and device | Evidence from a fresh extraction | Limits |
 |---|---|---|
 | Windows 11 x86-64, KVM/QEMU guest, GeForce GTX 670 PCIe passthrough, NVIDIA 475.14, OpenGL 4.6 | ZIP, included JRE, 17 replays, automated checks, 31 rendered scenes, live window and shutdown. The operator used the interactive desktop via Parsec, tested egg and bacon, camera, Space, 12×, T, C, I, watched numerical readouts and charts and heard sizzling. | One GPU and driver. Other foods received automated coverage. No separate installer, publisher signature or measured interactive FPS. |
-| Debian 13 x86-64, i7-4790, 16 GB, Mesa 25.0.7, llvmpipe LLVM 19.1.7, OpenGL 4.5 | Tarball, included JRE, 17 replays, 31 rendered scenes, live Swing window under temporary Xvfb, shutdown and isolated shortcut install/remove. The software-only check verified the device before drawing. | Headless host with no accessible render node or desktop. No Intel GPU, physical display, native Wayland, manual input or speaker test. Software rendering is too slow for smooth play. |
+| **Experimental preview** · Debian 13 x86-64, i7-4790, 16 GB, Mesa 25.0.7, llvmpipe LLVM 19.1.7, OpenGL 4.5 | Tarball, included JRE, 17 replays, 31 rendered scenes, live Swing window under temporary Xvfb, shutdown and isolated shortcut install/remove. The software-only check verified the device before drawing. | Headless host with no accessible render node or desktop. Physical GPU performance, native Wayland, interactive input and audible playback are unverified. Software rendering is too slow for smooth play. |
 | macOS 27.2 arm64, M2 Max, Metal | Extracted, verified ad hoc signature and launched the included executable. Two automated window runs produced 43 general and 14 baking/independent-pan images. Source tests separately produced 21 matched Metal renders. | macOS 14 is the deployment target. Earlier systems, Finder download quarantine and notarisation were outside these tests. The launch log included a sandbox-extension warning for the temporary app path. Both runs completed and wrote their expected outputs. |
 | Debian 12 arm64, Raspberry Pi 5, 4 GB | The engineering image ran the headless moving-egg replay to 3,601 s and 14.78921 g, including recovery and invalid-input checks. | **Withheld.** No successful graphical frame. No performance test. See the driver finding below. |
 
-These are local runs. The [workflow](../.github/workflows/verify.yml) was checked with actionlint. No hosted CI job or publication was requested for this revision.
+The final read-only Linux check identified the Intel HD Graphics 4600 device and i915 driver. The operating system denied the ordinary account access to the render node. No desktop session was available. The application logs identify llvmpipe. No permissions or drivers were changed. Linux x86-64 is an **experimental software-rendered preview** until hardware and manual tests can be performed.
+
+These are local qualification runs. The [hosted checks](https://github.com/aljoni/gastronomica/actions/workflows/verify.yml) exercise separate CI environments. The [public evidence archive](https://github.com/aljoni/gastronomica/releases/download/lab-v0.5.0/Gastronomica-Lab-0.5.0-evidence.zip) includes the application frames, measurements and offline comparison viewer. Extract it completely before opening `index.html`.
 
 ## What carries over
 
@@ -83,4 +85,4 @@ On the Raspberry Pi 5, the first offscreen GLES draw failed in Mesa Gallium 24.2
 
 The revised [Linux renderer check](../labs/desktop/src/Scene.java) rejects that V3D/Mesa combination and rejects unexpected renderers on a software-only request before shader creation and drawing. Synthetic strings exercised both failures. The new x86-64 image completed its full suite with llvmpipe selected. The guard has not been tested on the Pi. Reserve further isolation for a spare board with a display.
 
-Next, test a physical Linux GPU, an interactive X11 or XWayland session and speakers. Add a longer presentation-time trace on both x86 systems, exercise high-DPI and mixed-display transitions, then requalify any repacked archive. For a future public release, review [the distribution checklist](RELEASE.md) and run hosted checks on the intended commit.
+Next, test a physical Linux GPU, an interactive X11 or XWayland session and speakers. Add a longer presentation-time trace on both x86 systems, exercise high-DPI and mixed-display transitions, then requalify any repacked archive. See the [distribution checklist](RELEASE.md) for the procedure.
