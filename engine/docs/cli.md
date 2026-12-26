@@ -1,5 +1,7 @@
 # Scenario runner
 
+Use [the oven runner](oven-cli.md) for empty preheating, an aerated dough slab and rack cooling.
+
 For a bonded multi-column sample use [the strip runner](strip-cli.md). It accepts a separate command language and emits JSON Lines.
 
 [Porous mode and restart commands](moisture-cli.md) add `porous` immediately after `grid`, independent liquid outlets and binary save/restore. Legacy JSON examples below apply to their named modes.

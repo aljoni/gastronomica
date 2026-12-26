@@ -84,6 +84,13 @@ public record MaterialState(double gel, double mobility, double stiffness, doubl
                 food.kg(MAILLARD), food.kg(CARAMEL));
     }
 
+    // Heat-formed connectivity only. Hydrated native gluten supports bubbles
+    // before baking but is not an irreversibly heat-set junction.
+    static double thermalGel(Batch b) {
+        return connected((b.kg(PROTEIN) * b.coagulated / PROTEIN_SCALE
+                + b.kg(STARCH) * b.gelatinized / STARCH_SCALE) / b.massKg());
+    }
+
     /** Nonzero root of g = 1 - exp(-links*g) above percolation. */
     static double connected(double links) {
         if (links <= 1) return 0;

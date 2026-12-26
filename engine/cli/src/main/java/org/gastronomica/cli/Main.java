@@ -29,6 +29,9 @@ public final class Main {
     private static final String USAGE = """
             Usage: gastronomica [--json] [--ingredients PATH] [--step SECONDS] FILE
                    gastronomica --strip [--ingredients PATH] [--step SECONDS] FILE
+                   gastronomica --oven FILE
+            --oven reads empty, baking and cooling commands and emits JSON Lines.
+            See docs/oven-cli.md and examples/loaf.oven for units and commands.
             --strip reads assembly commands and emits JSON Lines. See docs/strip-cli.md
             and examples/laminate.strip for lane, layer, contact and turn commands.
             Use - for standard input. Temperatures are °C and masses are kg.
@@ -82,7 +85,7 @@ public final class Main {
             var options = Options.parse(args);
             var ingredients = Ingredients.builtIn();
             if (options.extra() != null) ingredients = ingredients.plus(Ingredients.load(options.extra()));
-            Script scenario = options.strip()
+            Script scenario = options.oven() ? new OvenScenario(out)::execute : options.strip()
                     ? new StripScenario(ingredients, options.parameters().maxStepSeconds(), out)::execute
                     : new Scenario(ingredients, new Mixture(options.parameters()), options.json(), out)::execute;
             if (options.source().equals("-")) {
@@ -109,14 +112,18 @@ public final class Main {
         void execute(BufferedReader in, String source) throws IOException;
     }
 
-    private record Options(String source, Path extra, Parameters parameters, boolean json, boolean strip) {
+    private record Options(String source, Path extra, Parameters parameters, boolean json, boolean strip, boolean oven) {
         static Options parse(String[] args) {
-            boolean json = false, strip = false;
+            boolean json = false, strip = false, oven = false;
             Path extra = null;
             Double step = null;
             String file = null;
             for (int i = 0; i < args.length; i++) {
                 switch (args[i]) {
+                    case "--oven" -> {
+                        if (oven) throw new IllegalArgumentException("Duplicate --oven");
+                        oven = true;
+                    }
                     case "--strip" -> {
                         if (strip) throw new IllegalArgumentException("Duplicate --strip");
                         strip = true;
@@ -143,6 +150,8 @@ public final class Main {
                 }
             }
             if (file == null) throw new IllegalArgumentException(USAGE);
+            if (oven && (strip || step != null || extra != null))
+                throw new IllegalArgumentException("--oven uses a built-in preparation and fixed one-second ticks");
             if (strip) {
                 if (step == null) step = .25;
                 if (step > 1) throw new IllegalArgumentException("Strip --step must be 0.01–1 s");
@@ -150,7 +159,7 @@ public final class Main {
             var defaults = Parameters.defaults();
             var parameters = step == null ? defaults : new Parameters(step, defaults.fermentationScale(),
                     defaults.browningScale(), defaults.dryingScale());
-            return new Options(file, extra, parameters, json, strip);
+            return new Options(file, extra, parameters, json, strip, oven);
         }
 
         private static String value(String[] args, int i) {

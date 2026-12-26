@@ -57,8 +57,10 @@ final class PorousSolver {
         for (int i = 0; i < n; i++) commit(i, dt);
         // Material-coordinate splitting. No cell crosses another and no extensive field
         // is rescaled. A rejected solve never changes a geometry or a dose.
-        if (food.deformation.collapse() > 0) {
-            grid = food.grid = food.deformation.update(food.referenceGrid, food.initialWater, food.cells);
+        if (food.aerated() || food.deformation.collapse() > 0) {
+            grid = food.grid = food.aerated()
+                    ? food.aeration.update(food.referenceGrid, food.cells)
+                    : food.deformation.update(food.referenceGrid, food.initialWater, food.cells);
             for (int i = 0; i < n; i++) nodes[i].volume = grid.volumeM3(i);
         }
     }
@@ -74,7 +76,7 @@ final class PorousSolver {
             s.m.prepare(s.b, s.volume, food.peaks[i], food.transport);
             if (i > 0) {
                 Node a = nodes[i - 1];
-                if (food.deformation.collapse() > 0) {
+                if (food.aerated() || food.deformation.collapse() > 0) {
                     // Resistances of two nonuniform half-cells in series.
                     double left = .5 * grid.widthM(i - 1), right = .5 * grid.widthM(i);
                     double areaTime = dt * grid.areaM2(i);

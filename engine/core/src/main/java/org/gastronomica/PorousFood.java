@@ -16,6 +16,7 @@ import static org.gastronomica.Component.*;
 public final class PorousFood {
     final Geometry referenceGrid;
     Geometry grid;
+    Aeration aeration;
     Deformation deformation = Deformation.fixed();
     double[] initialWater, decomposition;
     boolean completeDose = true;
@@ -71,11 +72,34 @@ public final class PorousFood {
     /** Configure a new projection before the first step. The default is fixed. */
     public PorousFood deform(Deformation law) {
         Objects.requireNonNull(law);
+        if (aeration != null) throw new IllegalStateException("Aeration already controls cell volume");
         if (totals.seconds != 0) throw new IllegalStateException("Set deformation before advancing");
         Geometry next = law.update(referenceGrid, initialWater, cells);
         grid = next;
         deformation = law;
         return this;
+    }
+
+    /**
+     * Opt into local, through-thickness response to water and retained gas volume.
+     * Thermal gel connectivity progressively fixes the pore space, including on cooling.
+     * Requires a fresh slab with positive skeleton volume. Exclusive of deform().
+     */
+    public PorousFood aerate() {
+        if (totals.seconds != 0 || !deformation.equals(Deformation.fixed()))
+            throw new IllegalStateException("Select aeration on a fresh fixed slab");
+        Aeration next = new Aeration(referenceGrid, cells);
+        next.check();
+        aeration = next;
+        return this;
+    }
+
+    public boolean aerated() { return aeration != null; }
+
+    /** Peak fraction of thermal network connectivity, a proxy only, available in aerated mode. */
+    public double setFraction(int cell) {
+        if (!aerated()) throw new IllegalStateException("No setting history outside aerated mode");
+        return aeration.set[Objects.checkIndex(cell, cells.length)];
     }
 
     public Geometry referenceGeometry() { return referenceGrid; }
@@ -94,6 +118,7 @@ public final class PorousFood {
         branch.decomposition = decomposition.clone();
         branch.completeDose = completeDose;
         branch.deformation = deformation;
+        if (aerated()) branch.aeration = aeration.copy();
         branch.grid = grid;
         return branch;
     }
@@ -132,6 +157,7 @@ public final class PorousFood {
 
     void adopt(PorousFood next) {
         cells = next.cells;
+        aeration = next.aeration;
         peaks = next.peaks;
         grid = next.grid;
         decomposition = next.decomposition;
@@ -182,6 +208,7 @@ public final class PorousFood {
             heat += b.temperatureC * b.heatCapacity();
         }
         range("initial average density", totals.initialKg / referenceGrid.volumeM3(), 10 - 1e-9, 3000 + 1e-9);
+        if (aerated()) aeration.check();
         totals.validate(mass, heat);
     }
 
@@ -205,7 +232,7 @@ public final class PorousFood {
 
     /** For verifying historical fixed-grid experiments only. Omits all post-0.4 diagnostic state. */
     public byte[] legacyFixedFrame() {
-        if (totals.lipid != 0 || deformation.collapse() != 0 || totals.edge != 0 || totals.link != 0) throw new IllegalStateException("Moving grid cannot be downgraded");
+        if (aerated() || totals.lipid != 0 || deformation.collapse() != 0 || totals.edge != 0 || totals.link != 0) throw new IllegalStateException("Moving grid cannot be downgraded");
         return MoistureCheckpoint.save(this, true);
     }
     public static PorousFood restore(byte[] data) { return MoistureCheckpoint.read(data); }

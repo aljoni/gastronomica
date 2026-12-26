@@ -1,5 +1,9 @@
 # Embedding Gastronomica
 
+[Independent cookware](pan-lifecycle.md) supports preheating, attaching and detaching strips, independent slab patches, and a combined inventory. [Baking scenarios](oven-cli.md) expose a text interface to the same oven APIs.
+
+Core 0.7 adds the [prescribed oven, ventilated rack and aerated slab](oven.md) with [GMST 4 restart](state.md). The host supplies the active specimens at every advance. Existing slab boundary and observation signatures are unchanged.
+
 Core 0.6 adds the [bonded strip API](strip.md), [mechanical diagnostics](strip-mechanics.md) and [mass and heat receiver](pool.md). Existing fixed and moving calls remain available. MoistureProfile.Balance adds lipidKg and lipidJ and retains the former constructor signatures. Recompile clients using record patterns. The [strip CLI](strip-cli.md) demonstrates inputs without a graphical host.
 
 Core 0.5 adds [deforming transport](deformation.md), [two-zone heat coupling](rim.md), [structural observations](material-state.md) and [finite cooking media](medium.md). The former four-argument Geometry and public Cell and Balance constructors remain available. New record components affect reflective schemas, equality and record patterns. Recompile consumers with exhaustive record deconstruction and use named fields in structured data.
@@ -12,20 +16,20 @@ For fixed solids, [spatial projection](spatial-api.md) provides physical depth, 
 
 ## Bring the library into a host
 
-Run `./gradlew :core:build` and copy `core/build/libs/gastronomica-0.6.0.jar` into your application’s `libs` directory. In the host's Gradle build use
+Run `./gradlew :core:build` and copy `core/build/libs/gastronomica-0.7.0.jar` into your application’s `libs` directory. In the host's Gradle build use
 
 ```groovy
 dependencies {
-    implementation files('libs/gastronomica-0.6.0.jar')
+    implementation files('libs/gastronomica-0.7.0.jar')
 }
 ```
 
-Alternatively run `./gradlew :core:publishToMavenLocal`, enable `mavenLocal()` in the host and use `implementation 'org.gastronomica:gastronomica:0.6.0'`. The publication is local. The build also emits a sources JAR and a Javadoc JAR. Browse `core/build/docs/javadoc/index.html` after building.
+Alternatively run `./gradlew :core:publishToMavenLocal`, enable `mavenLocal()` in the host and use `implementation 'org.gastronomica:gastronomica:0.7.0'`. The publication is local. The build also emits a sources JAR and a Javadoc JAR. Browse `core/build/docs/javadoc/index.html` after building.
 
 [Compare.java](../examples/Compare.java) is a complete standalone client. It registers a model, branches via serialization, evaluates a texture metric and optionally writes a checkpoint to a new path. Run it from the project root with a Java 21 JDK after building.
 
 ```sh
-java -cp core/build/libs/gastronomica-0.6.0.jar examples/Compare.java
+java -cp core/build/libs/gastronomica-0.7.0.jar examples/Compare.java
 ```
 
 To run a scenario from Java, import `org.gastronomica.*` and use the following in a method.

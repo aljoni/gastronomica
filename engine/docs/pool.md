@@ -101,7 +101,7 @@ Run from the Core project root on Java 21 after building the library.
 
 ```sh
 ./gradlew :core:test --tests '*PanPoolTest' :core:jar
-jar=core/build/libs/gastronomica-0.6.0.jar
+jar=../labs/macos/lib/gastronomica-0.6.0.jar
 mkdir -p core/build/pool
 javac -cp "$jar" -d core/build/pool tools/pooling/*.java
 java -cp "$jar:core/build/pool" LiquidStudy > core/build/pool/results.csv

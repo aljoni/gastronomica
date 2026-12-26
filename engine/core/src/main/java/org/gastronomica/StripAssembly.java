@@ -73,8 +73,6 @@ public final class StripAssembly {
             sections.add(StripMechanics.section(referenceM / rows.size(),
                     row.stream().map(Lane::food).toList(), row.stream().map(Lane::material).toList()));
         }
-        if (pool != null && abs(t - pool.seconds()) > 1e-7)
-            throw new IllegalArgumentException("Pan clock differs");
         area = sum;
         shape = StripMechanics.solve(referenceM, sections, env.turned(), gravity);
         last = flux == null ? Collections.nCopies(rows.size(), new Transfer(0,0,0,0)) : List.copyOf(flux);
@@ -83,9 +81,36 @@ public final class StripAssembly {
     /** Copies every column. Use null for the pool to obtain the dry, exporting boundary. */
     public static StripAssembly start(int id, double lengthM, double gravity, boolean feedback,
                                       List<List<Lane>> stations, PanPool pool, Environment env) {
-        return new StripAssembly(id, lengthM, gravity, feedback,
+        var body = new StripAssembly(id, lengthM, gravity, feedback,
                 stations.stream().map(row -> row.stream().map(Lane::copy).toList()).toList(),
                 pool == null ? null : pool.setpoint(env.targetC), env, null);
+        if (body.separateClocks()) throw new IllegalArgumentException("Pan clock differs. Use attach for an existing pan");
+        return body;
+    }
+
+    private boolean separateClocks() { return pool != null && abs(seconds() - pool.seconds()) > 1e-7; }
+
+    /**
+     * Place a previously prepared, unbound strip on an existing pan. The pan keeps its
+     * setpoint, contents, clock and heater history. The strip retains its own material
+     * age, orientation, air boundary, contact coefficient and previous flux observation.
+     * As with advance, use the returned state in place of the inputs in this timeline.
+     */
+    public StripAssembly attach(PanPool pan) {
+        if (pool != null) throw new IllegalStateException("Detach the current pan first");
+        var e = new Environment(pan.targetC(), env.h, env.air, true, env.turned);
+        return new StripAssembly(piece, referenceM, gravity, feedback, rows, pan, e, last);
+    }
+
+    /** Independent snapshots returned on removal. Neither advances the other after separation. */
+    public record Detached(StripAssembly specimen, PanPool pan) {}
+
+    /** Remove from the plate, retaining released liquids in the pan. Both specimen faces see air. */
+    public Detached detach(Boundary air) {
+        if (pool == null) throw new IllegalStateException("No pan attached");
+        var e = new Environment(env.targetC, env.h, air, false, env.turned);
+        var specimen = new StripAssembly(piece, referenceM, gravity, feedback, rows, null, e, last);
+        return new Detached(specimen, pool);
     }
 
     public int piece() { return piece; }
@@ -156,17 +181,26 @@ public final class StripAssembly {
 
     /** Advance with a fresh mechanics/contact solve after every substep (maximum one second). */
     public StripAssembly advance(double seconds, double maxStep) {
+        return advance(seconds, maxStep, env.air.airC());
+    }
+
+    /**
+     * Couple the plate and films to room air at a separately supplied temperature
+     * in °C. The air boundary on the specimen can represent a warmer local plume.
+     */
+    public StripAssembly advance(double seconds, double maxStep, double roomC) {
+        range("room °C", roomC, 0, 100);
         range("seconds", seconds, 0, 1e6);
         range("coupling step s", maxStep, .001, 1);
         if (seconds == 0) return this;
         int n = (int) ceil(seconds/maxStep);
         if (n > 1_000_000) throw new IllegalArgumentException("Too many coupling steps");
         StripAssembly result = this;
-        for (int i=0; i<n; i++) result = result.step(seconds/n);
+        for (int i=0; i<n; i++) result = result.step(seconds/n,roomC);
         return result;
     }
 
-    private StripAssembly step(double dt) {
+    private StripAssembly step(double dt, double roomC) {
         List<List<Lane>> next = new ArrayList<>();
         var patches = new ArrayList<PanPool.Patch>();
         double[] weightedH = new double[size()];
@@ -187,7 +221,7 @@ public final class StripAssembly {
                 }
             }
         }
-        var changed = pool == null ? null : pool.advance(dt,env.air.airC(),env.onPan,env.turned,patches);
+        var changed = pool == null ? null : pool.advance(dt,roomC,env.onPan,env.turned,patches);
         var flux = new ArrayList<Transfer>();
         for (int j=0; j<size(); j++) {
             double heat = 0, areaTime = 0;
@@ -203,11 +237,11 @@ public final class StripAssembly {
         return new StripAssembly(piece,referenceM,gravity,feedback,List.copyOf(next),changed,env,flux);
     }
 
-    /** GSTR v1. Encodes all material histories and settings, with CRC32 for accidental corruption. */
+    /** GSTR v1 for aligned clocks, v2 for independent pan and material ages. Encodes all material histories and settings, with CRC32 for accidental corruption. */
     public byte[] save() {
         var sink = new ByteArrayOutputStream();
         try (var out = new DataOutputStream(sink)) {
-            out.writeInt(0x47535452); out.writeInt(1); out.writeInt(piece);
+            out.writeInt(0x47535452); out.writeInt(separateClocks() ? 2 : 1); out.writeInt(piece);
             out.writeDouble(referenceM); out.writeDouble(gravity); out.writeBoolean(feedback);
             out.writeDouble(env.targetC); out.writeDouble(env.h);
             var f = env.air;
@@ -247,7 +281,8 @@ public final class StripAssembly {
         if ((int)crc.getValue()!=ByteBuffer.wrap(data).getInt(data.length-4))
             throw new IllegalArgumentException("GSTR checksum failed");
         try (var in = new DataInputStream(new ByteArrayInputStream(data,0,data.length-4))) {
-            if (in.readInt()!=0x47535452 || in.readInt()!=1) throw new IllegalArgumentException("Unsupported GSTR");
+            int magic = in.readInt(), version = in.readInt();
+            if (magic!=0x47535452 || (version!=1 && version!=2)) throw new IllegalArgumentException("Unsupported GSTR");
             int id=in.readInt(); double length=in.readDouble(), g=in.readDouble();
             boolean coupled=flag(in);
             var e = new Environment(in.readDouble(),in.readDouble(),new Boundary(in.readDouble(),in.readDouble(),
@@ -274,7 +309,10 @@ public final class StripAssembly {
                 rows.add(List.copyOf(row));
             }
             if (in.available()!=0) throw new IllegalArgumentException("Trailing GSTR data");
-            return new StripAssembly(id,length,g,coupled,List.copyOf(rows),bath,e,transfers);
+            var body = new StripAssembly(id,length,g,coupled,List.copyOf(rows),bath,e,transfers);
+            if (body.separateClocks() != (version == 2) || (bath != null && bath.targetC() != e.targetC))
+                throw new IllegalArgumentException("Inconsistent pan clocks or setpoint");
+            return body;
         } catch (IOException ex) { throw new IllegalArgumentException("Truncated GSTR",ex); }
     }
 }

@@ -24,7 +24,7 @@ final class MoistureCheckpoint {
         var bytes = new ByteArrayOutputStream();
         try (var out = new DataOutputStream(bytes)) {
             out.writeInt(MAGIC);
-            int version = legacy ? 1 : state.totals.lipid > 0 ? 3 : 2;
+            int version = legacy ? 1 : state.aerated() ? 4 : state.totals.lipid > 0 ? 3 : 2;
             out.writeInt(version);
             out.writeUTF(state.referenceGrid.kind().name());
             out.writeDouble(state.referenceGrid.lengthM());
@@ -65,7 +65,7 @@ final class MoistureCheckpoint {
                 out.writeDouble(t.highDrip);
                 out.writeDouble(t.lowDripJ);
                 out.writeDouble(t.highDripJ);
-                if (version == 3) {
+                if (version >= 3) {
                     out.writeDouble(t.lipid);
                     out.writeDouble(t.lipidJ);
                 }
@@ -96,6 +96,12 @@ final class MoistureCheckpoint {
                 out.writeInt(data.length);
                 out.write(data);
             }
+            if (version == 4) {
+                for (int i = 0; i < state.cells.length; i++) {
+                    out.writeDouble(state.aeration.volume[i]);
+                    out.writeDouble(state.aeration.set[i]);
+                }
+            }
             out.writeInt(crc(bytes.toByteArray(), bytes.size()));
             return bytes.toByteArray();
         } catch (IOException e) {
@@ -112,7 +118,7 @@ final class MoistureCheckpoint {
         try (var in = new DataInputStream(new ByteArrayInputStream(data, 0, end))) {
             if (in.readInt() != MAGIC) throw new IllegalArgumentException("Expected GMST");
             int version = in.readInt();
-            if (version < 1 || version > 3) throw new IllegalArgumentException("Unknown GMST version");
+            if (version < 1 || version > 4) throw new IllegalArgumentException("Unknown GMST version");
             var grid = new Geometry(Geometry.Kind.valueOf(in.readUTF()), in.readDouble(), in.readDouble(), in.readInt());
             var motion = version >= 2 ? new Deformation(in.readDouble(), in.readDouble()) : Deformation.fixed();
             int complete = version >= 2 ? in.readUnsignedByte() : 0;
@@ -147,10 +153,10 @@ final class MoistureCheckpoint {
                 a.highDrip = in.readDouble();
                 a.lowDripJ = in.readDouble();
                 a.highDripJ = in.readDouble();
-                if (version == 3) {
+                if (version >= 3) {
                     a.lipid = in.readDouble();
                     a.lipidJ = in.readDouble();
-                    if (!(a.lipid > 0)) throw new IllegalArgumentException("Missing lipid loss in GMST 3");
+                    if (version == 3 && !(a.lipid > 0)) throw new IllegalArgumentException("Missing lipid loss in GMST 3");
                 }
             }
             var cells = new Batch[grid.cells()];
@@ -179,7 +185,6 @@ final class MoistureCheckpoint {
                 b.temperatureC = b.surfaceC = t;
                 cells[i] = b;
             }
-            if (in.available() != 0) throw new IllegalArgumentException("Unexpected trailing GMST data");
             var state = new PorousFood(grid, parameters, transport, materials, cells, peaks, a);
             state.deformation = motion;
             state.completeDose = complete == 1 || version == 1 && a.seconds == 0;
@@ -188,6 +193,20 @@ final class MoistureCheckpoint {
             if (version >= 2 || a.seconds > 0) state.initialWater = water;
             state.decomposition = dose;
             state.grid = motion.update(grid, state.initialWater, cells);
+            if (version == 4) {
+                if (!motion.equals(Deformation.fixed())) throw new IllegalArgumentException("Mixed deformation laws");
+                var expansion = new Aeration(grid, cells);
+                for (int i = 0; i < cells.length; i++) {
+                    expansion.volume[i] = Checks.range("cell volume", in.readDouble(), Double.MIN_NORMAL, 200);
+                    double current = expansion.set[i];
+                    expansion.set[i] = Checks.range("thermal setting", in.readDouble(), current, a.seconds == 0 ? current : 1);
+                    if (a.seconds == 0 && expansion.volume[i] != grid.volumeM3(i))
+                        throw new IllegalArgumentException("Initial volume mismatch");
+                }
+                state.aeration = expansion;
+                if (a.seconds > 0) state.grid = expansion.geometry(grid);
+            }
+            if (in.available() != 0) throw new IllegalArgumentException("Unexpected trailing GMST data");
             state.validate();
             return state;
         } catch (IOException e) {

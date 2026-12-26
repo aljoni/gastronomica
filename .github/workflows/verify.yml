@@ -67,9 +67,12 @@ jobs:
         working-directory: engine
         shell: bash
         run: |
-          result=$(java -cp core/build/libs/gastronomica-0.6.0.jar examples/FirstSlab.java)
+          result=$(java -cp core/build/libs/gastronomica-0.7.0.jar examples/FirstSlab.java)
           echo "$result"
           test "$result" = "31.40 g, mean 56.38 °C"
+          mkdir -p build
+          cli/build/install/gastronomica/bin/gastronomica --oven examples/loaf.oven > build/loaf.jsonl
+          test "$(wc -l < build/loaf.jsonl)" -eq 5
           sh tools/reactions/run.sh
           for result in ramp sensitivity exposure; do
             cmp "tools/reactions/$result.tsv" "build/reactions/$result.tsv"

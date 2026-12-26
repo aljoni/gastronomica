@@ -1,0 +1,13 @@
+# Prescribed temperatures in °C. The wait does not model heater warm-up.
+oven 210 22
+wait 120
+inspect empty
+# Before-proof kg, water/flour by mass, initial °C, proof seconds, initial height m, cells
+dough .300 .65 26 3600 .045 40
+inspect inserted
+advance 300
+inspect first
+advance 600
+inspect before removal
+out
+advance 300

@@ -3,7 +3,8 @@ package org.gastronomica;
 /**
  * Spatial boundary per unit area. The vapour partial pressure is in Pa.
  * Use either a grey radiative enclosure or a known absorbed net flux.
- * Nonzero mass transfer opens a vent path for steam. No condensation.
+ * Nonzero mass transfer opens a vent path for steam. PorousFood supports
+ * signed vapour exchange. SpatialFood supports evaporation only.
  */
 public record Boundary(double airC, double convectionWPerM2K, double radiantC, double emissivity,
                        double transferMPerS, double vaporPa, double fluxWPerM2) {

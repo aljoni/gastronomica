@@ -37,7 +37,7 @@ From `engine` with JDK 21, run
 ```sh
 ./gradlew :core:jar
 cd tools/shrinkage
-java -cp ../../core/build/libs/gastronomica-0.6.0.jar VerifyClosure.java
+java -cp ../../core/build/libs/gastronomica-0.7.0.jar VerifyClosure.java
 ```
 
 This checks 3,002 positive-volume predictions and rejects the ideal zero-volume endpoint. It uses no external measurements.

@@ -1,5 +1,13 @@
 # Checkpoint format and resumption
 
+## Porous GMST version 4
+
+Core 0.7 writes GMST 4 only for [aerated slabs](oven.md). GMST 1–3 remain readable and earlier writing paths retain their byte layouts. GMST 4 uses the GMST 2 layout with the GMST 3 pair of doubles for lost lipid kg and J immediately after the split drip heat fields. Zero lipid loss is allowed in version 4. The earlier dehydration law must have both parameters zero. After all cell frames and before the CRC, each cell in ascending index order contributes two binary64 values, current volume in m³ and peak thermal connectivity in [0,1]. The immutable slab dimensions in the header are the reference. The moving faces and current free-volume contributions are reconstructed from history and cell state. The previous fixed-grid export is rejected because downgrading would discard geometry history. The size limit remains 400000 bytes.
+
+Save oven clock and all settings separately with the assignment of specimens to environments, rack conditions and control events. Omission from an oven step leaves a slab unchanged. Advancing the rack does not advance the oven.
+
+## Other versions
+
 Core 0.6 adds [GSTR 1 for assemblies](strip.md) with nested column histories and [receiver checkpoints and lipid accounting](pool.md). Preserve any charge, support orientation, external settings and receiver time together with the food. Standalone column frames do not encode the assembly. Read old sections at their stated versions.
 
 Use `Mixture.save()` for persistence. Supply the bytes to `Mixture.restore` without any ingredient catalogue. The CLI's JSON Lines export is intended for analysis, and omits private restart data.

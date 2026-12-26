@@ -129,6 +129,12 @@ final class Report {
         return body.append('}').toString();
     }
 
+    static String oven(String label, OvenScenario.Reading reading) {
+        var body = new StringBuilder("{\"label\":").append(quote(label)).append(",\"mode\":\"oven\"");
+        fields(body, reading, true);
+        return body.append('}').toString();
+    }
+
     static String strip(String label, StripScenario.Reading reading) {
         var body = new StringBuilder("{\"label\":").append(quote(label)).append(",\"mode\":\"strip\"");
         fields(body, reading, true);
@@ -161,6 +167,7 @@ final class Report {
         switch (value) {
             case null -> body.append("null");
             case Double d when Double.isFinite(d) -> body.append(d);
+            case String s -> body.append(quote(s));
             case Integer n -> body.append(n);
             case Boolean b -> body.append(b);
             case Enum<?> e -> body.append(quote(e.name()));
