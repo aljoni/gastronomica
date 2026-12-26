@@ -1,0 +1,20 @@
+# Warm one side of a porous matrix. No liquid migration or external mass transfer.
+add flour .080 24
+add water .050 24
+transport 0 0 0 off
+grid slab .020 .015 32
+porous
+face low contact 94 200
+inspect initial
+rest 20
+inspect warm face
+rest 80
+inspect 100 s
+rest 100
+inspect 200 s
+face low insulated
+rest 100
+inspect 100 s insulated
+rest 300
+inspect 400 s insulated
+rest 600

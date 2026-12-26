@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heat, water and structure · Gastronomica Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f1eb;color:#172b2b;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:28px clamp(14px,4vw,60px)}header,.between,nav,.choices,#readings{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+header,.between{justify-content:space-between}header{border-bottom:1px solid #b9c2be;padding-bottom:15px}header strong{font-size:19px;letter-spacing:-.6px}small,label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:650}
+header small{color:#915225}h1{font:normal clamp(36px,4.5vw,60px)/1.1 Georgia,serif;margin:25px 0 10px;letter-spacing:-1.5px}
+p{color:#52625b;max-width:84ch;margin:7px 0 18px}nav{gap:6px;margin:23px 0 12px}
+button,select{font:500 14px system-ui;color:inherit;border:1px solid #b9c2be;border-radius:7px;background:#fffef9;padding:10px 13px;cursor:pointer}button[aria-pressed=true]{color:#fff;background:#183e3e;border-color:#183e3e}select{display:block;margin-top:5px;max-width:100%}
+.card{border:1px solid #deded4;border-radius:16px;background:#fffefb;padding:20px clamp(12px,2.8vw,32px)}
+.choices{align-items:flex-end}label[hidden]{display:none}
+svg{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair}svg text{font:14px system-ui;fill:#516361;font-variant-numeric:tabular-nums}
+#readings{margin:19px 0 9px}#readings div{flex:1;min-width:140px;border-top:3px solid var(--c);padding-top:7px}
+#readings b{display:block;font-size:23px;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+input{accent-color:#183e3e;width:70%;cursor:pointer}output{font-weight:600;font-variant-numeric:tabular-nums}
+.hint{font-size:13px;margin-bottom:10px}footer{padding:18px 0;display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}a{color:#255d55}
+@media(max-width:600px){svg text{font-size:20px}main{padding-top:15px}#readings b{font-size:19px}#readings div{min-width:105px}button{padding:8px}input{width:58%}}
+</style></head>
+<body><main>
+<header><strong>Gastronomica Lab</strong><small>Controlled runs · Core 0.4 → 0.5</small></header>
+<h1>Heat, water and structure</h1>
+<p>Explore the same inputs on the original solver, the new fixed grid and a contracting slab. All curves show simulations. No measured food temperatures or safety assessments appear here.</p>
+<nav aria-label="Comparison">
+<button>Time course</button><button>Through depth</button><button>Grid refinement</button><button>Mechanism checks</button>
+</nav>
+<div class="card">
+<div class="choices">
+<label>History<select id="sample"></select></label>
+<label>Column<select id="region"></select></label>
+<label>Time<select id="moment"></select></label>
+<label>Change from reference<select id="variant"></select></label>
+<label>Readout<select id="field"></select></label>
+</div>
+<div id="readings" aria-live="polite"></div>
+<svg id="plot" viewBox="0 0 920 316" role="img" aria-label="Selected numerical series"></svg>
+<div class="between"><input type="range" id="probe" min="0" aria-label="Probe position"><output id="read"></output></div>
+<p id="note" class="hint"></p>
+</div>
+<footer><span>Experimental model · Never use to establish food safety.</span><span id="source"></span></footer>
+</main>
+<script>
+"use strict";
+const data=__DATA__;
+for(const [k,[keys,rows]] of Object.entries(data))data[k]=rows.map(row=>Object.fromEntries(keys.map((v,i)=>[v,row[i]])));
+const $=id=>document.getElementById(id),tabs=[...document.querySelectorAll("button")],uniq=list=>[...new Set(list)];
+const samples={egg260:"Egg · 260 °C · 15 mm",egg184:"Egg · 184 °C · 15 mm",steak232:"Steak · 232 °C",bacon204:"Bacon · 204 °C",egg260d9:"Egg · 260 °C · 9 mm",egg260d21:"Egg · 260 °C · 21 mm"};
+const variants={wetK:"Fixed wet conductivity",lowContact:"Half contact coefficient",warmAir:"Warmer air",weakFilm:"Weaker evaporation film",noGasPath:"No internal vapour diffusion",passive:"Reactions disabled",shortStep:"Quarter-second step",grid16:"16 cells",grid64:"64 cells",grid96:"96 cells",dome9:"9 mm yolk column",dome21:"21 mm yolk column"};
+const fields=[
+{B_temperatureC:"Face B cell · °C",A_temperatureC:"Face A cell · °C",centreC:"Midplane · °C",massG:"Whole sample · g",waterG:"Whole sample water · g",evaporatedG:"Evaporation · g",volumeMm3:"Total volume · mm³",faceMm2:"Column area · mm²",depthMm:"Column thickness · mm",regionWaterG:"Column water · g",B_moisture:"Face B wet fraction",avgV_coagulated:"Mean coagulation",avgV_gel:"Mean gel index",avgV_mobility:"Mean mobility",avgV_stiffness:"Mean stiffness",avgV_crust:"Mean dry set",avgV_decomposition:"Mean thermal dose",localVaporGPS:"Column evaporation · g/s",localDripGPS:"Column drip · g/s"},
+{temperatureC:"Cell temperature · °C",moisture:"Wet fraction",densityKgM3:"Density · kg/m³",conductivityWPerMK:"Conductivity · W/(m K)",porosity:"Pore fraction",coagulated:"Coagulated fraction",gel:"Gel index",mobility:"Mobility",stiffness:"Stiffness",crust:"Dry set",decomposition:"Thermal dose",browning:"Browning",degradation:"Legacy damage"},
+{surfaceC:"Reconstructed face · °C",firstC:"First cell · °C",firstDepthMm:"First depth · mm",C_at_1mm:"At 1 mm · °C",C_at_2mm:"At 2 mm · °C",C_at_5mm:"At 5 mm · °C",C_at_10mm:"At 10 mm · °C",centreC:"Midplane · °C",massG:"Sample mass · g"},
+{topC:"Top cell · °C",centreC:"Midplane · °C",bottomC:"Bottom cell · °C",resistance_m2K_W:"Resistance · m² K/W",contactW:"Contact power · W",vapourOutW:"Vapour enthalpy out · W",filmNetOutMgS:"Film loss · mg/s",ventOutMgS:"Venting · mg/s",waterG:"Column water · g",topK_W_mK:"Top k · W/(m K)",topPorosity:"Top pore fraction",topActivity:"Top water activity"}
+];
+let tab=0,series,positions,xkey,name,minX,maxX;
+const names=["0.1 · original","0.2 · fixed","0.2 · moving"],colors=["#815f91","#175e6a","#ba4b1d"];
+function choices(id,dict,reset=false){
+ const e=$(id),old=e.value;e.replaceChildren(...Object.entries(dict).map(([k,v])=>new Option(v,k)));
+ if(!reset&&Object.hasOwn(dict,old))e.value=old;
+}
+function show(id,value){$(id).parentNode.hidden=!value}
+function setup(t,reset){
+ tab=t;
+ tabs.forEach((b,i)=>b.setAttribute("aria-pressed",i===tab));
+ show("sample",tab<2);show("region",tab<2);show("moment",tab===1);show("variant",tab===3);
+ choices("sample",tab===1?{egg260:samples.egg260,steak232:samples.steak232}:samples);
+ const rows=(tab===1?data.profiles:data.observations).filter(r=>r.experiment===$("sample").value);
+ const steak=tab<2&&$("sample").value==="steak232";
+ const opts=uniq(rows.map(r=>r.region));
+ choices("region",steak?{Beef:"Beef · one slab",both:"Beef · core and rim"}:Object.fromEntries(opts.map(o=>[o,o])));
+ if(reset&&opts.includes("Thick white"))$("region").value="Thick white";
+ const times=uniq(rows.map(r=>r.seconds));choices("moment",Object.fromEntries(times.map(n=>[n,n+" s"])));
+ if(reset)$("moment").value=String(times.at(-1));
+ const rim=steak&&$("region").value==="both"&&tab===0;
+ const menu=rim?{...fields[0],linkJ:"Link heat in · J",edgeJ:"Edge heat in · J"}:fields[tab];
+ choices("variant",variants);choices("field",menu,reset);
+ draw();
+}
+function draw(){
+ const key=$("field").value;
+ xkey=["seconds","centreMm","cells","seconds"][tab];name=["Elapsed seconds","Depth from A in mm","Cells per column","Elapsed seconds"][tab];
+ let sets=["legacy","fixed","moving"],titles=names,rows;
+ const keySample=$("sample").value, alt=$("variant").value;
+ const split=tab<2&&keySample==="steak232"&&$("region").value==="both";
+ if(split){
+  sets=["Beef","Core","Rim"];
+  titles=["Moving · one slab","Coupled · core","Coupled · rim"];
+  rows=(tab===0?data.observations:data.profiles).filter(r=>r.experiment===keySample&&
+    ["moving","rim"].includes(r.model)&&(tab===0||r.seconds===Number($("moment").value))).map(r=>({...r,model:r.region}));
+ }else if(tab===3){
+  const dome=alt.startsWith("dome");
+  sets=[dome?"dome15":"reference",alt];titles=[dome?"15 mm yolk column":"Thick white · reference",variants[alt]];
+  rows=data.ablations.map(r=>({...r,model:r.case}));
+ }else if(tab===2)rows=data.convergence;
+ else rows=(tab===0?data.observations:data.profiles).filter(r=>r.experiment===keySample&&r.region===$("region").value&&(tab!==1||r.seconds===Number($("moment").value)));
+ series=sets.map((id,i)=>({title:titles[i],color:colors[i],points:rows.filter(r=>r.model===id&&r[key]!==null).map(r=>[r[xkey],r[key]])}));
+ positions=uniq(series.flatMap(s=>s.points.map(p=>p[0]))).sort((a,b)=>a-b);
+ minX=positions[0];maxX=positions.at(-1);
+ $("probe").max=positions.length-1;$("probe").value=tab===1?Math.floor(positions.length/2):positions.length-1;
+ $("note").textContent=[
+  "40 cells per region. A and B retain their original labels through a turn. Mean indices use current cell volumes.",
+  "The traces end at cell centres. Moving columns contract. The probe linearly interpolates between centres at a common physical depth. Outside a column’s centre range no value is shown.",
+  "Steak initially 28 mm, 210 °C pan, contact 250 W/(m² K), at 180 s. Probe depths are measured from the pan. First-cell depth moves as the grid changes. Reconstructed temperatures are estimates.",
+  "Core 0.4.0 only, pan 260 °C. All tests vary one setting from the reference. The thinning and thickening tests change the initial yolk-column mass too. Rates are interval averages."
+ ][tab];
+ if(tab<2&&!split)$("note").textContent+=" Shared fields overlap in the two fixed runs. Only Lab 0.2 supports variable yolk depth.";
+ if(split)$("note").textContent+=" The two coupled columns share the same sample totals. They exchange sensible heat. Edge heat enters the rim only and is shown as a whole-sample field. Positive link heat means energy received.";
+ if(tab<2 && keySample==="steak232")$("note").textContent+=" Turn after 260 s, transfer to air after 400 s.";
+ if(tab===0 && keySample==="bacon204")$("note").textContent+=" Turn after 160 s.";
+ $("source").textContent="Source · "+["observations.csv","profiles.csv","convergence.csv","ablations.csv"][tab]+"  /  unavailable values appear as —";
+ plot();
+}
+function fmt(v){
+ if(v===null)return "—";
+ if(v!==0&&Math.abs(v)<0.001)return v.toExponential(2);
+ return Number(v.toPrecision(5)).toLocaleString("en-US",{maximumSignificantDigits:5});
+}
+function value(list,x) {
+ const i=list.findIndex(p=>p[0]>=x);
+ if(i<0)return null;
+ if(list[i][0]===x)return list[i][1];
+ if(i===0||tab!==1)return null;
+ const [x0,y0]=list[i-1],[x1,y1]=list[i];
+ return y0+(y1-y0)*(x-x0)/(x1-x0);
+}
+function plot(){
+ const x=positions[Number($("probe").value)],all=series.flatMap(s=>s.points.map(p=>p[1]));
+ let y0=Math.min(...all),y1=Math.max(...all),span=y1-y0;
+ if(span<1e-12){y0=0;y1=Math.max(1,y1*1.1)}else{y0=Math.max(Math.min(y0,0),y0-span*.07);y1+=span*.07}
+ const X=u=>82+(u-minX)/(maxX-minX)*810,Y=v=>259-(v-y0)/(y1-y0)*239;
+ let parts=[];
+ for(let i=0;i<=4;i++){
+   const y=y0+(y1-y0)*i/4,xx=minX+(maxX-minX)*i/4;
+   parts.push('<path d="M82 '+Y(y)+'h810" stroke="#e3e4df"/><text x="73" y="'+(Y(y)+4)+'" text-anchor="end">'+fmt(Number(y.toPrecision(4)))+'</text><text text-anchor="middle" x="'+X(xx)+'" y="282">'+fmt(Number(xx.toPrecision(4)))+'</text>');
+ }
+ parts.push('<text x="487" text-anchor="middle" y="310">'+name+'</text><path d="M'+X(x)+' 20v239" stroke="#8d918b"/>');
+ let read=[];
+ series.forEach((s,i)=>{
+   const y=value(s.points,x);
+   read.push('<div style="--c:'+s.color+'">'+s.title+'<b>'+fmt(y)+'</b></div>');
+   if(!s.points.length)return;
+   parts.push('<polyline fill="none" stroke-linejoin="round" stroke="'+s.color+'" stroke-width="'+(i===0?4:2.6)+'" stroke-dasharray="'+(i===0?"5 5":"none")+'" points="'+s.points.map(p=>X(p[0]).toFixed(2)+','+Y(p[1]).toFixed(2)).join(" ")+'"/>');
+   if(tab===2||tab===1)s.points.forEach(p=>parts.push('<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="2.6" fill="'+s.color+'"/>'));
+   if(y!==null)parts.push('<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="5" stroke="white" stroke-width="1.5" fill="'+s.color+'"/>');
+ });
+ $("plot").innerHTML=parts.join("");$("readings").innerHTML=read.join("");$("read").textContent=fmt(x)+[" s"," mm"," cells"," s"][tab];
+}
+$("plot").onpointermove=$("plot").onpointerdown=e=>{
+ const r=$("plot").getBoundingClientRect(),target=minX+((e.clientX-r.x)*920/r.width-82)*(maxX-minX)/810;
+ $("probe").value=positions.reduce((best,v,i)=>Math.abs(v-target)<Math.abs(positions[best]-target)?i:best,0);plot();
+};
+$("probe").oninput=plot;tabs.forEach((b,i)=>b.onclick=()=>setup(i,true));
+$("sample").onchange=()=>setup(tab,false);
+$("region").onchange=()=>setup(tab,false);
+for(const k of ["moment","variant","field"])$(k).onchange=draw;
+setup(0,true);
+</script>
+</body></html>

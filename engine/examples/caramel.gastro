@@ -1,0 +1,9 @@
+# Dry sucrose. Compare time-dependent conversion with thermal damage.
+add sugar 0.15 20
+env 180 4 0 0
+rest 120
+inspect warming
+rest 180
+inspect caramelizing
+env 240 4 0 0
+rest 480

@@ -1,0 +1,27 @@
+# Keep the byte identity of historical manifests across platforms.
+* text=auto eol=lf
+*.sh text eol=lf
+*.java text eol=lf
+*.swift text eol=lf
+*.metal text eol=lf
+*.md text eol=lf
+*.tsv text eol=lf
+*.csv text eol=lf
+engine/gradlew text eol=lf
+engine/gradlew.bat -text -eol whitespace=cr-at-eol
+labs/macos/research/mechanics/legacy.csv -text -eol whitespace=cr-at-eol
+*.jar binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.webp binary
+*.svg text eol=lf
+# Preserve archived producer output, including trailing empty TSV fields.
+*.tsv -whitespace
+third-party/** -whitespace
+labs/macos/research/results/index.html linguist-generated=true
+labs/macos/research/**/results/*.csv linguist-generated=true
+labs/macos/examples/*.json linguist-generated=true
+
+# Files signed by the historical research manifests retain their original EOF.
+engine/tools/pooling/plan.md whitespace=-blank-at-eof

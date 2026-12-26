@@ -1,0 +1,15 @@
+# A 30 mm radius potato in a water bath with an impermeable surface.
+# The low face lies at the centre and is inactive.
+add potato .122145 20
+grid sphere .030 30
+face high contact 85 250
+inspect initial
+rest 120
+inspect 2 min
+rest 180
+inspect 5 min
+rest 300
+inspect 10 min
+rest 600
+inspect 20 min
+rest 600

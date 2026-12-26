@@ -1,0 +1,41 @@
+allprojects {
+    group = 'org.gastronomica'
+    version = '0.6.0'
+}
+subprojects {
+    apply plugin: 'java'
+    java {
+        toolchain.languageVersion = JavaLanguageVersion.of(21)
+    }
+    repositories {
+        // Opt into the offline test cache only when Gradle has no network access.
+        if (gradle.startParameter.offline) {
+            mavenLocal {
+                content {
+                    includeGroupByRegex 'org[.]junit.*'
+                    includeGroup 'org.opentest4j'
+                    includeGroup 'org.apiguardian'
+                }
+            }
+        }
+        mavenCentral()
+    }
+    dependencies {
+        testImplementation platform('org.junit:junit-bom:5.14.4')
+        testImplementation 'org.junit.jupiter:junit-jupiter'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = 21
+        options.compilerArgs += ['-Xlint:all', '-Werror']
+    }
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+        testLogging { events 'failed', 'skipped'; exceptionFormat = 'full' }
+    }
+    tasks.withType(Javadoc).configureEach {
+        options.encoding = 'UTF-8'
+        options.addBooleanOption('Xdoclint:all,-missing', true)
+    }
+}

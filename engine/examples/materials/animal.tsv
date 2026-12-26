@@ -1,0 +1,8 @@
+# Raw USDA SR Legacy. Input pools normalised together, see docs/materials.md.
+id	template	source	uncertainty	WATER	PROTEIN	FAT	MINERALS
+chicken_breast	passive	USDA FDC 171077	Normalised from 100.15 g per 100 g. Passive properties assumed.	0.7378931	0.2246630	0.0261608	0.0112831
+chicken_thigh	passive	USDA FDC 173627	Normalised from 100.95 g per 100 g. Passive properties assumed.	0.7550272	0.1947499	0.0408123	0.0094106
+pork_tenderloin	passive	USDA FDC 168249	Normalised from 100.15 g per 100 g. Passive properties assumed.	0.7588617	0.2091862	0.0216675	0.0102846
+atlantic_cod	passive	USDA FDC 171955	Normalised from 100.86 g per 100 g. Passive properties assumed.	0.8052746	0.1765814	0.0066429	0.0115011
+farmed_salmon	passive	USDA FDC 175167	Normalised from 99.86 g per 100 g. Passive properties assumed.	0.6498098	0.2044863	0.1343881	0.0113158
+shrimp	passive	USDA FDC 175179	Normalised from 100.29 g per 100 g. Passive properties assumed.	0.7822315	0.2004188	0.0050853	0.0122644

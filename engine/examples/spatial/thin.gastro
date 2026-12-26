@@ -1,0 +1,13 @@
+# Matched to thick. Conductive heating through both impermeable faces.
+# Potato density 1080 kg/m³, one cell per millimetre.
+add potato .108 20
+grid slab .010 .01 10
+face both contact 85 250
+inspect initial
+rest 120
+inspect 2 min
+rest 180
+inspect 5 min
+rest 300
+inspect 10 min
+rest 600

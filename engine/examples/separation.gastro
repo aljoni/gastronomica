@@ -1,0 +1,7 @@
+add water 0.2 24
+add oil 0.16 24
+stir 120 1
+inspect dispersed
+rest 1200
+inspect after rest
+skim 0.1

@@ -1,0 +1,15 @@
+# Masses in kg. Keep conditions identical across bread variants.
+add flour 0.5 22
+add water 0.325 30
+add salt 0.009 22
+add yeast 0.005 22
+stir 60 0.9
+rest 480
+inspect after work
+env 28 2 0 1
+rest 3600
+inspect after proof
+env 210 1.8 0.00012 0.02
+rest 600
+inspect early bake
+rest 1200

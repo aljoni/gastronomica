@@ -1,0 +1,14 @@
+# Warm air around both sides of a 6 mm carrot slice.
+# Explicit empirical transport inputs. Disable transformations for this comparison.
+add carrot .0624 20
+transport 1e-9 25000 0 off
+grid slab .006 .01 16
+face both air 65 20 .85 .020 1100
+inspect initial
+rest 300
+inspect 5 min
+rest 600
+inspect 15 min
+rest 900
+inspect 30 min
+rest 1800

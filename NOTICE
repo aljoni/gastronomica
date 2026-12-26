@@ -1,0 +1,10 @@
+Gastronomica
+Copyright 2026 Alex Nicholson
+
+Gastronomica Core, CLI and Lab original source code is licensed under
+the Apache License, Version 2.0. See LICENSE.
+
+This project includes the Gradle Wrapper. Its licence and notices are in
+third-party/gradle/. The material examples include data from USDA FoodData
+Central, SR Legacy, under CC0 1.0. See THIRD_PARTY.md for attribution and
+the scope of the research materials.

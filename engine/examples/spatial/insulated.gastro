@@ -1,0 +1,13 @@
+# Same first five minutes as one-sided, then redistribute heat internally.
+add potato .432 20
+grid slab .040 .01 40
+face low contact 85 250
+inspect initial
+rest 120
+inspect 2 min
+rest 180
+face both insulated
+inspect 5 min insulated
+rest 300
+inspect 10 min
+rest 600

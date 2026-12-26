@@ -1,0 +1,23 @@
+# Long cylinder. Only the curved face exchanges heat and water. Ignore ends.
+# These example exposures cannot be used to assess safety.
+add beef .79763 8
+add glucose .0016 8
+grid cylinder .040 .150 40
+face high air 125 12 .9 .010 1200
+inspect initial
+rest 1800
+inspect 30 min
+rest 1800
+inspect 60 min
+rest 1800
+inspect 90 min
+rest 1800
+inspect 120 min
+rest 1800
+inspect 150 min
+rest 1800
+inspect 180 min
+face high air 22 8 .9 .006 1200
+rest 600
+inspect 10 min rest
+rest 600

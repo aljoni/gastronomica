@@ -1,0 +1,8 @@
+add milk 0.45 12
+add cornstarch 0.03 22
+stir 60 0.7
+inspect cold slurry
+env 110 13 0.00008 0.1
+stir 300 0.45
+inspect warming
+stir 900 0.45

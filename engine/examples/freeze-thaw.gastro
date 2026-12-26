@@ -1,0 +1,10 @@
+add water 0.25 20
+env -25 10 0 0
+rest 180
+inspect ice forming
+rest 420
+inspect frozen
+env 30 10 0 0
+rest 180
+inspect melting
+rest 300

@@ -1,0 +1,80 @@
+# Architecture and numerical choices
+
+The optional [strip assembly](strip.md) owns multiple porous slabs and an optional receiver. Composition and thermochemical state enter the constitutive law. Mechanical equilibrium modifies the next transport boundary. The engine supplies physical coordinates and no rendering dependencies. See also [conservation and plate coupling](pool.md).
+
+Gastronomica projects input definitions into a fixed set of material amounts and process traits. No transformation code looks up “bread”, “stew” or any other recipe. Mixtures carry the state needed by future operations instead of retaining an event log. This makes splitting, pausing and concurrently evaluating many independent systems practical. Ingredient identity and separate piece locations are lost in this projection.
+
+## Core 0.5 extensions
+
+The [slab update](deformation.md) moves material faces at the end of accepted substeps. Cells and chemical histories retain identity. [MaterialState](material-state.md) derives local diagnostics from these cells and the integrated thermal exposure. [RimCoupling](rim.md) supplies equal and opposite explicit lateral powers to two implicit columns and books edge heat separately. Use [CookingMedium](medium.md) for a finite fat-rich charge. FilmContact and face traffic let hosts partition heat and transfer mobile liquid without inventing mass. Boundary settings and the grouping of simultaneous bodies belong to the host. None of these features requires a display or an event loop.
+
+## Code boundaries
+
+| Location | Responsibility |
+|---|---|
+| `core` | Java 21 library, Java standard library only at runtime. All API types live in `org.gastronomica`. |
+| `Ingredient`, `Ingredients`, `Component` | Immutable external definitions, strict parsing, canonical mass partition and component thermal properties. |
+| `Mixture`, `Environment`, `Action`, `Parameters` | Public operations and settings. `Mixture` owns a private mutable state and validates transactions. |
+| `Batch` | Package-private fixed-size state, blending algebra, heat capacity, phase and diagnostic calculations. |
+| `Thermal` | Open-system heat exchange and enthalpy-based phase transitions. |
+| `Structure` | Water uptake, gluten, protein transitions, starch, dispersion and relative texture. |
+| `Chemistry` | Hydrolysis, substrate depletion, gas formation, surface drying, sugar conversion and thermal damage. |
+| `GasRetention` | CO₂ partition, bubble capacity, progressive escape, leakage and loss ledger. |
+| `ProcessModel` | Optional user processes with conservative changes and versioned scalar memory. |
+| `Observation`, `Checkpoint` | Detached immutable output and versioned binary persistence respectively. |
+| `cli` | Scenario interpretation, text and JSON Lines output, independent throughput harness. The library has no dependency on this module. |
+
+One package keeps the cooperating mutable internals package-private. Only the public facade and immutable values cross into host code. Commands and reporting live outside the numerical loop. The reusable, lazily loaded catalogue is immutable and has no per-run state.
+
+## Porous branch
+
+`PorousFood` copies a fresh projection into its own cells with one immutable `MoistureMaterial` per cell and a peak-temperature array. [The constitutive law](../core/src/main/java/org/gastronomica/MoistureLaw.java) computes the partition, potentials and derivatives. [The solver](../core/src/main/java/org/gastronomica/PorousSolver.java) advances water and energy together, then calls local transformations. It never steps either earlier heat solver. The three public owners have separate checkpoint readers and immutable observation records. No rendering, sampling schedule or history recording is required in Core. The host owns event timing and branching. [Observation semantics](moisture-api.md) and [model equations](moisture.md) define the boundary between simulation and application.
+
+The original 0.4 integration uses fixed geometry. The 0.5 moving option retains the phase restrictions. Priorities include [conservative remeshing and contact](evolving-geometry.md), [ice and reduced pressure](pressure-roadmap.md) and [measurements addressing the new discrepancies](moisture-results.md).
+
+## Original spatial branch
+
+One `SpatialFood` owns a fixed array of cell `Batch` objects and a spatial balance. `Geometry` supplies volumes and face areas. `Boundary` represents the two end conditions, `Transport` supplies property closures and `SpatialSolver` advances them. `SpatialProfile` returns detached observations. `SpatialCheckpoint` wraps existing bulk frames. [Numerical method](transport.md) and [API contract](spatial-api.md) give the full details.
+
+The bulk and spatial energy solvers are mutually exclusive. Spatial stepping first redistributes water, then solves conduction, enthalpy advection, evaporation and boiling together. It reuses structure, chemistry and gas retention on each cell, without proxy heating. Boundary conditions are external inputs. Temperature and water feed back into conductivity, heat capacity, reaction rates and surface losses. Spatial storage is O(n) and an advance takes O(n × steps × iterations) work. Scratch space is reused across substeps. There is no growing history.
+
+`MaterialProfiles` is an optional importer with explicit evidence and fallback metadata. The numerical kernel sees resolved properties, never a cut or species id. A partially measured tissue can be represented by separate layers without a new solver. Incorporating fibre orientation, tissue deformation or fat rendering will require additional physical state and checkpoint versions. [Priorities](animal-evidence.md) include cut-specific tests and cross-species evidence.
+
+## Bulk time integration
+
+An advance of duration D uses `n = ceil(D / maxStepSeconds)` equal substeps of length `D/n`, with zero duration treated as a no-op. Each internal substep follows this order.
+
+1. Sample current composition, solvent activity and phase state. Apply the [enthalpy and evaporation solver](thermal.md). Restore the dispersion capacity limit as water disappears.
+2. Relax contact uniformity and particle size under work. Apply [hydration, gluten, starch, protein and dispersion](structure.md). Prior damage limits loading strength.
+3. Use hydrated material and the new bulk temperature for [hydrolysis and fermentation](chemistry.md). Consume finite reactants. Record generated gas before venting.
+4. Update the surface estimate from evaporation and mixing. Let Maillard conversion and caramelization compete for remaining sugar. Update heat damage.
+5. Calculate [CO₂ partition and capture](retention.md) using updated strength and temperature. Relax excess volume and apply leakage. Record the net loss once.
+6. Apply optional processes in registration order. Each sees the updated state. Validate the completed candidate at the API boundary.
+
+Substeps use fixed-coefficient exponential relaxation, analytical phase crossings, an implicit scalar vapor flux solve and sequential coupling. These choices avoid overshooting finite pools. They do not remove splitting error. In particular, kinetics use endpoint temperature, and progressively changing material properties feed back at the next step. Very short, intense heat pulses, small masses and thresholds demand finer temporal resolution. If a process is sensitive to sub-second exposures, halve the maximum step, repeat and inspect the differences. The documented tolerances apply only to the [tested cases](verification.md).
+
+`Parameters` values are immutable.
+
+| Setting | Default | Range | Meaning |
+|---|---:|---:|---|
+| `maxStepSeconds` | 1 | 0.01–10 s | Internal interval ceiling. At most 10 million substeps per call and 10¹² s total. |
+| `fermentationScale` | 1 | 0–10 | Multiplies accessible-starch release, sucrose inversion and fermentation. |
+| `browningScale` | 1 | 0–10 | Multiplies Maillard, caramelization and damage rates. |
+| `dryingScale` | 0.06 | 0.005–0.5 | Dimensionless wet mass loss scale for the surface drying estimate. |
+
+`Environment` supplies the reservoir, conductance, vapor exchange and humidity for each interval. These are boundary conditions for the whole batch. Changing batch size while keeping them fixed changes the heating trajectory. The geometry, applied power and pan are not inferred. Detailed units and admissible ranges appear in [thermal.md](thermal.md).
+
+## Computational cost
+
+For a bulk mixture with 15 constituent pools and no plugins, storage per simulation is constant in simulated time and input count. Advancing is linear in substeps, with at most 16 iterations for each isolated evaporative solve. State arrays are copied once per public transaction, not per substep. The solver passes small thermal result records, avoids history allocation and creates full observations only on request or for extensions. The current heat capacity is recomputed from a short fixed array because composition can change on every step. Ingredient catalogue entries and component coefficients are shared read-only.
+
+Each extension receives an observation including the memory of all extensions. This can add significant allocations and a quadratic term in extension count per substep. Prefer a single composite model for many closely related custom effects. Benchmark the host's actual sampling and persistence frequency. The CLI streams one inspection at a time.
+
+## Development priorities
+
+1. **Measure matched experiments.** Capture mass, core and surface temperature, gas release and volume at known geometries and conductances. Fit subsets and reserve independent holdout batches. Report parameter sensitivity and uncertainty. Time-resolved production and venting during proofing are still needed, especially for durum semolina.
+2. **Extend transport.** Test connected pore volume, pressure-driven transport and measured sorption with evolving geometry and finite vessel heat capacity. Prioritise the [measured discrepancies](moisture-results.md).
+3. **Improve material transitions.** Add finite gas transfer and cell rupture mechanics, persistent pores, sugar and ethanol volatility, measured sorption curves, composition-dependent starch types and protein families. Calibrate fat enthalpy and separation, overworking and non-Newtonian flow.
+4. **Extend the state contract.** A future format could support arbitrary conservative species, multi-variable extension state and explicit provenance. Require versioned migrations and backward fixtures before changing the pool order.
+
+Deferred domains include local tissue breakdown, collagen kinetics, sensory-panel calibrated flavour, organism growth, pH titration, oxidation and detailed reaction products. The engine does not predict safety, storage life or dietary suitability.

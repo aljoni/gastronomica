@@ -1,0 +1,39 @@
+# Changelog
+
+Versions identify the components independently. This repository starts with a single import of existing work. Earlier entries describe preserved deliverables and evidence. There are no reconstructed commits or backdated tags.
+
+## Initial public source tree
+
+- Place the independent Gradle project under `engine/` and the Swift/Metal client under `labs/macos/`. Update relative build paths and retain the standalone JAR workflow.
+- Add an evidence catalogue, screenshot gallery, citation metadata, local checks, review guidance and CI workflows.
+- Add a matched raw-steak capture to the gallery. Keep external scoring optional with separately supplied readings.
+- Publish selected project-generated regression tables, pinned dependencies and a source register. Omit uncleared numerical extracts and affected comparisons, fixtures and historical snapshots. Default online Gradle resolution uses Maven Central. The explicitly offline build can use locally installed JUnit dependencies.
+- No changes to the simulation equations, calibration, checkpoint schema or scientific release numbers.
+
+## Core 0.6.0 · Lab 0.3.0
+
+- Couple local thermochemical state to reduced-order bending, gravity, support and subsequent thermal contact. Add a pan receiver, lipid outflow and an optional finite plate. The [strip command](engine/docs/strip-cli.md) exposes the assembly outside the app.
+- Introduce GSTR 1, GPOL 1, optional GMST 3 tissue discharge and GLAB 3 mechanical histories. Preserve the earlier paths.
+- Add support inspection, longitudinal sections and a [controlled eight-minute comparison](labs/macos/docs/Mechanics.md). Peak lift is sensitive to assumed stiffness. Fat release, tissue width, yolk response and extreme drying remain problematic.
+
+## Core 0.5.0 · Lab 0.2.0
+
+- Add [conservative slab deformation](engine/docs/deformation.md), structural proxies, dry-protein exposure, two-zone steak heat exchange and a finite fat-rich charge.
+- Add [moving and fixed Lab trials](labs/macos/docs/Refinement.md), optional butter and state-dependent presentation. The plate temperature remained prescribed.
+
+## Core 0.4.0 · Lab 0.1.0
+
+- Introduce [moisture partition and porous transport](engine/docs/moisture.md) and preserve the baseline and post-freeze correction.
+- Introduce the first native macOS Lab with an isolated Java worker, Metal, synthetic frying audio, stepping, inspection and experiment replay.
+
+## Core 0.3.0
+
+Add [spatial heat and moisture transport](engine/docs/spatial-api.md) for slabs, cylinders and spheres with explicit boundaries and depth profiles.
+
+## Core 0.2.0
+
+Investigate [long-proof CO₂ retention](engine/docs/retention.md), including dissolved and held gas, venting and comparisons across flour treatments.
+
+## Initial Core
+
+Establish the ingredient catalogue, bulk mixtures, controlled processing, deterministic observation, persistence and command-line scenarios.

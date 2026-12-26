@@ -1,0 +1,18 @@
+# A cold sphere in a moist chamber, then expose the same sphere to drier air.
+add potato 0.036191 8
+grid sphere .020 20
+porous
+face high air 60 12 .9 .009 16000
+inspect initial
+rest 30
+inspect 30 s
+rest 150
+inspect 3 min
+rest 420
+inspect 10 min
+face high air 60 12 .9 .009 900
+rest 60
+inspect 1 min dry air
+rest 240
+inspect 5 min dry air
+rest 600

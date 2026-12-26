@@ -1,0 +1,19 @@
+# A synthetic two-layer strip with one lateral companion lane.
+# Length, thickness, number of stations, gravity, collapse, area exponent.
+strip .12 .004 9 9.80665 .5 .6666666666666666
+# Width, elastic moduli, extra contractions, fibre angle, drainage rate.
+lane .020 12000 83000 0 .15 .08 0 .00025
+# Ingredient, total layer mass in kg, temperature, cells, permeability.
+layer chicken .004992 8 8 3e-17
+layer potato .005184 8 8 0
+lane .010 1600 1600 12000 0 0 0 .00025
+layer chicken .004992 8 16 3e-17
+start pool 170 310
+inspect initial
+rest 30
+inspect before turn
+turn
+inspect just turned
+rest 30
+remove
+rest 10

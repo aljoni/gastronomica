@@ -1,0 +1,2 @@
+id	WATER	PROTEIN	FAT	STARCH	GLUCOSE	SUCROSE	LACTOSE	FIBRE	SALT	MINERALS	OTHER	glutenFraction	yeastFraction	emulsifierFraction	ph	bufferCapacity	particleSizeM	densityKgM3	umami	fatMeltC	coagulableFraction	denaturationC
+brine	.97	0	0	0	0	0	0	0	.03	0	0	0	0	0	7	.0001	1e-6	1020	0	0	0	80

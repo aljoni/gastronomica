@@ -1,0 +1,18 @@
+# Historical 1.5% salt development case, all materials start at 28 C.
+add flour 0.500 28
+add water 0.325 28
+add yeast 0.005 28
+add salt 0.0075 28
+knead 480 0.9
+inspect start of proof
+rest 1800
+inspect 30 min
+rest 1800
+inspect 60 min
+rest 1800
+inspect 90 min
+rest 1800
+inspect 120 min
+rest 1800
+inspect 150 min
+rest 1800

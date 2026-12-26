@@ -1,0 +1,31 @@
+apply plugin: 'application'
+dependencies { implementation project(':core') }
+sourceSets.test.resources.srcDir(rootProject.file('examples'))
+application {
+    mainClass = 'org.gastronomica.cli.Main'
+    applicationName = 'gastronomica'
+}
+run {
+    workingDir = rootProject.projectDir
+    standardInput = System.in
+}
+tasks.register('benchmark', JavaExec) {
+    group = 'verification'
+    mainClass = 'org.gastronomica.cli.Benchmark'
+    classpath = sourceSets.main.runtimeClasspath
+    jvmArgs '-Xms256m', '-Xmx256m'
+}
+
+tasks.withType(JavaExec).configureEach {
+    javaLauncher = javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.register('spatialBenchmark', JavaExec) {
+    group = 'verification'
+    description = 'Compare bulk and spatial potato heating cost and refinement'
+    mainClass = 'org.gastronomica.cli.SpatialBenchmark'
+    classpath = sourceSets.main.runtimeClasspath
+    jvmArgs '-Xms256m', '-Xmx256m'
+}

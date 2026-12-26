@@ -1,0 +1,18 @@
+# 5 mm thick albumen on a prescribed surface. Compare without the deform line.
+add egg_white .0208 12
+grid slab .005 .004 40
+porous
+deform .5 .6666666666666666
+face low contact 260 250
+face high air 25 10 .9 .008 1200
+drain both on
+inspect initial
+rest 102
+inspect 102 s
+rest 83
+inspect 185 s
+rest 400
+inspect 585 s
+rest 1322
+inspect 1907 s
+rest 1694

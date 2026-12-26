@@ -1,0 +1,23 @@
+# Identical face temperatures. Compare changing the external water partial pressure.
+add carrot .0624 22
+grid slab .006 .01 24
+porous
+face both air 60 20 .9 .018 1200
+inspect initial
+rest 300
+inspect 300 s
+rest 300
+inspect 600 s
+rest 600
+inspect 1200 s
+rest 600
+inspect 1800 s
+rest 900
+inspect 2700 s
+rest 900
+inspect 3600 s
+rest 900
+inspect 4500 s
+rest 900
+inspect 5400 s
+rest 1800

@@ -1,0 +1,148 @@
+# Gastronomica
+
+**A material-based cooking simulator for Java 21, with an interactive Metal laboratory for macOS.**
+
+Give a sample a composition and a shape. Heat one face, turn it over and follow the temperature, water content and structure through its depth. Change a single assumption about contact and repeat the experiment.
+
+[Run Lab](#run-lab) · [Use Java](#use-core-from-java) · [Reproduce a study](#reproduce-a-study) · [Gallery](docs/GALLERY.md) · [Evidence](docs/EVIDENCE.md) · [Contribute](CONTRIBUTING.md) · [Apache 2.0](LICENSE)
+
+![Gastronomica Lab displaying a 28 mm steak with foaming butter, live pan controls and a temperature trace](docs/media/steak-butter.jpg)
+
+*Lab 0.3.0 on Apple Silicon. A 15 g portion of butter at 4 °C was added at 60 simulated seconds. Fourteen seconds later the film is visible. The solver tracks a separate mass and energy balance for the butter. The shape of the foam is procedural.*
+
+> **Research software.** Gastronomica cannot establish food safety, microbial risk, nutritional adequacy or suitability for consumption. The [evidence guide](docs/EVIDENCE.md) explains which calculations can be reproduced and where published experiments disagree.
+
+## When a strip curls, does it cook differently?
+
+A strip develops unequal strains as its layers heat, lose water and change stiffness. Core computes a shape under gravity, estimates which parts touch the pan and uses the gaps to change subsequent heat and moisture transfer. Turn the strip and it finds a new equilibrium at the same simulated instant.
+
+![The first inversion at 120 seconds, with the calculated underside profile, lift and support readings](docs/media/first-turn.gif)
+
+*Four seconds from the native renderer. The two visible rashers show one mechanical solution. The profile graph magnifies height. The 3D view uses the calculated lift directly.*
+
+In the [eight-minute experiment](labs/macos/docs/Mechanics.md), a 36.018 g sample starts at 8 °C on a prescribed 170 °C pan. It turns every two minutes. Holding the initial inventory and actions constant isolates two effects.
+
+| Change to the calculation | Mass after 480 s | What changed |
+|---|---:|---|
+| Calculate bending, impose full thermal contact | 24.415 g | Control for the contact experiment |
+| Allow calculated gaps to affect transfer | 25.030 g | The sample retains 0.614 g more mass, using unrounded values |
+| Also enable lipid drainage and wet contact | 23.072 g | The receiver collects 2.072 g of lipid |
+
+These numbers describe simulations. The first turn reaches the model’s 45° rotation limit. The [anonymous laminate test](engine/docs/strip-mechanics.md) checks bending against a closed-form solution. A matching physical experiment would still be needed to validate the lift of real bacon.
+
+## Run Lab
+
+**Apple Silicon Mac** · macOS 14 or later as deployment target · Metal · Apple developer command line tools · arm64 JDK 21 with `jlink`. Tested on an M2 Max with macOS 27.2. Windows and Linux graphical clients are [planned](docs/DEVELOPMENT.md).
+
+Clone the project, then use the pinned Core dependency for an offline Lab build. The repository includes source and scientific inputs. Build the application locally.
+
+```sh
+git clone https://github.com/aljoni/gastronomica.git
+cd gastronomica/labs/macos
+./build.sh
+./run.sh
+```
+
+The resulting `build/Gastronomica Lab.app` includes its Java runtime. Use `./build.sh --source` to build against this checkout’s engine. See [build options and signing](labs/macos/docs/Build.md).
+
+1. Choose **Bacon**. Use **Space** to play or pause. While paused, press **.** to advance one second.
+2. Pause at 120 s, choose **Tip** and press **T**. Compare **Support map** before and after the turn. Press **I** for inspection, then step once to see the new heat flux.
+3. Press **C** for a section or **R** to transfer to the board. Switch fields without changing the physical state.
+4. For the exact reference history use **Experiment → Replay & verify…** with [bacon-coupled.json](labs/macos/examples/bacon-coupled.json). Replay verifies the terminal checkpoint. Use a fresh sample to explore the transition interactively.
+
+| Surface support after turning | Temperature through a steak |
+|---|---|
+| ![Blue gaps and orange supported regions along two strip projections](docs/media/support.jpg) | ![Temperature section and selected cell readings in Lab](docs/media/steak-temperature.jpg) |
+
+[Explore egg, steak, moisture, material layers, liquids and interactive reports](docs/GALLERY.md)
+
+## Use Core from Java
+
+[Core 0.6.0](engine/README.md) is a standalone library with no runtime dependencies. Java applications can use its JAR without Swift, Metal, an application process or a network connection. From the repository root, use a JDK 21 and the checked-in Gradle wrapper. The first build may download Gradle and test dependencies.
+
+```sh
+cd engine
+./gradlew build :cli:installDist
+java -cp core/build/libs/gastronomica-0.6.0.jar examples/FirstSlab.java
+```
+
+This [complete example](engine/examples/FirstSlab.java) heats one face of a 6 mm, 0.005 m² slab for 60 simulated seconds. The plate is at 170 °C with a contact coefficient of 310 W/(m² K). The opposite side exchanges heat and moisture with air.
+
+```java
+import java.util.Locale;
+import org.gastronomica.*;
+
+public class FirstSlab {
+    public static void main(String[] args) {
+        var beef = Ingredients.builtIn().get("beef");
+        var load = new Mixture().add(beef, 0.032, 8);
+        var food = PorousFood.uniform(load, Geometry.slab(0.006, 0.005, 40),
+                Transport.defaults(), MoistureMaterial.muscle());
+        var pan = Boundary.contact(170, 310);
+        var air = Boundary.air(25, 10, 0.9, 0.008, 1200);
+
+        food.advance(60, pan, air);
+        var state = food.observe();
+        System.out.printf(Locale.ROOT, "%.2f g, mean %.2f °C%n",
+                1000 * state.massKg(), state.meanC());
+    }
+}
+```
+
+The reference output is `31.40 g, mean 56.38 °C`. Swap `pan` and `air` on the next advance to turn the material while keeping its history. Use `state.cells()` for local values. [API guide](engine/docs/api.md) · [External materials](engine/docs/materials.md) · [Checkpoints](engine/docs/state.md)
+
+## Reproduce a study
+
+Run a short synthetic laminate experiment without the graphical application. From the repository root, in a POSIX shell with Java 21 available, run
+
+```sh
+cd engine
+./gradlew :cli:installDist
+mkdir -p build
+cli/build/install/gastronomica/bin/gastronomica --strip examples/laminate.strip > build/laminate.jsonl
+```
+
+The four [JSON Lines observations](engine/docs/strip-cli.md) include the same mass immediately before and after turning at 30 s. The supported fraction moves from about 0.805 to 0.749. Compare individual station reactions, curvature and heat flux. A zero-time turn changes equilibrium instantly. The flux still describes the last completed time step.
+
+For the public numerical checks, start at the repository root with Python 3.9+, Bash, `shasum` and Java 21.
+
+```sh
+(cd engine && ./gradlew -q :core:moistureVerification)
+(cd labs/macos && ./research/mechanics/reproduce.sh)
+```
+
+The first runs moisture transport diagnostics. The second verifies the 0.5.0 baseline hashes, runs Java experiments against pinned Core 0.6.0 and compares the results with archived forecasts and subsequent diagnostics. Neither needs a GPU. The public tree excludes third-party measurements without clear redistribution terms. Reproducing those empirical scores requires independently obtained observations. See [protocols, source register and expected results](docs/EVIDENCE.md) and [performance methodology](labs/macos/research/mechanics/performance/README.md).
+
+## How the pieces fit
+
+| Layer | Responsibility |
+|---|---|
+| [Material definitions](engine/docs/ingredients.md) | Constituent mass fractions, physical traits, structure, layer placement and parameter choices. A name identifies a definition. |
+| [Core](engine/core/src/main/java/org/gastronomica) | Explicit time, local reactions, conservative transport, mechanical equilibrium, inventories and immutable observations. Changing a label alone must preserve the result. |
+| [CLI](engine/cli) | An independent Java client for scripted boundaries, checkpoints and exported observations. |
+| [Lab](labs/macos) | A Java worker owns Core state. Swift sends actions and receives snapshots. Metal and procedural sound consume those snapshots. Frame rate and camera motion do not advance science. |
+| [Experiments](docs/EVIDENCE.md) | Protocols, controls, measured observations, numerical predictions and residuals remain distinguishable. |
+
+## Capabilities and limits
+
+| Area | Available today | Scientific status |
+|---|---|---|
+| Mixtures | Combine, portion, mix, knead, rest, heat and cool | Constituent accounting with approximate rheology and sensory proxies |
+| Reactions | Protein transformation, starch, fermentation, gas retention, browning and dry exposure | Material-dependent approximations. Yolk gelation occurs too early and the dry index cannot predict char or volatile loss |
+| Transport | Bulk mode, slabs, cylinders and spheres, coupled moisture transport, independent faces | Analytical and conservation checks. Food-specific temperature and yield discrepancies persist |
+| Mechanics | Moving cells, directional strain, constrained bending and gap-dependent contact | Experimental one-axis model. Width and volume errors remain large. Curl magnitude lacks matched physical validation |
+| Liquids | Drip and lipid collection, evaporation, added butter and optional finite cookware | Separate inventories. One comparison substantially underestimates lipid release |
+| Presentation | Native inspection, sections, replay, procedural surfaces and audio | Optical detail, droplets and foam are illustrative. Views interpolate reduced-dimensional fields |
+| Future work | Multi-piece contact, fragmented materials, irreversible bending, reduced pressure and additional native platforms | Proposed. See [fragmentation](engine/docs/fragments.md) and [pressure roadmap](engine/docs/pressure-roadmap.md) |
+
+**What the evidence supports.** A repeatable answer demonstrates software reproducibility. Conservation and analytical limits test the equations as implemented. Agreement with a published endpoint is a narrower empirical comparison. For example, the [frying comparisons](labs/macos/docs/Mechanics.md) show lower mass-yield error under six conditions, while [independent dimensional comparisons](engine/docs/strip-comparison.md) still show large transverse errors. Neither establishes general predictive accuracy.
+
+## Attribution and licence
+
+Gastronomica is developed by **Alex Nicholson**. Original source code is available under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) and [third-party acknowledgements](THIRD_PARTY.md) for dependencies and research material. Please [report security concerns privately](SECURITY.md).
+
+## Project guide
+
+[Local verification](docs/VERIFICATION.md) · [Development and architecture](docs/DEVELOPMENT.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Third-party notices](THIRD_PARTY.md) · [Release procedure](docs/RELEASE.md)
+
+For research use, cite [Gastronomica](CITATION.cff), the exact commit, component versions and the original experimental sources. Report the grid, coupling step, material definitions, boundaries, action history and whether the comparison was used during development.

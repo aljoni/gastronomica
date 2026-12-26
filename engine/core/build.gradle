@@ -1,0 +1,28 @@
+apply plugin: 'java-library'
+apply plugin: 'maven-publish'
+base.archivesName = 'gastronomica'
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
+publishing {
+    publications {
+        library(MavenPublication) {
+            artifactId = 'gastronomica'
+            from components.java
+        }
+    }
+}
+
+['moistureBenchmark', 'moistureVerification'].each { taskName ->
+    tasks.register(taskName, JavaExec) {
+        group = 'verification'
+        description = 'Reproduce ' + taskName + ' for porous transport'
+        classpath = sourceSets.test.runtimeClasspath
+        mainClass = 'org.gastronomica.' + taskName.capitalize()
+        jvmArgs '-Xms256m', '-Xmx256m'
+        javaLauncher = javaToolchains.launcherFor {
+            languageVersion = JavaLanguageVersion.of(21)
+        }
+    }
+}

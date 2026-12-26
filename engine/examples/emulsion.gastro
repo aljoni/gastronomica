@@ -1,0 +1,6 @@
+add water 0.2 24
+add oil 0.16 24
+add yolk 0.025 24
+stir 120 1
+inspect dispersed
+rest 1200

@@ -1,0 +1,18 @@
+# Pieces share a single bulk node. No inference of safe internal meat temperature.
+add onion 0.10 20
+add carrot 0.10 15
+add mushroom 0.10 12
+grind 12 0.55
+add beef 0.25 8
+add potato 0.25 18
+add tomato 0.15 20
+add water 0.55 20
+add salt 0.012 20
+stir 60 0.7
+inspect combined
+env 120 18 0.00016 0.04
+rest 600
+inspect warming
+rest 1200
+inspect simmer
+rest 1200

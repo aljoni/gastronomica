@@ -1,0 +1,9 @@
+# External profile example. Load resolved data as described in docs/materials.md.
+add atlantic_cod .189 12
+transport 0 0 0 off
+grid slab .018 .01 18
+face both contact 80 250
+inspect initial
+rest 150
+inspect halfway
+rest 150

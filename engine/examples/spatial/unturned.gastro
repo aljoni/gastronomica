@@ -1,0 +1,24 @@
+# 28 mm, 100 cm², 1060 kg/m³. Model a small reducing-sugar pool explicitly.
+# Experimental comparison only. Times and temperatures do not establish safety.
+add beef .2962064 8
+add glucose .0005936 8
+grid slab .028 .01 40
+inspect initial
+face low contact 210 250
+face high air 25 10 .90 .008 1200
+rest 90
+inspect 90 s
+rest 90
+inspect 180 s
+rest 90
+inspect 270 s
+rest 90
+inspect 360 s
+face both air 22 8 .9 .006 1200
+rest 60
+inspect 1 min rest
+rest 120
+inspect 3 min rest
+rest 180
+inspect 6 min rest
+rest 240

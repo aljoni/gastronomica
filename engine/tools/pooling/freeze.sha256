@@ -1,0 +1,6 @@
+e24fb8b63c1d50b7a14bcccb7819aa12b7da9a64897efba76d88cc94c1f34f7a  tools/pooling/plan.md
+4b79e9ed261cb81ab28e11c2324223b34609f7aa33b97c28ca62992f2a1fa993  tools/pooling/Forecast.java
+12ef840485ebe6e1f7b93bbdd59103dd611f4515655bbacab8aae9909fc16a61  tools/pooling/forecasts.csv
+a1ed7052494feff55d4389e138a54f2b01479a91e5bd7339bb4a32c9714fab5b  core/src/main/java/org/gastronomica/PanPool.java
+ceb728f374e8a205571081d2dd95696f3761666d2add1f9a796592971512feca  core/src/main/java/org/gastronomica/PorousFood.java
+445294428c411e63968c1352a8bbab740937ae2b0434d17d618ae8b900a05b2f  core/src/main/java/org/gastronomica/PorousSolver.java

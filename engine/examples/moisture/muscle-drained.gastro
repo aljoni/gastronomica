@@ -1,0 +1,24 @@
+# Heat exchange on both faces. External liquid is outside the food domain.
+add chicken .156 8
+grid slab .015 .01 24
+porous examples/moisture/muscle.properties
+face both contact 74 400
+drain both on
+inspect initial
+rest 120
+inspect 120 s
+rest 120
+inspect 240 s
+rest 120
+inspect 360 s
+rest 240
+inspect 600 s
+rest 300
+inspect 900 s
+rest 300
+inspect 1200 s
+rest 600
+inspect 1800 s
+rest 600
+inspect 2400 s
+rest 1200

@@ -1,0 +1,25 @@
+# Work and proof the same mixture as examples/bread.gastro.
+add flour 0.5 22
+add water 0.325 30
+add salt 0.009 22
+add yeast 0.005 22
+stir 60 0.9
+knead 480 0.9
+env 28 2 0 1
+rest 3600
+# Fixed 40 mm thickness, 466 cm² per face, about 450 kg/m³.
+grid slab .040 .0466 32
+porous
+face both air 205 18 .9 .015 1200
+inspect after proof
+rest 300
+inspect 5 min
+rest 300
+inspect 10 min
+rest 300
+inspect 15 min
+rest 300
+inspect 20 min
+rest 300
+inspect 25 min
+rest 300
