@@ -135,7 +135,12 @@ final class Session {
 
     private static Recording parse(String text) {
         require(text.length()<=MAX_BYTES,"Experiment too large.");
-        Recording r = JSON.fromJson(text, Recording.class);
+        JsonObject doc=JSON.fromJson(text,JsonObject.class);
+        require(doc!=null && doc.has("startTick") && doc.has("endTick") && doc.has("actions") &&
+                doc.get("actions").isJsonArray(), "Missing recording clock or actions.");
+        for (var entry:doc.getAsJsonArray("actions"))
+            require(entry.isJsonObject() && entry.getAsJsonObject().has("tick"),"Missing action time.");
+        Recording r = JSON.fromJson(doc, Recording.class);
         require(r!=null && r.actions!=null && !r.actions.isEmpty() && r.actions.size()<=10000 &&
                 r.startTick>=0 && r.startTick<=1_000_000_000_000L && r.tickSeconds==1, "Invalid experiment.");
         int v = List.of("gastronomica-lab/1","gastronomica-lab/2","gastronomica-lab/3","gastronomica-lab/4")

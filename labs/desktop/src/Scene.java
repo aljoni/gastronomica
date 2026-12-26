@@ -145,6 +145,10 @@ public final class Scene implements GLEventListener {
     @Override public void init(GLAutoDrawable drawable) {
         GL2ES3 gl=drawable.getGL().getGL2ES3();
         driver=gl.glGetString(GL_VENDOR)+" · "+gl.glGetString(GL_RENDERER)+" · "+gl.glGetString(GL_VERSION);
+        System.out.println(driver);
+        int major=limit(gl,GL_MAJOR_VERSION), minor=limit(gl,GL_MINOR_VERSION);
+        if (major<3 || (!gl.isGLES() && major==3 && minor<3))
+            throw new GLException("OpenGL 3.3 or OpenGL ES 3 is required. Reported "+driver);
         maxTexture=Math.min(limit(gl,GL_MAX_TEXTURE_SIZE),limit(gl,GL_MAX_RENDERBUFFER_SIZE));
         maxSamples=limit(gl,GL_MAX_SAMPLES);
         if (maxTexture<SHADOW_SIZE) throw new GLException("Requires 2048 px textures");
