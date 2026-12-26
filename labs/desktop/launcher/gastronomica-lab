@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+cd -P "$(dirname "$0")"
+unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS JDK_JAVA_OPTIONS
+if [ "${LAB_SOFTWARE:-false}" = true ]; then
+    export LIBGL_ALWAYS_SOFTWARE=1
+fi
+exec runtime/bin/java -Xmx512m --enable-native-access=ALL-UNNAMED \
+    --add-exports java.desktop/sun.awt=ALL-UNNAMED \
+    --add-exports java.desktop/sun.java2d=ALL-UNNAMED \
+    -Dlab.gles="${LAB_GLES:-false}" -cp 'lib/*' Lab "$@"

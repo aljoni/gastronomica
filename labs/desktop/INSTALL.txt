@@ -1,0 +1,56 @@
+Gastronomica Lab 0.5.0  /  Desktop review candidate
+===================================================
+
+This is experimental software. Predictions are unvalidated. Do not use it to
+assess food safety. Current public research and release history are at
+https://github.com/aljoni/gastronomica
+
+Windows 11 x86-64: Extract the entire ZIP to a writable local folder. Run
+Lab.cmd in your local interactive desktop. The launcher uses the included
+Java runtime. No installation, administrator account or network is required.
+This candidate has no publisher signature. Use the supplied checksums before
+deciding whether to run it. Do not disable any Windows protections.
+
+Linux x86-64 or aarch64: Extract the matching tar.gz with tar -xzf. From the
+extracted directory run ./gastronomica-lab. Requires a graphical desktop,
+X11 or XWayland, fonts, fontconfig, ALSA for sound and OpenGL 3.3 with a
+working driver. A headless SSH session alone is insufficient. For the optional
+application menu entry run ./desktop-entry install after placing the extracted
+directory at a permanent location. Remove with ./desktop-entry remove before
+moving it. The GLES 3 path (LAB_GLES=true) is experimental.
+
+Use the Pan or Oven button to start empty. Press Space to run, . to step,
+T to turn supported foods, R for rest or return, C for a section, I for
+inspection. Drag to orbit, scroll to zoom. Experiment > Replay example opens
+a recording and checks the saved endpoint. Try Bake cool and Bacon coupled.
+Independent-pan experiments preserve the plate and any cooking medium when
+the specimen moves. The oven has prescribed temperatures.
+
+Experiment files are compatible with the macOS version. Default save locations
+are %LOCALAPPDATA%/gastronomica-lab/experiments on Windows and
+$XDG_DATA_HOME/gastronomica-lab/experiments on Linux (default ~/.local/share).
+For removal, delete only the extracted installation after removing any shortcut.
+Personal experiments are separate. Do not delete them during an update.
+
+Use Lab.cmd --test or ./gastronomica-lab --test from a terminal for the
+headless scientific replay and audio tests. --window-test captures and then
+closes a test window, --gallery renders an off-screen test series. Supply an
+empty writable output directory as a second argument to either graphics test.
+Relative paths are resolved from the installation directory.
+
+Keep runtime/legal, licenses, LICENSE, NOTICE, THIRD_PARTY.md and the matching
+Temurin source companion with any proposed distribution. See RUNTIME.txt.
+Original software by Alex Nicholson, developed with substantial assistance
+from OpenAI ChatGPT and Codex. The software licence is Apache 2.0.
+
+Windows manual graphics check: run Verify.cmd from a freshly extracted
+directory in the logged-in desktop. It captures only the Lab views and the
+two application windows under Verification. A desktop with an actual GPU
+driver is needed. Remote terminal results alone do not establish GPU support.
+
+The ARM64 package is experimental. The Pi 5 headless hardware probe with
+Mesa 24.2.8 failed inside Gallium. Do not use it on production hardware.
+On a separate test desktop, LAB_SOFTWARE=true ./gastronomica-lab requests
+software rendering from Mesa. Expect much slower presentation. An OpenGL
+ES context can be requested separately with LAB_GLES=true. Neither switch
+changes simulation fidelity or the computer's system configuration.

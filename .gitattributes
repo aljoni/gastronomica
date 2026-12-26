@@ -25,3 +25,5 @@ labs/macos/examples/*.json linguist-generated=true
 
 # Files signed by the historical research manifests retain their original EOF.
 engine/tools/pooling/plan.md whitespace=-blank-at-eof
+labs/desktop/licenses/** -whitespace
+labs/desktop/launcher/*.cmd text eol=lf

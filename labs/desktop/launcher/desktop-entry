@@ -1,0 +1,29 @@
+#!/bin/sh
+# Opt in to a per-user menu shortcut. Never install into system directories.
+set -eu
+cd -P "$(dirname "$0")"
+folder="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+entry="$folder/org.gastronomica.lab.desktop"
+case "${1:-}" in
+  install)
+    case "$PWD" in
+      *[!a-zA-Z0-9_./\ -]*) echo "Use a directory with letters, digits, spaces, dots, underscores or hyphens for a menu shortcut." >&2; exit 1 ;;
+    esac
+    mkdir -p "$folder"
+    (set -C; cat >"$entry" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Gastronomica Lab
+Comment=Interactive computational food science
+Exec="$PWD/gastronomica-lab"
+Icon=$PWD/icon.png
+Categories=Education;Science;
+Terminal=false
+X-Gastronomica-Location=$PWD
+EOF
+    ) ;;
+  remove)
+    grep -Fxq "X-Gastronomica-Location=$PWD" "$entry" || exit 1
+    rm -- "$entry" ;;
+  *) echo 'Usage: ./desktop-entry install | remove';exit 2 ;;
+esac
