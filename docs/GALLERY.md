@@ -4,6 +4,25 @@
 
 These captures show the native interface and the local scientific reports. Each pair comes from a controlled history. The pictures are outputs of the model. They do not establish cooking quality or safety.
 
+## Cross-platform Lab
+
+The 0.5.0 Windows client ran on a GeForce GTX 670. The Linux x86-64 client ran in a virtual X11 display with Mesa llvmpipe. The window captures below combine the application controls with the actual framebuffer. The upper row shows a fresh egg. The lower row shows the same baked specimen after cooling, selected at cell 20 of 40. Use the [qualification report](CROSS-PLATFORM.md) for the measurements and limitations.
+
+| Windows 11 · OpenGL | Debian 13 · software OpenGL |
+|---|---|
+| ![Windows egg workbench at tick zero](media/win-egg.jpg) | ![Linux egg workbench at tick zero](media/linux-egg.jpg) |
+| ![Windows oven replay in temperature section mode](media/win-probe.jpg) | ![Linux oven replay in temperature section mode](media/linux-probe.jpg) |
+
+### One turn across three renderers
+
+The coupled strip turns at 120 simulated seconds. Orange denotes supported regions. The two visible strips repeat one solution. Each backend generates these views from the same commands. The [comparison protocol](../labs/desktop/Rendering.md) uses the original lossless images. These gallery files are JPEG copies for browsing.
+
+| M2 Max · Metal | GTX 670 · OpenGL | llvmpipe · OpenGL |
+|---|---|---|
+| ![Reference support after turning](media/metal-support.jpg) | ![Windows support after turning](media/win-support.jpg) | ![Linux support after turning](media/linux-support.jpg) |
+
+[Watch the published film](https://youtu.be/MLorS1j9eEc). The film illustrates the art direction. The verification frames come from the running software.
+
 ## Baking and cooling
 
 Lab 0.4.0 · Apple Silicon · [Replay the 41 minute session](../labs/macos/examples/bake-cool.json). The oven clock leads the specimen by 60 s. The 300 g preparation includes a separate hour of proof before the loading event. Images use the installed native client, without painted overlays.

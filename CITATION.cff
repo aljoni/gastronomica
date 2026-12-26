@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite Gastronomica, the commit you used and the experimental sources relevant to your analysis. Record the Lab version separately when using the native client."
+message: "Please cite Gastronomica, the commit you used and the experimental sources relevant to your analysis. Record the Lab version separately when using a graphical client."
 title: Gastronomica
 type: software
 authors:
@@ -11,8 +11,8 @@ version: "0.7.0"
 abstract: >-
   A computational food science library and command-line interface for material
   mixtures, thermochemical transformations, transport, deformation and contact.
-  The accompanying Gastronomica Lab 0.4.0 client visualises simulated states
-  on macOS. The software is experimental and cannot determine food safety.
+  Gastronomica Lab visualises simulated states on macOS, Windows and Linux.
+  The software is experimental and cannot determine food safety.
 keywords:
   - computational food science
   - heat and mass transfer

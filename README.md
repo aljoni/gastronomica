@@ -1,6 +1,6 @@
 # Gastronomica
 
-**A material-based cooking simulator for Java 21, with an interactive Metal laboratory for macOS.**
+**A material-based cooking simulator for Java 21, with interactive laboratories for macOS, Windows and Linux.**
 
 > **AI-assisted development.** Alex Nicholson conceived and directs Gastronomica. OpenAI Codex and ChatGPT contributed substantially to research, implementation, testing and documentation. [How the project is developed and verified](docs/AI-DEVELOPMENT.md)
 
@@ -10,7 +10,9 @@ Give a sample a composition and a shape. Heat one face, turn it over and follow 
 
 **[Download the baking milestone](https://github.com/aljoni/gastronomica/releases/tag/core-v0.7.0)** · [Apple Silicon Lab 0.4.0](https://github.com/aljoni/gastronomica/releases/download/core-v0.7.0/Gastronomica-Lab-0.4.0-arm64.zip) · [Java CLI 0.7.0](https://github.com/aljoni/gastronomica/releases/download/core-v0.7.0/Gastronomica-CLI-0.7.0.zip) · [Core 0.7.0 JAR](https://github.com/aljoni/gastronomica/releases/download/core-v0.7.0/gastronomica-0.7.0.jar) · [SHA-256](https://github.com/aljoni/gastronomica/releases/download/core-v0.7.0/SHA256SUMS)
 
-Core and CLI are cross-platform Java 21 software for Windows, Linux and macOS. The graphical Lab currently requires **Apple Silicon and macOS 14 or later**. Windows and Linux graphical clients are deferred and remain on the [roadmap](docs/DEVELOPMENT.md#platform-boundary).
+**Lab 0.5.0 is a local release candidate.** Windows x86-64 and Linux x86-64 share a new [OpenGL client](labs/desktop/README.md). Apple Silicon retains the [Metal application](labs/macos/README.md). Windows passed an interactive GPU test. Linux passed an automated software-rendered window test. Linux ARM64 graphics remain blocked. The published downloads above still provide Lab 0.4.0 for macOS and cross-platform Core and CLI 0.7.0.
+
+[Watch the cinematic demonstration](https://youtu.be/MLorS1j9eEc) · [Compare platform captures](docs/GALLERY.md#cross-platform-lab) · [Read the qualification results](docs/CROSS-PLATFORM.md)
 
 ![A proofed wheat slab after 35 simulated minutes, with live temperatures, volume and moisture](docs/media/baking-loaf.jpg)
 
@@ -48,6 +50,22 @@ These numbers describe simulations. The first turn reaches the model’s 45° ro
 
 ## Run Lab
 
+### Review Lab 0.5.0
+
+Use a verified local package from the review folder. Each includes Java. Keep existing experiments and earlier installations separate.
+
+| Platform | Start after checking SHA-256 |
+|---|---|
+| Windows 11 x86-64 | Extract the whole ZIP. Double-click **Lab.cmd** in a local desktop session. The portable application is unsigned. |
+| Linux x86-64 | Extract the tarball with `tar -xzf`. Enter the extracted directory and run `./gastronomica-lab` under X11 or XWayland. Prefer a hardware OpenGL 3.3 driver. |
+| Apple Silicon, macOS 14+ target | Extract the ZIP in Finder and open **Gastronomica Lab 0.5.0.app**. This build is ad hoc signed and unnotarised. |
+
+Choose **Bacon**, press **Space**, select **12×** and choose **Tip**. Pause and press **T** to change the contact geometry at the same instant. Toggle **Support map** and step once with **.** to see the new thermal boundary take effect. **C** opens a section and **I** opens the scientific inspector. Select **Oven** to start a separate empty environment.
+
+[Windows and Linux build, usage and removal](labs/desktop/README.md) · [Native build](labs/macos/docs/Build.md) · [Driver limits and evidence](docs/CROSS-PLATFORM.md)
+
+### Published Lab 0.4.0 on macOS
+
 1. Download the **Lab ZIP** and [SHA256SUMS](https://github.com/aljoni/gastronomica/releases/download/core-v0.7.0/SHA256SUMS). In the download folder, run `shasum -a 256 Gastronomica-Lab-0.4.0-arm64.zip` and compare the full value with that file.
 2. Extract the ZIP locally in Finder, move **Gastronomica Lab 0.4.0.app** to Applications and open it. It includes a Java runtime. No separate JDK or development tools are needed for the download.
 3. The app has an **ad hoc signature**, no Developer ID and no Apple notarisation. macOS may block the first launch. Only if you trust the source and have verified the download, follow [Apple’s guidance](https://support.apple.com/en-us/102445) for **System Settings → Privacy & Security → Open Anyway** after the first attempt. Keep Gatekeeper enabled. If macOS reports damage or malware, stop.
@@ -57,7 +75,9 @@ Lab exposes selected operations. The Java [mixture API](engine/docs/api.md) also
 
 ### Build Lab from source
 
-**Apple Silicon Mac** · macOS 14 or later as deployment target · Metal · Apple developer command line tools · arm64 JDK 21 with `jlink`. Tested on an M2 Max with macOS 27.2. Windows and Linux graphical clients are [planned](docs/DEVELOPMENT.md).
+**Windows or Linux** · From `labs/desktop` in this checkout, use JDK 21, Python 3.12+ and curl. Run `python3 build.py --test`, then `python3 build.py --run`. Use `python` on Windows. The first build downloads pinned Java dependencies.
+
+**Apple Silicon Mac** · macOS 14 or later as deployment target · Metal · Apple developer command line tools · arm64 JDK 21 with `jlink`. Tested on an M2 Max with macOS 27.2.
 
 Clone the project, then use the pinned Core dependency for an offline Lab build. The repository includes source and scientific inputs. Build the application locally.
 
@@ -155,7 +175,8 @@ The first runs moisture transport diagnostics. The second verifies the 0.5.0 bas
 | [Material definitions](engine/docs/ingredients.md) | Constituent mass fractions, physical traits, structure, layer placement and parameter choices. A name identifies a definition. |
 | [Core](engine/core/src/main/java/org/gastronomica) | Explicit time, local reactions, conservative transport, mechanical equilibrium, inventories and immutable observations. Changing a label alone must preserve the result. |
 | [CLI](engine/cli) | An independent Java client for scripted boundaries, checkpoints and exported observations. |
-| [Lab](labs/macos) | A Java worker owns Core state. Swift sends actions and receives snapshots. Metal and procedural sound consume those snapshots. Frame rate and camera motion do not advance science. |
+| [Lab on macOS](labs/macos) | Swift sends actions to a local Java worker. Metal and procedural sound consume its observations. |
+| [Lab on Windows and Linux](labs/desktop) | A serial Java thread runs the same worker. Swing, OpenGL and Java Sound use the resulting snapshots. Camera motion and drawing leave simulation time unchanged. |
 | [Experiments](docs/EVIDENCE.md) | Protocols, controls, measured observations, numerical predictions and residuals remain distinguishable. |
 
 ## Capabilities and limits
@@ -170,7 +191,7 @@ The first runs moisture transport diagnostics. The second verifies the 0.5.0 bas
 | Mechanics | Moving cells, directional strain, constrained bending and gap-dependent contact | Experimental one-axis model. Width and volume errors remain large. Curl magnitude lacks matched physical validation |
 | Liquids | Drip and lipid collection, evaporation, added butter and optional finite cookware | Separate inventories. One comparison substantially underestimates lipid release |
 | Presentation | Native inspection, sections, replay, procedural surfaces and audio | Optical detail, droplets and foam are illustrative. Views interpolate reduced-dimensional fields |
-| Future work | Multi-piece contact, fragmented materials, irreversible bending, reduced pressure and additional native platforms | Proposed. See [fragmentation](engine/docs/fragments.md) and [pressure roadmap](engine/docs/pressure-roadmap.md) |
+| Future work | Multi-piece contact, fragmented materials, irreversible bending, reduced pressure and wider GPU qualification | Proposed. See [fragmentation](engine/docs/fragments.md) and [pressure roadmap](engine/docs/pressure-roadmap.md) |
 
 **What the evidence supports.** A repeatable answer demonstrates software reproducibility. Conservation and analytical limits test the equations as implemented. Agreement with a published endpoint is a narrower empirical comparison. For example, the [frying comparisons](labs/macos/docs/Mechanics.md) show lower mass-yield error under six conditions, while [independent dimensional comparisons](engine/docs/strip-comparison.md) still show large transverse errors. Neither establishes general predictive accuracy.
 

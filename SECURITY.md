@@ -11,4 +11,5 @@ Reports are welcome for the current default branch. Include version information 
 - Build scripts, Gradle tasks, plugins and research scripts execute code with your permissions. Review dependency changes and untrusted patches before running them.
 - Treat scenarios, ingredient files, checkpoints and recordings as trusted inputs. Scenarios can read files and write outputs. Inspect unfamiliar inputs in a restricted scratch environment. Limits and CRCs detect some damaged records. They cannot authenticate a file.
 - Lab launches a local Java worker on macOS. The developer build uses an ad hoc signature and is not notarised. Build from trusted sources and review exports before sharing.
+- The Windows and Linux clients use a bundled Java runtime and native OpenGL bindings in one process. Verify the package and extract into a new directory. Do not add third-party files to the library folder. Review driver failures and saved data separately.
 - Report numerical discrepancies as reproducibility issues unless they also cross a security boundary. Gastronomica cannot assess real-world food safety or microbial risk.

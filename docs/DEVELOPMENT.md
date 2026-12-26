@@ -9,6 +9,10 @@ engine/
   examples/             public Java clients and inputs
   docs/   tools/        model notes, archived tables, study drivers
 labs/
+  desktop/
+    src/      tests/    Windows and Linux UI, graphics, audio and checks
+    launcher/ licenses/ portable entry points and third-party terms
+    verification/       paired frame metrics against Metal
   macos/
     Engine/             Java worker and specimen templates
     Sources/  Shaders/  Swift application, Metal and audio
@@ -43,7 +47,7 @@ python3 tools/check.py
 (cd engine && java -cp core/build/libs/gastronomica-0.7.0.jar examples/Compare.java)
 ```
 
-Gradle 9.5.0 uses the wrapper's pinned distribution digest. On first use allow downloads for Gradle and Maven Central. For a prepared cache use `./gradlew --offline build`. On Windows the planned test command is `.\engine\gradlew.bat -p engine build :cli:installDist` in PowerShell. Do not infer platform support from the presence of a wrapper.
+Gradle 9.5.0 uses the wrapper's pinned distribution digest. On first use allow downloads for Gradle and Maven Central. For a prepared cache use `./gradlew --offline build`. On Windows the test command is `.\engine\gradlew.bat -p engine build :cli:installDist` in PowerShell. Do not infer platform support from the presence of a wrapper.
 
 ```sh
 (cd engine && ./gradlew -q :core:moistureVerification && sh tools/reactions/run.sh)
@@ -62,17 +66,19 @@ The native suite needs an Apple Silicon JDK 21, Swift and the macOS SDK. The gra
 
 ## Platform boundary
 
-| Component | Verified in this preparation | Work before claiming support elsewhere |
-|---|---|---|
-| Core and CLI | arm64 macOS, Java 21 | Run the prepared Linux and Windows CI jobs, check classpaths, case sensitivity, UTF-8, line endings, checkpoint interoperability and reference tolerances |
-| Lab | SwiftUI, Metal and AVFoundation on M2 Max, macOS 27.2 | macOS 14 is the deployment target. Older systems remain untested |
-| Scientific drivers | Local Java and Python, some POSIX shell | Check shell assumptions, JDK maths and input manifests independently on each platform |
-| Windows and Linux Lab | Planned | Use separate directories under `labs/` once work starts. No non-Mac graphical implementation is present |
+The native Swift application communicates with [LabEngine](../labs/macos/Engine/LabEngine.java) over pipes. The Windows and Linux [desktop application](../labs/desktop/README.md) compiles those same Java files into its own JAR and calls the worker on one serial thread. Both consume the existing versioned observations and recordings. The worker and specimen templates remain at their historical paths to keep the archived scripts reproducible. Neither frontend owns a second solver.
 
-Run the first Windows qualification on the GPU-passthrough machine with its real driver and the first Linux qualification on native hardware. Capture OS, JDK vendor, CPU, GPU, driver, screen mode and timer source. Verify saved commands and cell arrays against the CLI **before** comparing shading. Report timing, selected physical-depth values and conservation tolerances separately. Byte-identical video is not an appropriate portability test.
+For a material change, review the reference Metal file, generate GLSL, inspect the field packing, and compare both mesh implementations. Follow the [renderer checks](../labs/desktop/Rendering.md) and [qualification matrix](CROSS-PLATFORM.md). Before representing multiple physical fragments, define piece identity, revisions to topology and conservative transfer in the engine. Keep mesh caching and interpolation in the clients. See the [whole, loose and compacted comparison](../engine/docs/fragments.md).
 
-The current worker, protocol, piece IDs and observations are useful reference points. The Swift lifecycle, Metal buffer layout and coordinate conventions are client details. Before sharing a cross-platform wire format, specify version negotiation, units, matrix orientation, error handling, event ordering and limits. Add golden commands, host-independent decode checks and a deterministic replay test. Define topology revisions before attempting a bed of fragments. See the [whole, loose and compacted comparison](../engine/docs/fragments.md).
+After the Gradle installation step above, check the shared worker and the fresh CLI with the following commands. The desktop build uses a JDK 21 and Python 3.12+. Use the Python launcher available on the host.
+
+```sh
+cd labs/desktop
+python3 build.py --test
+python3 parity.py
+python3 build.py --target candidates
+```
 
 ## Automation boundary
 
-[CI](../.github/workflows/verify.yml) has read-only repository permission. Its matrix configures the Java build for three OS families. Linux also exercises the Java example and the reaction and mechanics regressions. macOS runs native tests against the source engine. The live GPU and performance checks remain local. Check the [Actions page](https://github.com/aljoni/gastronomica/actions/workflows/verify.yml) for the status of each hosted job. Verify the commit and runner before citing a result.
+[CI](../.github/workflows/verify.yml) has read-only repository permission. The matrix builds and tests Core and CLI on three OS families. Windows and Linux check their extracted portable packages and CLI parity. Linux also runs a virtual display with Mesa software rendering, the Java example, reaction and mechanics regressions. macOS exercises native worker, sound and controls alongside portable headless checks. A genuine GPU, audible sound and manual input still need local verification. Inspect the [Actions runs](https://github.com/aljoni/gastronomica/actions/workflows/verify.yml) for the exact commit before citing hosted results.
