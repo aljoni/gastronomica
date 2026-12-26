@@ -2,6 +2,8 @@
 
 **A material-based cooking simulator for Java 21, with an interactive Metal laboratory for macOS.**
 
+> **AI-assisted development.** Alex Nicholson conceived and directs Gastronomica. OpenAI Codex and ChatGPT contributed substantially to research, implementation, testing and documentation. [How the project is developed and verified](docs/AI-DEVELOPMENT.md)
+
 Give a sample a composition and a shape. Heat one face, turn it over and follow the temperature, water content and structure through its depth. Change a single assumption about contact and repeat the experiment.
 
 [Run Lab](#run-lab) · [Use Java](#use-core-from-java) · [Reproduce a study](#reproduce-a-study) · [Gallery](docs/GALLERY.md) · [Evidence](docs/EVIDENCE.md) · [Contribute](CONTRIBUTING.md) · [Apache 2.0](LICENSE)
