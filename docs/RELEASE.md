@@ -2,6 +2,12 @@
 
 Core and CLI share a version. Lab has its own version and identifies the tested Core build. The initial public tree starts with Core and CLI 0.6.0 and Lab 0.3.0. The [changelog](../CHANGELOG.md) describes earlier work. This repository starts from a reviewed source export. Earlier development commits and research archives are outside the public history.
 
+## Baking milestone
+
+Two annotated tags point to the same reviewed source tree. `core-v0.7.0` identifies Core and the version-matched CLI. `lab-macos-v0.4.0` identifies the native application. The [joint release](https://github.com/aljoni/gastronomica/releases/tag/core-v0.7.0) uses the Core tag. Compare the tag targets, CI head SHA and [checksums](https://github.com/aljoni/gastronomica/releases/download/core-v0.7.0/SHA256SUMS) before reproducing an installation. GitHub also generates its own source downloads. The manifest covers the explicitly attached files except itself.
+
+The standalone and CLI Core JAR add `META-INF/LICENSE` and `META-INF/NOTICE` to the pinned library. All original entry payloads remain identical. The signed Lab keeps the original JAR in its sealed bundle. Its ZIP carries project notices, the runtime build recipe and its licence alongside the application. The corresponding upstream source is a separate OpenJDK asset on the same release. See [redistribution details](../THIRD_PARTY.md#baking-release-downloads).
+
 ## Preparing a change
 
 During 0.x, increment the minor version for new capabilities, changes to physical assumptions or incompatible APIs. Use a patch for compatible corrections and document changes to numerical results. Version checkpoints and wire formats independently. Test import or provide migration instructions.

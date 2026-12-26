@@ -7,9 +7,15 @@ Copyright 2026 Alex Nicholson. The [Apache License 2.0](LICENSE) applies to Gast
 | Input | Reason to retain | Source and terms |
 |---|---|---|
 | [Gradle wrapper](engine/gradle/wrapper) and launchers | Bootstrap the same build on each system | Gradle 9.5.0. Keep the bundled [licence](third-party/gradle/LICENSE), [notice](third-party/gradle/NOTICE) and launcher headers. Compare the JAR and distribution with the [official checksums](https://gradle.org/release-checksums/). |
-| [Core JARs](labs/macos/lib) | Project outputs used as inputs. 0.4.0 reconstructs the initial column study, 0.5.0 the flat and moving controls 0.6.0 the mechanics runs and 0.7.0 the current Lab baking and pan sessions | First-party. See [reproduction](docs/EVIDENCE.md). Do not replace an old JAR when updating the default. |
+| [Core JARs](labs/macos/lib) | Project outputs used as inputs. 0.4.0 reconstructs the initial column study, 0.5.0 the flat and moving controls, 0.6.0 the mechanics runs and 0.7.0 the current Lab baking and pan sessions | First-party. See [reproduction](docs/EVIDENCE.md). Do not replace an old JAR when updating the default. |
 | [Material examples](engine/docs/animal-inputs.md) | Demonstrate external tissue definitions | U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, SR Legacy. Six records normalised by row sum, with source identifiers. [USDA terms](https://fdc.nal.usda.gov/api-guide/) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). See the [source register](docs/EVIDENCE.md#source-register-and-limits) for omitted measurements. |
 | [Screenshots and animation](docs/GALLERY.md) | Illustrate numerical results and operating controls | Captured from this software and its local reports. The icon, shaders, procedural geometry and synthesis are project work. No photographic food assets, recordings of music or copies of journal figures are required. |
+
+## Baking release downloads
+
+* The standalone JAR, CLI ZIP, experiment archive and Lab ZIP include the applicable project licence and notice. The CLI includes Gradle-generated launcher scripts with their headers and the accompanying Gradle notices. The experiment archive contains project scenarios, native recordings and simulated results only. External measurements are excluded.
+* The Apple Silicon Lab ZIP includes a linked `java.base` runtime from Homebrew OpenJDK 21.0.13.1. Its `Contents/Resources/runtime/legal/java.base` contains the OpenJDK GPLv2 terms, exceptions and third-party notices. The [unmodified upstream source](https://github.com/aljoni/gastronomica/releases/download/core-v0.7.0/jdk-21.0.13.1-ga.tar.gz) accompanies the binary on the same release. Upstream tag `jdk-21.0.13.1-ga`, SHA-256 `222ab0f4f790dc93fc244eca0bafaa60976154141cc77ccbd83e5012c6ce8b8d`.
+* The Lab ZIP's `Runtime-source` directory provides the exact Homebrew formula installed with the JDK, including the macOS FreeType configuration change, and its BSD 2-Clause licence. Compare [the formula](https://github.com/Homebrew/homebrew-core/blob/0052b2ccc8540a94e0bd80eb42e9f2d7aeee404a/Formula/o/openjdk%4021.rb) before bottle metadata insertion. [build.sh](labs/macos/build.sh) contains the runtime linking and packaging steps. Third-party terms and attribution travel with their respective components.
 
 ## Tools and libraries outside the tree
 

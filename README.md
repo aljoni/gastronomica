@@ -8,9 +8,11 @@ Give a sample a composition and a shape. Heat one face, turn it over and follow 
 
 [Run Lab](#run-lab) · [Use Java](#use-core-from-java) · [Reproduce a study](#reproduce-a-study) · [Gallery](docs/GALLERY.md) · [Evidence](docs/EVIDENCE.md) · [Contribute](CONTRIBUTING.md) · [Apache 2.0](LICENSE)
 
-![Gastronomica Lab displaying a 28 mm steak with foaming butter, live pan controls and a temperature trace](docs/media/steak-butter.jpg)
+**[Download the baking milestone](https://github.com/aljoni/gastronomica/releases/tag/core-v0.7.0)** · [Apple Silicon Lab 0.4.0](https://github.com/aljoni/gastronomica/releases/download/core-v0.7.0/Gastronomica-Lab-0.4.0-arm64.zip) · [Java CLI 0.7.0](https://github.com/aljoni/gastronomica/releases/download/core-v0.7.0/Gastronomica-CLI-0.7.0.zip) · [Core 0.7.0 JAR](https://github.com/aljoni/gastronomica/releases/download/core-v0.7.0/gastronomica-0.7.0.jar) · [SHA-256](https://github.com/aljoni/gastronomica/releases/download/core-v0.7.0/SHA256SUMS)
 
-*Lab 0.3.0 on Apple Silicon. A 15 g portion of butter at 4 °C was added at 60 simulated seconds. Fourteen seconds later the film is visible. The solver tracks a separate mass and energy balance for the butter. The shape of the foam is procedural.*
+Core and CLI are cross-platform Java 21 software for Windows, Linux and macOS. The graphical Lab currently requires **Apple Silicon and macOS 14 or later**. Windows and Linux graphical clients are deferred and remain on the [roadmap](docs/DEVELOPMENT.md#platform-boundary).
+
+![A proofed wheat slab after 35 simulated minutes, with live temperatures, volume and moisture](docs/media/baking-loaf.jpg)
 
 > **Research software.** Gastronomica cannot establish food safety, microbial risk, nutritional adequacy or suitability for consumption. The [evidence guide](docs/EVIDENCE.md) explains which calculations can be reproduced and where published experiments disagree.
 
@@ -18,9 +20,11 @@ Give a sample a composition and a shape. Heat one face, turn it over and follow 
 
 In **Lab 0.4.0**, choose **Oven**, set the temperature and start the clock. Insert a proofed slab, change the oven conditions, inspect a section, then lift it out to cool. The oven prescribes the air, wall and tray temperatures immediately. The **Pan** alternative starts cold, has finite thermal capacity and can take butter before a specimen arrives.
 
-![A proofed wheat slab after 35 simulated minutes, with live temperatures, volume and moisture](docs/media/baking-loaf.jpg)
+| A section after 35 minutes | Temperature after 15 minutes |
+|---|---|
+| ![Native section through the crumb and crust](docs/media/baking-section-baked.jpg) | ![Thermal field and cell inspector](docs/media/baking-temperature.jpg) |
 
-In the 210 °C example the height grows from 45 to 59 mm while the upper cell dries to about 1% water. The centre is still about 49% water. A one-dimensional solver evolves those fields. The shape of the scoring and the placement of individual pores are procedural. In a [comparison with published bread temperatures](engine/docs/toast-comparison.md) the centre heated **far too slowly**. Do not infer real baking times.
+In the 210 °C example the height grows from 45 to 59 mm while the upper cell dries to about 1% water. The centre is still about 49% water. A one-dimensional solver evolves those fields. The shape of the scoring and the placement of individual pores are procedural. In a [comparison with published bread temperatures](engine/docs/toast-comparison.md) the centre heated **far too slowly**. The 90 mm slab missed all nine published temperature targets within 90 simulated minutes. The experiment used lidded tins and steam. This retrospective comparison does not validate baking times or the visual model.
 
 [Run the experiment and explore the capability inventory](docs/BAKING.md) · [Compare sections](docs/GALLERY.md#baking-and-cooling) · [Study the model](engine/docs/oven.md)
 
@@ -43,6 +47,15 @@ In the [eight-minute experiment](labs/macos/docs/Mechanics.md), a 36.018 g sampl
 These numbers describe simulations. The first turn reaches the model’s 45° rotation limit. The [anonymous laminate test](engine/docs/strip-mechanics.md) checks bending against a closed-form solution. A matching physical experiment would still be needed to validate the lift of real bacon.
 
 ## Run Lab
+
+1. Download the **Lab ZIP** and [SHA256SUMS](https://github.com/aljoni/gastronomica/releases/download/core-v0.7.0/SHA256SUMS). In the download folder, run `shasum -a 256 Gastronomica-Lab-0.4.0-arm64.zip` and compare the full value with that file.
+2. Extract the ZIP locally in Finder, move **Gastronomica Lab 0.4.0.app** to Applications and open it. It includes a Java runtime. No separate JDK or development tools are needed for the download.
+3. The app has an **ad hoc signature**, no Developer ID and no Apple notarisation. macOS may block the first launch. Only if you trust the source and have verified the download, follow [Apple’s guidance](https://support.apple.com/en-us/102445) for **System Settings → Privacy & Security → Open Anyway** after the first attempt. Keep Gatekeeper enabled. If macOS reports damage or malware, stop.
+4. Choose **Oven**, press Space and select **Insert dough**. Press **C** for a section and **I** for cell readings. Select **Remove to cool**. In **Pan**, preheat, add butter, then insert food from the side panel. The Egg, Bacon and Steak buttons in the top bar start fresh experiments.
+
+Lab exposes selected operations. The Java [mixture API](engine/docs/api.md) also supports arbitrary composition, portioning, combining, stirring, grinding and kneading. The wheat preset uses the existing fermentation and gas-retention models. See the [capability inventory](docs/BAKING.md#capability-inventory).
+
+### Build Lab from source
 
 **Apple Silicon Mac** · macOS 14 or later as deployment target · Metal · Apple developer command line tools · arm64 JDK 21 with `jlink`. Tested on an M2 Max with macOS 27.2. Windows and Linux graphical clients are [planned](docs/DEVELOPMENT.md).
 
@@ -69,6 +82,14 @@ The resulting `build/Gastronomica Lab.app` includes its Java runtime. Use `./bui
 [Explore egg, steak, moisture, material layers, liquids and interactive reports](docs/GALLERY.md)
 
 ## Use Core from Java
+
+Place the downloaded JAR on the Java 21 classpath. To use the CLI instead, unpack the CLI ZIP, set `JAVA_HOME` to a JDK 21 installation and use `bin/gastronomica` (Windows `bin\gastronomica.bat`) inside the extracted directory. Download and extract the [experiments](https://github.com/aljoni/gastronomica/releases/download/core-v0.7.0/Baking-experiments.zip) next to that directory. From their common parent run
+
+```sh
+gastronomica-0.7.0/bin/gastronomica --oven Experiments/loaf.oven
+```
+
+The command prints five JSON Lines observations. The [CLI guide](engine/docs/oven-cli.md) describes the intervals in this short example. For the longer native run load `Experiments/bake-cool.json` using **Experiment → Replay & verify**.
 
 [Core 0.7.0](engine/README.md) is a standalone library with no runtime dependencies. Java applications can use its JAR without Swift, Metal, an application process or a network connection. From the repository root, use a JDK 21 and the checked-in Gradle wrapper. The first build may download Gradle and test dependencies.
 

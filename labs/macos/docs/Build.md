@@ -2,6 +2,8 @@
 
 Lab targets Apple Silicon and macOS 14 or later. The development machine is an M2 Max running macOS 27.2. macOS 14 is the compiler deployment target. Compatibility with every older OS and driver combination remains untested.
 
+See [installation and Gatekeeper guidance](../../../README.md#run-lab) for the prebuilt, ad hoc signed, unnotarised application.
+
 ## Run the application
 
 Open **Gastronomica Lab.app** in Finder or use the following commands from a source checkout.
@@ -32,7 +34,7 @@ The standard build uses the included release and downloads nothing. The source o
 | `GASTRONOMICA_ROOT=/path/to/gastronomica ./build.sh --source` | Another local checkout of 0.7.0 |
 | `./build.sh --jar /absolute/path/to/release.jar` | A compatible local build of the Core API |
 
-The 0.4.0 and 0.5.0 JARs support the archived research workers. The release JAR SHA-256 is `50535c6572c10a7fadb3f7785d99c9c1715a1efd201361719e6f54d066e65c61`. Each build prints the digest of its selected input. Record this digest with experiments if testing modified Core code. Every variant keeps the same bundle resource name. The scripts leave the included release untouched. Use the **same** Core build and Lab code for checkpoint comparisons. A passing compilation alone cannot establish scientific equivalence between different Core builds.
+The 0.4.0, 0.5.0 and 0.6.0 JARs support the archived research workers. The Core 0.7.0 JAR pinned in Lab is `4aed4e64b98e75308f3e0813160a1e5c6d4549baddb354865b1209e579954b38` (SHA-256). The downloadable standalone JAR carries additional licence and notice entries. Use its own release checksum. Each build prints the digest of its selected input. Record this digest with experiments if testing modified Core code. Every variant keeps the same bundle resource name. The scripts leave the included release untouched. Use the **same** Core build and Lab code for checkpoint comparisons. A passing compilation alone cannot establish scientific equivalence between different Core builds.
 
 ## Packaging and diagnostics
 
