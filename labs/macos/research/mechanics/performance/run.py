@@ -13,7 +13,7 @@ data = ['core,mode,cells,columns,rep,mass_g,cpu_ms,wall_ms']
 sources = [here/'run.py', here/'BaconTime.java', here/'CurrentBacon.java']
 results = {}
 for v, engine, driver in [('0.5.0', here.parent/'legacy', 'BaconTime'),
-                          ('0.6.0', lab/'Engine', 'CurrentBacon')]:
+                          ('0.6.0', here.parent/'frozen'/'Engine', 'CurrentBacon')]:
     jar = lab/'lib'/('gastronomica-'+v+'.jar')
     files = sorted(engine.glob('*.java'))
     sources.extend([jar]+files)

@@ -4,6 +4,36 @@
 
 These captures show the native interface and the local scientific reports. Each pair comes from a controlled history. The pictures are outputs of the model. They do not establish cooking quality or safety.
 
+## Baking and cooling
+
+Lab 0.4.0 · Apple Silicon · [Replay the 41 minute session](../labs/macos/examples/bake-cool.json). The oven clock leads the specimen by 60 s. The 300 g preparation includes a separate hour of proof before the loading event. Images use the installed native client, without painted overlays.
+
+| Empty at 210 °C | At insertion |
+|---|---|
+| ![Prescribed chamber and dough settings](media/baking-preheated.jpg) | ![Proofed dough on the baking stone](media/baking-dough.jpg) |
+| **15 min of baking** | **35 min of baking** |
+| ![Expanded dough before extensive colour change](media/baking-spring.jpg) | ![Browning and surface drying after 35 minutes](media/baking-loaf.jpg) |
+
+| At insertion | After 15 min | After 35 min |
+|---|---|---|
+| ![Initial section](media/baking-section-raw.jpg) | ![Early setting at the base](media/baking-section-developing.jpg) | ![Set interior and dry exterior](media/baking-section-baked.jpg) |
+
+The same simulated depth field is projected through a rounded silhouette. Pores and score marks are procedural. The section introduces no new heat or moisture boundary.
+
+| Temperature at 15 min | Water fraction at 15 min |
+|---|---|
+| ![Cell temperatures](media/baking-temperature.jpg) | ![Water field](media/baking-moisture.jpg) |
+| **Local setting and crust** | **Five minutes after removal** |
+| ![Blue unset regions, cream set regions and amber crust](media/baking-structure.jpg) | ![Cooling in air, shown on the board](media/baking-cooling.jpg) |
+
+### Adding a specimen to a running pan
+
+| Butter alone, elapsed 178 s | Same plate and medium, steak added 50 s earlier |
+|---|---|
+| ![Butter heating before placement](media/baking-butter.jpg) | ![Inserted steak with live plate and liquid readouts](media/baking-loaded.jpg) |
+
+[Replay the plate experiment](../labs/macos/examples/preheated-pan.json). For new captures, build Lab, then run `LAB_BAKING=1 ./run.sh --gallery "$PWD/build/baking"` from `labs/macos`. The automated session opens a real window and writes 14 PNGs, both recordings, their final profiles and action histories. [Film workflow](../labs/macos/docs/Movie.md) · [Model and limitations](BAKING.md).
+
 ## A steak through the depth
 
 | 0 s · initial 8 °C sample | 314 s · after turning at 260 s |

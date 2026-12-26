@@ -9,6 +9,7 @@ struct LabCell: Codable, Equatable, Sendable {
     let centerMm, conductivityWPerMK, densityKgM3: Double
     let gel, mobility, stiffness, crust, decomposition, maillardG, caramelG: Double
     /// Mesh volume and independent bulk volume estimate have different meanings.
+    let setFraction, gelatinised, bubbleG: Double?
     let volumeMm3, bulkVolumeMm3, aeration: Double?
 }
 
@@ -30,6 +31,10 @@ struct PanMedium: Codable, Equatable, Sendable {
     let blockVolumeM3,filmVolumeM3,filmAreaM2,filmFatKg,coverage:Double
 }
 
+struct OvenView: Codable, Equatable, Sendable {
+    let convection, vaporPa, hydration, proofSeconds, grams, ventedG: Double
+}
+
 /// Frozen reading after a successful processing action. Time is simulated seconds.
 /// This type contains neither rendering state nor references to live solver objects.
 struct LabSnapshot: Codable, Equatable, Sendable {
@@ -38,6 +43,12 @@ struct LabSnapshot: Codable, Equatable, Sendable {
     let thicknessMm, initialC, panC, ambientC, h, seconds: Double
     let onPan, turned, moving, rim: Bool
     let medium: PanMedium?
+    let oven: OvenView?
+    let vessel: PoolView?
+    let foodSeconds: Double?
+    let preset: String?
+    let gridCells: Int?
+    var empty: Bool { regions.isEmpty }
     let strip:StripView?
     var allRegions:[LabRegion] { strip?.stations.flatMap(\.regions) ?? regions }
     var currentDepthMm:Double {allRegions.map(\.depthMm).max() ?? thicknessMm}
@@ -84,6 +95,13 @@ private struct LabRequest {
         }
         var interval = 0
         switch operation {
+        case "oven", "climate":
+            guard parts.count == 6, numbers(parts[1...]) else { throw invalid }
+        case "bake":
+            guard parts.count == 8, UInt32(parts[1]) != nil, Int(parts[4]) != nil, numbers(parts[2...]) else { throw invalid }
+        case "insert","empty":
+            guard parts.count == (operation == "empty" ? 9:6), ["egg","bacon","steak"].contains(String(parts[1])),
+                UInt32(parts[2]) != nil, Int(parts[5]) != nil, numbers(parts[3...]) else { throw invalid }
         case "new":
             guard (parts.count == 9 || (parts.count == 10 && ["moving","fixed","rim","oneway","dry","coupled","finite"].contains(String(parts[9])))), ["egg", "bacon", "steak"].contains(String(parts[1])),
                   UInt32(parts[2]) != nil, Int(parts[5]) != nil, numbers(parts[3...8]) else { throw invalid }
@@ -100,13 +118,13 @@ private struct LabRequest {
         }
         self.text = text
         self.ticks = interval
-        self.fresh = operation == "new"
+        self.fresh = ["new","empty","oven"].contains(String(operation))
     }
 }
 
 private struct LabRecording: Codable {
-    static let schema = "gastronomica-lab/3"
-    static let engine = "gastronomica/0.6.0"
+    static let schema = "gastronomica-lab/4"
+    static let engine = "gastronomica/0.7.0"
     var legacy:Bool {format=="gastronomica-lab/1" && solver=="gastronomica/0.4.0"}
     static let maxTicks = 20_000
     static let maxActions = 10_000
@@ -122,7 +140,7 @@ private struct LabRecording: Codable {
     static func read(_ data: Data) throws -> LabRecording {
         let invalid = LabFailure.state("Invalid experiment format, version or tick sequence.")
         guard data.count <= maxBytes, let doc = try? JSONDecoder().decode(Self.self, from: data),
-              ((doc.format == schema && doc.solver == engine) || (doc.format=="gastronomica-lab/2" && doc.solver=="gastronomica/0.5.0") || doc.legacy), doc.tickSeconds == 1,
+              ((doc.format == schema && doc.solver == engine) || (doc.format=="gastronomica-lab/3" && doc.solver=="gastronomica/0.6.0") || (doc.format=="gastronomica-lab/2" && doc.solver=="gastronomica/0.5.0") || doc.legacy), doc.tickSeconds == 1,
               (0...1_000_000_000_000).contains(doc.startTick),
               !doc.actions.isEmpty, doc.actions.count <= maxActions else { throw invalid }
         if let base = doc.startCheckpoint {
@@ -256,9 +274,9 @@ private final class LabWorker {
 
     func read(_ line: String, tick: Int) throws -> LabSnapshot {
         let s = try request(line, LabSnapshot.self)
-        let expected = ["egg": 3, "bacon": 2, "steak": s.rim ? 2:1][s.sample]
-        guard expected == s.regions.count, s.seconds == Double(tick), s.massG > 0,
-              let n = s.regions.first?.cells.count, (8...96).contains(n),
+        let expected = ["egg": 3, "bacon": 2, "steak": s.rim ? 2:1, "oven":0, "empty":0, "dough":1][s.sample]
+        let n = s.regions.first?.cells.count ?? 0
+        guard expected == s.regions.count, s.seconds == Double(tick), (s.empty ? s.massG == 0 : s.massG > 0 && (8...96).contains(n)),
               s.regions.allSatisfy({ $0.cells.count == n && $0.depthMm > 0 }) else {
             stop(force: true)
             throw LabFailure.wire("unexpected tick or spatial layout.")
@@ -298,9 +316,15 @@ private struct LabPoint {
     let panC, ambientC, h, massG, evaporatedG, condensedG, dripG, heatJ: Double
     let evaporationGPS, dripGPS, liquidFatG: Double
     let onPan, turned: Bool
+    private let environment: String
 
     init(_ s: LabSnapshot, _ command: String) {
         self.command = command
+        if s.oven != nil || s.vessel != nil {
+            let values:[Double?] = [s.empty ? nil:s.foodSeconds,s.vessel?.panC,
+                s.medium.map{$0.massKg*1000},s.oven?.convection,s.oven?.vaporPa]
+            environment = "," + values.map{$0.map{String($0)} ?? ""}.joined(separator:",")
+        } else { environment="" }
         tick = s.seconds
         sample = s.sample
         seed = s.seed
@@ -328,7 +352,8 @@ private struct LabPoint {
 
     func export(to csv: inout String) {
         let prefix = "\(tick),\(command),\(sample),\(seed),\(onPan),\(turned),\(panC),\(ambientC),\(h),"
-        let suffix = ",\(massG),\(evaporatedG),\(condensedG),\(dripG),\(heatJ),\(evaporationGPS),\(dripGPS),\(liquidFatG)\n"
+        let suffix = ",\(massG),\(evaporatedG),\(condensedG),\(dripG),\(heatJ),\(evaporationGPS),\(dripGPS),\(liquidFatG)\(environment)\n"
+        if regions.isEmpty { csv += prefix + "empty,,," + suffix }
         for r in regions {
             csv += prefix + "\(r.name),\(turned ? r.high : r.low),\(r.middle),\(turned ? r.low : r.high)" + suffix
         }
@@ -478,6 +503,10 @@ final class LabBridge {
             csv.removeLast()
             csv += ",station,x_mm,arc_mm,gap_mm,lift_mm,strain,curvature_per_m,contact,wet,flux_W_m2,pool_water_g,pool_lipid_g,plate_C\n"
         }
+        if s.oven != nil {
+            csv.removeLast()
+            csv += ",specimen_s,gelatinised,set_fraction,bubble_CO2_g,vented_CO2_g\n"
+        }
         for (row,r) in s.allRegions.enumerated() {
             let prefix = "\(s.seconds),\(s.sample),\(s.seed),\(s.onPan),\(s.turned),\(r.name),"
             for (i, c) in r.cells.enumerated() {
@@ -492,6 +521,10 @@ final class LabBridge {
                     c.maillardG,c.caramelG,r.localVaporGPS,r.localDripGPS,r.completeDose ? 1:0,s.rim ? 1:0,r.linkJ,s.edgeJ]
                 csv += prefix + "\(i)," + values.map { String($0) }.joined(separator: ",") + ","
                 csv += geometry.map { $0.map { String($0) } ?? "" }.joined(separator: ",")
+                if let oven=s.oven {
+                    let values=[s.foodSeconds,c.gelatinised,c.setFraction,c.bubbleG,oven.ventedG]
+                    csv += "," + values.map{$0.map{String($0)} ?? ""}.joined(separator:",")
+                }
                 if let strip=s.strip {
                     let q=strip.stations[row/s.regions.count]
                     let values=[q.xMm,q.lengthMm,q.gapMm,q.liftMm,q.strain,q.curvaturePerM,q.contact,q.wet,q.fluxWm2]
@@ -506,8 +539,12 @@ final class LabBridge {
     }
 
     func historyCSV() throws -> Data {
-        _ = try current()
+        let s = try current()
         var csv = LabPoint.header
+        if s.vessel != nil || s.oven != nil {
+            csv.removeLast()
+            csv += ",specimen_s,actual_plate_C,medium_g,oven_air_W_m2K,oven_vapour_Pa\n"
+        }
         for i in trace.indices { trace[(i + head) % trace.count].export(to: &csv) }
         return Data(csv.utf8)
     }

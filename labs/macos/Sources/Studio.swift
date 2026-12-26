@@ -44,7 +44,7 @@ final class Studio:ObservableObject {
         self.gallery=gallery
         self.renderer=renderer
         worker=try LabBridge(java:resources.appendingPathComponent("runtime/bin/java"),
-                             classpath:["engine.jar","gastronomica-0.6.0.jar"].map{resources.appendingPathComponent($0).path}.joined(separator:":"))
+                             classpath:["engine.jar","gastronomica-0.7.0.jar"].map{resources.appendingPathComponent($0).path}.joined(separator:":"))
         s=try worker.send(SampleSetup().create)
         view.region=1
         view.cell=19
@@ -88,12 +88,15 @@ final class Studio:ObservableObject {
         view.contact.toggle()
         view.orbit=view.contact ? .overhead:Orbit()
     }
+    var homeView:Orbit { s.oven == nil ? Orbit() : (s.empty ? .oven : (view.cut ? .crumb:.loaf)) }
     func section() {
+        guard !s.empty else {return}
         view.contact=false
         view.cut.toggle()
-        view.orbit=view.cut ? .section:Orbit()
+        view.orbit=s.oven == nil ? (view.cut ? .section:Orbit()):homeView
     }
     func relocate() {
+        guard !s.empty else {return}
         send(s.onPan ? "rest":"pan")
     }
     func select(_ sample:String) { config=SampleSetup(sample);fresh() }
@@ -123,18 +126,20 @@ final class Studio:ObservableObject {
         let p=s.footprintContact
         var sound=FryingState(surfaceC:p.temperature,moisture:p.moisture,evaporationGPS:s.evaporationGPS,
                    dripGPS:s.dripGPS,moltenFatG:s.liquidFatG,speed:speed,volume:volume,
-                   onPan:s.onPan,running:playing,seed:s.seed)
+                   onPan:s.onPan && !s.empty,running:playing,seed:s.seed)
         sound.mediumGPS=(s.medium?.vaporKgPerS ?? 0)*1000 + (s.strip?.pool?.vaporGPS ?? 0)
         sound.mediumFoam=s.medium?.foam ?? 0
         sound.filmG=(s.medium?.filmFatKg ?? 0)*1000 + (s.strip?.pool?.lipidG ?? 0)
+        if s.oven != nil { sound.ovenC=s.onPan ? s.panC : s.ambientC; sound.ovenVaporGPS=s.evaporationGPS }
         audio.update(sound)
     }
     private func accept(_ state:LabSnapshot,reset:Bool,history:[Reading]=[]) {
+        let reset=reset || state.sample != s.sample
         if reset {
-            trace=history
+            trace=history.filter{$0.face.count==state.regions.count}
             config=SampleSetup(state)
             view.region=state.sample=="egg" ? 1:0
-            view.cell=(state.regions[0].cells.count-1)/2
+            view.cell=((state.regions.first?.cells.count ?? 1)-1)/2
             view.highlight=false
             view.contact=false
             view.station = -1
@@ -143,7 +148,7 @@ final class Studio:ObservableObject {
             status=nil
             view.phase=0
             view.field = .appearance
-            view.orbit=Orbit()
+            view.orbit=state.oven != nil ? (state.empty ? .oven:.loaf):Orbit()
             editing=false; inspect=false
         }
         if !reset && view.orbit.station && state.onPan != s.onPan {
@@ -157,9 +162,9 @@ final class Studio:ObservableObject {
     }
     func send(_ text:String) {
         guard !busy else {return}
-        let reset=text.hasPrefix("new ")
+        let reset=["new ","empty ","oven "].contains{ text.hasPrefix($0) }
         if reset { queuedHeat?.cancel();queuedHeat=nil }
-        else if !text.hasPrefix("heat ") {flushHeat()}
+        else if !text.hasPrefix("heat ") && !text.hasPrefix("climate ") {flushHeat()}
         if reset { busy=true }
         pending+=1
         lane.async {
@@ -170,7 +175,9 @@ final class Studio:ObservableObject {
                 switch result {
                 case .success(let state): self.accept(state,reset:reset)
                 case .failure(let e):
-                    self.pause(); self.config=SampleSetup(self.s); self.error=e.localizedDescription
+                    self.pause()
+                    if !text.hasPrefix("bake ") { self.config=SampleSetup(self.s) }
+                    self.error=e.localizedDescription
                 }
             }
         }

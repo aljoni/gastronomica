@@ -1,6 +1,6 @@
 # Verification history
 
-These are the original pre-publication checks. Historical test counts include private comparisons whose source measurements are excluded from this repository. See [mechanics](Mechanics.md) and [phase fractions](MediumStudy.md) for the available numerical checks and optional local scoring.
+For the current version see the [0.4 development and verification report](../../../docs/BAKING.md). The sections below are the original pre-publication checks. Historical test counts include private comparisons whose source measurements are excluded from this repository. See [mechanics](Mechanics.md) and [phase fractions](MediumStudy.md) for the available numerical checks and optional local scoring.
 
 ## Lab 0.3.0 verification
 

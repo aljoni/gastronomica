@@ -1,8 +1,10 @@
 #!/bin/bash
 # Optional offline renderer. FFmpeg is used only by this script.
+# LAB_BAKING=1 selects the continuous oven, baking and cooling experiment.
 set -euo pipefail
 if [[ $# -lt 1 || $# -gt 2 || "$1" != *.mp4 || ( $# -eq 2 && "$2" != --preview ) ]]; then
     echo 'Usage: ./tools/movie.sh OUTPUT.mp4 [--preview]' >&2
+    echo 'Optional mode: LAB_BAKING=1, LAB_STRIP=1 or LAB_MEDIUM=1.' >&2
     exit 2
 fi
 out="$1"

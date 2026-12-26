@@ -187,6 +187,49 @@ struct BridgeTests {
             try require(try bridge.replay(frames)==current,"strip replay")
         }
         print("PASS historical bacon, strip geometry, all stations, finite plate and wet checkpoints")
+        let chamber=try bridge.send("oven 210 22 35 1200 12")
+        try require(chamber.empty && chamber.oven != nil,"empty oven")
+        let clock=try bridge.send("step 60")
+        try require(try bridge.restore(bridge.archive())==clock, "empty restore")
+        try rejects {try bridge.send("rest")}
+        try rejects {try bridge.send("bake 2743 45 26 40 300 0.1 3600")}
+        try rejects {try bridge.send("bake 2743 10 26 40 1500 0.65 3600")}
+        let load=try bridge.send("bake 2743 45 26 40 300 0.65 3600")
+        try require(load.seconds==60 && load.foodSeconds==0 && load.massG>299,"independent clocks")
+        try rejects {try bridge.send("turn")}
+        try rejects {try bridge.send("bake 2743 45 26 40 300 0.65 3600")}
+        let warm=try bridge.send("step 60")
+        let history=try bridge.archive()
+        let grouped=try bridge.send("step 30")
+        try require(try bridge.restore(history)==warm,"oven restore")
+        for _ in 0..<30 {try bridge.send("step 1")}
+        try require(bridge.latest==grouped && grouped.volumeMl>load.volumeMl,"dough batching and spring")
+        try bridge.send("climate 230 21 28 1700 11")
+        for _ in 0..<32 {try bridge.send("step 60")}
+        let rack=try bridge.send("rest")
+        let cool=try bridge.send("step 60")
+        try require(cool.regions[0].cells.last!.temperatureC < rack.regions[0].cells.last!.temperatureC &&
+                    cool.foodSeconds==2070 && cool.seconds==2130 && !cool.onPan,"rack heat transfer")
+        try require(abs(cool.residualJ)<1e-5 && abs(cool.residualG)<1e-7,"baking balance")
+        try require(rows(try bridge.profileCSV()).allSatisfy{$0.count==58},"dough profiles")
+        try require(try bridge.replay(bridge.archive())==cool,"oven replay")
+        try bridge.send("pan")
+        try bridge.send("empty steak 38452 28 8 40 232 22 410")
+        try rejects {try bridge.send("rest")}
+        let hot=try bridge.send("step 60")
+        try require(hot.empty && hot.vessel!.panC>22,"preheat finite plate")
+        try bridge.send("butter 15 4")
+        let film=try bridge.send("step 60")
+        let loaded=try bridge.send("insert steak 38452 28 8 40")
+        try require(loaded.medium?.massKg==film.medium?.massKg && loaded.medium?.enthalpyJ==film.medium?.enthalpyJ && loaded.medium!.coverage>0 && loaded.vessel==film.vessel && loaded.foodSeconds==0,"loaded hot pan")
+        try bridge.send("step 30")
+        try bridge.send("rest")
+        let detached=try bridge.send("step 30")
+        let timeline=rows(try bridge.historyCSV())
+        try require(timeline.allSatisfy{$0.count==26} && timeline[1][21].isEmpty &&
+                    Double(timeline[1][22])==22 && Double(timeline.last![21])==60,"separate timeline")
+        try require(try bridge.replay(bridge.archive())==detached,"independent plate replay")
+        print("PASS preheating, insertion, cooling, settings, spring, profiles and independent replay")
         if CommandLine.arguments.contains("--bench") {
             print("sample\tcellsPerColumn\tturnaroundMedianMs\tturnaroundP95Ms\treads")
             for (name, thickness) in [("steak", 28), ("bacon", 4), ("egg", 15)] {

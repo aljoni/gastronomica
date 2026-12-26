@@ -41,6 +41,85 @@ enum Gallery {
         }
         func check(_ value:Bool,_ msg:String) throws {if !value {throw LabError(msg)}}
         try await wait(950)
+        if ProcessInfo.processInfo.environment["LAB_BAKING"]=="1" {
+            m.select("oven")
+            try await settle()
+            m.speed=1
+            m.toggle()
+            try await wait(1290)
+            m.pause()
+            try await settle()
+            try check(m.s.empty && (1...3).contains(m.s.seconds),"Real-time empty oven")
+            m.reset()
+            try await settle()
+            m.speed=32
+            try await advance(60)
+            try await save("01-preheated")
+            m.send(m.config.insert)
+            try await settle()
+            try check(m.s.foodSeconds==0 && m.s.seconds==60,"Independent oven clock")
+            try await save("02-dough")
+            m.section()
+            try await save("03-section-raw")
+            m.section()
+            try await advance(900,strideBy:10)
+            try await save("04-spring")
+            m.section()
+            try await save("05-section-developing")
+            m.inspect=true
+            m.view.field = .temperature
+            try await save("06-temperature")
+            m.view.field = .moisture
+            try await save("07-moisture")
+            m.view.field = .material
+            try await save("08-structure")
+            m.view.field = .appearance
+            m.inspect=false
+            try await advance(1200,strideBy:10)
+            try await save("09-section-baked")
+            m.section()
+            try await save("10-loaf")
+            m.relocate()
+            try await settle()
+            try await advance(300,strideBy:10)
+            try await save("11-cooling")
+            func archive(_ name:String) async throws {
+                let record=folder.appendingPathComponent(name+".json"), ref=m.s
+                m.process(.save,path:record)
+                try await settle()
+                m.process(.profile,path:folder.appendingPathComponent(name+".csv"))
+                try await settle()
+                m.process(.trace,path:folder.appendingPathComponent(name+"-history.csv"))
+                try await settle()
+                m.process(.verify,path:record)
+                try await settle()
+                try check(m.s==ref,"Baking gallery replay mismatch")
+                m.process(.resume,path:record)
+                try await settle()
+                try check(m.s==ref,"Baking gallery resume mismatch")
+            }
+            try await archive("bake-cool")
+            m.select("empty")
+            try await settle()
+            try await advance(160)
+            m.send("butter 15 4")
+            try await settle()
+            try await advance(18)
+            try await save("12-butter")
+            let plate=m.s.vessel, bath=m.s.medium
+            m.send(m.config.insert)
+            try await settle()
+            try check(m.s.vessel==plate && m.s.medium?.enthalpyJ==bath?.enthalpyJ && m.s.medium?.massKg==bath?.massKg && bath != nil,"Loading lost the film")
+            try await advance(50)
+            try await save("13-loaded")
+            m.relocate()
+            try await settle()
+            try await advance(40)
+            try await save("14-board")
+            try await archive("preheated-pan")
+            print("PASS independent environments, playback, cooling, fourteen native views and two replays")
+            return
+        }
         try await save("01-launch")
         m.view.orbit = .wide
         try await save("02-station")

@@ -19,7 +19,7 @@ git status --short --branch
 git diff --check
 python3 tools/check.py
 (cd engine && ./gradlew --no-daemon clean build :cli:installDist)
-(cd engine && java -cp core/build/libs/gastronomica-0.6.0.jar examples/FirstSlab.java)
+(cd engine && java -cp core/build/libs/gastronomica-0.7.0.jar examples/FirstSlab.java)
 (cd labs/macos && ./research/mechanics/reproduce.sh)
 ```
 

@@ -1,5 +1,7 @@
 # What Lab computes
 
+Use [the 0.4 worker guide](Worker.md) for independent environments and the [oven formulation](../../../engine/docs/oven.md) for gas, setting and rack boundaries.
+
 The [0.3 strip demonstration](Mechanics.md) uses new mechanical boundaries, pooled liquids and optional finite heat capacity. Its cells, coverage and exports are described in [Reproduction](Reproduction.md). The following describes historical projections and boundary choices.
 
 **This page describes the 0.1 reference protocol.** For the archived 0.2 worker, geometry, expanded observations and GLAB format, start with [Refinement](Refinement.md), [Contact](Contact.md) and [Reproduction](Reproduction.md). The earlier 0.1 worker and library remain available in `research/legacy/` and `lib/` for comparison. The test commands below use the current Lab worker with Core 0.6.0. They include the fixed reference mode.
@@ -98,7 +100,7 @@ With a JDK 21 shell in the Lab source root, the following commands use the relea
 
 ```sh
 scratch=$(mktemp -d)
-jar_path="$PWD/lib/gastronomica-0.6.0.jar"
+jar_path="$PWD/lib/gastronomica-0.7.0.jar"
 javac --release 21 -Xlint:all -Werror -cp "$jar_path" -d "$scratch" Engine/*.java Tests/*.java
 lab_cp="$scratch:$jar_path"
 java -Xmx128m -cp "$lab_cp" LabEngineTest

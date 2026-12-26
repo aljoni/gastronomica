@@ -96,26 +96,36 @@ struct Workbench:View {
                 Button {m.inspect.toggle()} label:{
                     HStack {glyph("waveform.path.ecg");Text(m.inspect ? "Controls":"Inspect")}
                         .frame(width:103,height:34)
-                }.buttonStyle(Press(selected:true,strong:m.inspect))
+                }.buttonStyle(Press(selected:true,strong:m.inspect)).disabled(m.s.empty && m.s.medium==nil)
             }.padding(.leading,86).padding(.trailing,20)
             HStack(spacing:3) {
+                ForEach(["empty","oven"],id:\.self) { k in
+                    let hot=k=="oven" ? m.s.oven != nil:m.s.vessel != nil
+                    Button {m.select(k)} label:{
+                        HStack(spacing:6) {
+                            glyph(k=="oven" ? "oven":"frying.pan")
+                            Text(k=="oven" ? "Oven":"Pan")
+                        }.frame(width:78,height:32)
+                    }.buttonStyle(Press(selected:hot)).help("Start a new empty environment")
+                }
+                Divider().frame(height:19)
                 ForEach(["egg","bacon","steak"],id:\.self) { k in
-                    Button { if m.s.sample != k {m.select(k)} } label:{
+                    Button { if m.s.sample != k || m.s.vessel != nil {m.select(k)} } label:{
                         HStack(spacing:7) {
-                            SampleMark(type:k).stroke(m.s.sample==k ? ember:ash,style:StrokeStyle(lineWidth:1.45,lineCap:.round,lineJoin:.round)).frame(width:21,height:18)
+                            SampleMark(type:k).stroke(m.s.sample==k && m.s.vessel == nil ? ember:ash,style:StrokeStyle(lineWidth:1.45,lineCap:.round,lineJoin:.round)).frame(width:21,height:18)
                             Text(k.capitalized)
-                        }.frame(width:98,height:32)
-                    }.buttonStyle(Press(selected:m.s.sample==k)).help("Start a fresh \(k) experiment")
+                        }.frame(width:76,height:32)
+                    }.buttonStyle(Press(selected:m.s.sample==k && m.s.vessel == nil)).help("Start a fresh \(k) experiment")
                 }
             }.padding(3).background(Color.black.opacity(0.29),in:RoundedRectangle(cornerRadius:10))
         }.frame(height:62).background(chrome)
     }
     var guide:some View {
         VStack(alignment:.leading,spacing:12) {
-            Text("Gastronomica Lab   0.2").font(.headline)
-            Text("Drag to orbit, scroll or pinch to zoom, double-click to reset. Each sample starts paused. Changing foods starts a new experiment. Save first to keep the current run.")
+            Text("Gastronomica Lab   0.4").font(.headline)
+            Text("Drag to orbit, scroll or pinch to zoom, double-click to reset. Pan and Oven start empty. Insert food from the right panel to keep the current environment. Header buttons start fresh experiments. Save first to keep the current run.")
             Text("Space   Play or pause\n.           Advance one second\nT          Turn bacon or steak\nR          Move to board or return\nI           Inspect\nC          Cross-section")
-            Text("Core 0.6.0 solves through-depth columns. Strip modes couple them through bending and support contact. Strain, drainage and contact laws are provisional. Colour, steam and sound are qualitative. Temperatures and transport are experimental. Never use this model to determine food safety.").foregroundStyle(ash)
+            Text("Core 0.7.0 solves through-depth columns. Strip modes couple them through bending and support contact. Strain, drainage and contact laws are provisional. Colour, steam and sound are qualitative. Temperatures and transport are experimental. Never use this model to determine food safety.").foregroundStyle(ash)
         }.lineSpacing(3).padding(20).frame(width:343)
     }
     var playback:some View {
@@ -149,19 +159,26 @@ struct Workbench:View {
                     VStack(alignment:.leading,spacing:6) {
                         HStack(spacing:7){
                             Circle().fill(m.playing ? mint:ember).frame(width:7,height:7)
-                            Text((m.playing ? "RUNNING":"PAUSED")+(m.s.onPan ? "   /   ON PAN":"   /   RESTING"))
+                            Text((m.playing ? "RUNNING":"PAUSED")+(m.s.empty ? (m.s.medium != nil ? "   /   BUTTER":"   /   EMPTY") : m.s.oven != nil ? (m.s.onPan ? "   /   BAKING":"   /   COOLING") : m.s.onPan ? "   /   ON PAN":"   /   RESTING"))
                                 .font(.system(size:10.5,weight:.semibold)).tracking(1.4)
                         }
-                        Text(m.s.sample=="egg" ? "Fried egg":(m.s.sample=="bacon" ? "Streaky bacon":"Beef steak"))
+                        Text(["egg":"Fried egg","bacon":"Streaky bacon","steak":"Beef steak","empty":"Pan","oven":"Oven","dough":"Wheat dough"][m.s.sample] ?? "")
                             .font(.system(size:32,weight:.medium,design:.serif))
+                        if m.s.oven != nil {
+                            Text(m.s.empty ? "Prescribed air, walls and tray  ·  \(fmt(m.s.panC,0)) °C" : "\(fmt(m.s.massG)) g   ·   \(fmt(m.s.currentDepthMm)) mm   ·   Specimen \(elapsed(m.s.foodSeconds ?? 0))")
+                                .monospacedDigit().foregroundStyle(Color(0xe1e1e1))
+                        } else if m.s.empty {
+                            Text("Finite plate   ·   \(fmt(m.s.vessel?.panC ?? 0)) °C")
+                        } else {
                         Text("\(fmt(m.s.massG)) g   ·   \(fmt(m.s.currentDepthMm)) mm   ·   Face \(m.s.turned ? "B":"A") down   ·   \(m.s.strip?.title ?? (m.s.moving ? (m.s.rim ? "Rim trial":"Moving"):"Fixed"))")
                             .monospacedDigit().font(.system(size:12.5)).foregroundStyle(Color(0xe1e1e1))
+                        }
                     }.shadow(radius:4).allowsHitTesting(false)
                     Spacer()
                     HStack(spacing:2) {
-                        camera("arrow.up.left.and.arrow.down.right","Station",.wide)
+                        camera("arrow.up.left.and.arrow.down.right","Station",m.s.oven != nil && m.s.onPan ? .oven:.wide)
                         camera("square.dashed.inset.filled","Overhead",.overhead)
-                        camera("viewfinder","Reset camera",Orbit())
+                        camera("viewfinder","Reset camera",m.homeView)
                     }.island()
                 }
                 Spacer()
@@ -169,6 +186,7 @@ struct Workbench:View {
                 if m.view.contactMap && m.s.strip != nil {
                     Text("Support  ·  Teal 0%    Orange 100%").font(.caption).padding(8).island()
                 } else if m.view.field != .appearance { legend }
+                if !m.s.empty {
                 HStack {
                     HStack(spacing:1) {
                         ForEach(DisplayField.allCases,id:\.self){ f in
@@ -187,6 +205,7 @@ struct Workbench:View {
                         HStack{glyph("square.split.2x1");Text("Section")}.padding(.horizontal,12).frame(height:33)
                     }.buttonStyle(Press(selected:m.view.cut,strong:m.view.cut)).island()
                 }
+                }
             }.padding(23)
         }
     }
@@ -199,7 +218,9 @@ struct Workbench:View {
         let heat=m.view.field == .temperature
         let keys=heat ? [0x192b73,0x08bfbd,0xfcca33,0xc91714]:[0x30150c,0xf2c275,0x1cb3c9,0x05307d]
         return HStack {
-            if m.view.field == .material {
+            if m.view.field == .material && m.s.oven != nil {
+                Text("Blue · unset     Cream · set     Amber · dry crust")
+            } else if m.view.field == .material {
                 ForEach(m.s.regions.indices,id:\.self){ i in
                     Circle().fill([Color(0x26bdb0),Color(0xfaa12e),Color(0xcf475c)][i]).frame(width:9,height:9)
                     Text(m.s.regions[i].name)

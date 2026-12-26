@@ -75,6 +75,14 @@ struct SoundTests {
                              (0.5, invalid), (0.5, state(speed: 0))])
         require(stress.left.allSatisfy { abs($0) <= 1 } && stress.right.allSatisfy { abs($0) <= 1 }
                     && stress.rms(from: 1.1) == 0, "finite peak-limited output and invalid gain or speed mutes")
+        var oven=state(pan:false)
+        oven.ovenC=210
+        var loaded=oven
+        loaded.ovenVaporGPS=0.03
+        let empty=render([(1,oven)])
+        let heat=render([(1,loaded)])
+        require(empty.rms(from:0.4)>0.002 && heat.left != empty.left && heat.rms(from:0.4)<0.1,
+                "oven air and vapour respond without pan contact")
         let cold = render([(1, state(10))])
         require(cold.rms(to: 0.1) > 3 * cold.rms(from: 0.6), "finite landing sound on cold material")
         let lift = render([(1, state(10)), (1, state(10, pan: false))])

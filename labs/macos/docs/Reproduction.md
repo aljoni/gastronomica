@@ -1,8 +1,14 @@
 # Recording and reproducing a Lab experiment
 
+## Lab 0.4 environments
+
+New action archives pair `gastronomica-lab/4` with `gastronomica/0.7.0`. The previous three version pairs are accepted. [Java actions and units](Worker.md) describe the portable adapter. GLAB 4 includes the independent plate and optional specimen. GOV 1 contains the prescribed enclosure, room, loading metadata, location, last vapour rate and optional [GMST 4](../../../engine/docs/state.md) slab. Checksums help detect damage. Verify provenance by replaying known actions. A checksum alone cannot confirm the initial formulation.
+
+The top-level time is the environment age. In these two modes the history CSV adds specimen seconds, actual plate temperature, remaining medium mass in grams, air coefficient and vapour pressure. A blank means unavailable. `pan_C` remains the setpoint, or the common prescribed chamber temperature. The oven profile extends the original 53 fields with specimen age, gelatinised fraction, local setting, cell bubble CO₂ in g and whole-slab vented CO₂ in g. The last quantity repeats across cells. Empty environments have no physical cells. The snapshot retains a distinct `vessel` or `oven` observation.
+
 ## Lab 0.3 additions
 
-New recordings use `gastronomica-lab/3`, `gastronomica/0.6.0` and one-second ticks. The adapter accepts earlier v1 and v2 pairs. Mechanical bodies store a GLAB v3 checkpoint containing the mode, Core GSTR body, each lane's last rates and a CRC32. Non-strip bodies retain the previous binary format. The v2 description below applies to older recordings. For a complete historical reproduction use the archived worker with its matching JAR.
+Lab 0.3 recordings use `gastronomica-lab/3`, `gastronomica/0.6.0` and one-second ticks. The adapter accepts earlier v1 and v2 pairs. Mechanical bodies store a GLAB v3 checkpoint containing the mode, Core GSTR body, each lane's last rates and a CRC32. Non-strip bodies retain the previous binary format. The v2 description below applies to older recordings. For a complete historical reproduction use the archived worker with its matching JAR.
 
 The final argument of `new` also accepts `oneway`, `dry`, `coupled` and `finite` for bacon and steak. For example use `new bacon 19383 4 8 40 170 22 310 coupled`, two `step 60` commands and `turn`. Exudate collection and optional butter on mechanical steak require a receiver. See [experiments and model limits](Mechanics.md).
 

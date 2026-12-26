@@ -27,9 +27,9 @@ The standard build uses the included release and downloads nothing. The source o
 
 | Command | Input |
 |---|---|
-| `./build.sh` | Included `lib/gastronomica-0.6.0.jar` |
+| `./build.sh` | Included `lib/gastronomica-0.7.0.jar` |
 | `./build.sh --source` | `../../engine` via `./gradlew -q :core:jar` |
-| `GASTRONOMICA_ROOT=/path/to/gastronomica ./build.sh --source` | Another local checkout of 0.6.0 |
+| `GASTRONOMICA_ROOT=/path/to/gastronomica ./build.sh --source` | Another local checkout of 0.7.0 |
 | `./build.sh --jar /absolute/path/to/release.jar` | A compatible local build of the Core API |
 
 The 0.4.0 and 0.5.0 JARs support the archived research workers. The release JAR SHA-256 is `50535c6572c10a7fadb3f7785d99c9c1715a1efd201361719e6f54d066e65c61`. Each build prints the digest of its selected input. Record this digest with experiments if testing modified Core code. Every variant keeps the same bundle resource name. The scripts leave the included release untouched. Use the **same** Core build and Lab code for checkpoint comparisons. A passing compilation alone cannot establish scientific equivalence between different Core builds.
@@ -45,7 +45,7 @@ The script assembles a fresh temporary bundle, checks the nested Java binaries, 
 | `Resources/Kitchen.metal` | Source for the GPU pipeline |
 | `Resources/Lab.icns` | App icon drawn by `tools/Icon.swift` with Core Graphics and encoded by `iconutil` |
 | `Resources/engine.jar` | Java 21 application adapter compiled from `Engine/*.java` |
-| `Resources/gastronomica-0.6.0.jar` | Unmodified selected scientific library |
+| `Resources/gastronomica-0.7.0.jar` | Unmodified selected scientific library |
 | `Resources/runtime` | [Custom runtime image](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jlink.html) containing `java.base` and its notices |
 
 To check a build or isolate the worker without starting a graphical session, run these commands.
@@ -56,7 +56,7 @@ codesign --verify --deep --strict "$app"
 r="$app/Contents/Resources"
 "$r/runtime/bin/java" --list-modules
 printf 'new steak 1 28 8 40 210 22 250\nstep 1\nquit\n' |
-  "$r/runtime/bin/java" -cp "$r/engine.jar:$r/gastronomica-0.6.0.jar" LabEngine > build/smoke.jsonl
+  "$r/runtime/bin/java" -cp "$r/engine.jar:$r/gastronomica-0.7.0.jar" LabEngine > build/smoke.jsonl
 ```
 
 Expect `java.base@21…` and two JSON observations at 0 and 1 s. A new Core dependency on a different JDK module will require updating the `jlink` module list. Rebuild after changing a shader or JAR. Editing the bundle after signing invalidates its resource seal. A cloud file provider can also add Finder metadata after a successful build. This occurred during development inside Documents. See [Apple QA1940](https://developer.apple.com/library/archive/qa/qa1940/_index.html) and rebuild on local storage if strict verification reports resource forks or Finder information.
@@ -69,7 +69,7 @@ Expect `java.base@21…` and two JSON observations at 0 and 1 s. A new Core depe
 ./test.sh --stress --source
 ```
 
-Each invocation builds the bundle and runs tests against the packaged worker. Choose one command. The default includes the nine-point Core CLI reference trajectory. Source mode also builds `:cli:installDist`, executes the sibling sear, turn and rest example, saves `build/cli.jsonl` and compares 360 cell records plus aggregate ledgers. The optional `--stress` flag goes first and runs another 144 experiments over 172,800 simulated seconds. The `--jar` option works as for the build. All modes generate `build/grid.csv` for inspecting sensitivity to the number of cells.
+Each invocation builds the bundle and runs tests against the packaged worker. Choose one command. The default includes the nine-point Core CLI reference trajectory. Source mode also builds `:cli:installDist`, executes the sibling sear, turn and rest example, saves `build/cli.jsonl` and compares 360 cell records plus aggregate ledgers. Source mode also uses Python 3 to compare the oven CLI and worker across five observations and 160 cells. The optional `--stress` flag goes first and runs another 144 experiments over 172,800 simulated seconds. The `--jar` option works as for the build. All modes generate `build/grid.csv` for inspecting sensitivity to the number of cells.
 
 Additional checks exercise the Swift bridge, replay, exports, the scheduler and procedural sound. Audio runs offline with no speaker playback. Restricted environments may skip the AVAudioEngine graph if the system has no audio components available. See [worker checks](Science.md), [replay and benchmarks](Reproduction.md) and [DSP tests](Audio.md). The shell suite does not open a window or assert image quality. Run `./tools/graphics.sh` in a macOS Metal session for window and renderer checks. See [Verification](Verification.md) for the results. These checks establish software behaviour and agreement with the same scientific solver. They cannot determine whether real food is safe to consume.
 

@@ -11,9 +11,13 @@ LAB_STRIP=1 ./tools/movie.sh preview.mp4 --preview
 LAB_STRIP=1 ./tools/movie.sh bacon.mp4
 ```
 
-The script builds temporary classes against `lib/gastronomica-0.6.0.jar` and compiles a standalone Swift entry point. It leaves the installed app and saved experiments untouched. The eight-minute experiment yields a 44 s film. Full output is 1,320 frames at 1440 × 900, 30 fps and 4× MSAA. Preview is 528 frames at 640 × 400, 12 fps and one sample per pixel. Both use H.264 video and stereo AAC at 48 kHz in an MP4 container. Frames stream directly to FFmpeg. The audio track is assembled from floating-point samples in memory, then muxed. No input audio, music, recordings, screenshots or external graphical assets are required.
+The script builds temporary classes against `lib/gastronomica-0.7.0.jar` and compiles a standalone Swift entry point. It leaves the installed app and saved experiments untouched. The eight-minute experiment yields a 44 s film. Full output is 1,320 frames at 1440 × 900, 30 fps and 4× MSAA. Preview is 528 frames at 640 × 400, 12 fps and one sample per pixel. Both use H.264 video and stereo AAC at 48 kHz in an MP4 container. Frames stream directly to FFmpeg. The audio track is assembled from floating-point samples in memory, then muxed. No input audio, music, recordings, screenshots or external graphical assets are required.
 
 The development machine used Homebrew FFmpeg 9.0.2. Its `ffmpeg -L` reports GPL version 3 or later. The optional encoder runs as a separate executable. Lab includes no FFmpeg or x264 binaries. Movie encoding is independent of the application's build, test and runtime paths.
+
+## Lab 0.4 · Baking
+
+From `labs/macos`, run `LAB_BAKING=1 ./tools/movie.sh baking.mp4` with a new output path. This mode follows the [recorded preparation](../examples/bake-cool.json) with a 60 s empty interval, 2100 s of heating and 300 s of cooling. The Java worker runs whole-second steps. The camera and field selector compress the history into 46 seconds of Metal output at 1440 × 900, 30 frames/s. The oven audio uses filtered enclosure air, vapour-driven grains and a quieter cooling bed. The offline mix allows up to 10 dB extra gain and limits the pre-encode peak to 0.82. The fan sound does not imply computed airflow.
 
 ## Lab 0.3 · Eight minutes on the pan
 

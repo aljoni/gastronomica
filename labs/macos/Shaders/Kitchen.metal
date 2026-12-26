@@ -15,6 +15,7 @@ struct Uniforms {
     float4 survey;    // map on, inspected station (-1 for all), initial width and depth
     float4 pool;      // equivalent radius, water fraction, released lipid g, depth mm
     float4 sources;   // exudate vapour intensity, added-medium share, lane offset mm
+    float4 bake;      // oven in view, equivalent radius, height and initial height (mm)
 };
 struct SweepRow {
     float4 geometry; // horizontal position, underside lift, slope, thickness
@@ -38,7 +39,7 @@ float rimMask(float2 uv,float radius){
     return radius>0?smoothstep(radius-.014,radius+.014,r):0;
 }
 float3 warp(Vertex a,constant Uniforms &u) {
-    if(a.pos.w<10 || a.pos.w==30) return float3(1.);
+    if(a.pos.w<10 || a.pos.w>=30) return float3(1.);
     float h=u.stretch.y;
     if(u.config.x==10){
         h=mix(h,u.stretch.z,1.-smoothstep(.39,.81,a.uv.x));
@@ -54,7 +55,7 @@ float3 world(Vertex a, constant Uniforms &u) {
         p.xz*=hz;
         if(u.film.w>.5) p.y=.12+1.5*a.uv.z;
     }
-    if (a.pos.w>=10) p.x+=u.scene.x;
+    if (a.pos.w>=10 && a.pos.w<30) p.x+=u.scene.x;
     return p;
 }
 // Sweep the strip along the *reported* piecewise-linear underside. all knot
@@ -89,6 +90,7 @@ vertex Varying surface(uint id [[vertex_id]],device const Vertex *vertices [[buf
 }
 vertex float4 shadow(uint id [[vertex_id]],device const Vertex *vertices [[buffer(0)]],
                     constant Uniforms &u [[buffer(1)]],device const SweepRow *rows [[buffer(3)]]) {
+    if(vertices[id].pos.w>=42) return float4(2.,2.,2.,1.);
     return u.sun*float4(surfacePoint(vertices[id],u,rows).p,1);
 }
 constexpr sampler repeatS(coord::normalized, address::repeat, filter::linear);
@@ -190,6 +192,58 @@ float4 beads(Noise map,float2 p,float chance,float phase) {
     float glint=1-smoothstep(.12,.38,length(xy/rad+float2(.35,.38)));
     return float4(xy/rad,glint,mask);
 }
+// A distribution of irregular, elongated bubbles in the section plane. Their
+// projected abundance follows Core's local gas fraction. Their arrangement,
+// diameter distribution and wall highlights are seeded visual detail.
+float3 crumbDetail(Noise t, float2 xy, float porosity) {
+    float2 p=xy*float2(.178,.17);
+    p+=.42*(rnd(t,p*.8).xy-.5)+.092*(rnd(t,p*3.7).xy-.5);
+    float cavity=0.,rim=0.,bias=0.;
+    for(int pass=0;pass<3;pass++) {
+        float2 cell=floor(p);
+        float4 r=rnd(t,cell+.5);
+        float2 off=fract(p)-.5-(r.xy-.5)*.41;
+        off.x+=off.y*(.7*r.y-.35);
+        float size=pass==0?.37:.45;
+        float rad=max(.008,size*sqrt(porosity)*(.38+1.12*r.z));
+        float2 u=off/rad*float2(.85+.39*r.x,.85+.46*r.w);
+        float d=length(u);
+        float active=smoothstep(.0,.05,porosity)*step(r.w,pass==0?.43:.94);
+        float hole=active*(1.-smoothstep(.72,1.05,d));
+        if(hole>cavity){bias=u.y;cavity=hole;}
+        rim=max(rim,active*exp(-sq((d-1.12)*6.0))*saturate(.3+u.y*.5));
+        p=float2(p.x+p.y,p.x-p.y)*1.44+71.74;
+    }
+    return float3(cavity,rim,bias);
+}
+
+// Warm internal lamp and soft fill through the viewing plane. The lamp stays
+// lit when the heater is off. No incandescence is inferred from a 200 C wall.
+float3 ovenLight(float3 p,float3 n,float3 v,float3 c,float rough,float metal,float spec,
+                 float vis,float ao,float scatter) {
+    float3 albedo=c*(1.-metal);
+    float3 f0=mix(float3(spec),c,metal);
+    float3 warm=float3(1.0,.676,.385);
+    float3 soft=float3(1.0,.925,.803);
+    float3 color=albedo*(.27+.18*saturate(n.y))*soft*ao;
+    color+=brdf(n,v,normalize(float3(-.63,1,-.52)),albedo,max(.18,rough),f0)*warm*3.6*vis;
+    color+=brdf(n,v,normalize(float3(.53,.83,.48)),albedo,max(.31,rough),f0)*soft*1.22*ao;
+    color+=albedo*scatter*(.3+.52*saturate(n.z))*soft;
+    float3 refl=reflect(-v,n);
+    float3 env=.135*soft+warm*.17;
+    float b=.04+rough*rough;
+    // Reflections from the two frosted lamps and the bright lower shelf rail.
+    for(int side=-1;side<=1;side+=2){
+        float3 toLight=float3(154*side,88,-192)-p;
+        float d2=dot(toLight,toLight);
+        float3 l=normalize(toLight);
+        float atten=40000./(9000.+d2);
+        color+=brdf(n,v,l,albedo,max(.34,rough),f0)*warm*.64*atten*ao;
+        env+=warm*4.*(1.-smoothstep(.02,.08+b,length((refl-l)*float3(1,.44,1))));
+    }
+    env+=.9*soft*(1.-smoothstep(.03,b+.06,abs(refl.y+.28)));
+    return color+env*ao*fresnel(f0,saturate(dot(v,n)))*(.76-.51*rough);
+}
 fragment float4 cook(Varying in [[stage_in]], constant Uniforms &u [[buffer(1)]],
                      device const Layer *layers [[buffer(2)]], device const SweepRow *rows [[buffer(3)]],
                      Noise tex [[texture(0)]],
@@ -207,7 +261,71 @@ fragment float4 cook(Varying in [[stage_in]], constant Uniforms &u [[buffer(1)]]
     float3 original=n;
     float fine = rnd(tex,q*3.4+p.y).x;
     float oil=0;
-    if(mat==0) { // slate
+    if(mat>=40){
+        // Let the camera look through the near wall when orbiting outside
+        // the cavity. The opposite lining remains visible.
+        if((abs(u.eye.x)>182 && abs(p.x)>181 && p.x*u.eye.x>0) ||
+            (u.eye.z < -167 && p.z < -182)) discard_fragment();
+        float3 grain=rnd(tex,q*3.4+p.y*float2(.81,1.63)).xyz-.5;
+        if(mat==40) {
+            // Speckled refractory stone with kiln marks and flour on the hearth.
+            float2 pos=q+p.y*.41;
+            float grit=fbm(tex,pos*.6), quartz=noise(tex,pos*2.15);
+            float kiln=fbm(tex,pos*.027);
+            float patina=fbm(tex,pos*.078);
+            float freckles=powr(smoothstep(.58,.97,quartz+.18*grain.x),2.);
+            float flour=smoothstep(.51,.89,patina+.44*grain.y+.2*(grit-.5));
+            c=mix(float3(.058,.043,.034),float3(.168,.147,.131),kiln);
+            c*=.71+.18*grain.z+.41*grit+.15*patina-.59*freckles;
+            c=mix(c,float3(.64,.60,.55),flour*.19);
+            float dist=length(q/float2(1.12,.89))-u.bake.y;
+            if(u.config.x==13.) {
+                ao*=.48+.52*smoothstep(-4.,16.,dist);
+                if(u.probe.w>.5)ao=mix(ao,1.,smoothstep(-3.,16.,q.y));
+            }
+            ao*=1.-.31*smoothstep(.72,1.,max(abs(q.x)/146.,abs(q.y)/116.));
+            n=normalize(n+.105*grain);
+            rough=.85;spec=.018;
+        } else if(mat==41) {
+            c=float3(.041,.038,.034)*(1.+grain.x*.32); rough=.35; metal=.54;
+            ao*=.38+.62*smoothstep(-16.,-2.,p.y);
+        } else if(mat==44) {
+            c=float3(.55,.52,.48)*(.88+.2*grain.x); rough=.24; metal=.98;
+            n=normalize(n+.046*grain);
+        } else if(mat==45){
+            float rib=.56+.24*sq(cos(1.05*p.x))+.2*sq(sin(.41*p.y));
+            c=float3(.9,.69,.39);rough=.2;
+            emission=float3(3.1,1.29,.32)*rib;
+        } else {
+            // Glazed enamel and concentric punched-steel fan guard.
+            float2 pos=float2(p.x,p.y-84.);
+            float R=length(pos);
+            float2 panelDist=abs(pos)-float2(126,96);
+            float lip=exp(-abs(length(max(panelDist,0.))-4.)*.88);
+            c=float3(.034,.031,.029)*(.88+.15*grain.x);
+            rough=.32; metal=.23;
+            if(mat==43) {
+                float angle=atan2(pos.y,pos.x);
+                float ring=floor(R/5.);
+                float frequency=max(6.,round(ring*6.23));
+                float phase=fract(frequency*angle/(M_PI_F*2.)+ring*.5);
+                float d=length(float2(fract(R*.2)-.5,phase-.5));
+                float holes=(1.-smoothstep(.31,.38,d))*smoothstep(19.,21.,R);
+                float bevel=exp(-abs(d-.394)*27.);
+                c=(.063+.016*grain.x+.048*bevel)*float3(1,.92,.76)*(1.-holes*.965);
+                n=normalize(n+float3(normalize(pos+.01),0)*bevel*.25);
+                metal=.77;rough=.37;ao=1.-.79*holes;
+            } else if(p.z < -190) {
+                c+=.012*lip;
+                ao*=.64+.36*smoothstep(0.,26.,min(abs(R-95.),abs(max(panelDist.x,panelDist.y))));
+            }
+            n=normalize(n+grain*.026);
+        }
+        float3 toLamp=float3(abs(p.x)-154,p.y-88,p.z+192);
+        emission+=float3(.82,.379,.131)*490./(1100.+dot(toLamp,toLamp));
+        ao*=.15+.85*smoothstep(-120.,-16.,p.y);
+        if(mat==42 && p.y< -30)ao*=.32;
+    } else if(mat==0) { // slate
         float b=fbm(tex,q*.11)+.20*fine;
         c=paint(float3(.164,.163,.155)*(.55+.75*b));
         ao*=.60+.40*smoothstep(178.,250.,max(abs(q.x),abs(q.y)));
@@ -241,7 +359,7 @@ fragment float4 cook(Varying in [[stage_in]], constant Uniforms &u [[buffer(1)]]
         float distance=length(f/float2(1.,u.config.x==11?.53:.86));
         float side=1-smoothstep(67.,107.,distance);
         float wetness=fbm(tex,pos*.095)*.8+fbm(tex,pos*.034)*.42;
-        oil=u.sweep.x>0?0.:smoothstep(.59,.86,wetness)*side;
+        oil=u.sweep.x>0 || u.config.x==0 ?0.:smoothstep(.59,.86,wetness)*side;
         rough=mix(rough,.323,oil);
         c*=1-.34*oil;
         // No permanent beads. A larger wet film responds only to measured drip.
@@ -256,7 +374,7 @@ fragment float4 cook(Varying in [[stage_in]], constant Uniforms &u [[buffer(1)]]
             +float3(bead.x,0,bead.y)*bead.w*.65);
         emission+=bead.w*bead.z*(.23+u.optical.w*.69)*(.25+.75*vis);
         ao=.96-.43*smoothstep(82.,125.,radius)*(1.-smoothstep(0.,25.,p.y));
-        ao*=1.-(u.sweep.x>0?.17:.48)*(1.-smoothstep(34.,87.,distance));
+        if(u.config.x!=0) ao*=1.-(u.sweep.x>0?.17:.48)*(1.-smoothstep(34.,87.,distance));
         // Composite the optional added charge over the separate tissue-release pool.
         for(int layer=0;layer<2;++layer) {
             bool released=layer==0;
@@ -357,6 +475,14 @@ fragment float4 cook(Varying in [[stage_in]], constant Uniforms &u [[buffer(1)]]
         float2 f=q-float2(u.scene.x,0);
         float2 coord=f/u.stretch.x+float2(.39,.63)*p.y+seed;
         float2 uv=in.uv.xy;
+        if(food==13) {
+            // Unroll the sloped skin in *reference* coordinates so details
+            // expand with the mesh and retain their scale on steep shoulders.
+            float height=p.y/u.stretch.y;
+            float fall=max(0.,u.bake.w-height);
+            float2 skin=uv*(1.+.82*fall/max(1.,length(uv)));
+            coord=(section?float2(uv.x,height):skin)+float2(seed,seed*.17);
+        }
         bool swept=u.sweep.x>0;
         int stations=max(1,int(u.sweep.y)),lanes=max(1,int(u.sweep.z));
         float along=saturate(.5*uv.x+.5)*stations;
@@ -441,14 +567,18 @@ fragment float4 cook(Varying in [[stage_in]], constant Uniforms &u [[buffer(1)]]
             a=blend(x,y,at-left);
         } else {
             a=fieldAt(layers,count,0,z);
-            if(food!=12 || u.zones.x>0) a=blend(a,fieldAt(layers,count,1,z),mask);
+            if(food!=13 && (food!=12 || u.zones.x>0)) a=blend(a,fieldAt(layers,count,1,z),mask);
             if(food==10) a=blend(a,fieldAt(layers,count,2,z),yolk);
         }
         float T=a.field.x, water=a.field.y, cooked=a.field.z, coag=a.field.w;
         if(mode!=0){
             float3 key=mode==3?flags(region):palette(mode==1?T/220:water,mode);
             // Heat maps are scalar colours. Restrict presentation shading to a small directional cue.
-            int k=int(u.probe.y), base=(swept?station*lanes+region:region)*count;
+            if(food==13 && mode==3) {
+                key=mix(float3(.42,.72,.91),float3(.99,.915,.71),saturate(coag));
+                key=mix(key,float3(.84,.34,.065),saturate(a.network.z));
+            }
+            int k=clamp(int(u.probe.y),0,count-1), base=(swept?station*lanes+region:region)*count;
             float lower=k==0?0:layers[base+k-1].physical.y;
             float emphasis = u.probe.z>0 && region==int(u.probe.x) && z>=lower && (k==count-1 || z<layers[base+k].physical.y) ? 1:0;
             if(swept && u.survey.y>=0. && station!=int(u.survey.y)) emphasis=0.;
@@ -464,7 +594,72 @@ fragment float4 cook(Varying in [[stage_in]], constant Uniforms &u [[buffer(1)]]
         burn+= (1.-burn)*exposure;
         float setMatrix=a.network.z;
         float speck=saturate(.54+1.42*(wave-.5)+.54*(ridges-.5)+grit.x*.65);
-        if(food==10){
+        if(food==13) {
+            // Section and outer mantle share a physical depth profile. Only
+            // the mantle has decorative scoring, flour and stretched skin.
+            float2 key=coord;
+            float4 dust=rnd(tex,key*3.52);
+            float flecks=fbm(tex,key*.55);
+            float mottled=fbm(tex,key*.139);
+            float islands=fbm(tex,key*.046);
+            float gel=saturate(a.network.x);
+            float network=saturate(coag);
+            float drySet=saturate(setMatrix);
+            float3 dough=mix(float3(.62,.435,.246),float3(.78,.621,.38),network);
+            dough*=.86+.18*mottled+.14*flecks+.06*(dust.x-.5);
+            // Surface pigment follows simulated reaction indices. Drying
+            // affects scattering and roughness independently of pigment.
+            float sugar=1.-exp(-brown*4.0);
+            float hue=saturate(.17*(islands-.5)+.18*(mottled-.5)+.24*(flecks-.5)+.23*dust.y);
+            float local=sugar*(.8+.45*hue);
+            c=dough;
+            float moisture=smoothstep(.04,.44,water);
+            rough=.38+.22*network+.13*drySet+.10*(1.-moisture);
+            spec=.018+.016*moisture-.006*network;
+            scatter=.16*gel+.06;
+            if(section) {
+                // Most of the optical density of freshly cut crumb comes
+                // from the depth distribution of the retained gas pockets.
+                float gas=saturate(a.color.z);
+                float3 pore=crumbDetail(tex,key,gas);
+                c=mix(c,float3(.28,.082,.009),saturate(local*1.3));
+                c*=1.-pore.x*(.42+.24*network+.18*pore.z);
+                c+=pore.y*float3(.29,.215,.128)*(.46+.54*network);
+                c*=.76+.23*flecks+.18*dust.w;
+                n=normalize(n+.16*(dust.xyz-.5)+float3(0,.52*pore.x*pore.z,0));
+                rough=.65+.17*network;spec=.012;
+            } else {
+                float scar=saturate(in.piece);
+                float lip=saturate(-in.piece*1.64);
+                float fiber=fbm(tex,key*float2(1.74,.46)+mottled*1.51);
+                float brownDepth=max(.0,local*(1.14-.57*scar+.34*lip+.71*(islands-.5)));
+                float toasted=1.-exp(-brownDepth*3.4);
+                float dark=smoothstep(.18,.95,brownDepth);
+                float3 honey=mix(float3(.54,.169,.018),float3(.188,.031,.004),dark);
+                c=mix(dough,honey,toasted);
+                c*=1.-.47*dark;
+                c*=.69+.51*flecks+.16*mottled+.15*(dust.x-.5);
+                // Floured banneton rings and pulled fibres in top scores.
+                float radial=length((key-float2(seed,seed*.17))*float2(.895,1.11));
+                float band=cos(radial*1.62+1.54*(islands-.5)+.54*flecks);
+                float flour=smoothstep(.56,.89,.33*flecks+.47*islands+.29*mottled
+                                    +.29*(dust.x-.5)+.049*band+.042*(dust.z-.5));
+                flour*=1.-smoothstep(.01,.32,scar);
+                flour*=smoothstep(.1,.65,n.y)*(.75+.22*drySet);
+                c=mix(c,float3(.75,.632,.46)*(.78+.42*dust.y),flour);
+                c*=1.-.38*scar*(1.-fiber)-.27*lip*toasted;
+                float flakes=smoothstep(.3,.82,fiber+.12*(dust.z-.5));
+                c+=scar*flakes*float3(.13,.083,.042);
+                float4 blister=beads(tex,key*.4,.07+.31*drySet,0.);
+                float ring=blister.w*smoothstep(.15,1.,length(blister.xy));
+                n=normalize(n+float3(dust.xy-.5,dust.z-.5)*(.06+.19*drySet)
+                    +float3(perturb.x,0,perturb.y)*(.084+.18*scar)
+                    +float3(blister.x,0,blister.y)*blister.w*.45);
+                c*=1.-ring*.53*drySet;
+                rough=clamp(rough+flour*.26-.18*blister.w+.11*(dust.y-.5),.245,.98);
+                spec+=.014*blister.w;
+            }
+        } else if(food==10){
             // The lower portion of the yolk column is albumen.
             yolk*=smoothstep(u.zones.y-.018,u.zones.y+.018,z);
             float through=mix(u.optical.x,u.optical.y,mask);
@@ -572,13 +767,15 @@ fragment float4 cook(Varying in [[stage_in]], constant Uniforms &u [[buffer(1)]]
         ao*=.62+.38*smoothstep(.0,3.,p.y);
         if(section) {vis=1;ao=1;}
     }
-    float3 light=castLight(n,v,c,rough,metal,spec,vis,ao,scatter);
+    float3 light=u.bake.x>.5 ? ovenLight(p,n,v,c,rough,metal,spec,vis,ao,scatter) :
+                   castLight(n,v,c,rough,metal,spec,vis,ao,scatter);
     if(mat==10 && alpha<1) {
         float3 highlight=studio(reflect(-v,n),rough)*fresnel(float3(.036),saturate(dot(n,v)));
         light+=highlight*(1-alpha)*1.6;
     }
     if(mat==11||mat==12||mat==21||mat==22) light*=.60;
     // Soft front fill for the exposed virtual section, independent of field maps.
+    if(mat==23)light+=c*.245;
     if(mat==21 || mat==22) light+=c*(.32+.11*fine);
     float fall=1.-.13*smoothstep(90.,250.,length(p.xz-float2(u.scene.x,0)));
     return float4(tonemap((light+emission)*fall*.91),alpha);
@@ -604,6 +801,12 @@ vertex CloudPt cloud(uint v [[vertex_id]],uint i [[instance_id]],constant Unifor
     }
     r*=u.stretch.x;
     float3 p=float3(u.scene.x+cos(a)*54*r,6,sin(a)*44*r);
+    if(u.config.x==13) {
+        float radial=sqrt(pick)*.88;
+        p=float3(u.scene.x+cos(a)*u.bake.y*radial*1.12,
+                 u.bake.z*sqrt(1.-radial*radial*radial),
+                 sin(a)*u.bake.y*radial*.89);
+    }
     if(u.sweep.x>0 && i<42) {
         int base=int(u.sweep.x)+1,j=0;
         while(j<int(u.sweep.y)-1 && rows[base+j].state.w<pick) ++j;

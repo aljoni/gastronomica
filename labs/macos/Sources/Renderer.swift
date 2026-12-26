@@ -17,6 +17,9 @@ struct Orbit {
     var yaw:Float = 0, pitch:Float = 0.99, distance:Float = 342
     var offset:V2 = .zero
     var station=false
+    static let oven = Orbit(yaw:0.025,pitch:0.235,distance:470,offset:V2(0,-12))
+    static let loaf = Orbit(yaw:-0.13,pitch:0.52,distance:289)
+    static let crumb = Orbit(yaw:0.045,pitch:0.196,distance:239,offset:V2(0,-7))
     static let overhead = Orbit(yaw:0,pitch:1.565,distance:329)
     // The tip lens sits just inside the skillet lip, looking along the support plane.
     static let stripTip = Orbit(yaw:-0.02,pitch:0.14,distance:80,offset:V2(-41,21))
@@ -87,6 +90,10 @@ struct ShapeFrame: Equatable {
             return Mesh.sweep(intervals:intervals,copies:copies,appearance:sample=="bacon" ? 11:12,
                               seed:seed,cut:section)
         }
+        guard !patches.isEmpty else {return Mesh()}
+        if sample=="dough" {
+            return Mesh.loaf(seed:seed,face:Float(patches[0].faceMm2),depth:Float(patches[0].depthMm),cut:section)
+        }
         let expected:Double = sample=="steak" ? 10000 : (sample=="bacon" ? 9000 : 9700)
         let area=patches.map(\.faceMm2).reduce(0,+)
         let scale=area>0 ? Float(sqrt(area/expected)):1
@@ -113,7 +120,7 @@ struct Warp: Equatable {
     var zones=V4.zero
     var rates=V4.zero
     init(_ s:LabSnapshot) {
-        guard s.strip==nil else {return}
+        guard s.strip==nil && !s.regions.isEmpty else {return}
         let area=s.regions.reduce(0){$0+($1.faceMm2 ?? $1.initialFaceMm2)}
         let initial=s.regions.reduce(0){$0+$1.initialFaceMm2}
         stretch.x=Float(sqrt(area/initial))
@@ -186,6 +193,7 @@ private struct GPUScene {
     var vp, sun:simd_float4x4
     var eye,right,up,scene,config,effect,optical,probe,stretch,zones,rates,butter,film:V4
     var sweep,survey,pool,sources:V4
+    var bake:V4
 }
 private struct Storage {
     let vertices, indices:MTLBuffer
@@ -245,7 +253,15 @@ extension LabSnapshot {
         }
         return (t/max(1,a),w/max(1,a))
     }
-    var sampleCode:Int {sample=="egg" ? 10 : (sample=="bacon" ? 11:12)}
+    var sampleCode:Int {
+        switch sample {
+        case "egg":return 10
+        case "bacon":return 11
+        case "dough":return 13
+        case "oven","empty":return 0
+        default:return 12
+        }
+    }
 }
 
 final class KitchenRenderer {
@@ -258,6 +274,7 @@ final class KitchenRenderer {
     private let noise,sm:MTLTexture
     private var msaa,depth:MTLTexture?
     private let station:Storage, pat:Storage
+    private lazy var chamber = Storage(device,Mesh.chamber())
     private var lastBlock:Float = 0
     private var lastContact=false
     private var current:ShapeFrame?
@@ -332,20 +349,28 @@ final class KitchenRenderer {
         var values=[V4]()
         values.reserveCapacity(4*regions.count*(regions.first?.cells.count ?? 0))
         integrated = .zero
+        let dough=s.sample=="dough"
         for (index,r) in regions.enumerated() {
             var opacity:Double=0, edge:Double=0
             for c in r.cells {
-                values.append(V4(Float(c.temperatureC),Float(c.moisture),Float(c.denatured),Float(c.coagulated)))
-                values.append(V4(Float(c.browning),Float(c.degradation),Float(c.liquidFatG/max(1e-15,c.fatG)),Float(c.activity)))
+                // Material channels are packed per optical model. Dough has
+                // no rendered lipid. That slot carries the gas fraction.
+                let set=dough ? c.setFraction ?? c.coagulated:c.coagulated
+                let fraction=dough ? c.aeration ?? 0:c.liquidFatG/max(1e-15,c.fatG)
+                let network=dough ? c.gelatinised ?? c.gel:c.gel
+                values.append(V4(Float(c.temperatureC),Float(c.moisture),Float(c.denatured),Float(set)))
+                values.append(V4(Float(c.browning),Float(c.degradation),Float(fraction),Float(c.activity)))
                 let dz=(c.volumeMm3 ?? 0)/(r.faceMm2 ?? 1)/r.depthMm
                 edge+=dz
                 values.append(V4(Float(c.centerMm/r.depthMm),Float(edge),Float(c.mobileG/c.massG),
                                  Float(c.proteinG/max(1e-15,c.massG-c.waterG))))
-                values.append(V4(Float(c.gel),Float(c.stiffness),Float(c.crust),Float(c.decomposition)))
+                values.append(V4(Float(network),Float(c.stiffness),Float(c.crust),Float(c.decomposition)))
                 opacity += dz*(index==2 ? c.gel:c.denatured*0.38+c.coagulated*0.62)
             }
             if index<3 {integrated[index]=Float(opacity)}
         }
+        // A bound buffer is required even when the environment is empty.
+        if values.isEmpty {values=Array(repeating:.zero,count:4)}
         fieldBuffer=device.makeBuffer(bytes:values,length:values.count*16,options:.storageModeShared)!
     }
     @discardableResult
@@ -362,15 +387,19 @@ final class KitchenRenderer {
         if warp?.stretch != motion.stretch || warp?.zones != motion.zones { shadowX=nil }
         warp=motion
         if shape != current {
-            let next=shape==previous ? previousFood : Storage(device,shape.mesh())
+            let next=shape.patches.isEmpty && s.strip==nil ? nil : (shape==previous ? previousFood : Storage(device,shape.mesh()))
             previous=current;previousFood=food;current=shape;food=next;shadowX=nil
         }
         fields(s)
-        let x:Float=s.onPan ? 0:351
+        let baking=s.sample=="oven" || s.sample=="dough"
+        let inside=s.sample=="oven" || (baking && s.onPan)
+        let stage=inside ? chamber:station
+        let x:Float=(s.onPan || s.regions.isEmpty) ? 0:351
         let o=view.orbit
-        let strip=s.strip, pool=strip?.pool
+        let strip=s.strip, pool=s.vessel ?? s.strip?.pool
         let maxDepth=strip?.stations.map(\.thicknessMm).max() ?? s.currentDepthMm
-        let focus=V3(x+o.offset.x,Float(maxDepth)*0.33+Float(strip?.maxLiftMm ?? 0)*0.28,o.offset.y)
+        let focusHeight:Float = baking ? max(19,Float(maxDepth)*0.43):Float(maxDepth)*0.33
+        let focus=V3(x+o.offset.x,focusHeight+Float(strip?.maxLiftMm ?? 0)*0.28,o.offset.y)
         let eye=focus+V3(cos(o.pitch)*sin(o.yaw),sin(o.pitch),cos(o.pitch)*cos(o.yaw))*o.distance
         let aspect=Float(width)/Float(height)
         let vp=perspective(3.06*min(1,aspect/1.15),aspect)*look(eye,focus)
@@ -397,23 +426,26 @@ final class KitchenRenderer {
             let lanes=s.sample=="bacon" ? 2.0:1.0
             survey=V4(view.contactMap ? 1:0,Float(view.station),
                       Float(area*Double(strip.stations.count)/strip.referenceMm/lanes),Float(s.thicknessMm))
-            if let pool {
-                poolState=V4(Float(sqrt(pool.areaMm2/Double.pi)),Float(pool.waterG/max(1e-12,pool.lipidG+pool.waterG)),
-                             Float(pool.lipidG),Float(pool.depthMm))
-            }
+        }
+        if let pool {
+            // The vessel and its remaining exudate can outlive the specimen.
+            poolState=V4(Float(sqrt(pool.areaMm2/Double.pi)),Float(pool.waterG/max(1e-12,pool.lipidG+pool.waterG)),
+                         Float(pool.lipidG),Float(pool.depthMm))
         }
         if edge != lastBlock || lastContact != view.contact {shadowX=nil}
         lastBlock=edge;lastContact=view.contact
         var u=GPUScene(vp:vp,sun:sun,eye:V4(eye,0),right:V4(cos(o.yaw),0,-sin(o.yaw),0),
                        up:V4(-sin(o.yaw)*sin(o.pitch),cos(o.pitch),-cos(o.yaw)*sin(o.pitch),0),
                        scene:V4(x,Float(pool?.panC ?? s.panC),view.phase,Float(view.field.rawValue)),
-                       config:V4(Float(s.sampleCode),s.turned ? 1:0,Float(s.regions[0].cells.count),Float(s.seed%65363)*0.001),
+                       config:V4(Float(s.sampleCode),s.turned ? 1:0,Float(s.regions.first?.cells.count ?? 0),Float(s.seed%65363)*0.001),
                        effect:V4(steam,Float(s.dripGPS),Float(s.liquidFatG),s.onPan ? 1:0),
                        optical:integrated,probe:V4(Float(view.region),Float(view.cell),view.highlight ? 1:0,view.cut ? 1:0),
                        stretch:motion.stretch,zones:motion.zones,rates:motion.rates,
                        butter:V4(edge,radius,Float(bath?.browning ?? 0),Float(bath?.degradation ?? 0)),
                        film:V4(Float(bath?.foam ?? 0),vapor,Float(bath?.temperatureC ?? pool?.temperatureC ?? 0),view.contact ? 1:0),
-                       sweep:sweep,survey:survey,pool:poolState,sources:sources)
+                       sweep:sweep,survey:survey,pool:poolState,sources:sources,
+                       bake:V4(inside ? 1:0,Float(sqrt((s.regions.first?.faceMm2 ?? 0)/Double.pi)),
+                               Float(maxDepth),Float(s.regions.first?.initialDepthMm ?? 0)))
         guard let cmd=queue.makeCommandBuffer() else {throw LabError("Metal queue failed")}
         if shadowX != x {
             let sp=MTLRenderPassDescriptor()
@@ -426,7 +458,7 @@ final class KitchenRenderer {
             e.setDepthBias(0.00012,slopeScale:0.65,clamp:0.00048)
             e.setVertexBytes(&u,length:MemoryLayout<GPUScene>.stride,index:1)
             e.setVertexBuffer(sweepBuffer,offset:0,index:3)
-            station.draw(e);food!.draw(e);if edge>0 {pat.draw(e)}
+            stage.draw(e);food?.draw(e);if edge>0 {pat.draw(e)}
             e.endEncoding()
             shadowX=x
         }
@@ -448,7 +480,7 @@ final class KitchenRenderer {
         e.setVertexBuffer(sweepBuffer,offset:0,index:3)
         e.setFragmentBuffer(sweepBuffer,offset:0,index:3)
         e.setFragmentTexture(noise,index:0);e.setFragmentTexture(sm,index:1)
-        station.draw(e);food!.draw(e);if edge>0 {pat.draw(e)}
+        stage.draw(e);food?.draw(e);if edge>0 {pat.draw(e)}
         if (steam>0.001 || vapor>0.001) && view.field == .appearance && survey.x==0 {
             e.setDepthStencilState(noWrite)
             e.setRenderPipelineState(plumes[quality])

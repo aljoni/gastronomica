@@ -11,7 +11,11 @@ import static org.gastronomica.Component.*;
  * A read-only action shares the same columns. All advances use independent solver copies.
  */
 record Experiment(Sample sample, Exposure exposure, List<Column> columns, double evaporationGPS, double dripGPS,
-                  CookingMedium medium, StripTrial strip) {
+                  CookingMedium medium, StripTrial strip, PanPool station) {
+    Experiment(Sample sample, Exposure exposure, List<Column> columns, double vapor, double drip,
+               CookingMedium medium, StripTrial strip) {
+        this(sample,exposure,columns,vapor,drip,medium,strip,null);
+    }
     Experiment(Sample sample, Exposure exposure, List<Column> columns, double vapor, double drip,
                CookingMedium medium) {
         this(sample,exposure,columns,vapor,drip,medium,null);
@@ -31,7 +35,18 @@ record Experiment(Sample sample, Exposure exposure, List<Column> columns, double
 
     Experiment {
         columns = List.copyOf(columns);
-        if (medium != null && (!sample.food.equals("steak") || medium.seconds() > columns.getFirst().profile.seconds()+1e-7))
+        if (station != null) {
+            if (sample.rim || station.targetC() != exposure.panC || station.medium() != medium
+                    || station.seconds() != Math.rint(station.seconds())
+                    || station.capacityJPerK() != 700 || station.powerW() != 900 || station.lossWPerK() != 2.5
+                    || (strip != null && strip.body().pool().orElseThrow() != station)
+                    || (!columns.isEmpty() && (station.seconds() < columns.getFirst().profile.seconds()
+                            || sample.food.equals("egg") != (strip == null)))
+                    || (columns.isEmpty() && (strip != null || evaporationGPS != 0 || dripGPS != 0)))
+                throw new IllegalArgumentException("Inconsistent pan session");
+        } else if (columns.isEmpty()) {
+            throw new IllegalArgumentException("Missing specimen");
+        } else if (medium != null && (!sample.food.equals("steak") || medium.seconds() > columns.getFirst().profile.seconds()+1e-7))
             throw new IllegalArgumentException("Inconsistent cooking medium");
         check("evaporation rate", evaporationGPS, 0, 1e6);
         check("drip rate", dripGPS, 0, 1e6);
@@ -156,16 +171,48 @@ record Experiment(Sample sample, Exposure exposure, List<Column> columns, double
         Geometry reference() { return state.referenceGeometry(); }
     }
 
-    double seconds() { return columns.getFirst().profile.seconds(); }
+    /** A finite plate starts at room temperature. The preset is a definition, not a live specimen. */
+    static Experiment empty(Sample preset, Exposure e) {
+        var plate = PanPool.empty(e.ambientC).finite(700,900,2.5).setpoint(e.panC);
+        return new Experiment(preset,e,List.of(),0,0,null,null,plate);
+    }
+
+    boolean empty() { return columns.isEmpty(); }
+    boolean independent() { return station != null; }
+    PanPool pan() {
+        if (independent()) return station;
+        return strip == null ? null : strip.body().pool().orElse(null);
+    }
+    double foodSeconds() { return empty() ? 0 : columns.getFirst().profile.seconds(); }
+    double seconds() { return independent() ? station.seconds() : foodSeconds(); }
+
+    Experiment insert() { return insert(sample); }
+
+    /** Start a material clock on the current plate without recreating any environment state. */
+    Experiment insert(Sample s) {
+        if (!empty()) throw new IllegalArgumentException("A specimen already exists. Return it from the board");
+        if (s.rim) throw new IllegalArgumentException("The separate rim trial requires its own experiment");
+        var e = new Exposure(exposure.panC,exposure.ambientC,exposure.h,true,false);
+        if (s.food.equals("egg"))
+            return new Experiment(s,e,s.project(),0,0,medium,null,station);
+        var moving = new Sample(s.food,s.seed,s.thicknessMm,s.initialC,s.cells,true);
+        return StripTrial.insert(moving,e,station);
+    }
 
     Experiment change(Exposure next) {
         if (strip != null) return strip.change(this,next);
-        return new Experiment(sample, next, columns, evaporationGPS, dripGPS, medium);
+        return new Experiment(sample, next, columns, evaporationGPS, dripGPS, medium, null,
+                independent() ? station.setpoint(next.panC) : null);
     }
 
     Experiment addButter(double grams, double tempC) {
         check("butter g", grams, 2, 40);
         check("butter °C", tempC, 1, 25);
+        if (independent()) {
+            var charge = CookingMedium.butter(grams/1000,tempC);
+            if (strip != null) return strip.add(this,charge);
+            return new Experiment(sample, exposure, columns, evaporationGPS, dripGPS, charge, null, station.add(charge));
+        }
         if (!sample.food.equals("steak") || medium != null)
             throw new IllegalArgumentException("One cooking medium per steak trial");
         if (strip != null) return strip.add(this, CookingMedium.butter(grams/1000,tempC));
@@ -188,6 +235,8 @@ record Experiment(Sample sample, Exposure exposure, List<Column> columns, double
     }
 
     Boundary face(boolean high) {
+        if (independent() && exposure.onPan && exposure.turned == high)
+            return station.contact(exposure.face(high),0,contactArea());
         return medium != null && exposure.onPan && exposure.turned == high ?
                 path(medium).boundary() : exposure.face(high);
     }
@@ -246,9 +295,33 @@ record Experiment(Sample sample, Exposure exposure, List<Column> columns, double
         return new Experiment(sample, exposure, next, vapor, drip, updated.medium);
     }
 
+    // Flat columns or no specimen. Each accepted second updates the empty or loaded
+    // plate exactly once. The same films remain in the pan during board cooling.
+    private Experiment stationTick() {
+        var e = exposure;
+        var patches = columns.stream().map(c -> new PanPool.Patch(c.copy(),e.face(e.turned),
+                e.face(!e.turned),0,0)).toList();
+        var plate = station.advance(1,e.ambientC,e.onPan,e.turned,patches);
+        var next = new ArrayList<Column>(columns.size());
+        double vapor = 0, drip = 0;
+        for (int i=0; i<columns.size(); i++) {
+            var old = columns.get(i);
+            var c = new Column(old.name, patches.get(i).food(), old.profile.balance(),0,0);
+            next.add(c);
+            vapor += c.vaporRate;
+            drip += c.dripRate;
+        }
+        return new Experiment(sample,e,next,vapor,drip,plate.medium(),null,plate);
+    }
+
     Experiment step(int ticks) {
         check("ticks", ticks, 1, 60);
         if (strip != null) return strip.step(this,ticks,1);
+        if (independent()) {
+            Experiment result = this;
+            for (int tick=0; tick<ticks; tick++) result = result.stationTick();
+            return result;
+        }
         if (medium != null) {
             Experiment result = this;
             for (int tick = 0; tick < ticks; tick++) result = result.mediumTick();

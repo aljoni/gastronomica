@@ -19,6 +19,10 @@ docs/                   project guides, evidence and gallery
 tools/                  repository checks and media capture
 ```
 
+## Independent environments
+
+The [capability inventory](BAKING.md) identifies which mechanisms the native client calls and which remain available only to programmatic users. The Java [oven](../engine/docs/oven.md) and [pan](../engine/docs/pan-lifecycle.md) APIs own the transport, time evolution and conservation rules. The [portable worker](../labs/macos/docs/Worker.md) maps commands to one interactive history. A new frontend can call Core directly or wrap this Java process. It need not translate the solver into its native graphics language.
+
 ## Follow one turn
 
 1. The [material catalogue](../engine/docs/ingredients.md) gives mass fractions and traits. [StripTrial](../labs/macos/Engine/StripTrial.java) places these in an assembly. A preset may choose a named tissue, dimensions, angle and lane fraction. The numerical calculation receives columns, constitutive properties and boundaries.
@@ -35,14 +39,15 @@ Run from the repository root. The first two groups are independent of the native
 ```sh
 python3 tools/check.py
 (cd engine && ./gradlew clean build :cli:installDist)
-(cd engine && java -cp core/build/libs/gastronomica-0.6.0.jar examples/FirstSlab.java)
-(cd engine && java -cp core/build/libs/gastronomica-0.6.0.jar examples/Compare.java)
+(cd engine && java -cp core/build/libs/gastronomica-0.7.0.jar examples/FirstSlab.java)
+(cd engine && java -cp core/build/libs/gastronomica-0.7.0.jar examples/Compare.java)
 ```
 
 Gradle 9.5.0 uses the wrapper's pinned distribution digest. On first use allow downloads for Gradle and Maven Central. For a prepared cache use `./gradlew --offline build`. On Windows the planned test command is `.\engine\gradlew.bat -p engine build :cli:installDist` in PowerShell. Do not infer platform support from the presence of a wrapper.
 
 ```sh
 (cd engine && ./gradlew -q :core:moistureVerification && sh tools/reactions/run.sh)
+(cd engine && sh tools/baking/reproduce.sh && python3 tools/baking/profiles.py)
 (cd labs/macos && ./research/mechanics/reproduce.sh)
 ```
 

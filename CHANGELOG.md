@@ -2,6 +2,13 @@
 
 Versions identify the components independently. This repository starts with a single import of existing work. Earlier entries describe preserved deliverables and evidence. There are no reconstructed commits or backdated tags.
 
+## Core and CLI 0.7.0 · Lab 0.4.0
+
+- Add independent environments, optional finite pan preheating, preloaded cooking media and conservative specimen attachment and removal.
+- Add prescribed oven and rack boundaries, a wheat preparation using existing mixture operations and an opt-in gas and water volume law with progressive thermal setting. Add `--oven`, GMST 4, GLAB 4 and GOV 1.
+- Add an interactive oven, seeded loaf and section, separate clocks, extended exports and native film workflow. Preserve historical recordings and freeze the 0.6 mechanics worker alongside its JAR.
+- Document [AI assistance](docs/AI-DEVELOPMENT.md), [capability boundaries](docs/BAKING.md) and [substantial heating-time errors](engine/docs/toast-comparison.md).
+
 ## Initial public source tree
 
 - Place the independent Gradle project under `engine/` and the Swift/Metal client under `labs/macos/`. Update relative build paths and retain the standalone JAR workflow.

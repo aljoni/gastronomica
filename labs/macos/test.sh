@@ -20,9 +20,12 @@ if [[ "${1:-}" == --source ]]; then
     (cd "$ROOT" && cli/build/install/gastronomica/bin/gastronomica --json \
         examples/moisture/sear-turn-rest.gastro) > build/cli.jsonl
     "${check[@]}" LabEngineTest build/cli.jsonl
+    (cd "$ROOT" && cli/build/install/gastronomica/bin/gastronomica --oven examples/loaf.oven) > build/oven.jsonl
+    python3 Tests/oven_parity.py build/oven.jsonl "$java" "$classpath"
 else
     "${check[@]}" LabEngineTest
 fi
+"${check[@]}" PanSessionTest
 "${check[@]}" RefinementTest
 if "$stress"; then "${check[@]}" MechanicsTest long; else "${check[@]}" MechanicsTest; fi
 "${check[@]}" GridProbe > build/grid.csv

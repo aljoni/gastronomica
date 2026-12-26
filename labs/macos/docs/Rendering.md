@@ -1,10 +1,16 @@
 # From observations to a frame
 
+## Lab 0.4 · Oven
+
+A seeded oval with a slashed crown follows Core's footprint and current depth. The nominal axes scale with the square root of plan area. Use the Core volume for quantitative work. The dome is a presentation envelope. The section maps one through-depth field along the local vertical. The top cell supplies the mantle and the bottom cell supplies the base. Cell centres move with the nonuniform grid. No lateral bake or individual gas pocket is resolved.
+
+The optical model uses drying, browning, degradation, aeration, setting and gelatinisation fields. Flour dust, scores, pore positions, local blistering and the fan are procedural. The material view distinguishes unset, setting and dry regions. The board is a visual location for two-sided air cooling. Its wood does not enter the boundary solve. The empty view renders no food. Preloaded butter can be seen before placement and after removal. Enclosure noise and vapour grains are a qualitative sound design. No recording or audio event advances the solver.
+
 For Lab 0.3 mechanical samples see [Strip rendering](StripRendering.md). It covers deformation, contact, optical lane mapping, the release pool and single-cut and two-strip projections. The descriptions of the original fixed, moving-column and rim treatments below remain useful for comparison.
 
 ## System boundary
 
-Gastronomica Core 0.6.0 runs in a private JVM. A narrow process boundary keeps graphics, native audio, file panels, scrolling, clocks and window events on the application side. A completed operation yields a detached set of columns. The bridge owns the recording. The UI owns drafts, the selected field, probe, zoom, camera, graphics tier and playback rate. No rendered quantity enters a numerical update.
+Gastronomica Core 0.7.0 runs in a private JVM. A narrow process boundary keeps graphics, native audio, file panels, scrolling, clocks and window events on the application side. A completed operation yields a detached set of columns. The bridge owns the recording. The UI owns drafts, the selected field, probe, zoom, camera, graphics tier and playback rate. No rendered quantity enters a numerical update.
 
 The same executable can publish observations for a real-time session, render a series of test cases or export a reproducible experiment. The three presets select initial conditions, supported actions, layout and material appearance. [The geometry assessment](GeometryReview.md) details the current constraints and extension points. The application never polls a recipe stage, doneness threshold or elapsed-time colour curve. No scientific state changes during orbiting, during section inspection or on idle frames.
 

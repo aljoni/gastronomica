@@ -91,9 +91,9 @@ final class LabApplication:NSObject,NSApplicationDelegate {
         switch sender.keyEquivalent {
         case " ": m.toggle()
         case ".": m.step()
-        case "t": if m.s.sample != "egg" {m.send("turn")}
+        case "t": if ["steak","bacon"].contains(m.s.sample) {m.send("turn")}
         case "r": m.relocate()
-        case "i": m.inspect.toggle()
+        case "i": if !m.s.empty || m.s.medium != nil {m.inspect.toggle()}
         case "c": m.section()
         default: break
         }

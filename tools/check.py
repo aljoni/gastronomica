@@ -13,6 +13,7 @@ PINS = {
     "engine/gradle/wrapper/gradle-wrapper.jar": "497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7",
     "labs/macos/lib/gastronomica-0.4.0.jar": "df70ba8a2abf13590841d8281173346803809830680fc452f46e95715c3bc4f8",
     "labs/macos/lib/gastronomica-0.5.0.jar": "7e7471e3328cd03c52691efdfb7c2b1943b71d8056966da2e71b9abfd2d057e9",
+    "labs/macos/lib/gastronomica-0.7.0.jar": "4aed4e64b98e75308f3e0813160a1e5c6d4549baddb354865b1209e579954b38",
     "labs/macos/lib/gastronomica-0.6.0.jar": "50535c6572c10a7fadb3f7785d99c9c1715a1efd201361719e6f54d066e65c61",
 }
 DISTRIBUTION = "553c78f50dafcd54d65b9a444649057857469edf836431389695608536d6b746"

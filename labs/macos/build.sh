@@ -4,7 +4,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 
 APP="$PWD/build/Gastronomica Lab.app"
 ROOT="${GASTRONOMICA_ROOT:-$PWD/../../engine}"
-CORE=gastronomica-0.6.0.jar
+CORE=gastronomica-0.7.0.jar
 SWIFT=(xcrun swiftc -swift-version 5 -target arm64-apple-macos14.0 -O -module-cache-path "$PWD/build/ModuleCache")
 
 select_jdk() {

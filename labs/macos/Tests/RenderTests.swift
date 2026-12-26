@@ -208,6 +208,75 @@ struct RenderTests {
         precondition(steakPool.strip?.stations.first?.regions.count==1 && steakPool.medium != nil)
         try save("strip-steak-film")
         print("PASS single-lane strip, independent added charge and exudate")
+
+        // Empty stages must not keep the previous specimen, contact or field buffers.
+        let newPan=try b.send("empty steak 38452 28 8 40 232 22 410")
+        v=Presentation()
+        let cleanPan=try pixels(newPan,v)
+        precondition(newPan.empty && newPan.footprintContact.moisture==0)
+        try step(160)
+        let hotPan=try pixels(b.latest!,v)
+        precondition(hotPan != cleanPan)
+        let charge=try b.send("butter 15 4")
+        let inPan=try pixels(charge,v)
+        try step(30)
+        let bath=try pixels(b.latest!,v)
+        precondition(charge.empty && inPan != hotPan && inPan != bath)
+        let inserted=try b.send("insert steak 38452 28 8 40")
+        let onPlate=try pixels(inserted,v)
+        precondition(onPlate != bath)
+        print("PASS empty pan, preheat and independent medium before placement")
+
+        let cavity=try b.send("oven 210 22 35 1200 12")
+        v.orbit = .oven
+        let preheated=try pixels(cavity,v)
+        try step(60)
+        let stillEmpty=try pixels(b.latest!,v)
+        precondition(preheated==stillEmpty && cavity.empty)
+        let dough=try b.send("bake 2743 45 26 40 300 0.65 3600")
+        let inOven=try pixels(dough,v)
+        precondition(inOven != preheated)
+        v.orbit = .loaf
+        let originalDough=try pixels(dough,v)
+        let loaf=ShapeFrame(dough,section:false,reference:true)
+        let wholeHeight=height(loaf)
+        let frontHeight=height(ShapeFrame(dough,section:true,reference:true))
+        precondition(abs(wholeHeight-frontHeight)<0.01 && abs(wholeHeight-Float(dough.currentDepthMm))<0.1)
+        try step(2100)
+        let baked=b.latest!
+        let stretch=Warp(baked).stretch
+        precondition(ShapeFrame(baked,section:false,reference:true)==loaf)
+        precondition(stretch.y>1 && abs(stretch.y*Float(dough.currentDepthMm)-Float(baked.currentDepthMm))<0.001)
+        let browned=try pixels(baked,v)
+        precondition(originalDough != browned)
+        try save("baked")
+        let ovenHistory=try b.archive()
+        v.orbit = .crumb
+        v.cut=true
+        var sections=Set<Data>()
+        for channel in DisplayField.allCases {
+            v.field=channel
+            let reading=try pixels(baked,v)
+            precondition(sections.insert(reading).inserted && reading != browned)
+        }
+        let currentArchive=try b.archive()
+        precondition(ovenHistory==currentArchive)
+        v.field = .appearance
+        let crumb=try pixels(baked,v)
+        try save("crumb")
+        let outside=try b.send("rest")
+        let onBoard=try pixels(outside,v)
+        // The reconstructed surface values change with the environment.
+        // No tick has elapsed, so the cell states must be unchanged.
+        precondition(onBoard != crumb && baked.regions[0].cells==outside.regions[0].cells)
+        let returned=try b.send("pan")
+        let sameCrumb=try pixels(returned,v)
+        precondition(crumb==sameCrumb)
+        let repeatOven=try b.send("oven 210 22 35 1200 12")
+        v=Presentation();v.orbit = .oven
+        let againEmpty=try pixels(repeatOven,v)
+        precondition(againEmpty==preheated)
+        print("PASS chamber, loaf scale, four section fields, unchanged checkpoint and removal")
         print("Metal checks passed. Geometry, field changes, exposure, seed, cache invalidation and repeatability.")
     }
 }

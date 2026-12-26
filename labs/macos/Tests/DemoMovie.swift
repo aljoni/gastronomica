@@ -12,9 +12,11 @@ private struct Shot {
     var cut = false
     var thermal = false
     var contact = false
+    var field: DisplayField
 
     init(_ action: String?, _ duration: Int, _ speed: Int, _ title: String,
-         _ from: Orbit, _ to: Orbit, cut: Bool = false, thermal: Bool = false, contact: Bool = false) {
+         _ from: Orbit, _ to: Orbit, cut: Bool = false, thermal: Bool = false,
+         contact: Bool = false, field: DisplayField = .appearance) {
         self.action = action
         self.duration = duration
         self.speed = speed
@@ -22,7 +24,8 @@ private struct Shot {
         self.from = from
         self.to = to
         self.cut = cut
-        self.thermal = thermal
+        self.field = thermal ? .temperature : field
+        self.thermal = self.field == .temperature
         self.contact = contact
     }
 
@@ -68,8 +71,27 @@ private let stripShots = [
     Shot("turn",6,20,"Third turn",Orbit(yaw:-0.17,pitch:0.5,distance:259),stripEnd),
     Shot(nil,2,0,"Eight minutes",stripEnd,stripEnd)
 ]
-private let isStrip=ProcessInfo.processInfo.environment["LAB_STRIP"]=="1"
-private let shots = isStrip ? stripShots : ProcessInfo.processInfo.environment["LAB_MEDIUM"]=="1" ? mediumShots : [
+// One continuous oven and specimen history, including the transfer to room air.
+// Only the inspection camera and diagnostic channels change between actions.
+private let approach = Orbit(yaw:0.09,pitch:0.34,distance:385)
+private let closeCrumb = Orbit(yaw:-0.07,pitch:0.15,distance:198,offset:V2(0,-2))
+private let loafSide = Orbit(yaw:0.34,pitch:0.57,distance:255)
+private let bakingShots = [
+    Shot("oven 210 22 35 1200 12",3,20,"Empty oven",.oven,approach),
+    Shot("bake 2743 45 26 40 300 0.65 3600",7,60,"Proofed dough",approach,.loaf),
+    Shot(nil,5,60,"Temperature",.crumb,closeCrumb,cut:true,field:.temperature),
+    Shot(nil,4,60,"Moisture",closeCrumb,.crumb,cut:true,field:.moisture),
+    Shot(nil,5,60,"Surface colour",.loaf,loafSide),
+    Shot(nil,4,60,"Structure",.crumb,closeCrumb,cut:true,field:.material),
+    Shot(nil,5,60,"Crumb",closeCrumb,.crumb,cut:true),
+    Shot(nil,5,60,"Crust",loafSide,.loaf),
+    Shot("rest",3,40,"Cooling",.loaf,Orbit(yaw:-0.40,pitch:0.79,distance:299)),
+    Shot(nil,3,60,"Cooling",.crumb,closeCrumb,cut:true,field:.temperature),
+    Shot(nil,2,0,"Cooled 5 min",closeCrumb,closeCrumb,cut:true)
+]
+private let isBaking=ProcessInfo.processInfo.environment["LAB_BAKING"]=="1"
+private let isStrip = !isBaking && ProcessInfo.processInfo.environment["LAB_STRIP"]=="1"
+private let shots = isBaking ? bakingShots : isStrip ? stripShots : ProcessInfo.processInfo.environment["LAB_MEDIUM"]=="1" ? mediumShots : [
     Shot("new egg 1845 15 12 40 184 22 250", 8, 10, "Fried egg",
          Orbit(yaw: -0.35, pitch: 1.08, distance: 430), Orbit(yaw: 0.37, pitch: 0.82, distance: 221, offset: V2(0, 9))),
     Shot("new bacon 19383 4 8 40 204 22 310", 4, 36, "Bacon",
@@ -187,6 +209,50 @@ private struct Overlay {
         canvas.restoreGState()
     }
 
+    func baking(_ s:LabSnapshot, _ oven:OvenView, _ shot:Shot) {
+        if shot.thermal { key(); return }
+        panel(CGRect(x:837,y:686,width:403,height:79),radius:18)
+        if shot.field == .material {
+            text("LOCAL STRUCTURE INDICES",859,735,14,amber,tracking:0.7)
+            let swatches:[(String,CGFloat,CGFloat,CGFloat)] = [
+                ("Unset",0.42,0.72,0.91), ("Set",0.99,0.915,0.71), ("Crust",0.84,0.34,0.065)]
+            for (i,swatch) in swatches.enumerated() {
+                let x=CGFloat(861+i*126)
+                canvas.setFillColor(NSColor(srgbRed:swatch.1,green:swatch.2,blue:swatch.3,alpha:1).cgColor)
+                canvas.fillEllipse(in:CGRect(x:x,y:703,width:15,height:15))
+                text(swatch.0,x+24,704,17,light)
+            }
+        } else if shot.field == .moisture {
+            text("WATER BY MASS",859,735,14,amber,tracking:0.7)
+            let scale = [0x30150c, 0xf2c275, 0x1cb3c9, 0x05307d].map { n in
+                NSColor(srgbRed:CGFloat(n >> 16)/255,green:CGFloat((n >> 8) & 255)/255,
+                        blue:CGFloat(n & 255)/255,alpha:1).cgColor
+            }
+            let gradient=CGGradient(colorsSpace:CGColorSpace(name:CGColorSpace.sRGB)!,
+                                    colors:scale as CFArray,locations:[0,0.42,0.76,1])!
+            canvas.saveGState()
+            canvas.clip(to:CGRect(x:911,y:706,width:240,height:11))
+            canvas.drawLinearGradient(gradient,start:CGPoint(x:911,y:712),end:CGPoint(x:1151,y:712),options:[])
+            canvas.restoreGState()
+            text("0%",859,704,17,light)
+            text("100%",1166,704,17,light)
+        } else if s.empty {
+            text("PRESCRIBED OVEN",859,735,14,amber,tracking:0.7)
+            text("Air, walls and stone held at setpoint",859,704,18,light)
+        } else if shot.cut {
+            text("ONE-DIMENSIONAL SECTION",859,735,14,amber,tracking:0.7)
+            text("Pore detail illustrates local aeration",859,704,18,light)
+        } else if shot.action?.hasPrefix("bake ") == true {
+            text("INITIAL WHEAT DOUGH",859,735,14,amber,tracking:0.7)
+            text(String(format:"%.0f%% hydration   ·   %.0f min proof   ·   %.0f °C",
+                 100*oven.hydration,oven.proofSeconds/60,s.initialC),859,704,18,light)
+        } else if let r=s.regions.first,let top=r.cells.last {
+            text("TOP CELL",859,735,14,amber,tracking:0.7)
+            text(String(format:"%.1f °C    ·    %.1f%% water by mass",top.temperatureC,100*top.moisture),
+                 859,704,18,light,number:true)
+        }
+    }
+
     func draw(_ s: LabSnapshot, _ shot: Shot, _ restC: Double) {
         panel(CGRect(x: 40, y: 711, width: 443, height: 54), radius: 18)
         canvas.setStrokeColor(amber.cgColor)
@@ -198,7 +264,9 @@ private struct Overlay {
         canvas.fillEllipse(in: CGRect(x: 67.5, y: 732.5, width: 9, height: 9))
         text("Gastronomica Lab", 102, 731, 21, light)
         text("EXPERIMENTAL MODEL", 302, 733, 13, muted, tracking: 0.8)
-        if let strip=s.strip {mechanics(strip,shot)} else if shot.thermal {key()}
+        if let oven=s.oven {baking(s,oven,shot)}
+        else if let strip=s.strip {mechanics(strip,shot)}
+        else if shot.thermal {key()}
         panel(CGRect(x: 40, y: 34, width: 1200, height: 96), radius: 22)
         canvas.setFillColor(light.withAlphaComponent(0.20).cgColor)
         for x in [339, 1006] {
@@ -206,7 +274,12 @@ private struct Overlay {
         }
         let index = s.sample == "egg" ? "01" : (s.sample == "bacon" ? "02" : "03")
         let stage = shot.cut ? "INSPECTION" : (s.onPan ? "CONTACT HEAT" : "CARRYOVER")
-        let title=s.strip==nil ? index + "   /   " + stage : (shot.cut ? "SOLVER SECTION" : "COUPLED MECHANICS")
+        let title:String
+        if s.oven != nil {
+            title=s.onPan ? String(format:"OVEN   /   %.0f °C",s.panC) : String(format:"BOARD   /   %.0f °C",s.ambientC)
+        } else {
+            title=s.strip==nil ? index + "   /   " + stage : (shot.cut ? "SOLVER SECTION" : "COUPLED MECHANICS")
+        }
         text(title, 70, 95, 14, amber, tracking: 1.3)
         text(shot.title, 70, 57, 29, light)
         func metric(_ i: Int, _ key: String, _ value: String) {
@@ -215,38 +288,48 @@ private struct Overlay {
             text(value, x, 57, 28, light, number: true)
         }
         func temp(_ value: Double) -> String { String(format: "%.1f °C", value) }
-        let first = s.regions[0]
-        if let strip=s.strip {
-            metric(0,"MAX LIFT",String(format:"%.2f mm",strip.maxLiftMm))
-            metric(1,"SUPPORTED AREA",String(format:"%.1f %%",100*strip.contact))
-            metric(2,"LIPID IN PAN",String(format:"%.2f g",strip.pool?.lipidG ?? 0))
-        } else if s.sample == "egg" {
-            metric(0, "PAN SETPOINT", temp(s.panC))
-            metric(1, "THIN WHITE", temp(centre(first)))
-            metric(2, "YOLK COLUMN", temp(centre(s.regions[2])))
-        } else if s.sample == "bacon" {
-            metric(0, "PAN SETPOINT", temp(s.panC))
-            metric(1, "LEAN CENTRE", temp(centre(first)))
-            metric(2, "LIQUID FAT", String(format: "%.1f g", s.liquidFatG))
-        } else if let b=s.medium,s.onPan,!s.turned {
-            metric(0, "MEDIUM",temp(b.temperatureC))
-            metric(1, "SOLID FAT",String(format:"%.2f g",1000*b.solidFatKg))
-            if b.seconds<25 {
-                metric(2, "WATER IN PAN",String(format:"%.2f g",1000*b.waterKg))
+        if let oven=s.oven, s.empty {
+            metric(0,"AIR",temp(s.panC))
+            metric(1,"TRAY",temp(s.panC))
+            metric(2,"WATER VAPOUR",String(format:"%.0f Pa",oven.vaporPa))
+        } else if let first=s.regions.first {
+            if s.oven != nil {
+                metric(0,"LOAF HEIGHT",String(format:"%.1f mm",first.depthMm))
+                metric(1,"CENTRE",temp(first.midC))
+                metric(2,"MASS",String(format:"%.1f g",s.massG))
+            } else if let strip=s.strip {
+                metric(0,"MAX LIFT",String(format:"%.2f mm",strip.maxLiftMm))
+                metric(1,"SUPPORTED AREA",String(format:"%.1f %%",100*strip.contact))
+                metric(2,"LIPID IN PAN",String(format:"%.2f g",strip.pool?.lipidG ?? 0))
+            } else if s.sample == "egg" {
+                metric(0, "PAN SETPOINT", temp(s.panC))
+                metric(1, "THIN WHITE", temp(centre(first)))
+                metric(2, "YOLK COLUMN", temp(centre(s.regions[2])))
+            } else if s.sample == "bacon" {
+                metric(0, "PAN SETPOINT", temp(s.panC))
+                metric(1, "LEAN CENTRE", temp(centre(first)))
+                metric(2, "LIQUID FAT", String(format: "%.1f g", s.liquidFatG))
+            } else if let b=s.medium,s.onPan,!s.turned {
+                metric(0, "MEDIUM",temp(b.temperatureC))
+                metric(1, "SOLID FAT",String(format:"%.2f g",1000*b.solidFatKg))
+                if b.seconds<25 {
+                    metric(2, "WATER IN PAN",String(format:"%.2f g",1000*b.waterKg))
+                } else {
+                    metric(2, "TO STEAK",String(format:"%+.2f kJ",b.toFoodJ/1000))
+                }
+            } else if s.onPan {
+                metric(0, shot.cut ? "TOP CELL" : "PAN SETPOINT", temp(shot.cut ? (s.turned ? first.cells.first! : first.cells.last!).temperatureC : s.panC))
+                metric(1, "CENTRE", temp(centre(first)))
+                metric(2, "BASE CELL", temp(s.footprintContact.temperature))
             } else {
-                metric(2, "TO STEAK",String(format:"%+.2f kJ",b.toFoodJ/1000))
+                metric(0, "ROOM", temp(s.ambientC))
+                metric(1, "CENTRE", temp(centre(first)))
+                metric(2, "CENTRE CHANGE", String(format: "%+.1f °C", centre(first) - restC))
             }
-        } else if s.onPan {
-            metric(0, shot.cut ? "TOP CELL" : "PAN SETPOINT", temp(shot.cut ? (s.turned ? first.cells.first! : first.cells.last!).temperatureC : s.panC))
-            metric(1, "CENTRE", temp(centre(first)))
-            metric(2, "BASE CELL", temp(s.footprintContact.temperature))
-        } else {
-            metric(0, "ROOM", temp(s.ambientC))
-            metric(1, "CENTRE", temp(centre(first)))
-            metric(2, "CENTRE CHANGE", String(format: "%+.1f °C", centre(first) - restC))
         }
-        let tick = Int(s.seconds)
-        text(shot.speed==0 ? "PAUSED" : "SIM TIME  ·  \(shot.speed)×", 1047, 95, 14, amber, tracking: 1.1)
+        let clock=s.oven == nil ? "SIM TIME" : (s.empty ? "OVEN":"FOOD")
+        let tick = Int(s.oven != nil && !s.empty ? (s.foodSeconds ?? s.seconds):s.seconds)
+        text(shot.speed==0 ? "PAUSED" : "\(clock)  ·  \(shot.speed)×", 1047, 95, 14, amber, tracking: 1.1)
         text(String(format: "%02d:%02d", tick / 60, tick % 60), 1047, 57, 28, light, number: true)
         canvas.flush()
     }
@@ -281,7 +364,7 @@ struct DemoMovie {
             if let command = shot.action { _ = try bridge.send(command) }
             let first = bridge.latest!
             let start = Int(first.seconds)
-            let reference = centre(first.regions[0])
+            let reference = first.regions.first?.midC ?? first.ambientC
             let count = shot.duration * fps
             if isStrip && shot.action=="turn" {
                 precondition([120,240,360].contains(start))
@@ -296,11 +379,11 @@ struct DemoMovie {
                     if shot.speed>0 {
                         phase=phaseAtStart+Float(i+1)/Float(fps)
                     }
-                    view.phase = isStrip ? phase:Float(frame)/Float(fps)
+                    view.phase = isStrip || isBaking ? phase:Float(frame)/Float(fps)
                     view.contactMap=shot.contact
                     view.quality = width >= 1280 ? 2 : 0
                     view.cut = shot.cut
-                    view.field = shot.thermal ? .temperature : .appearance
+                    view.field = shot.field
                     let cmd = try renderer.encode(target, s, view)
                     let face = s.footprintContact
                     var mix=FryingState(surfaceC: face.temperature, moisture: face.moisture,
@@ -309,6 +392,10 @@ struct DemoMovie {
                     mix.mediumGPS=(s.medium?.vaporKgPerS ?? 0)*1000+(s.strip?.pool?.vaporGPS ?? 0)
                     mix.mediumFoam=s.medium?.foam ?? 0
                     mix.filmG=(s.medium?.filmLiquidFatKg ?? 0)*1000+(s.strip?.pool?.lipidG ?? 0)
+                    if s.oven != nil {
+                        mix.ovenC=s.onPan ? s.panC:s.ambientC
+                        mix.ovenVaporGPS=s.evaporationGPS
+                    }
                     dsp.update(mix)
                     dsp.render(left: &left, right: &right, frames: n)
                     for j in 0..<n {
@@ -328,8 +415,9 @@ struct DemoMovie {
             }
             let end = bridge.latest!
             guard end.seconds == Double(start + shot.duration * shot.speed) else { throw LabError("Worker clock drift.") }
-            let log = String(format: "%@   %.0f s   %.2f °C at first mid-plane   %d/%d frames\n",
-                             shot.title, end.seconds, centre(end.regions[0]), frame, totalFrames)
+            let probe=end.regions.first.map{String(format:"%.2f °C at first mid-plane",centre($0))} ?? "empty"
+            let log = String(format: "%@   %.0f s   %@   %d/%d frames\n",
+                             shot.title, end.seconds, probe, frame, totalFrames)
             try FileHandle.standardError.write(contentsOf: Data(log.utf8))
             if let strip=end.strip {
                 let detail=String(format:"  Max lift %.3f mm   supported %.1f%%   pan lipid %.3f g\n",
@@ -338,6 +426,15 @@ struct DemoMovie {
             }
         }
         if isStrip {precondition(bridge.latest?.seconds==480 && frame==44*fps)}
+        if isBaking {
+            precondition(bridge.latest?.seconds==2460 && abs((bridge.latest?.foodSeconds ?? 0)-2400)<1e-6 && frame==46*fps)
+            // The enclosure is intentionally quieter than pan impacts. Apply a
+            // single offline gain of up to +10 dB, leaving headroom for AAC.
+            let peak=pcm.reduce(Float(0)){max($0,abs($1.x),abs($1.y))}
+            guard peak.isFinite && peak>0 else {throw LabError("No valid oven audio.")}
+            let gain=min(Float(3.16227766),0.82/peak)
+            for i in pcm.indices { pcm[i] *= gain }
+        }
         try pcm.withUnsafeBytes { try Data($0).write(to: URL(fileURLWithPath: a[3])) }
     }
 }

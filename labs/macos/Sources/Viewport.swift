@@ -60,7 +60,7 @@ final class Stage:MTKView, MTKViewDelegate {
     private var lastDrag:NSPoint?
     override func mouseDown(with event:NSEvent) {
         lastDrag=event.locationInWindow
-        if event.clickCount==2 {studio?.view.orbit=Orbit()}
+        if event.clickCount==2 {if let studio {studio.view.orbit=studio.homeView}}
     }
     override func mouseDragged(with event:NSEvent) {
         let p=event.locationInWindow

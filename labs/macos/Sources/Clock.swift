@@ -25,28 +25,47 @@ struct TickClock {
 
 struct SampleSetup {
     var food="egg"
+    var independent=false
+    var hydration=65.0, proofMinutes=60.0, grams=300.0, vaporPa=1200.0, convection=12.0
     var moving=true, rim=false
     var mechanics="none"
     var seed:UInt32=1845
     var depth=15.0, initial=12.0, cells=40.0
     var pan=184.0, air=22.0, h=250.0
     init(_ sample:String="egg") {
+        if sample=="empty" { self=SampleSetup("steak"); independent=true; return }
         food=sample
+        if sample=="oven" || sample=="dough" {
+            food="dough"; seed=2743; depth=45; initial=26; pan=210; h=35
+        }
         if sample=="bacon" { seed=19383; depth=4; initial=8; pan=170; h=310; mechanics="coupled" }
         if sample=="steak" { seed=38452; depth=28; initial=8; pan=232; h=410 }
     }
     init(_ s:LabSnapshot) {
         moving=s.moving; rim=s.rim; mechanics=s.strip?.mode ?? "none"
-        food=s.sample; seed=s.seed; depth=s.thicknessMm; initial=s.initialC
-        cells=Double(s.regions[0].cells.count); pan=s.panC; air=s.ambientC; h=s.h
+        if let o=s.oven {
+            grams=o.grams; hydration=o.hydration*100; proofMinutes=o.proofSeconds/60
+            vaporPa=o.vaporPa; convection=o.convection
+        }
+        independent=s.vessel != nil
+        food=s.oven != nil ? "dough":(s.preset ?? s.sample); seed=s.seed; depth=s.thicknessMm; initial=s.initialC
+        cells=Double(s.gridCells ?? s.regions.first?.cells.count ?? 40); pan=s.panC; air=s.ambientC; h=s.h
     }
-    var create:String { "new \(food) \(seed) \(depth) \(initial) \(Int(cells)) \(pan) \(air) \(h) \(mode)" }
+    private var ovenSettings:String { "\(pan) \(air) \(h) \(vaporPa) \(convection)" }
+    var insert:String {
+        if food=="dough" {return "bake \(seed) \(depth) \(initial) \(Int(cells)) \(grams) \(hydration/100) \(proofMinutes*60)"}
+        return "insert \(food) \(seed) \(depth) \(initial) \(Int(cells))"
+    }
+    var create:String {
+        if food=="dough" {return "oven "+ovenSettings}
+        if independent {return "empty \(food) \(seed) \(depth) \(initial) \(Int(cells)) \(pan) \(air) \(h)"}
+        return "new \(food) \(seed) \(depth) \(initial) \(Int(cells)) \(pan) \(air) \(h) \(mode)" }
     var mode:String {
         if !moving {return "fixed"}
         if mechanics != "none" && food != "egg" {return mechanics}
         return rim && food=="steak" ? "rim":"moving"
     }
-    var boundary:String { "heat \(pan) \(air) \(h)" }
+    var boundary:String { food=="dough" ? "climate "+ovenSettings : "heat \(pan) \(air) \(h)" }
 }
 
 struct Reading {

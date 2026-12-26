@@ -46,10 +46,16 @@ record StripTrial(String mode, StripAssembly body) {
             default -> null;
         };
         var state=StripAssembly.start(1,pair?.152:.130,9.80665,!mode.equals("oneway"),rows,bath,control(e));
-        return new StripTrial(mode,state).publish(s,e,null,null);
+        return new StripTrial(mode,state).publish(s,e,null,null,false);
     }
 
-    private Experiment publish(Experiment.Sample s, Experiment.Exposure e, StripAssembly before, double[] rates) {
+    static Experiment insert(Experiment.Sample s, Experiment.Exposure e, PanPool pan) {
+        var specimen = start(s,e,"dry",COUNT).strip().body();
+        return new StripTrial("finite",specimen.attach(pan)).publish(s,e,null,null,true);
+    }
+
+    private Experiment publish(Experiment.Sample s, Experiment.Exposure e, StripAssembly before,
+                               double[] rates, boolean independent) {
         var cols = new ArrayList<Experiment.Column>();
         double vapor=0,drip=0;
         for (int j=0; j<body.size(); j++) for (int k=0; k<body.lanes(j); k++) {
@@ -60,28 +66,34 @@ record StripTrial(String mode, StripAssembly body) {
             cols.add(col);
             vapor += col.vaporRate; drip += col.dripRate;
         }
-        return new Experiment(s,e,cols,vapor,drip,body.pool().map(PanPool::medium).orElse(null),this);
+        return new Experiment(s,e,cols,vapor,drip,body.pool().map(PanPool::medium).orElse(null),this,
+                independent ? body.pool().orElseThrow() : null);
     }
 
     Experiment step(Experiment x,int ticks,double substep) {
-        var prior=ticks==1 ? body : body.advance(ticks-1,substep);
-        return new StripTrial(mode,prior.advance(1,substep)).publish(x.sample(),x.exposure(),prior,null);
+        double room = x.independent() ? x.exposure().ambientC() : body.environment().air().airC();
+        var prior=ticks==1 ? body : body.advance(ticks-1,substep,room);
+        return new StripTrial(mode,prior.advance(1,substep,room))
+                .publish(x.sample(),x.exposure(),prior,null,x.independent());
     }
 
     Experiment change(Experiment x, Experiment.Exposure next) {
+        var changed = body.change(control(next));
         return new Experiment(x.sample(),next,x.columns(),x.evaporationGPS(),x.dripGPS(),x.medium(),
-                new StripTrial(mode,body.change(control(next))));
+                new StripTrial(mode,changed),x.independent() ? changed.pool().orElseThrow() : null);
     }
 
     Experiment add(Experiment x, CookingMedium charge) {
         if (body.pool().isEmpty()) throw new IllegalArgumentException("Select a pool mode before adding butter");
+        var changed = body.add(charge);
         return new Experiment(x.sample(),x.exposure(),x.columns(),x.evaporationGPS(),x.dripGPS(),charge,
-                new StripTrial(mode,body.add(charge)));
+                new StripTrial(mode,changed),x.independent() ? changed.pool().orElseThrow() : null);
     }
 
     static Experiment read(Experiment.Sample sample,Experiment.Exposure e,DataInputStream in,
-                           double vapor,double drip) throws IOException {
+                           double vapor,double drip,boolean independent) throws IOException {
         String mode=in.readUTF();
+        if (independent && !mode.equals("finite")) throw new IllegalArgumentException("Expected an independent plate");
         int bytes=in.readInt();
         if (bytes<16 || bytes>in.available()) throw new IllegalArgumentException("Invalid strip size");
         var body=StripAssembly.restore(in.readNBytes(bytes));
@@ -90,6 +102,7 @@ record StripTrial(String mode, StripAssembly body) {
                 || body.size()!=COUNT || !body.environment().equals(control(e))
                 || body.feedback()!=expected.feedback() || body.seconds()!=Math.rint(body.seconds())
                 || body.pool().isPresent()!=expected.pool().isPresent()
+                || (!independent && body.pool().isPresent() && body.pool().get().seconds()!=body.seconds())
                 || body.pool().map(PanPool::capacityJPerK).orElse(0.)!=expected.pool().map(PanPool::capacityJPerK).orElse(0.).doubleValue())
             throw new IllegalArgumentException("Inconsistent strip header");
         var rates=new double[COUNT*expected.lanes(0)*2];
@@ -107,7 +120,7 @@ record StripTrial(String mode, StripAssembly body) {
                 rates[p++]=in.readDouble(); rates[p++]=in.readDouble();
             }
         }
-        var x=new StripTrial(mode,body).publish(sample,e,null,rates);
+        var x=new StripTrial(mode,body).publish(sample,e,null,rates,independent);
         if (in.available()!=0 || x.evaporationGPS()!=vapor || x.dripGPS()!=drip)
             throw new IllegalArgumentException("Invalid strip history");
         return x;

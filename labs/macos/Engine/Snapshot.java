@@ -13,7 +13,9 @@ final class Snapshot {
         json.append(",\"").append(key).append("\":").append(value);
     }
 
-    private void cell(MoistureProfile.Cell c) {
+    private void cell(MoistureProfile.Cell c) { cell(c, -1); }
+
+    private void cell(MoistureProfile.Cell c, double set) {
         var f = c.food();
         json.append("{\"temperatureC\":").append(f.temperatureC());
         number("peakC", c.peakC());
@@ -47,6 +49,11 @@ final class Snapshot {
         number("volumeMm3", c.volumeM3() * 1e9);
         number("bulkVolumeMm3", f.volumeM3() * 1e9);
         number("aeration", f.texture().aeration());
+        if (set >= 0) {
+            number("setFraction", set);
+            number("gelatinised", f.texture().gelatinized());
+            number("bubbleG", f.bubbleCo2Kg()*1000);
+        }
         json.append('}');
     }
 
@@ -139,9 +146,12 @@ final class Snapshot {
             json.append("]}");
         }
         json.append(']');
-        if (a.pool().isPresent()) {
-            var q=a.pool().orElseThrow();
-            json.append(",\"pool\":{\"panC\":").append(q.panC());
+        a.pool().ifPresent(q -> pool("pool", q));
+        json.append('}');
+    }
+
+    private void pool(String key, PanPool q) {
+            json.append(",\"").append(key).append("\":{\"panC\":").append(q.panC());
             number("areaMm2",q.areaM2()*1e6);
             number("temperatureC",q.temperatureC());
             number("waterG",q.waterKg()*1000);
@@ -166,15 +176,19 @@ final class Snapshot {
             number("residualG",q.residualKg()*1000);
             number("residualJ",q.residualJ());
             json.append('}');
-        }
-        json.append('}');
     }
 
     private String write(Experiment x) {
         var s = x.sample();
         var e = x.exposure();
         // Both strings (sample and region) are from the fixed projection vocabulary.
-        json.append("{\"sample\":\"").append(s.food()).append("\",\"seed\":").append(s.seed());
+        json.append("{\"sample\":\"").append(x.empty() ? "empty" : s.food()).append("\",\"seed\":").append(s.seed());
+        if (x.independent()) {
+            json.append(",\"preset\":\"").append(s.food()).append('"');
+            number("gridCells", s.cells());
+            number("foodSeconds", x.foodSeconds());
+            pool("vessel", x.pan());
+        }
         number("thicknessMm", s.thicknessMm());
         number("initialC", s.initialC());
         json.append(",\"moving\":").append(s.moving());
@@ -276,5 +290,75 @@ final class Snapshot {
         return json.append('}').toString();
     }
 
+    private String write(OvenBench x) {
+        var o=x.oven();
+        var l=x.load();
+        var f=x.food();
+        var p=f==null ? null : f.observe();
+        var b=p==null ? null : p.balance();
+        json.append("{\"sample\":\"").append(f==null ? "oven":"dough").append("\",\"seed\":").append(l.seed());
+        number("thicknessMm", l.mm());
+        number("initialC", l.initialC());
+        number("gridCells", l.cells());
+        number("panC", o.airC());
+        number("h", o.trayWPerM2K());
+        number("ambientC", x.room());
+        number("seconds", o.seconds());
+        number("foodSeconds", p==null ? 0:p.seconds());
+        json.append(",\"moving\":true,\"rim\":false,\"turned\":false,\"onPan\":").append(x.inside());
+        json.append(",\"oven\":{\"convection\":").append(o.convectionWPerM2K());
+        number("vaporPa", o.vaporPa());
+        number("hydration", l.hydration());
+        number("proofSeconds", l.proof());
+        number("grams", l.grams());
+        number("ventedG", b==null ? 0:b.ventedCo2Kg()*1000);
+        json.append("},\"regions\":[");
+        double fat=0;
+        if(p!=null) {
+            var low=x.inside()?o.tray():Oven.cooling(x.room());
+            var high=x.inside()?o.exposed():Oven.cooling(x.room());
+            json.append("{\"name\":\"Crumb\",\"completeDose\":").append(f.completeDecompositionHistory());
+            number("depthMm", p.geometry().lengthM()*1000);
+            number("faceMm2", p.geometry().areaM2(0)*1e6);
+            number("initialDepthMm", f.referenceGeometry().lengthM()*1000);
+            number("initialFaceMm2", f.referenceGeometry().areaM2(0)*1e6);
+            number("surfaceAC", ThermalProbe.surface(p,false,low).temperatureC());
+            number("surfaceBC", ThermalProbe.surface(p,true,high).temperatureC());
+            number("midC", ThermalProbe.atM(p,p.geometry().lengthM()/2,low,high));
+            number("linkJ", b.linkJ());
+            number("localVaporGPS", x.vapor());
+            number("localDripGPS", 0);
+            json.append(",\"cells\":[");
+            for(int i=0;i<p.cells().size();i++) {
+                if(i>0) json.append(',');
+                var c=p.cells().get(i);
+                cell(c,f.setFraction(i));
+                fat+=c.food().liquidFatKg();
+            }
+            json.append("]}");
+        }
+        json.append(']');
+        number("initialG", b==null ? 0:b.initialKg()*1000);
+        number("massG", p==null ? 0:p.massKg()*1000);
+        number("evaporatedG", b==null ? 0:b.evaporatedKg()*1000);
+        number("condensedG", b==null ? 0:b.condensedKg()*1000);
+        number("dripG", b==null ? 0:b.dripKg()*1000);
+        number("evaporationGPS", x.vapor());
+        number("dripGPS", 0);
+        number("initialJ", b==null ? 0:b.initialJ());
+        number("conversionJ", b==null ? 0:b.conversionJ());
+        number("gasJ", b==null ? 0:b.gasJ());
+        number("heatJ", b==null ? 0:b.lowHeatJ()+b.highHeatJ()+b.edgeJ());
+        number("edgeJ", b==null ? 0:b.edgeJ());
+        number("vaporJ", b==null ? 0:b.vaporJ());
+        number("dripJ", b==null ? 0:b.dripJ());
+        number("storedJ", b==null ? 0:b.storedJ());
+        number("residualJ", b==null ? 0:b.residualJ());
+        number("residualG", b==null ? 0:b.residualKg()*1000);
+        number("liquidFatG", fat*1000);
+        return json.append('}').toString();
+    }
+
+    static String json(OvenBench x) { return new Snapshot().write(x); }
     static String json(Experiment x) { return new Snapshot().write(x); }
 }

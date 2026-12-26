@@ -27,8 +27,9 @@ final class LabCheckpoint {
             var s = x.sample();
             var e = x.exposure();
             out.writeInt(MAGIC);
+            if (legacy && x.independent()) throw new IllegalArgumentException("Independent plate requires GLAB v4");
             if (legacy && x.strip()!=null) throw new IllegalArgumentException("Strip requires GLAB v3");
-            out.writeInt(x.strip()!=null ? 3 : legacy ? 1 : VERSION);
+            out.writeInt(x.independent() ? 4 : x.strip()!=null ? 3 : legacy ? 1 : VERSION);
             out.writeUTF(s.food());
             out.writeInt((int) s.seed());
             out.writeDouble(s.thicknessMm());
@@ -42,6 +43,10 @@ final class LabCheckpoint {
             out.writeBoolean(e.turned());
             out.writeDouble(x.evaporationGPS());
             out.writeDouble(x.dripGPS());
+            if (x.independent()) {
+                out.writeBoolean(x.empty());
+                out.writeBoolean(x.strip()!=null);
+            }
             if (x.strip()!=null) {
                 out.writeUTF(x.strip().mode());
                 byte[] body = x.strip().body().save();
@@ -62,7 +67,7 @@ final class LabCheckpoint {
                 out.write(body);
             }
             if (!legacy) {
-                byte[] bath = x.medium() == null ? new byte[0] : x.medium().save();
+                byte[] bath = x.independent() ? x.pan().save() : x.medium() == null ? new byte[0] : x.medium().save();
                 out.writeInt(bath.length);
                 out.write(bath);
             } else if (x.medium() != null) {
@@ -90,7 +95,7 @@ final class LabCheckpoint {
         try (var in = new DataInputStream(new ByteArrayInputStream(data, 0, end))) {
             if (in.readInt() != MAGIC) throw new IllegalArgumentException("Expected GLAB");
             int version = in.readInt();
-            if (version != 1 && version != VERSION && version != 3) throw new IllegalArgumentException("Unknown GLAB version");
+            if (version != 1 && version != VERSION && version != 3 && version != 4) throw new IllegalArgumentException("Unknown GLAB version");
             String food = in.readUTF();
             long seed = in.readInt() & 0xffff_ffffL;
             double mm = in.readDouble();
@@ -98,9 +103,12 @@ final class LabCheckpoint {
             if (mm != sample.thicknessMm()) throw new IllegalArgumentException("Inconsistent thickness");
             var exposure = new Experiment.Exposure(in.readDouble(), in.readDouble(), in.readDouble(), flag(in), flag(in));
             double evaporation = in.readDouble(), drip = in.readDouble();
-            if (version == 3) return StripTrial.read(sample,exposure,in,evaporation,drip);
+            boolean empty = version == 4 && flag(in);
+            boolean strip = version == 3 || version == 4 && flag(in);
+            if (strip && empty) throw new IllegalArgumentException("Empty plate with strip");
+            if (strip) return StripTrial.read(sample,exposure,in,evaporation,drip,version == 4);
             var columns = new ArrayList<Experiment.Column>();
-            for (var expected : sample.project()) {
+            if (!empty) for (var expected : sample.project()) {
                 double localVapor = version == 1 ? 0 : in.readDouble();
                 double localDrip = version == 1 ? 0 : in.readDouble();
                 int n = in.readInt();
@@ -121,9 +129,13 @@ final class LabCheckpoint {
                     throw new IllegalArgumentException("Region differs from declared sample");
                 columns.add(c);
             }
-            int size = version == 2 ? in.readInt() : 0;
+            int size = version >= 2 ? in.readInt() : 0;
             if (size < 0 || size > 4096 || size != in.available())
                 throw new IllegalArgumentException("Invalid cooking medium length");
+            if (version == 4) {
+                var pan = org.gastronomica.PanPool.restore(in.readNBytes(size));
+                return new Experiment(sample,exposure,columns,evaporation,drip,pan.medium(),null,pan);
+            }
             var medium = size == 0 ? null : org.gastronomica.CookingMedium.restore(in.readNBytes(size));
             if (in.available() != 0) throw new IllegalArgumentException("Trailing GLAB bytes");
             return new Experiment(sample, exposure, columns, evaporation, drip, medium);

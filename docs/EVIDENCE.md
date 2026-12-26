@@ -13,6 +13,13 @@ Start with one question. **Does allowing a strip to lift change the way it cooks
 
 Never use these results to assess food safety, microbial risk or suitability for consumption.
 
+## Baking and independent cookware
+
+* [Conservation and boundary rules](../engine/docs/oven.md) · [Experiments and refinement](../engine/docs/baking-study.md) · [Interactive and Java controls](BAKING.md).
+* The [toast-bread comparison](../engine/docs/toast-comparison.md) is retrospective. Explicitly censored misses, post-comparison controls and aggregate errors remain visible. External endpoint values must be supplied privately.
+* [Pan inventories](../engine/docs/pan-lifecycle.md) include removed specimens. The engine's demonstration prints preheat, charging, insertion and cooling readings.
+* The archived Core 0.6.0 pooling [sources](../engine/tools/pooling/frozen) and Lab 0.3.0 [worker](../labs/macos/research/mechanics/frozen/Engine) preserve the prior source bytes. Manifests now resolve those paths, including the dependent digest of the forecast manifest. Original manifests and the original tree remain in commit `544b83c`. The scientific predictions are unchanged.
+
 ## Run the current checks
 
 Run the following POSIX shell blocks from the repository root, with JDK 21, Python 3.9 or later, Bash and `shasum` on PATH. The Gradle wrapper may need first-use downloads. Scientific scripts read local inputs. Use a clean checkout for comparisons. Keep any new measurements in a separate working directory.

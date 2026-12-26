@@ -14,6 +14,16 @@ Give a sample a composition and a shape. Heat one face, turn it over and follow 
 
 > **Research software.** Gastronomica cannot establish food safety, microbial risk, nutritional adequacy or suitability for consumption. The [evidence guide](docs/EVIDENCE.md) explains which calculations can be reproduced and where published experiments disagree.
 
+## What happens as dough sets?
+
+In **Lab 0.4.0**, choose **Oven**, set the temperature and start the clock. Insert a proofed slab, change the oven conditions, inspect a section, then lift it out to cool. The oven prescribes the air, wall and tray temperatures immediately. The **Pan** alternative starts cold, has finite thermal capacity and can take butter before a specimen arrives.
+
+![A proofed wheat slab after 35 simulated minutes, with live temperatures, volume and moisture](docs/media/baking-loaf.jpg)
+
+In the 210 °C example the height grows from 45 to 59 mm while the upper cell dries to about 1% water. The centre is still about 49% water. A one-dimensional solver evolves those fields. The shape of the scoring and the placement of individual pores are procedural. In a [comparison with published bread temperatures](engine/docs/toast-comparison.md) the centre heated **far too slowly**. Do not infer real baking times.
+
+[Run the experiment and explore the capability inventory](docs/BAKING.md) · [Compare sections](docs/GALLERY.md#baking-and-cooling) · [Study the model](engine/docs/oven.md)
+
 ## When a strip curls, does it cook differently?
 
 A strip develops unequal strains as its layers heat, lose water and change stiffness. Core computes a shape under gravity, estimates which parts touch the pan and uses the gaps to change subsequent heat and moisture transfer. Turn the strip and it finds a new equilibrium at the same simulated instant.
@@ -60,12 +70,12 @@ The resulting `build/Gastronomica Lab.app` includes its Java runtime. Use `./bui
 
 ## Use Core from Java
 
-[Core 0.6.0](engine/README.md) is a standalone library with no runtime dependencies. Java applications can use its JAR without Swift, Metal, an application process or a network connection. From the repository root, use a JDK 21 and the checked-in Gradle wrapper. The first build may download Gradle and test dependencies.
+[Core 0.7.0](engine/README.md) is a standalone library with no runtime dependencies. Java applications can use its JAR without Swift, Metal, an application process or a network connection. From the repository root, use a JDK 21 and the checked-in Gradle wrapper. The first build may download Gradle and test dependencies.
 
 ```sh
 cd engine
 ./gradlew build :cli:installDist
-java -cp core/build/libs/gastronomica-0.6.0.jar examples/FirstSlab.java
+java -cp core/build/libs/gastronomica-0.7.0.jar examples/FirstSlab.java
 ```
 
 This [complete example](engine/examples/FirstSlab.java) heats one face of a 6 mm, 0.005 m² slab for 60 simulated seconds. The plate is at 170 °C with a contact coefficient of 310 W/(m² K). The opposite side exchanges heat and moisture with air.
@@ -94,6 +104,8 @@ public class FirstSlab {
 The reference output is `31.40 g, mean 56.38 °C`. Swap `pan` and `air` on the next advance to turn the material while keeping its history. Use `state.cells()` for local values. [API guide](engine/docs/api.md) · [External materials](engine/docs/materials.md) · [Checkpoints](engine/docs/state.md)
 
 ## Reproduce a study
+
+For the oven, run `cd engine`, then `./gradlew :cli:installDist` and `cli/build/install/gastronomica/bin/gastronomica --oven examples/loaf.oven`. Each inspection emits a JSON line. Change the proof time or height in a copy and compare the [temperature and moisture profiles](engine/docs/baking-study.md).
 
 Run a short synthetic laminate experiment without the graphical application. From the repository root, in a POSIX shell with Java 21 available, run
 
@@ -132,6 +144,8 @@ The first runs moisture transport diagnostics. The second verifies the 0.5.0 bas
 | Mixtures | Combine, portion, mix, knead, rest, heat and cool | Constituent accounting with approximate rheology and sensory proxies |
 | Reactions | Protein transformation, starch, fermentation, gas retention, browning and dry exposure | Material-dependent approximations. Yolk gelation occurs too early and the dry index cannot predict char or volatile loss |
 | Transport | Bulk mode, slabs, cylinders and spheres, coupled moisture transport, independent faces | Analytical and conservation checks. Food-specific temperature and yield discrepancies persist |
+| Environments | Empty and loaded finite plates, prescribed oven, rack cooling and re-entry | Independent clocks. No oven warm-up, airflow or side-wall solve |
+| Baking | Prepared dough, gas and water volume feedback, progressive setting and crust | One-dimensional, fixed footprint. No steam inflation, lid constraint or measured elasticity |
 | Mechanics | Moving cells, directional strain, constrained bending and gap-dependent contact | Experimental one-axis model. Width and volume errors remain large. Curl magnitude lacks matched physical validation |
 | Liquids | Drip and lipid collection, evaporation, added butter and optional finite cookware | Separate inventories. One comparison substantially underestimates lipid release |
 | Presentation | Native inspection, sections, replay, procedural surfaces and audio | Optical detail, droplets and foam are illustrative. Views interpolate reduced-dimensional fields |
@@ -141,7 +155,7 @@ The first runs moisture transport diagnostics. The second verifies the 0.5.0 bas
 
 ## Attribution and licence
 
-Gastronomica is developed by **Alex Nicholson**. Original source code is available under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) and [third-party acknowledgements](THIRD_PARTY.md) for dependencies and research material. Please [report security concerns privately](SECURITY.md).
+Gastronomica is conceived and directed by **Alex Nicholson** with substantial [AI assistance](docs/AI-DEVELOPMENT.md). Original source code is available under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) and [third-party acknowledgements](THIRD_PARTY.md) for dependencies and research material. Please [report security concerns privately](SECURITY.md).
 
 ## Project guide
 

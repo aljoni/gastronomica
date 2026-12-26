@@ -60,9 +60,9 @@ struct Panel:View {
         VStack(spacing:0) {
             ScrollView {
                 VStack(alignment:.leading,spacing:19) {
-                    if m.inspect { inspection } else { controls }
+                    if m.inspect && !snap.empty { inspection } else if m.inspect, let b=snap.medium {bathReadings(b)} else { controls }
                 }.padding(22)
-            }.id(m.inspect)
+            }.id(snap.sample + String(m.inspect))
             separator()
             HStack {
                 glyph("flask",12)
@@ -73,7 +73,7 @@ struct Panel:View {
 
     @ViewBuilder var controls:some View {
         HStack(alignment:.firstTextBaseline) {
-            small(snap.strip?.mode=="finite" ? "Plate target":"Pan temperature")
+            small(snap.oven != nil ? "Oven temperature" : snap.vessel != nil || snap.strip?.mode=="finite" ? "Plate target":"Pan temperature")
             Spacer()
             Text(fmt(m.config.pan,0)+"°C").font(.system(size:27,weight:.medium,design:.rounded)).monospacedDigit().foregroundStyle(ember)
         }
@@ -87,6 +87,27 @@ struct Panel:View {
                 }
             }
         }.padding(.top,-11)
+        if snap.oven != nil { bakingControls }
+        else {
+            if let p=snap.vessel {
+                detail("Finite plate   "+fmt(p.panC)+" °C",fmt(p.powerW,0)+" W max")
+            }
+            if snap.empty {
+                butterControls
+                small("Introduce a specimen")
+                HStack {
+                    ForEach(["egg","bacon","steak"],id:\.self) { food in
+                        Button {m.send(SampleSetup(food).insert)} label:{
+                            Text(food.capitalized).frame(maxWidth:.infinity,minHeight:35)
+                        }.buttonStyle(Press(selected:true))
+                    }
+                }
+                Text("Insert with preset dimensions. The plate and any butter retain their current state.").font(.caption).foregroundStyle(ash)
+            } else { panActions }
+            panSettings
+        }
+    }
+    @ViewBuilder var panActions:some View {
         HStack(spacing:8) {
             if snap.sample=="egg" {
                 Button {m.view.orbit = .overhead} label:{
@@ -102,8 +123,11 @@ struct Panel:View {
                     .frame(maxWidth:.infinity,minHeight:39)
             }.buttonStyle(Press(selected:true))
         }
-        if snap.sample=="steak" && (snap.strip==nil || snap.strip?.pool != nil) { butterControls }
+        if snap.vessel != nil || snap.sample=="steak" && (snap.strip==nil || snap.strip?.pool != nil) { butterControls }
         if let strip=snap.strip { stripStatus(strip) }
+        temperatures
+    }
+    @ViewBuilder var temperatures:some View {
         separator()
         regionSelect
         if snap.strip != nil { detail("Middle station", "Physical depth probe") }
@@ -131,6 +155,8 @@ struct Panel:View {
                 }.font(.system(size:10.5).monospacedDigit()).foregroundStyle(ash).padding(.leading,44)
             }
         }
+    }
+    @ViewBuilder var panSettings:some View {
         separator()
         DisclosureGroup(isExpanded:$conditions) {
             VStack(spacing:13) {
@@ -139,6 +165,9 @@ struct Panel:View {
                 Text("Heat transfer at the pan interface. On the board both faces exchange heat with air.").font(.caption).foregroundStyle(ash)
             }.padding(.top,11)
         } label:{Label("Environment",systemImage:"thermometer.medium").fontWeight(.medium)}
+        if snap.vessel==nil { sampleOptions }
+    }
+    @ViewBuilder var sampleOptions:some View {
         separator()
         DisclosureGroup(isExpanded:$m.editing) {
             VStack(spacing:13) {
@@ -179,6 +208,53 @@ struct Panel:View {
             }.padding(.top,10)
         } label:{Label("New sample",systemImage:"plus.circle").fontWeight(.medium)}
         Text("\(snap.regions[0].cells.count) cells / column    ·    Seed \(String(snap.seed))").foregroundStyle(ash).font(.system(size:11))
+    }
+    @ViewBuilder var bakingControls:some View {
+        if snap.empty {
+            Text("Prescribed air, walls and tray. Setpoints apply immediately. Play advances the empty oven clock.").font(.caption).foregroundStyle(ash)
+            separator()
+            small("Proofed wheat dough")
+            slider("Batch",value:$m.config.grams,range:50...1500,unit:" g",by:10)
+            slider("Water / flour",value:$m.config.hydration,range:45...95,unit:"%")
+            slider("Proof",value:$m.config.proofMinutes,range:0...240,unit:" min",by:5)
+            slider("Initial height",value:$m.config.depth,range:10...120,unit:" mm")
+            Button {m.send(m.config.insert)} label:{
+                Label("Insert dough",systemImage:"arrow.down.to.line").frame(maxWidth:.infinity,minHeight:38)
+            }.buttonStyle(Press(strong:true))
+            DisclosureGroup(isExpanded:$m.editing) {
+                VStack(spacing:13) {
+                    slider("Preparation",value:$m.config.initial,range:5...35,unit:" °C")
+                    slider("Cells",value:$m.config.cells,range:8...96,unit:"")
+                    TextField("Appearance seed",value:$m.config.seed,format:.number.grouping(.never))
+                    Text("Salt 2% and dry yeast 1% of flour mass. Kneaded 8 minutes before proof.").font(.caption).foregroundStyle(ash)
+                }.padding(.top,10)
+            } label:{Label("Preparation",systemImage:"slider.horizontal.3")}
+        } else {
+            Button {m.relocate()} label:{
+                Label(snap.onPan ? "Remove to cool":"Return to oven",systemImage:snap.onPan ? "arrow.up.right":"arrow.down.left")
+                    .frame(maxWidth:.infinity,minHeight:38)
+            }.buttonStyle(Press(selected:true))
+            temperatures
+            let middle=r.depthMm/2
+            let core=r.cells.min {abs($0.centerMm-middle) < abs($1.centerMm-middle)}!
+            let top=r.cells.last!
+            VStack(spacing:7) {
+                measure("Volume",fmt(snap.volumeMl,0)+" mL  ·  "+fmt(snap.volumeMl/snap.initialMl,2)+"×")
+                measure("Core / top water",percent(core.moisture)+" / "+percent(top.moisture))
+                measure("Set · core / top",percent(core.setFraction ?? 0)+" / "+percent(top.setFraction ?? 0))
+                measure("Top crust index",fmt(top.crust,2))
+            }
+        }
+        separator()
+        DisclosureGroup(isExpanded:$conditions) {
+            VStack(spacing:13) {
+                slider("Room",value:$m.config.air,range:5...50,unit:" °C",live:true)
+                slider("Air convection",value:$m.config.convection,range:0...60,unit:" W/m²K",live:true)
+                slider("Tray contact",value:$m.config.h,range:0...500,unit:" W/m²K",by:5,live:true)
+                slider("Water vapour",value:$m.config.vaporPa,range:0...20000,unit:" Pa",by:100,live:true)
+                Text("Cooling exposes both faces to room air. The oven keeps running independently.").font(.caption).foregroundStyle(ash)
+            }.padding(.top,11)
+        } label:{Label("Oven and cooling",systemImage:"thermometer.medium")}
     }
     @ViewBuilder var butterControls:some View {
         if let b=snap.medium {
@@ -233,7 +309,7 @@ struct Panel:View {
             measure("Foam · proxy",percent(b.foam))
             measure("Browning / damage",fmt(b.browning,3)+" / "+fmt(b.degradation,3))
             measure("Pan / air heat",fmt(b.panJ,1)+" / "+fmt(b.airJ,1)+" J")
-            measure("To steak · signed",fmt(b.toFoodJ,2)+" J")
+            measure("To specimen · signed",fmt(b.toFoodJ,2)+" J")
             measure("Water in / vapour out",fmt(b.dripJ,1)+" / "+fmt(b.vaporJ,1)+" J")
             measure("Stored enthalpy",fmt(b.enthalpyJ,1)+" J")
             measure("Energy residual",String(format:"%.2g J",b.residualJ))
@@ -285,6 +361,14 @@ struct Panel:View {
         }
         VStack(spacing:8) {
             measure("Face A / B · film estimate",fmt(r.surfaceAC)+" / "+fmt(r.surfaceBC)+" °C")
+            if let o=snap.oven,let g=c.gelatinised,let setting=c.setFraction,let gas=c.bubbleG {
+                measure("Starch gelatinised",percent(g))
+                measure("Local set fraction",percent(setting))
+                measure("Cell bubble CO₂",fmt(gas*1000,3)+" mg")
+                measure("CO₂ vented since loading",fmt(o.ventedG*1000,2)+" mg")
+                measure("Initial batch / hydration",fmt(o.grams,0)+" g  ·  "+percent(o.hydration))
+                measure("Prior proof",fmt(o.proofSeconds/60)+" min")
+            }
             measure("Midplane",fmt(r.midC)+" °C")
             measure("Cell average",fmt(c.temperatureC)+" °C")
             measure("Peak",fmt(c.peakC)+" °C")
@@ -352,7 +436,7 @@ struct Panel:View {
             measure("Energy residual",String(format:"%.2g J",snap.residualJ))
             measure("Mass residual",String(format:"%.2g g",snap.residualG))
         }
-        Text("A and B track material faces. Film temperatures are reconstructed. Moving geometry assumes partial collapse. Structure and dry protein exposure are dimensionless estimates, without measured moduli or char yield. Only the two-zone trial includes lateral heat.").font(.caption).foregroundStyle(ash)
+        Text(snap.oven != nil ? "A is the tray side. B is the crown. Both cool in air after removal. The setting estimate limits gas and water driven depth changes. All fields come from one vertical column." : "A and B track material faces. Film temperatures are reconstructed. Moving geometry assumes partial collapse. Structure and dry protein exposure are dimensionless estimates, without measured moduli or char yield. Only the two-zone trial includes lateral heat.").font(.caption).foregroundStyle(ash)
     }
 }
 

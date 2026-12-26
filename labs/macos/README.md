@@ -1,6 +1,6 @@
-# Gastronomica Lab 0.3.0
+# Gastronomica Lab 0.4.0
 
-A native Apple Silicon cooking station for **Gastronomica Core 0.6.0**. SwiftUI and Metal display the state calculated by the Java library. A synthesiser responds to the same observations. All work is local.
+A native Apple Silicon cooking station for **Gastronomica Core 0.7.0**. SwiftUI and Metal display the state calculated by the Java library. A synthesiser responds to the same observations. All work is local.
 
 **Experimental software. Never use these readings, images, sounds or times to decide whether real food is safe to eat.**
 
@@ -13,7 +13,15 @@ cd labs/macos
 ./run.sh
 ```
 
-To rebuild, run `./build.sh`. To work against the repository’s engine project, use `./build.sh --source`. To use an external compatible release, use `./build.sh --jar /path/to/gastronomica-0.6.0.jar`. See [build instructions, prerequisites and licences](docs/Build.md). Target macOS 14+ arm64 with Metal. The app is locally ad hoc signed.
+To rebuild, run `./build.sh`. To work against the repository’s engine project, use `./build.sh --source`. To use an external compatible release, use `./build.sh --jar /path/to/gastronomica-0.7.0.jar`. See [build instructions, prerequisites and licences](docs/Build.md). Target macOS 14+ arm64 with Metal. The app is locally ad hoc signed.
+
+## Start with an empty environment
+
+**Oven** starts a prescribed chamber. Set the temperature and press Space to start its clock. Loading is independent of playback. Set the initial dough mass, height, proof time and hydration. Choose **Insert dough**, then watch the separate specimen clock. Use **Section**, switch fields and press **I** for a depth probe. **Remove to cool** exposes both faces to room air. **Return to oven** preserves the slab's history.
+
+**Pan** starts a finite plate at room temperature. Set the target, play, add butter and choose a specimen **inside the panel**. The top Egg, Bacon and Steak buttons still start separate experiments. **R** moves food to the board while the plate and its liquids continue. Reset starts the chosen environment empty again.
+
+[Native gallery](../../docs/GALLERY.md) · [Oven recording](examples/bake-cool.json) · [Preheated pan recording](examples/preheated-pan.json) · [Portable worker](docs/Worker.md) · [Equations](../../engine/docs/oven.md) · [Published comparison](../../engine/docs/toast-comparison.md)
 
 ## Eight minutes on the pan
 

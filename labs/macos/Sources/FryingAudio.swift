@@ -8,6 +8,8 @@ struct FryingState: Sendable {
     let surfaceC, moisture, evaporationGPS, dripGPS, moltenFatG, speed, volume: Double
     let onPan, running: Bool
     let seed: UInt32
+    var ovenC:Double?
+    var ovenVaporGPS=0.0
     var mediumGPS=0.0, mediumFoam=0.0, filmG=0.0
 }
 
@@ -110,6 +112,7 @@ final class FryingDSP {
     // x activity, y bubble weighting, z hot lipid weighting, w event-rate scaling
     private var level = SIMD4<Float>.zero
     private var target = SIMD4<Float>.zero
+    private var fan:Float=0, fanTarget:Float=0
     private var gust: Float = 0
     private var untilBurst: Float = 0
     private var cluster: Float = 0
@@ -143,6 +146,7 @@ final class FryingDSP {
     }
 
     private func clearTails() {
+        fan=0
         level = .zero
         low = FryFilter()
         high = FryFilter()
@@ -193,6 +197,15 @@ final class FryingDSP {
                        max(state.onPan ? wet:0,boil),
                        max(state.onPan ? hotOil:0,boil*bounded(state.filmG/12)),tempo)
 
+        // Filtered enclosure air plus a sparse layer of vapour grains. No pan impact in an oven.
+        if let oven=state.ovenC {
+            fanTarget=0.17*sqrtf(bounded((oven-20)/200))
+            let rate=sqrtf(bounded(state.ovenVaporGPS/0.035))
+            target=SIMD4(0.095*rate,0.15,0,tempo*0.12)
+            inContact=false
+            return
+        }
+        fanTarget=0
         if moving && state.onPan != inContact {
             if volume > 0 { contact(landing: state.onPan) }
             inContact = state.onPan
@@ -278,6 +291,9 @@ final class FryingDSP {
             let scuff = scrape * scrapeAttack
             var l = low.sample(0.72 * common + 0.69 * random.noise(), band, fizz, volume, scuff)
             var r = high.sample(0.72 * common + 0.69 * random.noise(), band, fizz, volume, scuff)
+            fan += smooth*(fanTarget-fan)
+            l += fan*(low.bass-low.room*0.35)
+            r += fan*(high.bass-high.room*0.35)
             var j = 0
             while j < count {
                 let grain = grains[j].emit(random.noise())

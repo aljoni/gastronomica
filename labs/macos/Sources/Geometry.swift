@@ -286,3 +286,137 @@ extension Mesh {
         return mesh
     }
 }
+
+extension Mesh {
+    /// Cutaway electric oven in mm. The walls, lamp, rails and stone depict
+    /// prescribed boundaries. None of them is a second thermal inventory.
+    static func chamber() -> Mesh {
+        var m=Mesh()
+        // Enamel lining. The top and door are open to the inspection camera.
+        m.box(V3(0,-141,0),V3(3600,12,3600),3,42)
+        m.box(V3(0,50,-209),V3(430,390,9),4,42)
+        for side:Float in [-1,1] {
+            m.box(V3(side*211,50,0),V3(10,390,418),4,42)
+            m.box(V3(side*210,45,206),V3(20,378,10),3,44)
+            // Pressed runner grooves, raised chrome lips and inset handle.
+            for shelf in -2...4 {
+                let y = Float(shelf)*48 - 24
+                m.box(V3(side*203,y,0),V3(12,16,375),6,42)
+                m.box(V3(side*197,y+4,0),V3(8,5,362),2.45,44)
+            }
+            m.box(V3(side*185,69,-198),V3(10,301,9),4,42)
+        }
+        // Rear vent. Raised cowl, perforated disc, bright seal and axle.
+        m.box(V3(0,85,-202),V3(260,201,6),2.9,42)
+        func fan(_ profile:[V2],_ tag:Int) {
+            m.lathe(profile,tag,128) { p in V3(p.x,84+p.z,p.y-198) }
+        }
+        fan([V2(98,0),V2(96,2),V2(94,5),V2(91,6),V2(89,6),V2(88,3),V2(85,2)],42)
+        fan([V2(85,2),V2(83,4),V2(82,5),V2(80,4),V2(79,1)],44)
+        fan([V2(80,1),V2(58,3),V2(20,5),V2(0.01,5)],43)
+        fan([V2(16,5),V2(14,9),V2(11,11),V2(0.01,12)],44)
+        for side:Float in [-1,1] {
+            for y:Float in [-2,172] {
+                m.lathe([V2(4,0),V2(3,2),V2(0.01,2)],44,22) { p in
+                    V3(side*116+p.x,y+p.z,p.y-199)
+                }
+            }
+            // Frosted inspection lamps behind a stainless surround.
+            m.box(V3(side*154,88,-201),V3(34,103,14),6,44)
+            m.box(V3(side*154,88,-193),V3(25,88,9),4,45)
+            for j in -2...2 {
+                m.box(V3(side*154,88+Float(j)*17,-188),V3(28,1.8,2),0.86,44)
+            }
+        }
+        // Polished rack with parallel cross members.
+        for j in -11...11 {
+            let a=Float(j)*15.8
+            m.lathe([V2(0.01,-168),V2(1.8,-168),V2(1.8,168),V2(0.01,168)],44,12) { p in
+                V3(a+p.x,p.z-19,p.y)
+            }
+        }
+        for z:Float in [-170,170] {
+            m.lathe([V2(0.01,-194),V2(3.7,-194),V2(3.7,194),V2(0.01,194)],44,20) {
+                p in V3(p.y,p.z-19,p.x+z)
+            }
+        }
+        for x:Float in [-193,193] {
+            m.box(V3(x,-19,0),V3(7,7,345),3.4,44)
+        }
+        m.box(V3(0,-15.5,0),V3(324,3,264),1.48,41)
+        for side:Float in [-1,1] {
+            m.box(V3(side*160,-9,0),V3(4,15,263),1.94,41)
+            m.box(V3(0,-9,side*130),V3(324,15,4),1.94,41)
+            m.box(V3(side*168,-2,0),V3(17,4,121),1.92,41)
+        }
+        m.box(V3(0,-7,0),V3(293,14,232),4,40)
+        return m
+    }
+
+    /// One axial profile on a rounded footprint. The equivalent circular
+    /// face and maximum depth come from the solver, while the shoulder,
+    /// surface relief and three shallow scores are fixed cosmetic detail.
+    /// The mesh is cached in reference millimetres. Every view uses the
+    /// same material coordinates and the current stretch at the GPU.
+    static func loaf(seed:UInt32, face:Float, depth:Float, cut:Bool) -> Mesh {
+        var mesh=Mesh()
+        var rng=Seed(state:seed)
+        _=rng.unit()
+        let phase=rng.unit()*6.28318
+        let radius=sqrt(face/Float.pi)
+        let aspect:Float=1.095+rng.unit()*0.06
+        let tilt:Float = 0.36+rng.unit()*0.18
+        let nx=224, nz=cut ? 84:168
+        func profile(_ a:Float,_ b:Float)->(point:V3,scar:Float) {
+            let x=sin((a-0.5)*Float.pi)
+            let z=sin((b-0.5)*Float.pi)*sqrt(max(0,1-x*x))
+            let r2=min(1,x*x+z*z)
+            let r=sqrt(r2)
+            let angle=atan2(z,x)
+            let waviness=sin(3*angle+phase)*0.018+cos(7*angle+0.3)*0.012
+            let edge=cos(13*angle+phase)*0.005+cos(21*angle-phase)*0.002
+            let size=radius*(1+r2*(waviness+edge))
+            let px=x*size*aspect
+            let pz=z*size/aspect
+            let dome:Float = (b==0 || b==1) ? 0:pow(max(0,1-r2*r),Float(0.47))
+            let irregular=sin(px*0.115+phase)*sin(pz*0.13-phase)*0.016
+                + sin(px*0.64+pz*0.18)*cos(pz*0.5)*0.004
+            let w=x+tilt*z+z*z*0.23+sin(z*7+phase)*0.024
+            let slit=max(-1,min(1,(w*2.38).rounded()))
+            let tangent=z-0.12*slit+sin(phase+slit)*0.03
+            let taper=sqrt(max(0,1-pow(abs(tangent)/0.64,2)))
+            let jitter=0.006*sin(pz*1.29+phase)+0.009*sin(pz*0.41)
+            let d=(w-slit*0.42+jitter)/(0.025+0.082*taper)
+            let fade=smooth(0,0.45,taper)*(1-smooth(0.68,0.94,r))
+            let cutDepth=exp(-d*d*1.65)*fade
+            let lip=exp(-pow((d+1)*2.55,2))*fade
+            let score=0.035*lip-cutDepth*(0.088+0.019*cos(pz*0.88))
+            let y=depth*min(1,dome*(1+irregular+score))
+            return (V3(px,y+0.025,pz),cutDepth-0.6*lip)
+        }
+        // The clipped and whole meshes coincide at z=0, including
+        // the irregular profile of the edges of the scores.
+        var relief=[Float]()
+        relief.reserveCapacity((nx+1)*(nz+1))
+        mesh.grid(nx,nz,13) { a,b in
+            let q=profile(a,cut ? b*0.5:b)
+            relief.append(q.scar)
+            return (q.point,V3(q.point.x,q.point.z,1))
+        }
+        for i in mesh.vertices.indices { mesh.vertices[i].data.w=relief[i] }
+        // Triangulate the unscored flat base with the exact mantle edge.
+        let front=cut ? 0.5:1
+        mesh.grid(nx,2,13) { a,t in
+            let left=profile(a,0).point, right=profile(a,Float(front)).point
+            let p=left+(right-left)*t
+            return (V3(p.x,0.025,p.z),V3(p.x,p.z,0))
+        }
+        if cut {
+            mesh.grid(nx,1,23) { a,t in
+                let q=profile(a,0.5).point
+                return (V3(q.x,0.025+(q.y-0.025)*t,0),V3(q.x,0,t))
+            }
+        }
+        return mesh
+    }
+}

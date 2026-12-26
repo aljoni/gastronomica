@@ -1,5 +1,7 @@
 # Local verification of the public source tree
 
+For Core and CLI 0.7.0 and Lab 0.4.0 see the [development report and checks](BAKING.md). The results below refer to the initial public tree.
+
 **Core and CLI 0.6.0 · Lab 0.3.0**
 
 Apple M2 Max, 32 GiB, arm64 macOS 27.2 build 26B123, Homebrew OpenJDK 21.0.13.1, Gradle 9.5.0 and Apple Swift 6.4.4. See [commands](DEVELOPMENT.md#local-checks) and [study protocols](EVIDENCE.md).

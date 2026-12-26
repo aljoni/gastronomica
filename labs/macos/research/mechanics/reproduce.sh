@@ -7,7 +7,7 @@ b=build/mechanics
 mkdir -p "$b/classes"
 for f in baseline forecast comparison; do shasum -a 256 -c "$r/$f.sha256"; done
 cp="lib/gastronomica-0.6.0.jar"
-javac --release 21 -encoding UTF-8 -cp "$cp" -d "$b/classes" Engine/*.java "$r"/{External,MechanicsStudy,Trace,Sensitivity}.java
+javac --release 21 -encoding UTF-8 -cp "$cp" -d "$b/classes" "$r"/frozen/Engine/*.java "$r"/{External,MechanicsStudy,Trace,Sensitivity}.java
 java -Xmx512m -cp "$b/classes:$cp" MechanicsStudy "$b"
 java -Xmx512m -cp "$b/classes:$cp" External > "$b/transfer.csv"
 java -Xmx512m -cp "$b/classes:$cp" Trace "$b/shape.csv"
