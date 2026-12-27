@@ -67,6 +67,7 @@ with tempfile.TemporaryDirectory() as td:
         run(py+['kitchen/check_seeds.py',dest/'haricot'],'haricot-audit.txt')
         run(j+['Entry',dest/'entry'],'fit.txt')
         run(py+['kitchen/check_entry.py',dest/'haricot',dest/'entry'],'entry-audit.txt')
+        run(py+['labs/kitchen/seed.py',dest/'haricot',dest/'entry',dest/'Haricot.html'])
     if 'egg' in modes:
         run(j+['EggStudy',dest/'egg'],'egg-runs.txt')
         run(py+['kitchen/check_eggs.py',dest/'egg'],'egg-audit.txt')

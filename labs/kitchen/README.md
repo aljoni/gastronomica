@@ -21,3 +21,14 @@ Select a field or table row. Drag the graph or use the arrow keys on the time sl
 - The curves join one-second observations. Shorter extrema may be missed. This comparison has no matched physical validation. Never use these results to assess food safety or suitability for consumption.
 
 Conceived and directed by Alex Nicholson. Developed with substantial AI assistance from OpenAI Codex and ChatGPT.
+
+## Other research inspectors
+
+The [offline runner](../../kitchen/README.md) generates all three inspectors. To rebuild the two liquid views from existing CSV recordings, use fresh output filenames.
+
+~~~sh
+python3 -B labs/kitchen/egg.py recordings/egg Egg.html
+python3 -B labs/kitchen/seed.py recordings/haricot recordings/entry Haricot.html
+~~~
+
+The egg view records the state immediately before and after lift at 200 s. The open-pore profiles retain the white support below the yolk. Use the matched heat-only and pinned-film arms to test interpretation. The hydration view separates the effective whole-particle hypothesis from an additional outer resistance. Compare the earlier curve fit against the independent sample. These readouts consume records only. They do not modify installed applications, control live cookware or infer texture from a rendered frame.
