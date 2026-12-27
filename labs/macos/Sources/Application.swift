@@ -39,6 +39,14 @@ final class LabApplication:NSObject,NSApplicationDelegate {
                 item.representedObject=job.rawValue
             }
             file.addItem(.separator())
+            let studies=NSMenu(title:"Film studies (offline)")
+            file.addItem(withTitle:studies.title,action:nil,keyEquivalent:"").submenu=studies
+            for study in FilmStudy.allCases {
+                let item=studies.addItem(withTitle:study.title,action:#selector(studyAction(_:)),keyEquivalent:"")
+                item.target=self
+                item.representedObject=study.rawValue
+            }
+            file.addItem(.separator())
             for (name,key) in [("Play or pause"," "),("Step one second","."),("Turn meat","t"),
                                ("Move between pan and board","r"),("Toggle inspection","i"),("Toggle section","c")] {
                 let item=file.addItem(withTitle:name,action:#selector(control(_:)),keyEquivalent:key)
@@ -85,6 +93,10 @@ final class LabApplication:NSObject,NSApplicationDelegate {
             if !gallery {NSAlert(error:error).runModal()}
             exit(1)
         }
+    }
+    @objc func studyAction(_ sender:NSMenuItem) {
+        guard let key=sender.representedObject as? String,let study=FilmStudy(rawValue:key) else {return}
+        model?.openStudy(study)
     }
     @objc func control(_ sender:NSMenuItem) {
         guard let m=model,!m.busy else {return}

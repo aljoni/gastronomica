@@ -278,6 +278,17 @@ final class Studio extends LabWidget {
         i.addActionListener(e->action.run());i.setBorder(new EmptyBorder(6,12,6,12));
         return i;
     }
+    private void openStudy(String key) {
+        var file=Lab.STUDIES.resolve(key+".html").toFile();
+        try {
+            Desktop desktop=Desktop.getDesktop();
+            if(desktop.isSupported(Desktop.Action.BROWSE)) desktop.browse(file.toURI());
+            else desktop.open(file);
+        } catch(java.io.IOException|UnsupportedOperationException|SecurityException|IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(this,"Open this file in a web browser:\n"+file,
+                    "Offline film study",JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
     private void experiment(Component invoker) {
         JPopupMenu menu=new JPopupMenu();
         menu.add(item("Save experiment…",()->document("save")));
@@ -292,6 +303,13 @@ final class Studio extends LabWidget {
             examples.add(item(human,()->document("example:"+example+".json")));
         }
         menu.add(examples);
+        JMenu studies=new JMenu("Film studies (offline)");
+        studies.setUI(new javax.swing.plaf.basic.BasicMenuUI());
+        studies.add(item("The Science of Cooking",()->openStudy("Cooking")));
+        studies.add(item("Fire and Ice",()->openStudy("Fire")));
+        studies.add(item("Breaking Apart",()->openStudy("Mince")));
+        studies.add(item("The Art of Scrambling",()->openStudy("Egg")));
+        menu.add(studies);
         menu.addSeparator();
         menu.add(item("Export snapshot JSON…",()->document("json")));
         menu.add(item("Export cell profiles CSV…",()->document("profile")));
@@ -316,9 +334,9 @@ final class Studio extends LabWidget {
             "Space    Play / pause           .    Advance one second\n"+
             "T            Turn meat               R    Move between heat and rest\n"+
             "I             Inspect                    C    Cross-section\n\n"+
-            "Core 0.7.0 uses through-depth columns and provisional mechanics.\n"+
+            "Core 0.8.0 uses through-depth columns and provisional mechanics.\n"+
             "Colour, steam and sound are illustrative. The experimental model\n"+
-            "cannot establish food safety.", "Gastronomica Lab 0.5.0",JOptionPane.PLAIN_MESSAGE)));
+            "cannot establish food safety.", "Gastronomica Lab 0.6.0",JOptionPane.PLAIN_MESSAGE)));
         menu.show(invoker,-80,invoker.getHeight());
     }
 

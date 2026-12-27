@@ -17,7 +17,8 @@ os.chdir(ROOT)
 B = ROOT / "build"
 MAC = ROOT.parent / "macos"
 REPO = ROOT.parents[1]
-CORE = MAC / "lib/gastronomica-0.7.0.jar"
+ENGINE = REPO / "engine"
+CORE = ENGINE / "core/build/libs/gastronomica-0.8.0.jar"
 TEMURIN = "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/"
 MAVEN = "https://repo.maven.apache.org/maven2/"
 TARGETS = {
@@ -76,8 +77,10 @@ def dependencies(platform):
 
 
 def compile_lab():
-    if sha(CORE) != "4aed4e64b98e75308f3e0813160a1e5c6d4549baddb354865b1209e579954b38":
-        raise ValueError("Restore the pinned Core 0.7.0 JAR or review the upgrade")
+    wrapper = ENGINE / ("gradlew.bat" if os.name == "nt" else "gradlew")
+    subprocess.run([str(wrapper), "-q", ":core:jar"], cwd=ENGINE, check=True)
+    print("Core SHA-256", sha(CORE))
+    subprocess.run([sys.executable, "-B", ROOT.parent / "studies/build.py", B / "studies"], check=True)
     deps = dependencies("none")
     subprocess.run([sys.executable, "-B", "shaders.py"], check=True)
     with tempfile.TemporaryDirectory(dir=B) as tmp:
@@ -122,11 +125,15 @@ def install_runtime(flavour, dest, output):
 
 def distribute(target, output, jar):
     platform, flavour = TARGETS[target]
-    top = "Gastronomica-Lab-0.5.0-" + target
+    top = "Gastronomica-Lab-0.6.0-" + target
     windows = target.startswith("windows")
     with tempfile.TemporaryDirectory(dir=B) as tmp:
         dest = Path(tmp) / top
         (dest / "lib").mkdir(parents=True)
+        (dest / "studies").mkdir()
+        for name in ("Cooking", "Fire", "Stir", "Mince", "Egg"):
+            page = name + ".html"
+            shutil.copyfile(B / "studies" / page, dest / "studies" / page)
         install_runtime(flavour, dest, output)
         for f in [jar, CORE, *dependencies(platform)]:
             shutil.copyfile(f, dest / "lib" / f.name)
@@ -188,7 +195,7 @@ def main():
                     "windows-amd64" if os.name == "nt" else
                     "linux-aarch64" if os.uname().machine == "aarch64" else "linux-amd64")
         cp = os.pathsep.join(str(j) for j in [jar, CORE, *dependencies(platform)])
-        cmd = [tool("java"), *JVM, "-Dlab.home=" + str(MAC), "-cp", cp, "Lab"]
+        cmd = [tool("java"), *JVM, "-Dlab.home=" + str(MAC), "-Dlab.studies=" + str(B / "studies"), "-cp", cp, "Lab"]
         if args.test:
             subprocess.run(cmd + ["--test"], check=True)
             with tempfile.TemporaryDirectory(dir=B) as tmp:

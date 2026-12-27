@@ -1,4 +1,4 @@
-Gastronomica Lab 0.5.0  /  Desktop review candidate
+Gastronomica Lab 0.6.0  /  Dynamic Food Materials
 ===================================================
 
 This is experimental software. Predictions are unvalidated. Do not use it to
@@ -8,10 +8,10 @@ https://github.com/aljoni/gastronomica
 Windows 11 x86-64: Extract the entire ZIP to a writable local folder. Run
 Lab.cmd in your local interactive desktop. The launcher uses the included
 Java runtime. No installation, administrator account or network is required.
-This candidate has no publisher signature. Use the supplied checksums before
+This application has no publisher signature. Use the supplied checksums before
 deciding whether to run it. Do not disable any Windows protections.
 
-Linux x86-64 or aarch64: Extract the matching tar.gz with tar -xzf. From the
+Linux x86-64 experimental preview: Extract the matching tar.gz with tar -xzf. From the
 extracted directory run ./gastronomica-lab. Requires a graphical desktop,
 X11 or XWayland, fonts, fontconfig, ALSA for sound and OpenGL 3.3 with a
 working driver. A headless SSH session alone is insufficient. For the optional
@@ -25,6 +25,13 @@ inspection. Drag to orbit, scroll to zoom. Experiment > Replay example opens
 a recording and checks the saved endpoint. Try Bake cool and Bacon coupled.
 Independent-pan experiments preserve the plate and any cooking medium when
 the specimen moves. The oven has prescribed temperatures.
+
+Experiment > Film studies (offline) opens recorded numerical studies in
+your default browser. Alternatively open Cooking.html, Fire.html, Mince.html
+or Egg.html in the studies folder. Leave Stir.html alongside those files.
+The studies use local JavaScript and do not control the live simulation.
+To recompute the three new studies use CLI 0.8.0 with --study list for help.
+The release source includes cinema/reproduce.py for The Science of Cooking.
 
 Experiment files are compatible with the macOS version. Default save locations
 are %LOCALAPPDATA%/gastronomica-lab/experiments on Windows and

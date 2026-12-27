@@ -80,6 +80,11 @@ struct Workbench:View {
                     Button("Save experiment…"){m.document(.save)}
                     Button("Open checkpoint…"){m.document(.resume)}
                     Button("Replay and verify…"){m.document(.verify)}
+                    Menu("Film studies (offline)") {
+                        ForEach(FilmStudy.allCases,id:\.self) { study in
+                            Button(study.title) {m.openStudy(study)}
+                        }
+                    }
                     Divider()
                     Button("Export snapshot JSON…"){m.document(.json)}
                     Button("Export cell profiles CSV…"){m.document(.profile)}
@@ -125,7 +130,7 @@ struct Workbench:View {
             Text("Gastronomica Lab   0.4").font(.headline)
             Text("Drag to orbit, scroll or pinch to zoom, double-click to reset. Pan and Oven start empty. Insert food from the right panel to keep the current environment. Header buttons start fresh experiments. Save first to keep the current run.")
             Text("Space   Play or pause\n.           Advance one second\nT          Turn bacon or steak\nR          Move to board or return\nI           Inspect\nC          Cross-section")
-            Text("Core 0.7.0 solves through-depth columns. Strip modes couple them through bending and support contact. Strain, drainage and contact laws are provisional. Colour, steam and sound are qualitative. Temperatures and transport are experimental. Never use this model to determine food safety.").foregroundStyle(ash)
+            Text("Core 0.8.0 solves through-depth columns. Strip modes couple them through bending and support contact. Strain, drainage and contact laws are provisional. Colour, steam and sound are qualitative. Temperatures and transport are experimental. Never use this model to determine food safety.").foregroundStyle(ash)
         }.lineSpacing(3).padding(20).frame(width:343)
     }
     var playback:some View {

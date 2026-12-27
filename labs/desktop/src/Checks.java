@@ -18,6 +18,8 @@ final class Checks {
     }
     static void sessions(Path examples, boolean quick) throws Exception {
         long started=System.nanoTime();
+        for(String name:List.of("Cooking","Fire","Mince","Egg","Stir"))
+            check(Files.size(Lab.STUDIES.resolve(name+".html"))>0,"Missing study "+name);
         int count=0;
         try(var files=Files.list(examples)) {
             for(var p:files.sorted().filter(f->f.toString().endsWith(".json")).toList()) {
@@ -46,6 +48,9 @@ final class Checks {
         reject(()->s.send("insert steak 17 25 4 40"));
         check(before.equals(s.archive()),"Rejected input changed experiment.");
         var doc=Session.JSON.fromJson(before, JsonObject.class);
+        check(doc.get("solver").getAsString().equals("gastronomica/0.8.0"),"Current solver label");
+        doc.addProperty("solver","gastronomica/0.7.0");
+        check(Session.open(doc.toString(),true).current.equals(s.current),"Format 4 compatibility");
         doc.getAsJsonArray("actions").get(0).getAsJsonObject().addProperty("command",Session.INITIAL.replace("1845","1846"));
         try { Session.open(doc.toString(),true); throw new AssertionError("Tampered replay accepted."); }
         catch(IllegalArgumentException expected) {check(expected.getMessage().contains("differs"),"Unexpected error");}

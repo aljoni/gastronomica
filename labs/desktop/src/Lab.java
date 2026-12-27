@@ -16,7 +16,8 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 public final class Lab implements Controls {
     static final Path HOME=Path.of(System.getProperty("lab.home",".")).toAbsolutePath().normalize();
     static final Path EXAMPLES=HOME.resolve("examples");
-    static final String TITLE="Gastronomica Lab 0.5.0";
+    static final Path STUDIES=Path.of(System.getProperty("lab.studies", HOME.resolve("studies").toString()));
+    static final String TITLE="Gastronomica Lab 0.6.0";
     final JFrame frame=new JFrame(TITLE);
     final Scene scene=new Scene();
     final GLCanvas canvas;

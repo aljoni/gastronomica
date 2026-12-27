@@ -6,6 +6,7 @@ stress=false
 if [[ "${1:-}" == --stress ]]; then stress=true; shift; fi
 build_lab "$@"
 resources="$APP/Contents/Resources"
+for study in Cooking Fire Stir Mince Egg; do test -s "$resources/studies/$study.html"; done
 classpath="$resources/engine.jar:$resources/$CORE"
 java="$resources/runtime/bin/java"
 testClasses="$STAGE/test-classes"

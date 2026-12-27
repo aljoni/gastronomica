@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Science of Cooking · Gastronomica Lab</title>
+<style>
+:root{color-scheme:dark;--hot:#ff9d58;--ice:#85bbff;--mid:#75dbca}
+body{background:#101214;color:#eee9df;font:16px/1.5 system-ui,sans-serif;margin:4vh auto;max-width:1050px;padding:0 4vw;font-variant-numeric:tabular-nums}
+header{color:var(--hot);font-weight:600;letter-spacing:.15em;font-size:.85rem}
+h1{font:normal clamp(32px,5vw,56px)/1.1 Georgia,serif;margin:.3em 0 .6em}
+section{background:#191c1f;border:1px solid #36393d;border-radius:12px;padding:2.5%}
+nav,aside{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+aside{margin:1em 0;justify-content:space-between;color:#bac2c8}
+output{display:block;font-size:1.32rem;color:#f6f3ee}
+button,select{font:inherit;border-radius:6px;border:1px solid #555;color:inherit;background:#292d31;padding:.45em .75em;cursor:pointer}
+button:disabled{opacity:.45}
+input{width:100%;accent-color:var(--hot);cursor:pointer}
+svg{display:block;width:100%;font-size:19px}
+p,footer{color:#bbc3c7;font-size:.92rem}
+footer{border-top:1px solid #36393d;padding-top:1em}
+code{color:var(--mid);overflow-wrap:anywhere}
+</style>
+<header>GASTRONOMICA &nbsp; / &nbsp; LAB</header>
+<h1>The Science of Cooking</h1>
+<section>
+<nav>
+<select id="trial" aria-label="Film experiment">
+<option value="egg">Fried egg</option>
+<option value="bacon">Streaky bacon</option>
+<option value="steak">Steak with butter</option>
+<option value="dry">Steak in a dry pan</option>
+<option value="bread">Bread</option>
+</select>
+<strong id="stamp"></strong><span id="environment"></span>
+</nav>
+<aside>
+<div>Cell A<output style="color:var(--hot)" id="A"></output></div>
+<div>Centre<output style="color:var(--mid)" id="mid"></output></div>
+<div>Cell B<output style="color:var(--ice)" id="B"></output></div>
+<div>Food mass<output id="mass"></output></div>
+<div>Evaporated<output id="loss"></output></div>
+<div id="source">Pan<output id="heat"></output></div>
+</aside>
+<svg id="profiles" viewBox="0 0 990 280" role="img" aria-label="Three temperatures in degrees Celsius over simulated time"></svg>
+<input id="time" aria-label="Recorded observation" type="range" min="0" value="0">
+<nav><button id="back">← Earlier action</button><button id="next">Later action →</button><span id="location"></span></nav>
+<p>Move the slider or use the arrow keys to step through the one-second recordings. Dashed lines mark actions. Each has a before and after sample at the same time. Cells A and B follow opposite material faces through turns. They give cell averages. The centre is the reported mid-depth probe.</p>
+</section>
+<p>These five histories have different schedules. Times include any preheating and resting. The pan or oven temperature remains visible when food cools away from it. The mass and evaporation readings cover the food alone.</p>
+<p>Reproduce from the release source with JDK 21 and <code>python3 cinema/reproduce.py new-folder</code>. Inspect <code>observations.csv</code> for the complete export.</p>
+<footer>Recorded simulations · Experimental models, unvalidated for prediction. Never use this software to assess food safety or suitability for consumption.<br>
+Conceived and directed by Alex Nicholson. Developed with substantial AI assistance from ChatGPT and OpenAI Codex.</footer>
+<script>
+"use strict";
+const trials=__DATA__;
+const element=id=>document.getElementById(id), slider=element("time"), choice=element("trial");
+const clock=t=>Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+let data,events;
+function x(t){return 59+900*t/data[data.length-1][0]}
+function y(c){return 240-1.25*c}
+function refresh(){
+  const index=Number(slider.value), [t,event,exposure,region,a,m,b,mass,loss,h]=data[index];
+  element("stamp").textContent=clock(t)+(event?" · "+event:"");
+  element("environment").textContent=exposure==="ambient"?"Resting":exposure==="empty"?"Empty":"Heating";
+  element("location").textContent=region;
+  function display(id,v,unit){element(id).textContent=v===null?"—":v.toFixed(1)+unit}
+  display("A",a," °C");display("mid",m," °C");display("B",b," °C");
+  display("mass",region?mass:null," g");display("loss",region?loss:null," g");display("heat",h," °C");
+  element("cursor").setAttribute("transform","translate("+x(t)+" 0)");
+  for(const [id,sign] of [["back",-1],["next",1]]){
+    const target=events.filter(i=>sign*(i-index)>0);
+    element(id).disabled=!target.length;
+    element(id).onclick=()=>{slider.value=target[sign>0?0:target.length-1]; refresh()};
+  }
+}
+function select(){
+  data=trials[choice.value];events=[];
+  slider.max=data.length-1;slider.value=slider.max;
+  element("source").firstChild.nodeValue=choice.value==="bread"?"Oven":"Pan";
+  let svg="";
+  for(const c of [0,45,90,135,180]){
+    svg+=`<text x="44" y="`{y(c)+6}" fill="#c4cacf" text-anchor="end">`{c}°</text>
+          <path d="M59 `{y(c)}h900" stroke="#42474c"/>`;
+  }
+  for(let i=0;i<=5;i++){
+    const t=Math.round(i*data[data.length-1][0]/5);
+    svg+=`<text x="`{x(t)}" y="270" text-anchor="middle" fill="#c4cacf">`{clock(t)}</text>`;
+  }
+  data.forEach(([t,event],i)=>{
+    if(event) events.push(i);
+    if(event==="after")svg+=`<path d="M`{x(t)} 15v225" stroke="#aaa" stroke-dasharray="5 5"/>`;
+  });
+  ["hot","mid","ice"].forEach((name,i)=>{
+    const points=data.filter(r=>r[4+i]!==null).map(r=>x(r[0]).toFixed(2)+","+y(r[4+i]).toFixed(2));
+    svg+=`<polyline fill="none" stroke="var(--`{name})" stroke-width="3" points="`{points.join(" ")}"/>`;
+  });
+  element("profiles").innerHTML=svg+'<path id="cursor" d="M0 15v225" stroke="white" stroke-width="2"/>';
+  refresh();
+}
+choice.onchange=select;slider.oninput=refresh;select();
+</script>
+</html>

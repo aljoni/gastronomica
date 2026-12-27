@@ -4,7 +4,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 
 APP="$PWD/build/Gastronomica Lab.app"
 ROOT="${GASTRONOMICA_ROOT:-$PWD/../../engine}"
-CORE=gastronomica-0.7.0.jar
+CORE=gastronomica-0.8.0.jar
 SWIFT=(xcrun swiftc -swift-version 5 -target arm64-apple-macos14.0 -O -module-cache-path "$PWD/build/ModuleCache")
 
 select_jdk() {
@@ -26,8 +26,7 @@ build_lab() {
     local core="lib/$CORE" app res runtime binary
     select_jdk
     case "$#:${1:-}" in
-        0:) ;;
-        1:--source)
+        0:|1:--source)
             (cd "$ROOT" && ./gradlew -q :core:jar)
             core="$ROOT/core/build/libs/$CORE" ;;
         2:--jar) core="$2" ;;
@@ -45,6 +44,7 @@ build_lab() {
     mkdir -p "$res" "$app/Contents/MacOS" "$STAGE/classes" "$STAGE/Lab.iconset"
     cp tools/Info.plist "$app/Contents/"
     cp Shaders/Kitchen.metal "$res/"
+    python3 -B ../studies/build.py "$res/studies"
     cp "$core" "$res/$CORE"
     echo "Core: $(shasum -a 256 "$core")"
     "$JAVA_HOME/bin/javac" --release 21 -encoding UTF-8 -cp "$core" -d "$STAGE/classes" Engine/*.java

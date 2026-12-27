@@ -119,7 +119,7 @@ final class Session {
     }
 
     String archive() {
-        String text = JSON.toJson(new Recording("gastronomica-lab/4","gastronomica/0.7.0",1,startTick,
+        String text = JSON.toJson(new Recording("gastronomica-lab/4","gastronomica/0.8.0",1,startTick,
                 start,actions,tick(current),save(false)));
         require(text.getBytes(StandardCharsets.UTF_8).length<=MAX_BYTES, "Recording exceeds 8 MiB.");
         return text;
@@ -145,7 +145,8 @@ final class Session {
                 r.startTick>=0 && r.startTick<=1_000_000_000_000L && r.tickSeconds==1, "Invalid experiment.");
         int v = List.of("gastronomica-lab/1","gastronomica-lab/2","gastronomica-lab/3","gastronomica-lab/4")
                 .indexOf(Objects.requireNonNullElse(r.format,""));
-        require(v>=0 && ("gastronomica/0."+(v+4)+".0").equals(r.solver), "Incompatible Lab or Core version.");
+        require(v>=0 && (("gastronomica/0."+(v+4)+".0").equals(r.solver)
+                || (v==3 && "gastronomica/0.8.0".equals(r.solver))), "Incompatible Lab or Core version.");
         if (r.startCheckpoint!=null) checkpoint(r.startCheckpoint);
         else require(r.startTick==0,"Missing replay origin.");
         checkpoint(r.checkpoint);

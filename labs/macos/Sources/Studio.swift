@@ -1,6 +1,18 @@
 import UniformTypeIdentifiers
 import SwiftUI
 
+enum FilmStudy:String,CaseIterable {
+    case cooking="Cooking", fire="Fire", mince="Mince", egg="Egg"
+    var title:String {
+        switch self {
+        case .cooking: return "The Science of Cooking"
+        case .fire: return "Fire and Ice"
+        case .mince: return "Breaking Apart"
+        case .egg: return "The Art of Scrambling"
+        }
+    }
+}
+
 enum DocumentJob:String {
     case resume="Open checkpoint", verify="Replay & verify", save="Save experiment"
     case profile="Cell profiles", trace="History", json="Snapshot"
@@ -44,7 +56,7 @@ final class Studio:ObservableObject {
         self.gallery=gallery
         self.renderer=renderer
         worker=try LabBridge(java:resources.appendingPathComponent("runtime/bin/java"),
-                             classpath:["engine.jar","gastronomica-0.7.0.jar"].map{resources.appendingPathComponent($0).path}.joined(separator:":"))
+                             classpath:["engine.jar","gastronomica-0.8.0.jar"].map{resources.appendingPathComponent($0).path}.joined(separator:":"))
         s=try worker.send(SampleSetup().create)
         view.region=1
         view.cell=19
@@ -52,6 +64,13 @@ final class Studio:ObservableObject {
         let pulse=Timer(timeInterval:1/40.0,repeats:true) { [weak self] _ in self?.poll() }
         timer=pulse
         RunLoop.main.add(pulse,forMode:.common)
+    }
+    func openStudy(_ study:FilmStudy) {
+        guard let url=Bundle.main.url(forResource:study.rawValue,withExtension:"html",subdirectory:"studies"),
+              NSWorkspace.shared.open(url) else {
+            error="Could not open this study. Open studies/\(study.rawValue).html in the application resources with a web browser."
+            return
+        }
     }
     func close() {
         timer?.invalidate()
