@@ -79,20 +79,20 @@ function select(){
   element("source").firstChild.nodeValue=choice.value==="bread"?"Oven":"Pan";
   let svg="";
   for(const c of [0,45,90,135,180]){
-    svg+=`<text x="44" y="`{y(c)+6}" fill="#c4cacf" text-anchor="end">`{c}°</text>
-          <path d="M59 `{y(c)}h900" stroke="#42474c"/>`;
+    svg+=`<text x="44" y="${y(c)+6}" fill="#c4cacf" text-anchor="end">${c}°</text>
+          <path d="M59 ${y(c)}h900" stroke="#42474c"/>`;
   }
   for(let i=0;i<=5;i++){
     const t=Math.round(i*data[data.length-1][0]/5);
-    svg+=`<text x="`{x(t)}" y="270" text-anchor="middle" fill="#c4cacf">`{clock(t)}</text>`;
+    svg+=`<text x="${x(t)}" y="270" text-anchor="middle" fill="#c4cacf">${clock(t)}</text>`;
   }
   data.forEach(([t,event],i)=>{
     if(event) events.push(i);
-    if(event==="after")svg+=`<path d="M`{x(t)} 15v225" stroke="#aaa" stroke-dasharray="5 5"/>`;
+    if(event==="after")svg+=`<path d="M${x(t)} 15v225" stroke="#aaa" stroke-dasharray="5 5"/>`;
   });
   ["hot","mid","ice"].forEach((name,i)=>{
     const points=data.filter(r=>r[4+i]!==null).map(r=>x(r[0]).toFixed(2)+","+y(r[4+i]).toFixed(2));
-    svg+=`<polyline fill="none" stroke="var(--`{name})" stroke-width="3" points="`{points.join(" ")}"/>`;
+    svg+=`<polyline fill="none" stroke="var(--${name})" stroke-width="3" points="${points.join(" ")}"/>`;
   });
   element("profiles").innerHTML=svg+'<path id="cursor" d="M0 15v225" stroke="white" stroke-width="2"/>';
   refresh();

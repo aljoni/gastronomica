@@ -1,5 +1,11 @@
 apply plugin: 'application'
 dependencies { implementation project(':core') }
+// Package the exact film fixtures on the CLI class path. Their solvers are in Core.
+// Keep sibling verification probes and all generated data out of the distribution.
+sourceSets.main.java {
+    srcDirs rootProject.file('../fire'), rootProject.file('../stir')
+    include 'org/**/*.java', 'Trial.java', 'Study.java'
+}
 sourceSets.test.resources.srcDir(rootProject.file('examples'))
 application {
     mainClass = 'org.gastronomica.cli.Main'

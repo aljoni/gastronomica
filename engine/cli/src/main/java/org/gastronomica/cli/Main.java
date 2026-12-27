@@ -3,6 +3,7 @@ package org.gastronomica.cli;
 import org.gastronomica.Action;
 import org.gastronomica.Boundary;
 import org.gastronomica.Environment;
+import org.gastronomica.FilmStudies;
 import org.gastronomica.Geometry;
 import org.gastronomica.Ingredients;
 import org.gastronomica.Mixture;
@@ -30,6 +31,9 @@ public final class Main {
             Usage: gastronomica [--json] [--ingredients PATH] [--step SECONDS] FILE
                    gastronomica --strip [--ingredients PATH] [--step SECONDS] FILE
                    gastronomica --oven FILE
+                   gastronomica --study list
+                   gastronomica --study fire|egg|mince OUTPUT [--summary] [--replay PREVIOUS]
+            --study records a film experiment in a new directory. See docs/studies.md.
             --oven reads empty, baking and cooling commands and emits JSON Lines.
             See docs/oven-cli.md and examples/loaf.oven for units and commands.
             --strip reads assembly commands and emits JSON Lines. See docs/strip-cli.md
@@ -82,6 +86,11 @@ public final class Main {
             return 0;
         }
         try {
+            if (args.length > 0 && args[0].equals("--study")) {
+                FilmStudies.run(args, out);
+                if (out.checkError()) throw new IOException("Failed to write study status");
+                return 0;
+            }
             var options = Options.parse(args);
             var ingredients = Ingredients.builtIn();
             if (options.extra() != null) ingredients = ingredients.plus(Ingredients.load(options.extra()));
