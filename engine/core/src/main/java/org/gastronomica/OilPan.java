@@ -265,4 +265,44 @@ public final class OilPan {
         x.elapsed+=dt;
         x.wet=rest?wet:coverage(x.pan);
     }
+
+    private OilPan(OilPan a) {
+        m=a.m; room=a.room; air=a.air; rack=a.rack; origin=a.origin; target=a.target;
+        power=a.power; loss=a.loss; capacity=a.capacity; initialOil=a.initialOil;
+        startKg=a.startKg; startJ=a.startJ; s=a.s.copy();
+    }
+    OilPan copy() { return new OilPan(this); }
+
+    // Restore on the immutable admission configuration, including the original
+    // reference cells used to compute local water displacement.
+    record Part(byte[] column,double film,double internal,double space,double in,double out) {}
+    record Frame(double plate,double oil,double pan,double powerJ,double roomJ,double elapsed,
+                 double wet,boolean resting,Part[] parts) {}
+    Frame frame() {
+        return new Frame(s.plate,s.oil,s.pan,s.powerJ,s.roomJ,s.elapsed,s.wet,s.resting,s.zones.stream()
+                .map(z->new Part(z.food.save(),z.film,z.internal,z.space,z.in,z.out)).toArray(Part[]::new));
+    }
+    void restoreFrame(Frame frame) {
+        var x=new State();
+        if(frame.parts.length!=s.zones.size()) throw new IllegalArgumentException("Region count");
+        for(int i=0;i<frame.parts.length;i++) {
+            Part p=frame.parts[i];
+            Zone z=new Zone(PorousFood.restore(p.column),s.zones.get(i).start);
+            if(z.start.cells().size()!=z.food.geometry().cells() || p.film<0 || p.internal<0 || p.space<0 ||
+                    p.in<0 || p.out<0 || abs(p.in-p.out-p.internal)>1e-12)
+                throw new IllegalArgumentException("Invalid lipid state");
+            z.film=p.film; z.internal=p.internal; z.space=p.space; z.in=p.in; z.out=p.out;
+            x.zones.add(z);
+        }
+        x.plate=range("plate",frame.plate,0,280); x.oil=range("oil",frame.oil,0,280);
+        x.pan=range("pan",frame.pan,0,initialOil+1e-12);
+        x.powerJ=frame.powerJ; x.roomJ=frame.roomJ;
+        x.elapsed=range("elapsed",frame.elapsed,0,1e12);
+        x.wet=range("coverage",frame.wet,0,1);
+        x.resting=frame.resting;
+        s=x;
+        var q=read();
+        if(!(abs(q.lipidResidualKg)<1e-11 && abs(q.residualJ)<1e-5 && abs(q.residualKg)<1e-10))
+            throw new IllegalArgumentException("Invalid oil budget");
+    }
 }

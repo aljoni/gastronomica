@@ -34,6 +34,8 @@ public final class Main {
                    gastronomica --study list
                    gastronomica --study fire|egg|mince OUTPUT [--summary] [--replay PREVIOUS]
                    gastronomica --kitchen pair NEW_DIR [hz cells openPerS preheatS]
+                   gastronomica --kitchen inspect INPUT.gki
+                   gastronomica --kitchen continue INPUT.gki END_TICK NEW.gki
                    gastronomica --layers list
                    gastronomica --layers run|prepare OUTPUT [key=value ...]
                    gastronomica --layers bake PREPARED OUTPUT
@@ -95,7 +97,8 @@ public final class Main {
         }
         try {
             if (args.length > 0 && args[0].equals("--kitchen")) {
-                OvenPair.run(args,out);
+                if(args.length>1 && args[1].equals("pair")) OvenPair.run(args,out);
+                else KitchenFiles.run(args,out);
                 return 0;
             }
             if (args.length > 0 && args[0].equals("--layers")) {

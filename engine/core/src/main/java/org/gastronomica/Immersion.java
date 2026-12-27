@@ -296,4 +296,32 @@ public final class Immersion {
         external+=drive*(reservoirC-temp[n]);
         m=next; t=temp; elapsed+=dt;
     }
+
+    // The kitchen archives its own transfer receipts. Never discard a standalone history.
+    record Frame(Solid solid,Law material,int skin,double inputKg,double inputJ,double fluxJ,
+                 double age,double fixedKg,double fixedJK,double[] sums,double[] c,double[][] mobile) {}
+    Frame frame() {
+        if(!receipts.isEmpty()) throw new IllegalStateException("External admission history");
+        return new Frame(a,law,Math.max(1,n-law.cells),input,initial,external,elapsed,fixedBath,fixedBathJK,
+                species.clone(),t.clone(),Arrays.stream(m).map(double[]::clone).toArray(double[][]::new));
+    }
+    static Immersion resume(Frame f) {
+        var x=new Immersion(f.solid,f.material,new Liquid(.001,0,0,0,0,0,0),f.skin);
+        if(f.c.length!=x.n+1 || f.sums.length!=4 || f.mobile.length!=4)
+            throw new IllegalArgumentException("Bad immersion dimensions");
+        for(var cols:f.mobile) {
+            if(cols.length!=x.n+1) throw new IllegalArgumentException("Bad shell count");
+            for(double q:cols) range("inventory",q,0,100);
+        }
+        for(double temp:f.c) range("cell",temp,0,100);
+        x.t=f.c; x.m=f.mobile;
+        System.arraycopy(f.sums,0,x.species,0,4);
+        x.input=f.inputKg; x.initial=f.inputJ; x.external=f.fluxJ;
+        x.elapsed=range("age",f.age,0,1e12);
+        x.fixedBath=f.fixedKg; x.fixedBathJK=f.fixedJK;
+        var q=x.read();
+        if(!(abs(q.massErrorKg())<1e-9 && abs(q.energyErrorJ())<1e-4 && q.maxSpeciesErrorKg()<1e-9))
+            throw new IllegalArgumentException("Immersion budget");
+        return x;
+    }
 }
