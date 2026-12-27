@@ -25,11 +25,17 @@ final class MoistureCheckpoint {
         try (var out = new DataOutputStream(bytes)) {
             out.writeInt(MAGIC);
             int version = legacy ? 1 : state.aerated() ? 4 : state.totals.lipid > 0 ? 3 : 2;
+            if (!state.referenceGrid.facePositionsM().isEmpty()) {
+                if (legacy || state.aerated())
+                    throw new IllegalStateException("Nonuniform slab requires GMST 5 without aeration");
+                version = 5;
+            }
             out.writeInt(version);
             out.writeUTF(state.referenceGrid.kind().name());
             out.writeDouble(state.referenceGrid.lengthM());
             out.writeDouble(state.referenceGrid.scale());
             out.writeInt(state.referenceGrid.cells());
+            if (version == 5) for (double face : state.referenceGrid.facePositionsM()) out.writeDouble(face);
             if (!legacy) {
                 out.writeDouble(state.deformation.collapse());
                 out.writeDouble(state.deformation.areaExponent());
@@ -118,8 +124,18 @@ final class MoistureCheckpoint {
         try (var in = new DataInputStream(new ByteArrayInputStream(data, 0, end))) {
             if (in.readInt() != MAGIC) throw new IllegalArgumentException("Expected GMST");
             int version = in.readInt();
-            if (version < 1 || version > 4) throw new IllegalArgumentException("Unknown GMST version");
-            var grid = new Geometry(Geometry.Kind.valueOf(in.readUTF()), in.readDouble(), in.readDouble(), in.readInt());
+            if (version < 1 || version > 5) throw new IllegalArgumentException("Unknown GMST version");
+            var kind = Geometry.Kind.valueOf(in.readUTF());
+            double length = in.readDouble(), scale = in.readDouble();
+            int size = in.readInt();
+            List<Double> faces = List.of();
+            if (version == 5) {
+                if (kind != Geometry.Kind.SLAB || size < 2 || size > 512)
+                    throw new IllegalArgumentException("GMST 5 requires a slab with 2–512 cells");
+                faces = new ArrayList<>(size + 1);
+                for (int i = 0; i <= size; i++) faces.add(in.readDouble());
+            }
+            var grid = new Geometry(kind, length, scale, size, faces);
             var motion = version >= 2 ? new Deformation(in.readDouble(), in.readDouble()) : Deformation.fixed();
             int complete = version >= 2 ? in.readUnsignedByte() : 0;
             if (complete > 1) throw new IllegalArgumentException("Bad exposure history flag");

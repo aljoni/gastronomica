@@ -23,6 +23,19 @@ class ThermalIntegrationTest {
     }
 
     @Test
+    void unfrozenEnthalpyUsesLiquidReferenceAndRejectsPartialThaw() {
+        assertEquals(0, new Mixture().observe().unfrozenEnthalpyJ());
+        var warm = new Mixture().add(WATER_INPUT, 0.25, 20);
+        assertEquals(0.25 * WATER.cp() * 20, warm.observe().unfrozenEnthalpyJ(), 1e-10);
+        var ice = new Mixture().add(WATER_INPUT, 0.1, -8);
+        assertThrows(IllegalArgumentException.class, ice.observe()::unfrozenEnthalpyJ);
+        var slush = warm.combinedWith(ice).observe();
+        assertEquals(0, slush.temperatureC());
+        assertTrue(slush.iceKg() > 0 && slush.iceKg() < slush.kg(WATER));
+        assertThrows(IllegalArgumentException.class, slush::unfrozenEnthalpyJ);
+    }
+
+    @Test
     void contactUsesHeatCapacitiesAndConservesEnergyInEitherOrder() {
         var hot = new Mixture().add(SALT_INPUT, 0.2, 150);
         var cold = new Mixture().add(WATER_INPUT, 0.3, 10);

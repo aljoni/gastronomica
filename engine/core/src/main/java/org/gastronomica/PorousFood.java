@@ -47,7 +47,29 @@ public final class PorousFood {
 
     /** Cell loads are actual masses in increasing coordinate order. */
     public static PorousFood layers(List<Mixture> loads, Geometry grid, Transport model, List<MoistureMaterial> materials) {
-        return project(SpatialFood.layers(loads, grid, model), materials);
+        if (grid.facePositionsM().isEmpty()) return project(SpatialFood.layers(loads, grid, model), materials);
+        // Explicit slab faces define the initial material coordinate. Unlike SpatialFood, this
+        // solver already supports unequal widths in both heat and mass resistances.
+        int n = grid.cells();
+        if (loads.size() != n || materials.size() != n)
+            throw new IllegalArgumentException("Expected one load and material per cell");
+        Parameters parameters = loads.getFirst().parameters();
+        var cells = new Batch[n];
+        var peaks = new double[n];
+        var a = new Totals();
+        for (int i = 0; i < n; i++) {
+            var frame = Checkpoint.read(loads.get(i).save(), List.of());
+            if (!parameters.equals(frame.parameters())) throw new IllegalArgumentException("Cell parameters differ");
+            var b = cells[i] = frame.batch();
+            range("initial density kg/m³", b.massKg() / grid.volumeM3(i), 10, 3000);
+            b.skin = 0;
+            peaks[i] = b.surfaceC = b.temperatureC;
+            a.initialKg += b.massKg();
+            a.initialJ += b.heatCapacity() * b.temperatureC;
+        }
+        var result = new PorousFood(grid, parameters, Objects.requireNonNull(model), materials, cells, peaks, a);
+        result.validate();
+        return result;
     }
 
     /** Copy a fresh spatial projection. The legacy solver is never advanced by this mode. */
@@ -86,6 +108,8 @@ public final class PorousFood {
      * Requires a fresh slab with positive skeleton volume. Exclusive of deform().
      */
     public PorousFood aerate() {
+        if (!referenceGrid.facePositionsM().isEmpty())
+            throw new IllegalStateException("A nonuniform reference slab does not support aeration");
         if (totals.seconds != 0 || !deformation.equals(Deformation.fixed()))
             throw new IllegalStateException("Select aeration on a fresh fixed slab");
         Aeration next = new Aeration(referenceGrid, cells);
@@ -130,6 +154,24 @@ public final class PorousFood {
 
     /** Liquid outlets are independent of thermal conditions and vapour films. */
     public PorousFood advance(double seconds, Boundary low, Boundary high, boolean drainLow, boolean drainHigh) {
+        return advance(seconds, low, high, drainLow, drainHigh, null);
+    }
+
+    /**
+     * Prescribe thermal interface resistances in m² K/W, indexed by the lower of
+     * two adjacent cells. There are N−1 entries. As with other boundaries supply
+     * them on each call. Liquid drainage is disabled, internal migration is not.
+     */
+    public PorousFood advance(double seconds, Boundary low, Boundary high, double[] contactM2KPerW) {
+        if (contactM2KPerW.length != cells.length - 1)
+            throw new IllegalArgumentException("Expected one resistance per internal face");
+        double[] copy = contactM2KPerW.clone();
+        for (double r : copy) range("interface resistance m²K/W", r, 0, 1e6);
+        return advance(seconds, low, high, false, false, copy);
+    }
+
+    private PorousFood advance(double seconds, Boundary low, Boundary high, boolean drainLow, boolean drainHigh,
+                               double[] contactM2KPerW) {
         range("seconds", seconds, 0, 1e12 - totals.seconds);
         Objects.requireNonNull(low);
         Objects.requireNonNull(high);
@@ -139,7 +181,7 @@ public final class PorousFood {
         int count = (int) ceil(seconds / parameters.maxStepSeconds());
         if (count < 1 || count > 10_000_000) throw new IllegalArgumentException("Invalid porous step count");
         var next = copy();
-        var solver = new PorousSolver(next, low, high, drainLow, drainHigh);
+        var solver = new PorousSolver(next, low, high, drainLow, drainHigh).contacts(contactM2KPerW);
         for (int i = 0; i < count; i++) solver.step(seconds / count);
         next.totals.seconds += seconds;
         for (Batch b : next.cells) b.seconds += seconds;
@@ -232,6 +274,7 @@ public final class PorousFood {
 
     /** For verifying historical fixed-grid experiments only. Omits all post-0.4 diagnostic state. */
     public byte[] legacyFixedFrame() {
+        if (!referenceGrid.facePositionsM().isEmpty()) throw new IllegalStateException("Nonuniform slab needs GMST 5");
         if (aerated() || totals.lipid != 0 || deformation.collapse() != 0 || totals.edge != 0 || totals.link != 0) throw new IllegalStateException("Moving grid cannot be downgraded");
         return MoistureCheckpoint.save(this, true);
     }

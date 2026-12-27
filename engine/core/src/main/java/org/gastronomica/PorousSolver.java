@@ -19,6 +19,12 @@ final class PorousSolver {
     private final int n;
     private double evacuationM2PerS;
     private boolean towardHigh;
+    private double[] contactM2KPerW;
+
+    PorousSolver contacts(double[] resistances) {
+        contactM2KPerW = resistances;
+        return this;
+    }
 
     // Only the experimental panel enables this branch. The public GMST state
     // still excludes ice and cannot serialise these columns.
@@ -90,11 +96,14 @@ final class PorousSolver {
             }
             if (i > 0) {
                 Node a = nodes[i - 1];
-                if (food.aerated() || food.deformation.collapse() > 0) {
+                if (food.aerated() || food.deformation.collapse() > 0
+                        || !grid.facePositionsM().isEmpty() || contactM2KPerW != null) {
                     // Resistances of two nonuniform half-cells in series.
                     double left = .5 * grid.widthM(i - 1), right = .5 * grid.widthM(i);
                     double areaTime = dt * grid.areaM2(i);
-                    a.heatG = conductance(areaTime, left, a.k, right, s.k);
+                    a.heatG = contactM2KPerW == null
+                            ? conductance(areaTime, left, a.k, right, s.k)
+                            : areaTime / (left / a.k + contactM2KPerW[i - 1] + right / s.k);
                     a.liquidG = conductance(areaTime, left, a.m.liquidD * a.m.solute / a.volume,
                             right, s.m.liquidD * s.m.solute / s.volume);
                     a.pressureG = conductance(areaTime, left, a.m.hydraulic, right, s.m.hydraulic);

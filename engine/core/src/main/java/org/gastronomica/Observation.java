@@ -25,6 +25,15 @@ public record Observation(double seconds, double massKg, Map<Component, Double> 
 
     public double kg(Component component) { return compositionKg.get(component); }
 
+    /**
+     * Bulk enthalpy in joules relative to the unfrozen constituents at 0 °C.
+     * @throws IllegalArgumentException if ice is present and latent heat must be included
+     */
+    public double unfrozenEnthalpyJ() {
+        if (iceKg != 0) throw new IllegalArgumentException("Expected unfrozen transfer");
+        return heatCapacityJPerK * temperatureC;
+    }
+
     /** Equilibrium estimate, a subset of CO2. No new material is added. */
     public double dissolvedCo2Kg() {
         return Math.min(kg(Component.CO2), GasRetention.saturationKg(kg(Component.WATER) - iceKg, temperatureC));
