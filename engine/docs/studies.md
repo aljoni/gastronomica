@@ -1,6 +1,20 @@
 # Reproduce the film experiments with Java 21
 
-Gastronomica CLI 0.9.0 records the matched numerical experiments behind *Breath of the Wok*, *Fire and Ice*, *Breaking Apart* and *The Art of Scrambling*. The commands below run the same [wok recorder](../../wok/Trial.java), [freezing panel recorder](../../fire/Trial.java) and [moving bed recorder](../../stir/Study.java) as the cinematic research scripts. They need no display, Metal, Python, recordings, music or network access once you have the CLI and Java 21. These are unvalidated research models. Never use the output to assess food safety or suitability for consumption.
+Gastronomica CLI 0.10.0 records the matched numerical experiments behind *The Art of Lasagne*, *Breath of the Wok*, *Fire and Ice*, *Breaking Apart* and *The Art of Scrambling*. The commands below run the same [wok recorder](../../wok/Trial.java), [freezing panel recorder](../../fire/Trial.java) and [moving bed recorder](../../stir/Study.java) as the cinematic research scripts. They need no display, Metal, Python, recordings, music or network access once you have the CLI and Java 21. These are unvalidated research models. Never use the output to assess food safety or suitability for consumption.
+
+## The Art of Lasagne
+
+Extract the CLI ZIP and open a terminal in the directory containing `bin` and `lib`. On Windows run `.\bin\gastronomica.bat` in place of `sh bin/gastronomica`. Start with unused output paths.
+
+~~~sh
+sh bin/gastronomica --layers list
+sh bin/gastronomica --layers run study
+sh bin/gastronomica --layers replay study second
+~~~
+
+Compare `study/SHA256SUMS` with `docs/expected/lasagne.sha256` in the distribution. The expected SHA-256 of the manifest is `7891eeedaf183a21c8a77282be4ea754f4c082cea065940773afd53553d5eb4d`. In `study` run `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS. Replay checks the recording against a fresh calculation. The [full protocol](../../lasagne/README.md) includes a portable verifier, parameter studies and the optional offline viewer.
+
+To inspect the transfer, run `--layers prepare components` followed by `--layers bake components layered`. Baking consumes the prepared states. The 180 °C and 160 °C trials use the same preparation. Across all five sheets the hotter case contains about 240.3 g water after baking and 273.4 g after resting. In that same run the bottom sheet alone loses water between assembly and oven exit. Review the [limits of the one-dimensional calculation](../../lasagne/Layers.md) before interpreting local fields. The distributed `examples/layers-parameters.txt` records defaults for inspection. Pass overrides on the command line.
 
 ## Start from a CLI distribution
 

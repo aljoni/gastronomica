@@ -2,11 +2,19 @@
 
 Copyright 2026 Alex Nicholson. The [Apache License 2.0](LICENSE) applies to Gastronomica’s original source code. Keep the [project notice](NOTICE) with redistributions as applicable. The code licence grants no additional rights in third-party publications, data, trademarks or system assets. Original narrative documentation, screenshots and generated observations are presented for inspection and reproducibility. No separate open-content licence is asserted for those materials.
 
+## The Art of Lasagne · Core and CLI 0.10.0 · Lab 0.8.0
+
+All three Lab 0.8.0 packages supply Eclipse Temurin 21.0.13.1+2. The Windows and Linux images retain the complete JREs and desktop libraries described below. The Apple Silicon build uses jlink with desktop support and includes the module list, recipe, runtime terms and notices. Preserve these files with the packages and supply the [corresponding source archive](https://github.com/aljoni/gastronomica/releases/download/lab-v0.8.0/OpenJDK21U-jdk-sources_21.0.13.1_2.tar.gz) alongside them. See the [Mac input and source hashes](labs/wok/Runtime.txt), [desktop runtime pins](labs/desktop/runtimes.sha256) and [Temurin build scripts](https://github.com/adoptium/temurin-build). Earlier Homebrew notes relate to older packages.
+
+The [dough comparison](lasagne/Frequency-data.md) uses Figure 1b and Table 1 of [Berkay Berk, Şelale Öncü Glaue and Sevcan Ünlütürk, *Food Technology and Biotechnology* 64(2), 174–185](https://doi.org/10.17113/ftb.64.02.26.9220), © 2026 the authors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include digitisation, conversion to SI, regression and derived ratios and plots. Keep this credit, source, licence and change notice with the adaptations.
+
+The [music notes](lasagne/film/Music.md) describe the separate film. No music files, rendered films or third-party score files are distributed here. Python and the optional NumPy cross-check, Apple development tools and FFmpeg are external to the distribution.
+
 ## Breath of the Wok · Core and CLI 0.9.0 · Lab 0.7.0
 
 All three Lab 0.7.0 packages supply Eclipse Temurin 21.0.13.1+2. The Windows and Linux images retain the complete JREs and desktop libraries described below. The Apple Silicon build uses jlink with desktop support and includes the module list, recipe, runtime terms and notices. Preserve these files with the packages and supply the [corresponding source archive](https://github.com/aljoni/gastronomica/releases/download/lab-v0.7.0/OpenJDK21U-jdk-sources_21.0.13.1_2.tar.gz) alongside them. See the [Mac input and source hashes](labs/wok/Runtime.txt), [desktop runtime pins](labs/desktop/runtimes.sha256) and [Temurin build scripts](https://github.com/adoptium/temurin-build). Earlier Homebrew notes relate to older packages.
 
-The numerical experiments and the silent workbench need no soundtrack. The software contains no third-party music, score, paper extracts or recordings. The separate musical film uses MM3023, Incidental Tune, performed by The Gong Strikes One. See the [performers and recording terms](wok/film/Production.md). The composition dedication and the project's demo recording permission are distinct. Optional local analysis uses Python and NumPy. Film generation also requires the native Apple toolchain and FFmpeg. No copy of those tools is bundled.
+The numerical experiments and the silent workbench need no soundtrack. The wok study contains no third-party music, score, paper extracts or recordings. The separate musical film uses MM3023, Incidental Tune, performed by The Gong Strikes One. See the [performers and recording terms](wok/film/Production.md). The composition dedication and the project's demo recording permission are distinct. Optional local analysis uses Python and NumPy. Film generation also requires the native Apple toolchain and FFmpeg. No copy of those tools is bundled.
 
 ## Files retained in Git
 

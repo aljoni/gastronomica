@@ -33,6 +33,10 @@ public final class Main {
                    gastronomica --oven FILE
                    gastronomica --study list
                    gastronomica --study fire|egg|mince OUTPUT [--summary] [--replay PREVIOUS]
+                   gastronomica --layers list
+                   gastronomica --layers run|prepare OUTPUT [key=value ...]
+                   gastronomica --layers bake PREPARED OUTPUT
+                   gastronomica --layers replay PREVIOUS OUTPUT
                    gastronomica --wok list
                    gastronomica --wok TRIAL OUTPUT [PREVIOUS]
             --wok records a curved vessel study or replays an earlier recording.
@@ -89,6 +93,11 @@ public final class Main {
             return 0;
         }
         try {
+            if (args.length > 0 && args[0].equals("--layers")) {
+                LayersStudy.run(args,out);
+                if (out.checkError()) throw new IOException("Failed to write layer study status");
+                return 0;
+            }
             if (args.length > 0 && (args[0].equals("--study") || args[0].equals("--wok"))) {
                 if (args[0].equals("--wok")) FilmStudies.wok(args, out);
                 else FilmStudies.run(args, out);

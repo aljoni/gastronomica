@@ -62,12 +62,20 @@ distributions.main.contents {
             filter { String line -> line.replace('](EVIDENCE.md)', '](' + source + 'docs/EVIDENCE.md)') }
         }
     }
+    from(rootProject.file('../lasagne/reference.sha256')) {
+        into 'docs/expected'
+        rename 'reference.sha256', 'lasagne.sha256'
+    }
+    from(rootProject.file('../lasagne/parameters.txt')) {
+        into 'examples'
+        rename 'parameters.txt', 'layers-parameters.txt'
+    }
     from(rootProject.file('../wok/expected/inputs.sha256')) {
         into 'docs/expected'
         rename 'inputs.sha256', 'wok.sha256'
     }
     from(rootProject.file('../THIRD_PARTY.md')) {
-        filter { String line -> line.replaceAll(/\]\((engine|labs|docs|wok)\//, '](' + source + '$1/') }
+        filter { String line -> line.replaceAll(/\]\((engine|labs|docs|wok|lasagne)\//, '](' + source + '$1/') }
     }
     from(rootProject.file('examples')) {
         into 'examples'

@@ -46,7 +46,7 @@ The two booleans enable low and high liquid drainage. Both default to false. `Bo
 * `Transport.transformations=false` disables inherited structure and chemistry, while retaining sorption, peak memory and WHC pressure when configured. Set `permeabilityM2=0` to disable the latter. D60=0 removes the diffusive liquid path. `gasConnectivity=0` removes internal vapour diffusion. None of these alone seals the external vapour film.
 
 ```sh
-java -cp core/build/libs/gastronomica-0.9.0.jar examples/Layered.java > layered.csv
+java -cp core/build/libs/gastronomica-0.10.0.jar examples/Layered.java > layered.csv
 ```
 
 ## Observation contract for interactive applications

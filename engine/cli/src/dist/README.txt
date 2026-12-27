@@ -5,6 +5,14 @@ Start in the extracted directory. Keep bin/ and lib/ together.
 macOS / Linux                        Windows PowerShell
 sh bin/gastronomica --study list     .\bin\gastronomica.bat --study list
 
+For The Art of Lasagne, run these two commands from this directory.
+On Windows replace sh bin/gastronomica with .\bin\gastronomica.bat
+  sh bin/gastronomica --layers run study
+  sh bin/gastronomica --layers replay study second
+Compare study/SHA256SUMS with docs/expected/lasagne.sha256.
+See examples/layers-parameters.txt for the recorded defaults and use
+--layers list to explore overrides. Each output directory must be new.
+
 Use --study mince runs/mince or --study egg runs/egg for matched treatments.
 Use --study fire runs/fire for the paired freezing experiment.
 Append --summary to omit the large binary fields. Use a new path each time.

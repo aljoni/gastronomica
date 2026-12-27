@@ -27,7 +27,7 @@ var assumptions = records.evidence().get(cod.id()).inherited();
 
 ```sh
 ./gradlew :core:build :cli:installDist
-jar=core/build/libs/gastronomica-0.9.0.jar
+jar=core/build/libs/gastronomica-0.10.0.jar
 java -cp "$jar" examples/Tissues.java
 java -cp "$jar" examples/Tissues.java chicken_breast chicken_thigh
 mkdir -p build
