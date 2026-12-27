@@ -1,0 +1,6 @@
+Breath-of-the-Wok-4K60-Master.mov {"Y": {"samples": 8294400, "reference": 64, "min": 64, "max": 64, "different": 0}, "Cb": {"samples": 4147200, "reference": 512, "min": 512, "max": 512, "different": 0}, "Cr": {"samples": 4147200, "reference": 512, "min": 512, "max": 512, "different": 0}}
+Breath-of-the-Wok-Musical-4K60-Master.mov {"Y": {"samples": 8294400, "reference": 64, "min": 64, "max": 64, "different": 0}, "Cb": {"samples": 4147200, "reference": 512, "min": 512, "max": 512, "different": 0}, "Cr": {"samples": 4147200, "reference": 512, "min": 512, "max": 512, "different": 0}}
+mov first difference 6061 last 6596 total 536 exact decoded final-frame match True
+Breath-of-the-Wok-4K60.mp4 {"Y": {"samples": 8294400, "reference": 16, "min": 15, "max": 17, "different": 1641}, "Cb": {"samples": 2073600, "reference": 128, "min": 126, "max": 129, "different": 286}, "Cr": {"samples": 2073600, "reference": 128, "min": 127, "max": 129, "different": 259}}
+Breath-of-the-Wok-Musical-4K60.mp4 {"Y": {"samples": 8294400, "reference": 16, "min": 15, "max": 19, "different": 1813}, "Cb": {"samples": 2073600, "reference": 128, "min": 127, "max": 129, "different": 135}, "Cr": {"samples": 2073600, "reference": 128, "min": 127, "max": 129, "different": 533}}
+mp4 first difference 6061 last 6599 total 539 exact decoded final-frame match False

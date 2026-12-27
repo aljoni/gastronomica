@@ -4,6 +4,8 @@
 
 The film uses the revised [recordings](../expected/inputs.sha256). The edit is shared by both editions. Frame 6060 begins a nine-second closing card, the only editorial difference in the picture. A continuous, original-speed musical performance enters at film second eight. All cooking and handling cues are synthesised from the revised data. No external music is required for the experiment or the original edition.
 
+> **Known visual limitation.** Minor reflection flicker remains visible in the approved cut. Its precise cause is unresolved. The before and after measurements isolate a reduction in sampled pulses. They cannot identify the remaining cause. No reflected-light, colour or sound effect enters a physical update. [Retained diagnostics and independent endpoint inspection](diagnostics/README.md)
+
 ## Recreate the picture and sound
 
 Use a fresh production root on a spacious disk. The clean [science run](../README.md) places `states` in that root. The native pipeline requires Apple Silicon, Metal, Xcode Command Line Tools, macOS fonts Baskerville and Avenir Next, Python with NumPy, FFmpeg with VideoToolbox and ffprobe. The production host had an M2 Max, Swift 6.4.4 and FFmpeg 9.0.2. Allow 120 GB for temporary video, checks and both editions. The commands below run from the source root. Set `ROOT` to the absolute study directory and set `TRACK` only to the matching local demo MP3. The tools refuse to replace completed movies. Start each reproduction in a new folder.
@@ -91,6 +93,8 @@ for kind in Original Musical; do
         bash wok/film/verify.sh "$ROOT" "$kind" "$check"
     done
 done
+"$PY" wok/film/InspectEnds.py "$ROOT"
+# Additional strict diagnostic. The two approved H.264 tails fail the last-frame identity test.
 python3 wok/film/Compare.py "$ROOT"
 ```
 

@@ -2,12 +2,18 @@
 
 Copyright 2026 Alex Nicholson. The [Apache License 2.0](LICENSE) applies to Gastronomica’s original source code. Keep the [project notice](NOTICE) with redistributions as applicable. The code licence grants no additional rights in third-party publications, data, trademarks or system assets. Original narrative documentation, screenshots and generated observations are presented for inspection and reproducibility. No separate open-content licence is asserted for those materials.
 
+## Breath of the Wok · Core and CLI 0.9.0 · Lab 0.7.0
+
+All three Lab 0.7.0 packages supply Eclipse Temurin 21.0.13.1+2. The Windows and Linux images retain the complete JREs and desktop libraries described below. The Apple Silicon build uses jlink with desktop support and includes the module list, recipe, runtime terms and notices. Preserve these files with the packages and supply the [corresponding source archive](https://github.com/aljoni/gastronomica/releases/download/lab-v0.7.0/OpenJDK21U-jdk-sources_21.0.13.1_2.tar.gz) alongside them. See the [Mac input and source hashes](labs/wok/Runtime.txt), [desktop runtime pins](labs/desktop/runtimes.sha256) and [Temurin build scripts](https://github.com/adoptium/temurin-build). Earlier Homebrew notes relate to older packages.
+
+The numerical experiments and the silent workbench need no soundtrack. The software contains no third-party music, score, paper extracts or recordings. The separate musical film uses MM3023, Incidental Tune, performed by The Gong Strikes One. See the [performers and recording terms](wok/film/Production.md). The composition dedication and the project's demo recording permission are distinct. Optional local analysis uses Python and NumPy. Film generation also requires the native Apple toolchain and FFmpeg. No copy of those tools is bundled.
+
 ## Files retained in Git
 
 | Input | Reason to retain | Source and terms |
 |---|---|---|
 | [Gradle wrapper](engine/gradle/wrapper) and launchers | Bootstrap the same build on each system | Gradle 9.5.0. Keep the bundled [licence](third-party/gradle/LICENSE), [notice](third-party/gradle/NOTICE) and launcher headers. Compare the JAR and distribution with the [official checksums](https://gradle.org/release-checksums/). |
-| [Core JARs](labs/macos/lib) | Project outputs used as inputs. 0.4.0 reconstructs the initial column study, 0.5.0 the flat and moving controls, 0.6.0 the mechanics runs and 0.7.0 the current Lab baking and pan sessions | First-party. See [reproduction](docs/EVIDENCE.md). Do not replace an old JAR when updating the default. |
+| [Core JARs](labs/macos/lib) | Project outputs used as inputs. 0.4.0 reconstructs the initial column study, 0.5.0 the flat and moving controls, 0.6.0 the mechanics runs and 0.7.0 the archived Lab baking and pan sessions | First-party. See [reproduction](docs/EVIDENCE.md). Do not replace an old JAR when updating the default. |
 | [Material examples](engine/docs/animal-inputs.md) | Demonstrate external tissue definitions | U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, SR Legacy. Six records normalised by row sum, with source identifiers. [USDA terms](https://fdc.nal.usda.gov/api-guide/) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). See the [source register](docs/EVIDENCE.md#source-register-and-limits) for omitted measurements. |
 | [Screenshots and animation](docs/GALLERY.md) | Illustrate numerical results and operating controls | Captured from this software and its local reports. The icon, shaders, procedural geometry and synthesis are project work. No photographic food assets, recordings of music or copies of journal figures are required. |
 

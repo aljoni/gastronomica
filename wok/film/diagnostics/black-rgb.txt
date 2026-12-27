@@ -1,0 +1,10 @@
+Breath-of-the-Wok-Musical-4K60-Master.mov RGB maximum 0 pixels above black 0 of 8294400
+last compressed packet SHA256 6599000,SHA256:123dbe5d3c5027ae2d977f0e807ce2cc86f2d79b3aa520eb6f7b0805b277db75
+Breath-of-the-Wok-4K60-Master.mov RGB maximum 0 pixels above black 0 of 8294400
+last compressed packet SHA256 6599000,SHA256:123dbe5d3c5027ae2d977f0e807ce2cc86f2d79b3aa520eb6f7b0805b277db75
+mov pixel differences 0 max absolute channel difference 0 mean absolute channel difference 0.0
+Breath-of-the-Wok-Musical-4K60.mp4 RGB maximum 3 pixels above black 3971 of 8294400
+last compressed packet SHA256 6599000,SHA256:5a08a989a66aec1063344c3cee6b25ad0d6e822d06d4b3208aedd1a86079a0c3
+Breath-of-the-Wok-4K60.mp4 RGB maximum 3 pixels above black 2784 of 8294400
+last compressed packet SHA256 6599000,SHA256:5a08a989a66aec1063344c3cee6b25ad0d6e822d06d4b3208aedd1a86079a0c3
+mp4 pixel differences 5759 max absolute channel difference 3 mean absolute channel difference 0.0005399627057613169
