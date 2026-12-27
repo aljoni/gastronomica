@@ -244,4 +244,58 @@ class CellularSlabTest {
         control.step(.1,flux(100));
         assertEquals(control.read(),body.read());
     }
+
+    @Test void stiffShortStepKeepsTheSmallDisplacementResolvable() {
+        var net=new Network(2000,20000,1e7,.045,1e7,1,.01);
+        var v=new Vessel(.0032,.2,.03,35,200,100,.006,.7);
+        var air=new Forcing(Boundary.air(220,15,.9,0,1800),220,4);
+        for(double c:new double[]{1,20,50}) {
+            var book=Ingredients.builtIn();
+            var src=new Mixture().add(book.get("flour"),.01,c).add(book.get("egg"),.014,c)
+                    .add(book.get("milk"),.016,c);
+            var s=new CellularSlab(src,v,220,8,.6,net,Transport.defaults(),MoistureMaterial.defaults());
+            for(int k=0;k<20;k++) s.step(1e-5,air);
+            var r=s.read();
+            assertTrue(r.layers().getFirst().c()>c);
+            r.layers().forEach(CellularSlabTest::gasLaw);
+            assertEquals(0,r.balance().energyErrorJ(),1e-8);
+            assertEquals(0,r.balance().massErrorKg(),1e-14);
+        }
+    }
+
+    @Test void eachVentTransportsUpstreamCompositionInBothDirections() {
+        // The first cooling stimulus gave no reversal. Diffusive dry-air
+        // ingress can maintain positive pressure even as the matrix cools.
+        assertFalse(checkVent(10,200));
+        assertTrue(checkVent(5,1200));
+    }
+
+    private boolean checkVent(double cold,double conductance) {
+        var s=new CellularSlab(matrix(),ISOLATED,20,8,GAS,new Network(3200,0,190,0,0,3,.02),
+                PASSIVE,MoistureMaterial.defaults());
+        double dt=.5;
+        boolean inflow=false,outflow=false;
+        for(int j=0;j<80;j++) {
+            var old=s.read().layers();
+            s.step(dt,j<35?flux(5000):new Forcing(Boundary.contact(cold,conductance),20,0));
+            var current=s.read().layers();
+            for(int i=0;i<old.size();i++) {
+                var a=old.get(i);
+                var b=current.get(i);
+                double t=b.c()+273.15;
+                double v=b.gasM3();
+                double pa=b.airKg()*287.05*t/v;
+                double dp=b.pressurePa()-P0;
+                double y=dp>0?pa/b.pressurePa():1; // dry exterior
+                double air=dt*v*(.02*(pa-P0)+3*dp*y)/(287.05*t);
+                double steam=dt*v*(.02*(b.pressurePa()-pa)+3*dp*(1-y))/(461.5*t);
+                assertEquals(a.airKg()-b.airKg(),air,1e-16);
+                assertEquals(a.waterKg()+a.vaporKg()-b.waterKg()-b.vaporKg(),steam,1e-16);
+                inflow|=dp<-.1;
+                outflow|=dp>.1;
+            }
+        }
+        assertTrue(outflow);
+        return inflow;
+    }
 }
