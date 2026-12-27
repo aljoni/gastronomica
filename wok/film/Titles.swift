@@ -47,12 +47,19 @@ final class Title {
     func clock(_ t:Int)->String{String(format:"%02d:%02d",t/60,t%60)}
 
     static let music=ProcessInfo.processInfo.environment["SCORE"]=="1"
-    static let history:[[Double]]={
+    static let graph:([[Double]],[String])={
         let s=try! Series("toss")
-        return (90...270).map { second in
+        let end=s.get(270)
+        let order=(0..<end.count).sorted{end.rows[5*$0+2].z < end.rows[5*$1+2].z}
+        let ids=[order.first!,order.last!]
+        let names=["Beef","Pepper","Pepper","Onion"]
+        let labels=ids.map{names[Int(end.rows[5*$0+1].z)]+"    /    "+String($0)}
+        let values=(90...270).map { second -> [Double] in
             let r=s.get(Double(second))
-            return [44,81].map{Double(r.rows[5*$0+2].z)}
+            return ids.map{Double(r.rows[5*$0+2].z)}
         }
+        precondition(values.joined().allSatisfy{ $0>=0 && $0<=100 })
+        return (values,labels)
     }()
     func legend(_ field:Int) {
         if field==3 {
@@ -83,19 +90,19 @@ final class Title {
         for i in 0..<3{txt(labels[i],Self.sans,51,start+CGFloat(i*440),221,ivory,0,0.5)}
     }
     func trace(){
-        let rows=Self.history
+        let (rows,labels)=Self.graph
         centered("STIR AND TOSS    /    TWO INDIVIDUAL HISTORIES",Self.caps,48,1855,honey,7)
         centered("One wok, two very different journeys",Self.book,134,1659,ivory,-2)
         centered("Mean temperature within each piece    ·    °C",Self.sans,59,1530,pale)
         func x(_ i:Int)->CGFloat {510+CGFloat(i)*15.8}
-        func y(_ temp:Double)->CGFloat {586+CGFloat(temp)*9.9}
-        for j in stride(from:0,through:80,by:20){
+        func y(_ temp:Double)->CGFloat {586+CGFloat(temp)*7.92}
+        for j in stride(from:0,through:100,by:20){
             let yy=y(Double(j))
             line(x(0),yy,x(180),yy,ivory.copy(alpha:0.20)!,2)
             txt(String(j),Self.sans,48,x(0)-42,yy-17,pale,0,1)
         }
         for i in stride(from:0,through:180,by:30){
-            line(x(i),y(0),x(i),y(80),ivory.copy(alpha:0.15)!,2)
+            line(x(i),y(0),x(i),y(100),ivory.copy(alpha:0.15)!,2)
             txt(clock(i),Self.sans,49,x(i),y(0)-81,pale,1,0.5)
         }
         for i in 0...1 {
@@ -104,10 +111,10 @@ final class Title {
             for j in 1...180{g.addLine(to:CGPoint(x:x(j),y:y(rows[j][i])))}
             g.setStrokeColor(col);g.setLineWidth(9);g.strokePath()
             g.setFillColor(col);g.fillEllipse(in:CGRect(x:x(180)-14,y:y(rows[180][i])-14,width:28,height:28))
-            let label=i==0 ? "Beef    /    44":"Pepper    /    81"
+            let label=labels[i]
             txt(label+"      "+f(rows[180][i])+" °C",Self.caps,67,CGFloat(1160+1520*i),319,col,0,0.5)
         }
-        centered("Time since loading    ·    Coldest and hottest final pieces in this run",Self.italic,59,155,pale)
+        centered("Time since loading    ·    Final extremes in this run    ·    Sensitive to time step",Self.italic,59,155,pale)
     }
     func draw(_ c:Cue,_ r:Record,_ left:Record?){
         g.clear(CGRect(x:0,y:0,width:3840,height:2160))

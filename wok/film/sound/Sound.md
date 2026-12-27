@@ -4,14 +4,14 @@
 
 ## Reproduce the mix
 
-Run on Apple Silicon macOS with the Apple command line tools, Python 3, FFmpeg and ffprobe on the path. Supply the directory containing the 60 Hz trial CSVs produced by [Trial.java](../../Trial.java). Set `STATES` to that absolute path first. The following commands run from the repository root and use a fresh output directory.
+Run on Apple Silicon macOS with the Apple command line tools, Python 3, FFmpeg and ffprobe on the path. Supply the directory containing the **corrected** 60 Hz trial CSVs produced by [Trial.java](../../Trial.java) after the [head-exchange limit](../../Motion.md#the-coating-can-change-the-trajectory) was applied. Use the qualified states folder. Set `STATES` to that absolute path first. The rejected pilot has the same filenames and cannot be detected by file shape alone. The following commands run from the repository root and use a fresh output directory.
 
 ```sh
 cd wok/film
 OUT="$(mktemp -d)"
 python3 -B edit.py "$OUT"
 python3 -B sound/test_audio.py -v
-STATES="$STATES" EDIT="$OUT/edit.csv" bash sound/render.sh "$OUT/sound.wav"
+STATES="${STATES:?Set STATES to the corrected states directory}" EDIT="$OUT/edit.csv" bash sound/render.sh "$OUT/sound.wav"
 cat "$OUT/sound-qa.txt"
 ```
 
@@ -28,14 +28,17 @@ Each row of [the cut list](../edit.py) selects a source or a pair separated by a
 
 [Five synthetic control tests](test_audio.py) verify byte-repeatability of the generated floating samples, stereo distinction, tool attack and suppression, held observations, heat and moisture response, contact weighting, source routing, oil and vessel response, and rejection of malformed records. [The finishing pass](finish.py) verifies exact sample counts, measures the full output with FFmpeg's EBU R128 meter, applies a single gain targeting −18.5 LUFS with a −2.2 dBTP cap, then dithers to 24-bit PCM and checks the result again. A new WAV and its matching QA text are written together. The report includes the tool versions and input hashes.
 
-Two independent runs with Apple Swift 6.4.4 and FFmpeg 9.0.2 regenerated identical edit, PCM and QA files when using identical basenames. A different compiler, platform or dither implementation may change the hash.
+## Binding a mix to the corrected footage
 
-| Reference | Result |
+The 20-shot edit runs 110 seconds, or 6,600 pictures and 5,280,000 samples per channel. Confirm the following input hashes in `sound-qa.txt` for this cut. The report beside the new WAV is authoritative for its digest, gain, measured loudness, true peak and moving-frame counts. Compiler and dither versions can affect the WAV digest.
+
+| Input | SHA-256 |
 |---|---|
-| 20 shots over 110 seconds | 6,600 picture frames, 5,280,000 samples per channel |
-| Moving blade / moving vessel | 646 / 1,166 picture frames in the selected edit |
-| Stereo mix | −18.5 LUFS integrated, 8.2 LU range, −4.6 dBTP |
-| Edit SHA-256 | `0110c0944330984ad97bd311cc7f082453f303b15bb52be256acc547c2c030aa` |
-| PCM WAV SHA-256 | `243258f56523a5cb8585720a0f14028e5850c7127a9e842f5da858548ad19627` |
+| edit.csv | `0110c0944330984ad97bd311cc7f082453f303b15bb52be256acc547c2c030aa` |
+| still.csv | `aea7e1b5f7a6c0ee8bce39f9002eb2c3028da31e6a1a49cbc10fc814459eea9c` |
+| toss.csv | `1d8b1d31b1240fa30c041c329620668964890efbc4dd4d948bd3d0dd08d99c6b` |
+| centre.csv | `68ffdfb9c3b8bf22733e7beea52e6853f1bc585d4de6a6c3614a05fd0af2e018` |
 
-A separate 320 kbit/s AAC audio-only trial decoded to the same sample count. Across 219 active one-second channel windows the maximum lag was zero samples and minimum correlation 0.98745. This checks the candidate soundtrack. Finished movies require their own verification. The existing [stream checker](../../../stir/film/sound/check_av.py) accepts the WAV, movie and evidence output path. The [Apple media checker](../../../stir/film/sound/Seek.swift) accepts the edit, a fresh output folder and the movies. Its shot-boundary, midpoint and fade seeks work for this timeline. Its optional extra sample for the earlier films' stroke labels is unused.
+The sound engine reads each frame's `tick` as **absolute simulation seconds**, including preheating. Use the exact same CSV for picture and sound. Even a small change to a source time can move a scrape or landing within a fixed-length shot. After any edit, regenerate the WAV from the corrected recordings and verify the new report and both movie streams. Equal running time alone does not establish sync. Keep any later musical mix and its own sound reference separate from this procedural master.
+
+The existing [stream checker](../../../stir/film/sound/check_av.py) accepts the WAV, movie and evidence output path. The [Apple media checker](../../../stir/film/sound/Seek.swift) accepts the edit, a fresh output folder and the movies. Its shot-boundary, midpoint and fade seeks work for this timeline. Its optional extra sample for the earlier films' stroke labels is unused.
