@@ -105,7 +105,7 @@ class CellularSlabTest {
     }
 
     @Test void finiteHotMetalSuppliesTheSampleWithoutExternalHeatingOrGasExchange() {
-        var vessel=new Vessel(AREA,.18,.02,20,200,40,0,0);
+        var vessel=new Vessel(AREA,.18,.02,20,200,40,.008,.85);
         var body=passive(vessel,140);
         var start=body.read();
         for(int i=0;i<160;i++) body.step(.25,QUIET);

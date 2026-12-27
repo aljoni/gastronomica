@@ -1,3 +1,20 @@
+# The British Kitchen · Phase III
+
+**Research branch.** Follow water and air through a deforming material in a heated cup. Compare two oven histories and inspect the same layers through cooling. The solver underpredicts expansion in a related batter. The hottest milk preparation is strongly mesh dependent. Actual pudding rise and collapse remain unresolved.
+
+[Findings and reproduction](kitchen/iii/README.md) · [Physical assumptions](kitchen/iii/Model.md) · [Measurement plan](kitchen/iii/Measurements.md) · [Numerical evidence](kitchen/iii/reference/summary.csv) · [Stable project](https://github.com/aljoni/gastronomica/tree/main)
+
+Use JDK 21 and Python 3.9+ at this checkout's root. Choose a fresh output path. Open the generated Inspector.html offline.
+
+~~~sh
+python3 -B kitchen/iii/run.py ../phase-iii
+python3 -B kitchen/iii/compare.py ../phase-iii
+~~~
+
+These are experimental calculations. They cannot establish food safety or suitability for consumption. Released packages predate this branch.
+
+---
+
 # The British Kitchen · Phase II
 
 **Experimental research branch.** Run a finite oven, a plate, a liquid bath and independently prepared materials on a common clock. Save the whole kitchen, change a pending intervention and compare it with the uninterrupted calculation. Use JDK 21 and Python 3.9+ from this checkout.
