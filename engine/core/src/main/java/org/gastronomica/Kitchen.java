@@ -65,6 +65,31 @@ public final class Kitchen {
     }
     public record Lift(String plate) implements Task {}
 
+    /** A deformable preparation and its finite vessel move together. */
+    public sealed interface Climate {}
+    public record Exposure(CellularSlab.Forcing boundary) implements Climate {
+        public Exposure { Objects.requireNonNull(boundary); }
+    }
+    /** Samples the named oven as a one-way imposed climate. No second charge
+     * against its heat or humidity ledger. See kitchen/iv/Checkpoint.md. */
+    public record Follow(String oven,double hWM2K,double emissivity,double transferMS,double rackWK)
+            implements Climate {
+        public Follow {
+            Objects.requireNonNull(oven);
+            range("convective transfer",hWM2K,0,1e6);
+            range("emissivity",emissivity,0,1);
+            range("film speed",transferMS,0,1);
+            range("rack contact",rackWK,0,500);
+        }
+        CellularSlab.Forcing forcing(KitchenOven.Reading r) {
+            var air=new Boundary(r.airC(),hWM2K,r.wallC(),emissivity,transferMS,r.vaporPa(),0);
+            return new CellularSlab.Forcing(air,r.rackC(),rackWK);
+        }
+    }
+    public record Deform(String id,Packet checkpoint,int hz,Climate climate) implements Task {}
+    public record Expose(String id,Climate climate) implements Task {}
+
+
     public record Event(long tick,long order,Task operation) {}
     public record Source(String id,String zone,Packet checkpoint) {
         public Observation observation() { return Mixture.restore(checkpoint.bytes()).observe(); }
@@ -95,6 +120,7 @@ public final class Kitchen {
             return new Account(inKg,inJ,mass,energy,electric,heat,conversion,outKg,outJ);
         }
         void interval(Totals start,Totals end) {
+            arrive(end.inKg-start.inKg,end.inJ-start.inJ);
             dump(end.outKg-start.outKg,end.outJ-start.outJ);
             drive(end.electric-start.electric,end.heat-start.heat,end.conversion-start.conversion);
         }
@@ -103,6 +129,9 @@ public final class Kitchen {
     record Vessel(int hz,Drive drive,Immersion contents) {}
     record LiquidState(int hz,Drive drive,Immersion.Frame frame) {}
     record Pair(String id,PhaseExchange state) {}
+    record Body(CellularSlab slab,int hz,Climate climate) {}
+    record Extended(Image kitchen,Deform[] bodies) {}
+    private static final int GKI2=0x474b4932;
     record Entry(Event event,Source[] before,Source[] after,double admittedKg,double admittedJ,
                  double removedKg,double removedJ) {}
     record Image(int hz,long tick,long sequence,Account account,String[] allocated,Zone[] zones,
@@ -113,6 +142,7 @@ public final class Kitchen {
     private static final class World {
         final SortedSet<String> allocated=new TreeSet<>();
         final SortedMap<String,Zone> zones=new TreeMap<>();
+        final SortedMap<String,Body> bodies=new TreeMap<>();
         final SortedMap<String,Load> batches=new TreeMap<>();
         final SortedMap<String,Vessel> baths=new TreeMap<>();
         final SortedMap<String,KitchenOven> ovens=new TreeMap<>();
@@ -135,6 +165,7 @@ public final class Kitchen {
             other.baths.forEach((k,b)->baths.put(k,new Vessel(b.hz,b.drive,Immersion.resume(b.contents.frame()))));
             other.ovens.forEach((k,o)->ovens.put(k,o.copy()));
             other.plates.forEach((k,p)->plates.put(k,new KitchenPlate(p)));
+            other.bodies.forEach((k,b)->bodies.put(k,new Body(b.slab.branch(),b.hz,b.climate)));
         }
         void reserve(String id) {
             if(!id.matches("[A-Za-z0-9_-]{1,48}") || !allocated.add(id))
@@ -168,6 +199,10 @@ public final class Kitchen {
     public Set<String> batches() { return Collections.unmodifiableSet(new TreeSet<>(w.batches.keySet())); }
     public Observation batch(String id) { return get(w.batches,id).material.observe(); }
     public String location(String id) { return get(w.batches,id).zone; }
+    public Set<String> bodies() { return Collections.unmodifiableSet(new TreeSet<>(w.bodies.keySet())); }
+    public CellularSlab.Reading body(String id) { return get(w.bodies,id).slab.read(); }
+    public byte[] bodyFrame(String id) { return get(w.bodies,id).slab.save(); }
+    public Climate climate(String id) { return get(w.bodies,id).climate; }
     public Immersion.Reading bath(String id) { return get(w.baths,id).contents.read(); }
     public PhaseExchange.Reading contact(String id) { return get(w.pairs,id).read(); }
     public KitchenOven.Reading oven(String id) { return get(w.ovens,id).read(); }
@@ -219,6 +254,14 @@ public final class Kitchen {
             sum.store(b.storedKg(),b.storedJ()); sum.drive(0,b.externalJ(),0);
         }
         for(var o:w.ovens.values()) cavity(o,sum);
+        for(var body:w.bodies.values()) {
+            var b=body.slab.totals();
+            sum.store(b.storedKg(),b.storageJ());
+            sum.arrive(b.inAirKg()+b.inVaporKg(),b.inJ());
+            sum.dump(b.outAirKg()+b.outVaporKg(),b.outJ());
+            // Signed external work, positive on expansion against atmosphere.
+            sum.drive(0,b.heatJ()-b.atmosphereJ(),0);
+        }
         for(var plate:w.plates.values()) plate.count(sum);
         for(var pair:w.pairs.values()) {
             var p=pair.read();
@@ -253,11 +296,38 @@ public final class Kitchen {
                     + sugar*(CARAMEL.cp()-SUCROSE.cp()));
         }
     }
+    private Body place(CellularSlab slab,int steps,Climate climate) {
+        frequency(steps);
+        if(Objects.requireNonNull(climate) instanceof Follow f &&
+                get(w.ovens,f.oven).design().hz()%steps!=0)
+            throw new IllegalArgumentException("Body frequency must divide the oven frequency");
+        return new Body(slab,steps,climate);
+    }
+    private Body admit(Deform entry) {
+        var body=place(CellularSlab.restore(entry.checkpoint.bytes()),entry.hz,entry.climate);
+        w.reserve(entry.id);
+        w.bodies.put(entry.id,body);
+        return body;
+    }
+    private void advanceClimate(String name,KitchenOven oven) {
+        int local=oven.design().hz();
+        var following=w.bodies.values().stream()
+                .filter(b->b.climate instanceof Follow f && f.oven.equals(name)).toList();
+        if(following.isEmpty()) { oven.advance(local/hz); return; }
+        for(int step=0;step<local/hz;step++) {
+            var air=oven.read();
+            for(var body:following) if(step%(local/body.hz)==0)
+                body.slab.step(1./body.hz,((Follow)body.climate).forcing(air));
+            oven.advance(1);
+        }
+    }
     private Totals interval(Totals start) {
         for(var a:w.batches.values()) stepBulk(a);
         for(var b:w.baths.values()) for(int i=0;i<b.hz/hz;i++)
             b.contents.advance(1.0/b.hz,b.drive.reservoirC,b.drive.conductanceWK);
-        for(var o:w.ovens.values()) o.advance(o.design().hz()/hz);
+        w.ovens.forEach(this::advanceClimate);
+        for(var body:w.bodies.values()) if(body.climate instanceof Exposure e)
+            for(int j=0;j<body.hz/hz;j++) body.slab.step(1./body.hz,e.boundary);
         for(var p:w.plates.values()) p.advance(hz);
         w.pairs.replaceAll((id,p)->p.advance(1.0/hz));
         var end=totals();
@@ -384,6 +454,14 @@ public final class Kitchen {
                 w.reserve(x.load); get(w.plates,x.plate).coat(x,book);
             }
             case Lift x -> get(w.plates,x.plate).liftCoating();
+            case Deform x -> {
+                var b=admit(x).slab.totals();
+                book.arrive(b.storedKg(),b.storageJ());
+            }
+            case Expose x -> {
+                var old=get(w.bodies,x.id);
+                w.bodies.put(x.id,place(old.slab,old.hz,x.climate));
+            }
         }
         account().verify();
         w.history.add(new Entry(event,in.toArray(Source[]::new),out.toArray(Source[]::new),
@@ -439,16 +517,33 @@ public final class Kitchen {
                 w.pairs.entrySet().stream().map(e->new Pair(e.getKey(),e.getValue())).toArray(Pair[]::new),
                 w.pending.toArray(Event[]::new),w.history.toArray(Entry[]::new));
     }
-    public byte[] save() { return KitchenWire.encode(image()); }
+    private Deform[] loaded() {
+        return w.bodies.entrySet().stream().map(e->{
+            var b=e.getValue();
+            return new Deform(e.getKey(),new Packet(b.slab.save()),b.hz,b.climate);
+        }).toArray(Deform[]::new);
+    }
+    public byte[] save() {
+        var base=image();
+        // A pending deformable operation must be versioned even before its first admission.
+        if(w.bodies.isEmpty() && w.pending.stream().noneMatch(e->
+                e.operation instanceof Deform || e.operation instanceof Expose))
+            return KitchenWire.encode(base);
+        return KitchenWire.encode(new Extended(base,loaded()),GKI2);
+    }
     /** Computational branch, with entirely independent inventory accounts. */
-    public Kitchen branch() { return unpack(image()); }
+    public Kitchen branch() { return unpack(image(),loaded()); }
     /** Continue directly from active states. Does not execute past events. */
     public static Kitchen restore(byte[] checkpoint) {
-        var restored=unpack(KitchenWire.decode(checkpoint,Image.class));
+        Kitchen restored;
+        if(checkpoint.length>=4 && java.nio.ByteBuffer.wrap(checkpoint).getInt()==GKI2) {
+            var ext=KitchenWire.decode(checkpoint,Extended.class,GKI2);
+            restored=unpack(ext.kitchen,ext.bodies);
+        } else restored=unpack(KitchenWire.decode(checkpoint,Image.class),new Deform[0]);
         if(!Arrays.equals(checkpoint,restored.save())) throw new IllegalArgumentException("Noncanonical kitchen");
         return restored;
     }
-    private static Kitchen unpack(Image f) {
+    private static Kitchen unpack(Image f,Deform[] bodies) {
         var k=new Kitchen(f.hz); var v=k.w;
         if(f.tick<0 || f.tick>END || f.sequence<0) throw new IllegalArgumentException("Invalid clock");
         v.tick=f.tick; v.sequence=f.sequence;
@@ -473,6 +568,7 @@ public final class Kitchen {
             v.plates.put(p.id(),new KitchenPlate(p));
         }
         for(var p:f.pairs) { v.reserve(p.id); v.pairs.put(p.id,p.state); }
+        for(var current:bodies) k.admit(current);
         var reserved=new TreeSet<>(List.of(f.allocated));
         if(!reserved.containsAll(v.allocated)) throw new IllegalArgumentException("Ownership index");
         v.allocated.addAll(reserved);

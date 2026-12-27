@@ -7,7 +7,7 @@ import java.util.*;
 import java.util.zip.CRC32;
 
 /**
- * GKI1. Local checkpoints only. Decode a closed, code-defined tree of records.
+ * GKI1, GKI2 and cell frames. Local checkpoints only. Decode a closed, code-defined tree of records.
  * No class names or object references from the file are resolved dynamically.
  * Field order, event names and nested formats form part of the version.
  */
@@ -90,11 +90,12 @@ final class KitchenWire {
         return schema.constructor.newInstance(values);
     }
 
-    static byte[] encode(Record root) {
+    static byte[] encode(Record root) { return encode(root,MAGIC); }
+    static byte[] encode(Record root,int magic) {
         try {
             var bytes=new ByteArrayOutputStream();
             var out=new DataOutputStream(bytes);
-            out.writeInt(MAGIC);
+            out.writeInt(magic);
             write(out,root.getClass(),root);
             var crc=new CRC32();
             crc.update(bytes.toByteArray()); out.writeInt((int)crc.getValue());
@@ -104,13 +105,16 @@ final class KitchenWire {
         }
     }
     static <T extends Record> T decode(byte[] bytes,Class<T> schema) {
+        return decode(bytes,schema,MAGIC);
+    }
+    static <T extends Record> T decode(byte[] bytes,Class<T> schema,int magic) {
         int n=bytes.length-4;
         if(n<4 || bytes.length>MAX) throw new IllegalArgumentException("Invalid kitchen length");
         var crc=new CRC32(); crc.update(bytes,0,n);
         if((int)crc.getValue()!=ByteBuffer.wrap(bytes).getInt(n))
             throw new IllegalArgumentException("Kitchen checksum mismatch");
         try (var in=new DataInputStream(new ByteArrayInputStream(bytes,0,n))) {
-            if(in.readInt()!=MAGIC) throw new IOException("Unsupported kitchen version");
+            if(in.readInt()!=magic) throw new IOException("Unsupported kitchen version");
             var result=schema.cast(read(in,schema));
             if(in.available()!=0) throw new IOException("Trailing bytes");
             return result;

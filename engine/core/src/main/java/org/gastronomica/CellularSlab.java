@@ -85,10 +85,25 @@ public final class CellularSlab {
     private final Network network;
     private final Transport transport;
     private final MoistureMaterial sorption;
+    private final Parameters initialParameters;
     private final double initialKg,initialJ;
     private Cell[] cells;
     private double time,tinC;
     private Meters m=new Meters();
+    private Cavities.State cavities;
+
+    public CellularSlab(Mixture input,Vessel tin,double initialTinC,int count,double gasFraction,
+                        Network network,Transport transport,MoistureMaterial sorption,Cavities.Law law) {
+        this(input,tin,initialTinC,count,gasFraction,network,transport,sorption);
+        if(network.reliefPerS!=0 || network.exchangePerS!=0)
+            throw new IllegalArgumentException("Connected gas replaces parallel vents");
+        cavities=Cavities.start(law,count);
+    }
+    public Cavities.History history() {
+        if(cavities==null) throw new IllegalStateException("No cohesive interfaces");
+        return cavities.history();
+    }
+
 
     public CellularSlab(Mixture input,Vessel tin,double initialTinC,int count,double gasFraction,
                         Network network,Transport transport,MoistureMaterial sorption) {
@@ -96,6 +111,7 @@ public final class CellularSlab {
         this.transport=Objects.requireNonNull(transport); this.sorption=Objects.requireNonNull(sorption);
         tinC=range("vessel",initialTinC,.1,275);
         range("initial gas fraction",gasFraction,.0001,.6);
+        initialParameters=input.parameters();
         var b=input.observe();
         range("start temperature",b.temperatureC(),1,95);
         double condensed=BatterColumn.condensedM3(b);
@@ -114,30 +130,50 @@ public final class CellularSlab {
         initialJ=j; initialKg=kg;
     }
     private CellularSlab(CellularSlab p) {
-        tin=p.tin; network=p.network; transport=p.transport; sorption=p.sorption;
+        initialParameters=p.initialParameters;
+        cavities=p.cavities; tin=p.tin; network=p.network; transport=p.transport; sorption=p.sorption;
         initialKg=p.initialKg; initialJ=p.initialJ; time=p.time; tinC=p.tinC;
         m=new Meters(p.m); cells=Arrays.stream(p.cells).map(Cell::new).toArray(Cell[]::new);
     }
     public CellularSlab branch() { return new CellularSlab(this); }
-    private Balance account(Cell[] state,double vesselC,Meters f) {
+    public List<Cavities.Section> geometry() {
+        if(cavities==null) throw new IllegalStateException("No cohesive interfaces");
+        return List.of(Cavities.geometry(cells,cavities,tin));
+    }
+    private Balance account(Cell[] state,double vesselC,Meters f,Cavities.State zones) {
         double kg=0,j=tin.capacityJK*vesselC,elastic=0;
         for(var s:state) { kg+=s.mass(); j+=s.storage(); elastic+=s.elastic; }
+        if(zones!=null) j+=zones.interfaceJ();
         return new Balance(initialKg,initialJ,kg,j,f.heat,f.loss,f.gain,f.work,f.diss,elastic,
                 f.outAir,f.outV,f.inAir,f.inV,f.evap,f.cond,f.surfaceOut,f.surfaceIn,f.contact,f.free,f.numeric);
     }
+    private Network response(int i) {
+        return cavities==null?network:Cavities.response(cavities,cells.length,i,network);
+    }
+    // Series resistance for a centred gap. Gas elsewhere is dispersed.
+    private double conductivity(Cell a,double gap) {
+        if(gap==0) return transport.conductivity(a.b,a.volume());
+        double volume=a.volume(),dispersed=volume-gap*tin.areaM2;
+        double k=transport.conductivity(a.b,dispersed);
+        return volume/(dispersed/k+gap*tin.areaM2/.026);
+    }
     public Reading read() {
+        var shape=cavities==null?null:Cavities.geometry(cells,cavities,tin);
         var result=new ArrayList<Layer>();
         double z=0;
         for(var a:cells) {
             var b=a.b;
             double y=z+a.volume()/tin.areaM2;
+            int i=result.size();
+            var mode=response(i);
+            double gap=shape==null?0:shape[i].gapHighM()-shape[i].gapLowM();
             result.add(new Layer(z,y,b.temperatureC,a.dry,b.kg(WATER),a.vap,a.air,a.ref*a.x,a.p,
-                    a.activity,b.gelatinized,b.denatured,b.coagulated,a.support,network.modulus(a.support),
-                    network.viscosity(b.temperatureC,a.support),a.stress,a.elastic,
-                    transport.conductivity(b,a.volume()),b.kg(PROTEIN),b.kg(STARCH),b.enthalpy()));
+                    a.activity,b.gelatinized,b.denatured,b.coagulated,a.support,mode.modulus(a.support),
+                    mode.viscosity(b.temperatureC,a.support),a.stress,a.elastic,
+                    conductivity(a,gap),b.kg(PROTEIN),b.kg(STARCH),b.enthalpy()));
             z=y;
         }
-        return new Reading(time,tinC,result,account(cells,tinC,m));
+        return new Reading(time,tinC,result,account(cells,tinC,m,cavities));
     }
 
     /** Tridiagonal elimination for a conservative frozen-coefficient transfer step. */
@@ -168,21 +204,28 @@ public final class CellularSlab {
         double[] width=new double[n],k=new double[n],resistance=new double[n],liquidG=new double[n];
         double[] wall=new double[n],free=new double[n],film=new double[n],source=new double[n];
         double z=0;
+        var shape=cavities==null?null:Cavities.geometry(cells,cavities,tin);
         var water=new Matrix(n);
         var air=env.air;
         for(int i=0;i<n;i++) {
             var a=cells[i];
             double dz=width[i]=a.volume()/tin.areaM2;
             double diff=transport.diffusion(a.b.temperatureC);
-            resistance[i]=diff==0 ? Double.POSITIVE_INFINITY : .5*dz*dz/(diff*a.dry);
+            double gap=shape==null?0:shape[i].gapHighM()-shape[i].gapLowM();
+            // A cracked cross-section need not heal when its faces recontact.
+            // The alternative instant reconnection is a sensitivity control.
+            boolean cut=shape!=null && (cavities.law().instantRewet()?gap>0:
+                    cavities.plane()[i/(n/cavities.law().bands())]==i);
+            resistance[i]=diff==0 || cut ? Double.POSITIVE_INFINITY : .5*dz*dz/(diff*a.dry);
             if(i>0) liquidG[i]=dt/(resistance[i-1]+resistance[i]);
             water.diag[i]=a.dry;
             water.q[i]=a.b.kg(WATER);
-            k[i]=transport.conductivity(a.b,a.volume());
+            k[i]=conductivity(a,gap);
             double side=clamp(tin.rimM-z,0,dz);
-            wall[i]=dt*tin.perimeterM*side*tin.sideWM2K;
+            wall[i]=shape==null?dt*tin.perimeterM*side*tin.sideWM2K:
+                    dt*shape[i].contactM2()*tin.sideWM2K;
             if(i==0) wall[i]+=dt*tin.areaM2*tin.baseWM2K/(1+.5*dz*tin.baseWM2K/k[i]);
-            free[i]=(i==n-1?tin.areaM2:0)+tin.perimeterM*(dz-side);
+            free[i]=shape==null?(i==n-1?tin.areaM2:0)+tin.perimeterM*(dz-side):shape[i].freeM2();
             double r=ThermalProbe.radiation(air,a.b.temperatureC);
             film[i]=dt*free[i]*(air.convectionWPerM2K()+r);
             source[i]=dt*free[i]*(air.convectionWPerM2K()*air.airC()+r*air.radiantC()+air.fluxWPerM2());
@@ -222,6 +265,7 @@ public final class CellularSlab {
         var next=new Cell[n];
         var ledger=new Meters(m);
         ledger.heat+=input-g*metal;
+        var gas=cavities==null?null:PoreFlow.move(cells,width,cavities.law(),tin.areaM2,dt,air,ledger);
         var law=new MoistureLaw(sorption);
         for(int i=0;i<n;i++) {
             var a=cells[i];
@@ -233,7 +277,11 @@ public final class CellularSlab {
                     +(w-a.b.kg(WATER))*WATER.cp()*predicted;
             var b=next[i]=new Cell(a);
             law.prepare(a.b,a.volume(),a.b.temperatureC,transport);
-            new PoreBalance(a,law,network,dt,air,free[i],w+a.vap,target).solve(b,ledger,predicted);
+            if(gas!=null) {
+                a=new Cell(a);
+                a.air=gas.air()[i]; a.vap=gas.vapor()[i]; target+=gas.heat()[i];
+            }
+            new PoreBalance(a,law,response(i),dt,air,free[i],w+a.vap,target).solve(b,ledger,predicted);
             b.b.seconds+=dt;
             Structure.limitDispersion(b.b);
             if(transport.transformations()) {
@@ -241,9 +289,43 @@ public final class CellularSlab {
                 b.support=max(a.support,MaterialState.thermalGel(b.b));
             }
         }
-        var balance=account(next,metal,ledger);
+        var updated=cavities==null?null:Cavities.advance(next,cavities,tin,network,gas);
+        var balance=account(next,metal,ledger,updated);
         if(!(abs(balance.massErrorKg())<1e-10 && abs(balance.energyErrorJ())<1e-5))
             throw new IllegalStateException("Cellular ledger "+balance);
-        cells=next; tinC=metal; time+=dt; m=ledger;
+        cells=next; tinC=metal; time+=dt; m=ledger; cavities=updated;
+    }
+
+    Balance totals() { return account(cells,tinC,m,cavities); }
+    /** GCS1 checkpoint, including all admission, material and boundary-flow history. */
+    public byte[] save() {
+        var elements=Arrays.stream(cells).map(c->SlabWire.pack(c,initialParameters))
+                .toArray(SlabWire.Element[]::new);
+        return KitchenWire.encode(new SlabWire.Frame(tin,network,transport,sorption,initialParameters,
+                time,tinC,totals(),elements,cavities==null ? new Cavities.State[0] : new Cavities.State[]{cavities}),
+                SlabWire.MAGIC);
+    }
+    private CellularSlab(SlabWire.Frame f) {
+        tin=f.tin(); network=f.network(); transport=f.transport(); sorption=f.sorption();
+        initialParameters=f.parameters();
+        initialKg=f.balance().initialKg(); initialJ=f.balance().initialJ();
+        time=range("simulation time",f.seconds(),0,1e12);
+        tinC=range("tin temperature",f.tinC(),0,275);
+        cells=SlabWire.cells(f);
+        if(f.structure().length>1) throw new IllegalArgumentException("Unexpected second cavity state");
+        if(f.structure().length==1) {
+            if(network.reliefPerS!=0 || network.exchangePerS!=0)
+                throw new IllegalArgumentException("Connected gas cannot have parallel vents");
+            cavities=f.structure()[0];
+            cavities.validate(cells.length);
+        }
+        SlabWire.mechanics(cells,network,cavities);
+        m=SlabWire.meters(f.balance());
+        if(!f.balance().equals(totals())) throw new IllegalArgumentException("Inconsistent column inventory");
+    }
+    public static CellularSlab restore(byte[] data) {
+        var result=new CellularSlab(KitchenWire.decode(data,SlabWire.Frame.class,SlabWire.MAGIC));
+        if(!Arrays.equals(data,result.save())) throw new IllegalArgumentException("Noncanonical column");
+        return result;
     }
 }

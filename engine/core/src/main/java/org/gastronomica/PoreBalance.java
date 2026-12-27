@@ -16,6 +16,11 @@ final class PoreBalance {
         Cell(Batch material,double ref) {
             b=material; this.ref=ref; dry=b.massKg()-b.kg(WATER);
         }
+        // The original dry inventory is stored directly. Recomputing it after
+        // water transport by subtracting two rounded masses can lose a bit.
+        Cell(Batch material,double ref,double dry) {
+            b=material; this.ref=ref; this.dry=dry;
+        }
         Cell(Cell old) {
             b=old.b.copy(); ref=old.ref; dry=old.dry;
             air=old.air; vap=old.vap; x=old.x; p=old.p; activity=old.activity;
