@@ -88,6 +88,7 @@ def compile_lab():
         cp = os.pathsep.join(str(j) for j in deps + [CORE])
         subprocess.run([tool("javac"), "--release", "21", "-encoding", "UTF-8", "-d", classes,
                         "-cp", cp, *sorted((MAC / "Engine").glob("*.java")),
+                        *sorted((ROOT.parent / "wok").glob("*.java")),
                         *sorted(Path("src").glob("*.java"))], check=True)
         shutil.copy("icon.png", classes)
         for shader in ("surface", "shadow", "cloud", "resolve"):
@@ -200,7 +201,9 @@ def main():
             subprocess.run(cmd + ["--test"], check=True)
             with tempfile.TemporaryDirectory(dir=B) as tmp:
                 subprocess.run([tool("javac"), "--release", "21", "-encoding", "UTF-8", "-cp", cp,
-                                "-d", tmp, "tests/StudioTest.java"], check=True)
+                                "-d", tmp, "tests/StudioTest.java", "../wok/tests/WokLabTest.java"], check=True)
+                subprocess.run([tool("java"), "-Djava.awt.headless=true", "-cp",
+                                cp + os.pathsep + tmp, "org.gastronomica.WokLabTest"], check=True)
                 subprocess.run([tool("java"), "-Djava.awt.headless=true", "-cp",
                                 cp + os.pathsep + tmp, "StudioTest"], check=True)
         if args.run is not None:

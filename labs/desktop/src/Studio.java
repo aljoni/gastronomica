@@ -289,6 +289,15 @@ final class Studio extends LabWidget {
                     "Offline film study",JOptionPane.INFORMATION_MESSAGE);
         }
     }
+    private Window wok;
+    private void openWok() {
+        if (wok == null || !wok.isDisplayable()) {
+            wok = org.gastronomica.WokLab.open(SwingUtilities.getWindowAncestor(this));
+        } else {
+            wok.toFront();
+            wok.requestFocus();
+        }
+    }
     private void experiment(Component invoker) {
         JPopupMenu menu=new JPopupMenu();
         menu.add(item("Save experiment…",()->document("save")));
@@ -303,6 +312,7 @@ final class Studio extends LabWidget {
             examples.add(item(human,()->document("example:"+example+".json")));
         }
         menu.add(examples);
+        menu.add(item("Live wok (research)…",this::openWok));
         JMenu studies=new JMenu("Film studies (offline)");
         studies.setUI(new javax.swing.plaf.basic.BasicMenuUI());
         studies.add(item("The Science of Cooking",()->openStudy("Cooking")));

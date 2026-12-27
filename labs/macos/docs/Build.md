@@ -4,6 +4,8 @@ Lab targets Apple Silicon and macOS 14 or later. The development machine is an M
 
 See [installation and Gatekeeper guidance](../../../README.md#run-lab) for the prebuilt, ad hoc signed, unnotarised application.
 
+This research branch adds the [live wok window](../../wok/README.md) when the selected JAR includes the experimental `WokExperiment` class. For that variant, `jlink` includes `java.desktop` and its dependencies, and the build includes `Resources/wok.jar`. The original release JAR leaves the new menu out. The rest of the packaging and launch procedure is unchanged.
+
 ## Run the application
 
 Open **Gastronomica Lab.app** in Finder or use the following commands from a source checkout.
@@ -50,7 +52,7 @@ The script assembles a fresh temporary bundle, checks the nested Java binaries, 
 | `Resources/engine.jar` | Java 21 application adapter compiled from `Engine/*.java` |
 | `Resources/studies/` | Offline film data and visualisation pages |
 | `Resources/gastronomica-0.8.0.jar` | Unmodified selected scientific library |
-| `Resources/runtime` | [Custom runtime image](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jlink.html) containing `java.base` and its notices |
+| `Resources/runtime` | [Custom runtime image](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jlink.html) containing `java.base` and its notices, plus desktop dependencies for the wok window |
 
 To check a build or isolate the worker without starting a graphical session, run these commands.
 

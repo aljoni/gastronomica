@@ -39,6 +39,9 @@ final class LabApplication:NSObject,NSApplicationDelegate {
                 item.representedObject=job.rawValue
             }
             file.addItem(.separator())
+            if m.hasWok {
+                file.addItem(withTitle:"Live wok (research)…",action:#selector(wokAction),keyEquivalent:"").target=self
+            }
             let studies=NSMenu(title:"Film studies (offline)")
             file.addItem(withTitle:studies.title,action:nil,keyEquivalent:"").submenu=studies
             for study in FilmStudy.allCases {
@@ -62,7 +65,7 @@ final class LabApplication:NSObject,NSApplicationDelegate {
             let size=NSSize(width:min(1392,max(1080,available.width-40)),height:min(866,max(700,available.height-40)))
             let w=NSWindow(contentRect:CGRect(origin:.zero,size:size),
                   styleMask:[.titled,.resizable,.closable,.miniaturizable,.fullSizeContentView],backing:.buffered,defer:false)
-            w.title="Gastronomica Lab"
+            w.title=m.hasWok ? "Gastronomica Lab — Wok Research":"Gastronomica Lab"
             w.isReleasedWhenClosed=false
             w.titleVisibility = .hidden
             w.titlebarAppearsTransparent=true
@@ -76,6 +79,11 @@ final class LabApplication:NSObject,NSApplicationDelegate {
             w.center()
             w.makeKeyAndOrderFront(nil)
             if !gallery { NSApp.activate(ignoringOtherApps:true) }
+            if m.hasWok && args.count==2 && args[1]=="--wok" { m.openWok() }
+            if args.count==2 && args[1]=="--wok-smoke" {
+                guard m.hasWok else {exit(1)}
+                m.openWok(smoke:true)
+            }
             if gallery {
                 Task { @MainActor in
                     do {
@@ -94,6 +102,7 @@ final class LabApplication:NSObject,NSApplicationDelegate {
             exit(1)
         }
     }
+    @objc func wokAction() { model?.openWok() }
     @objc func studyAction(_ sender:NSMenuItem) {
         guard let key=sender.representedObject as? String,let study=FilmStudy(rawValue:key) else {return}
         model?.openStudy(study)

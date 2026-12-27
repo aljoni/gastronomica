@@ -1,0 +1,59 @@
+#!/bin/bash
+# Create a distinctly named, local-only experimental bundle. No release operations.
+# Invoke after building with the verified Apple Silicon Temurin JDK noted below.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+top=$(cd "$here/../.." && pwd)
+app="$top/labs/macos/build/Gastronomica Lab.app"
+name=Gastronomica-Lab-Wok-Research-macOS-arm64
+zip="${1:?Supply a new .zip path}"
+test ! -e "$zip"
+staging=$(mktemp -d "${TMPDIR:-/tmp}/lab-wok.XXXXXXXX")
+trap 'rm -rf -- "$staging"' EXIT
+dest="$staging/$name"
+copy="$dest/Gastronomica Lab — Wok Research.app"
+mkdir "$dest"
+ditto --norsrc --noextattr "$app" "$copy"
+codesign --verify --deep --strict "$copy"
+test "$(plutil -extract CFBundleIdentifier raw "$copy/Contents/Info.plist")" = org.gastronomica.lab.wok.research
+res="$copy/Contents/Resources"
+test -s "$res/wok.jar"
+test -f "$res/runtime/legal/java.desktop/LICENSE"
+"$res/runtime/bin/java" -version > "$staging/runtime.log" 2>&1
+grep -F 'Temurin-21.0.13.1+2' "$staging/runtime.log" >/dev/null
+"$res/runtime/bin/java" --list-modules > "$dest/JAVA-MODULES.txt"
+if find "$res/runtime" -name '*.dylib' -exec otool -L {} + | grep -E '^[[:space:]]+/(opt|Users|usr/local)/'; then
+    echo "Runtime depends on external libraries. Aborting." >&2
+    exit 1
+fi
+cp "$top/LICENSE" "$top/NOTICE" "$dest/"
+cp "$here/Runtime.txt" "$dest/"
+cp "$top/labs/macos/build.sh" "$dest/build-recipe.sh"
+cp "$here/README.md" "$dest/Wok-guide.md"
+cat > "$dest/START-HERE.txt" <<'GUIDE'
+Gastronomica Lab — Wok Research
+Local experiment for Apple Silicon and macOS 14+ with Metal.
+Ad hoc signed, no Developer ID or notarisation. Respect Gatekeeper prompts.
+This is a private research preview. Do not redistribute or replace installed Lab.
+
+Open Gastronomica Lab — Wok Research.app in this folder. Choose
+Experiment → Live wok (research)… to open a separate scientific window.
+The older pan and oven sessions keep their own clocks. Pause them if desired.
+
+Select Add oil, Insert sample, Contact, and Toss. Press Space to play or pause.
+Try ¼× and Elevation. While paused, press . to advance a single 1/60 s step.
+Verify replay repeats the inputs in memory and checks the terminal observation.
+The new window uses diagnostic projections. Film rendering and sound are offline.
+
+Wok-guide.md contains the full controls and limits. Its development paths refer
+to the source tree. The build recipe is supplied for reference. The runtime,
+application and studies work without Internet access or an installed JDK.
+Close Lab before removing this local folder. Save any separate pan or oven
+experiments you want to keep elsewhere first.
+
+Conceived and directed by Alex Nicholson. Developed with substantial AI assistance
+from ChatGPT and OpenAI Codex. Original code under Apache 2.0. See Runtime.txt.
+This experimental model cannot assess food safety or suitability for consumption.
+GUIDE
+ditto -c -k --norsrc --noextattr --keepParent "$dest" "$zip"
+shasum -a 256 "$zip"

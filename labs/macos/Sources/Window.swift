@@ -69,7 +69,7 @@ struct Workbench:View {
             HStack(spacing:9) {
                 glyph("flame.fill",21).foregroundStyle(ember)
                 Text("Gastronomica").font(.system(size:19,weight:.semibold,design:.rounded))
-                Text("LAB").font(.system(size:10,weight:.bold)).tracking(1).foregroundStyle(ember)
+                Text(m.hasWok ? "LAB · RESEARCH":"LAB").font(.system(size:10,weight:.bold)).tracking(1).foregroundStyle(ember)
                     .padding(.horizontal,6).padding(.vertical,3).background(ember.opacity(0.12),in:RoundedRectangle(cornerRadius:4))
                 Spacer()
                 Button {sound.toggle()} label:{glyph(m.volume==0 ? "speaker.slash":"speaker.wave.2").frame(width:30,height:31)}
@@ -80,6 +80,7 @@ struct Workbench:View {
                     Button("Save experiment…"){m.document(.save)}
                     Button("Open checkpoint…"){m.document(.resume)}
                     Button("Replay and verify…"){m.document(.verify)}
+                    if m.hasWok { Button("Live wok (research)…"){m.openWok()} }
                     Menu("Film studies (offline)") {
                         ForEach(FilmStudy.allCases,id:\.self) { study in
                             Button(study.title) {m.openStudy(study)}

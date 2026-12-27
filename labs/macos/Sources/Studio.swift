@@ -25,6 +25,9 @@ final class Studio:ObservableObject {
     let renderer:KitchenRenderer
     weak var stage:Stage?
     private let worker:LabBridge
+    private let resources:URL
+    private var wok:Process?
+    var hasWok:Bool { FileManager.default.fileExists(atPath:resources.appendingPathComponent("wok.jar").path) }
     private let lane=DispatchQueue(label:"org.gastronomica.experiment",qos:.userInitiated)
     let gallery:Bool
     private let audio=FryingAudio()
@@ -54,6 +57,7 @@ final class Studio:ObservableObject {
 
     init(_ renderer:KitchenRenderer,resources:URL,gallery:Bool) throws {
         self.gallery=gallery
+        self.resources=resources
         self.renderer=renderer
         worker=try LabBridge(java:resources.appendingPathComponent("runtime/bin/java"),
                              classpath:["engine.jar","gastronomica-0.8.0.jar"].map{resources.appendingPathComponent($0).path}.joined(separator:":"))
@@ -65,6 +69,43 @@ final class Studio:ObservableObject {
         timer=pulse
         RunLoop.main.add(pulse,forMode:.common)
     }
+    // Separate solver and UI. Do not send wok commands to the pan/oven worker.
+    func openWok(smoke:Bool=false) {
+        guard hasWok else {return}
+        if let wok,wok.isRunning {
+            NSRunningApplication(processIdentifier:wok.processIdentifier)?.activate(options:[])
+            return
+        }
+        let research=Process()
+        var environment=ProcessInfo.processInfo.environment
+        for key in ["_JAVA_OPTIONS","JAVA_TOOL_OPTIONS","JDK_JAVA_OPTIONS","CLASSPATH"] {
+            environment.removeValue(forKey:key)
+        }
+        research.environment=environment
+        research.executableURL=resources.appendingPathComponent("runtime/bin/java")
+        let jars=["wok.jar","gastronomica-0.8.0.jar"].map{resources.appendingPathComponent($0).path}
+        research.arguments=["-Xmx256m","-Xdock:name=Gastronomica Lab · Wok",
+                            "-cp",jars.joined(separator:":"),"org.gastronomica.WokLab"]
+        if smoke { research.arguments?.append("--window-check") }
+        research.terminationHandler={ [weak self] child in
+            if smoke {
+                DispatchQueue.main.async {
+                    if child.terminationReason != .exit || child.terminationStatus != 0 {exit(1)}
+                    NSApp.terminate(nil)
+                }
+                return
+            }
+            guard child.terminationStatus != 0,child.terminationReason == .exit else {return}
+            DispatchQueue.main.async { [weak self] in self?.error="The live wok session closed unexpectedly." }
+        }
+        do {
+            try research.run()
+            wok=research
+        } catch {
+            if smoke { fputs("Could not launch the wok test window.\n",stderr);exit(1) }
+            self.error=error.localizedDescription
+        }
+    }
     func openStudy(_ study:FilmStudy) {
         guard let url=Bundle.main.url(forResource:study.rawValue,withExtension:"html",subdirectory:"studies"),
               NSWorkspace.shared.open(url) else {
@@ -73,6 +114,7 @@ final class Studio:ObservableObject {
         }
     }
     func close() {
+        if let wok,wok.isRunning { wok.terminate() }
         timer?.invalidate()
         audio.stop()
         // Never wait on a long replay from the main thread. Process exit also closes the pipes.

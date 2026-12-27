@@ -1,5 +1,7 @@
 # Gastronomica Lab 0.6.0 for Windows and Linux
 
+**Research branch.** Choose **Experiment → Live wok (research)…** in a local source build. The [shared diagnostic window](../wok/README.md) advances the curved vessel and persistent parcels in real time. Published 0.6.0 downloads predate this work.
+
 Open **Experiment → Film studies (offline)** and choose a title. [Four interactive reports](../studies/README.md) open in your browser with recorded numerical data. The live workbench keeps its own experiment and continues advancing if you leave it running. Pause before switching views to hold the current time.
 
 This desktop client uses the same Java worker, Core 0.8.0 and [recorded experiments](../macos/examples) as the [native macOS application](../macos). The [qualification report](../../docs/CROSS-PLATFORM.md) distinguishes interactive tests, software rendering and numerical checks. The model is experimental. Its predictions and appearance cannot establish food safety.

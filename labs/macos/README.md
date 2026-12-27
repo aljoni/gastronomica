@@ -1,5 +1,7 @@
 # Gastronomica Lab 0.6.0 · Apple Silicon
 
+**Research branch.** Choose **Experiment → Live wok (research)…** in a local source build. The [shared diagnostic window](../wok/README.md) advances the curved vessel and persistent parcels in real time. Published 0.6.0 downloads predate this work.
+
 Open **Experiment → Film studies (offline)** and choose a title. [Four interactive reports](../studies/README.md) open in your browser with recorded numerical data. The live workbench keeps its own experiment and continues advancing if you leave it running. Pause before switching views to hold the current time.
 
 [Qualified downloads, platform limits and checksums](https://github.com/aljoni/gastronomica/releases/tag/lab-v0.6.0) · [Installation](../../README.md#run-lab)
