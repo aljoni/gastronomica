@@ -71,8 +71,11 @@ jobs:
           "$py" tools/studies.py engine/build/film-studies --summary
 
       - name: Regenerate The Science of Cooking histories and verify endpoint restores
-        if: matrix.os == 'macos-15'
-        run: python3 cinema/reproduce.py engine/build/cooking
+        shell: bash
+        run: |
+          py=python3
+          if [[ "$RUNNER_OS" = Windows ]]; then py=python; fi
+          "$py" cinema/reproduce.py engine/build/cooking
 
       - name: Check the public Java example and reaction diagnostics
         if: runner.os == 'Linux'

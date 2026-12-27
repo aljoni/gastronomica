@@ -50,8 +50,12 @@ def reading(s, clock):
     if not (abs(gram)<1e-7 and abs(joule)<1e-4): raise ValueError(('Whole-trial balance error', clock,gram,joule))
     r=s['regions'][1 if s['sample']=='egg' else 0] if regions else {}
     c=r.get('cells',[{},{}])
-    volume=sum(a['faceMm2']*a['depthMm'] for a in regions)
-    baseline=sum(a['initialFaceMm2']*a['initialDepthMm'] for a in regions)
+    # Preserve the original recorder's order of binary64 additions. Python
+    # 3.12+ sum() can round this derived column differently from the film CSV.
+    volume = baseline = 0.0
+    for region in regions:
+        volume += region['faceMm2'] * region['depthMm']
+        baseline += region['initialFaceMm2'] * region['initialDepthMm']
     return dict(tick_s=clock,sample=s['sample'],food_s=s.get('foodSeconds',clock) if regions else None,
                 exposure='empty' if not regions else 'ambient' if not s['onPan'] else 'oven' if oven else 'pan',
                 turned=int(s['turned']),pan_or_oven_C=pool.get('panC',s['panC']),food_g=s['massG'],

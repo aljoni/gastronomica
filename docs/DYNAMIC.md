@@ -46,6 +46,8 @@ The local release check used fresh source clones on an Apple M2 Max with OpenJDK
 
 For the full sensitivity work use the [panel procedure](../fire/README.md) and [bed procedure](../stir/README.md), with Bash and NumPy. The offline viewer comparison in [Lab studies](../labs/studies/README.md) checks the packaged datasets against generated output. CI checks the original test catalogue and summary replays. See [the workflow](../.github/workflows/verify.yml) for the exact scope on each host.
 
+**Portability finding.** The first macOS CI check of the original film reported a single file mismatch. With Python 3.14 versus 3.9, 1,133 of the 5,004 rows differed only in the derived body volume ratio, by at most 4.45 × 10⁻¹⁶. Python changed how `sum` accumulates floats. The recorder now adds the volume terms in the original order explicitly. The worker responses, checkpoints, reference digests and numerical tolerances were unchanged. The workflow checks these original film streams on all four runners.
+
 ## Distribution and compatibility
 
 Core is a standalone JAR and the CLI has POSIX and Windows launchers. Supply Java 21 for both. Lab includes its own Java runtime. Keep prior experiments and use a new extraction directory. Uninstall by removing the extracted directory after saving your own data elsewhere. Remove an optional Linux launcher with `./desktop-entry remove` first. Retain normal OS security protections.
