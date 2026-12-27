@@ -58,10 +58,20 @@ final class Renderer {
         sm=texture(d,3072,3072,.depth32Float,1,[.renderTarget,.shaderRead])
         ambient=texture(d,512,512,Self.format,1,[.renderTarget,.shaderRead])
         station=Storage(d,Mesh.kitchen())
-        grain=texture(d,256,256,.rgba8Unorm,1,.shaderRead,.shared)
+        let noise=MTLTextureDescriptor.texture2DDescriptor(pixelFormat:.rgba8Unorm,width:256,height:256,mipmapped:true)
+        noise.usage = .shaderRead
+        noise.storageMode = .shared
+        grain=d.makeTexture(descriptor:noise)!
         var seed=Seed(state:4259183)
         let bytes=(0..<(256*256*4)).map{_ in UInt8(seed.unit()*255)}
         grain.replace(region:MTLRegionMake2D(0,0,256,256),mipmapLevel:0,withBytes:bytes,bytesPerRow:1024)
+        let prep=q.makeCommandBuffer()!
+        let blit=prep.makeBlitCommandEncoder()!
+        blit.generateMipmaps(for:grain)
+        blit.endEncoding()
+        prep.commit()
+        prep.waitUntilCompleted()
+        if let error=prep.error { throw error }
     }
     func target()->MTLTexture{texture(device,width,height,Self.format,1,[.renderTarget,.shaderRead])}
     func encode(_ target:MTLTexture,_ s:Record,_ mode:Int,_ cue:Cue) throws -> MTLCommandBuffer {

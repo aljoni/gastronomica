@@ -19,7 +19,11 @@ struct Parcel{
 struct Vertex {float4 pos,normal,uv;};
 struct Varying {
     float4 pos [[position]];
-    float3 p,local,n,uv;
+    // Shade the covered sample locations rather than a shared pixel centre.
+    float3 p [[sample_perspective]];
+    float3 local [[sample_perspective]];
+    float3 n [[sample_perspective]];
+    float3 uv [[sample_perspective]];
     float4 field [[flat]],food [[flat]],motion [[flat]];
     float2 key [[flat]];
 };
@@ -141,7 +145,7 @@ fragment float4 cook(Varying in [[stage_in]],constant Uniforms &u [[buffer(1)]],
         float fringe=smoothstep(u.grid.y-1.,u.grid.y+.2,in.local.y);
         float2 radial=normalize(q+.00001);
         float spin=radius*.78+.033*stain;
-        float fade=1.-smoothstep(.12,.9,fwidth(spin));
+        float fade=1.-smoothstep(.12,.51,fwidth(spin));
         float grooves=noise(tex,float2(spin*2.,.5));
         float circles=sin(6.283*spin+2.*grooves)*fade;
         float oxide=smoothstep(.78,1.81,.86*r+stain+.24*marks);
@@ -150,19 +154,19 @@ fragment float4 cook(Varying in [[stage_in]],constant Uniforms &u [[buffer(1)]],
         c+=fringe*float3(.20,.20,.21);
         rough=.455-.14*stain+.155*marks+.052*grit.y-.19*fringe;
         metal=.58+fringe*.29;
-        float2 bumps=(grit.xy-.5)*.062+radial*(circles*.013+.035*(grooves-.5));
+        float2 bumps=(grit.xy-.5)*.062*resolved(pos*5.58)+radial*(circles*.013+.035*(grooves-.5)*fade);
         n=normalize(n+float3(bumps.x,0,bumps.y));
         float4 sphere=occlusion.sample(clamped,q/u.grid.x*float2(.5,-.5)+.5);
         float damp=exp(-1.55*sphere.a);
         ao=(.68+.32*r)*(.2+.8*damp);
         vis*=.38+.62*damp;
         float film=smoothstep(.001,.091,depth*(.36+stain+.28*marks));
-        if(film>0. || depth>0.){
+        {
             float puddle=smoothstep(.04,.34,depth);
             float4 bead=beads(tex,pos*.157,film*(1.-puddle)*.38,phase*.33);
             float4 bubbles=beads(tex,pos*.69,film*u.view.y*saturate(sphere.a*1.7),phase*7.);
             float ridge=1.-smoothstep(.035,.12,depth);
-            float2 tilt=radial*(noise(tex,pos*.3)-.5)*(.032*ridge+.012);
+            float2 tilt=radial*(noise(tex,pos*.3)-.5)*(.032*ridge+.012)*film;
             n=normalize(n+float3(tilt.x,0.,tilt.y)+float3(bead.x,0,bead.y)*bead.w*.35+
                            float3(bubbles.x,0,bubbles.y)*bubbles.w*.75);
             rough=mix(rough,mix(.229,.100,puddle)+.046*marks,film);
@@ -197,7 +201,8 @@ fragment float4 cook(Varying in [[stage_in]],constant Uniforms &u [[buffer(1)]],
         float hash=fract(id*.61803);
         float blotch=fbm(tex,coord*.19);
         float detail=fbm(tex,coord*.63);
-        float3 bump=(grit.xyz-.5)*.13;
+        float fine=resolved(coord*4.76);
+        float3 bump=(grit.xyz-.5)*(.13*fine);
         float side=1.-smoothstep(.70,1.,abs(uv.x));
         if(kind==0){
             float2 st=float2(coord.x*.41,coord.y*3.6+blotch*5.+.44*detail);
@@ -211,7 +216,7 @@ fragment float4 cook(Varying in [[stage_in]],constant Uniforms &u [[buffer(1)]],
             float fissure=smoothstep(.6,.85,fibers+.14*grit.x);
             c*=1.-.59*fissure;
             rough=.26+.21*blotch+.043*grit.y-.114*wet;
-            bump+=float3(grit.x-.5,blotch-.5,fibers-.5)*.42;
+            bump+=float3((grit.x-.5)*fine,blotch-.5,(fibers-.5)*resolved(st))*.42;
             spec=.026+.017*wet;
             scatter=.072;
         } else if(kind==1 || kind==2){
@@ -300,6 +305,11 @@ fragment float4 cook(Varying in [[stage_in]],constant Uniforms &u [[buffer(1)]],
         c*=.7+.57*f;rough=mat==2?.331:.52;metal=mat==2?.55:.36;
         ao=mat==11 ? 1.:.31+.69*smoothstep(117.,213.,radius);
     }
+    // Geometric specular AA. Filter the distribution of unresolved
+    // slopes into GGX alpha squared instead of clipping outgoing radiance.
+    float3 dx=dfdx(n),dy=dfdy(n);
+    float variance=min(.019,.13*(dot(dx,dx)+dot(dy,dy)));
+    rough=sqrt(sqrt(sq(sq(rough))+variance));
     float3 light=castLight(n,v,c,rough,metal,spec,vis,ao,scatter);
     if(mat==20)light*=.75;
     if(mode>0 && (mat!=20 || mode==1 || mode==5)) light*=.58;
