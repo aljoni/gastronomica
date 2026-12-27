@@ -14,11 +14,31 @@ public final class Immersion {
     // Water, native soluble marker, NaCl, nonreacting acid-equivalent marker.
     private static final double[] CP={WATER.cp(),SUCROSE.cp(),SALT.cp(),OTHER.cp()};
     private static final double[] DENSITY={997,1550,2160,1550};
+    /** BRINE carries only water and NaCl. SUSPENSION explicitly freezes the
+     * structural state of nonmigrating solids and accounts for their capacity. */
+    public enum Projection { BRINE, SUSPENSION }
+    public record Admission(double seconds,MaterialLot.History history,Liquid liquid,Projection projection) {}
+    private final List<Admission> receipts=new ArrayList<>();
+    public List<Admission> admissions() { return List.copyOf(receipts); }
+    /** Consume a prepared lot only after successful projection and inventory checks. */
+    public void receive(MaterialLot lot,double acidKg,Projection projection) {
+        var liquid=Liquid.from(lot.observe(),acidKg,projection);
+        var receipt=new Admission(elapsed,lot.history(),liquid,projection);
+        add(liquid);
+        lot.retire();
+        receipts.add(receipt);
+    }
+    // Bound the dissolved-only domain. This is not a food-specific solubility law.
+    private static double saltLimit(double waterKg) {
+        double limit=.35*waterKg;
+        return limit+4*ulp(limit);
+    }
     public record Liquid(double waterKg,double nativeKg,double saltKg,double acidKg,
                          double fixedKg,double fixedJK,double tempC) {
         public Liquid {
             range("liquid water",waterKg,1e-9,100);
             for (double x:new double[]{nativeKg,saltKg,acidKg,fixedKg}) range("component",x,0,100);
+            range("dissolved salt (no crystals supported)",saltKg,0,saltLimit(waterKg));
             range("nonmigrating capacity",fixedJK,0,5000*fixedKg);
             range("bath",tempC,0,100);
         }
@@ -27,14 +47,27 @@ public final class Immersion {
         public double joules() { return capacity()*tempC; }
         /** The marker is a subset of OTHER. All remaining constituents stay with the liquid. */
         public static Liquid from(Observation b,double acidKg) {
+            return from(b,acidKg,Projection.BRINE);
+        }
+        public static Liquid from(Observation b,double acidKg,Projection projection) {
+            Objects.requireNonNull(projection);
             range("marker",acidKg,0,b.kg(OTHER));
-            if (b.iceKg()!=0) throw new IllegalArgumentException("Liquid required");
+            if (b.iceKg()!=0 || b.temperatureC()<0)
+                throw new IllegalArgumentException("No bath ice or fusion model");
+            if (b.kg(FAT)>b.liquidFatKg() || b.kg(FAT)>=b.kg(WATER))
+                throw new IllegalArgumentException("No melting or separate fat phase in this bath");
+            if (b.kg(CO2)>0 || b.kg(ETHANOL)>0 || b.activeYeastKg()>0 || !b.modelMemory().isEmpty())
+                throw new IllegalArgumentException("No gas, volatile, active culture or extension transport");
+            if (projection==Projection.SUSPENSION && b.kg(WATER)*2<=b.massKg())
+                throw new IllegalArgumentException("Requires a water-dominant suspension");
             double w=b.kg(WATER), s=b.kg(SALT);
             double rest=0,capacity=0;
             for (var c:Component.values()) if (c!=WATER && c!=SALT) {
                 double kg=b.kg(c)-(c==OTHER?acidKg:0);
                 rest+=kg; capacity+=kg*c.cp();
             }
+            if (projection==Projection.BRINE && (rest>0 || acidKg>0))
+                throw new IllegalArgumentException("Brine accepts only water and dissolved salt");
             return new Liquid(w,0,s,acidKg,rest,capacity,b.temperatureC());
         }
     }
@@ -131,6 +164,7 @@ public final class Immersion {
     public void add(Liquid b) {
         double old=capacity(n,m);
         range("total input",input+b.kg(),0,100);
+        range("combined dissolved salt",m[2][n]+b.saltKg,0,saltLimit(m[0][n]+b.waterKg));
         double mixed=old==0?b.tempC:(old*t[n]+b.joules())/(old+b.capacity());
         t[n]=clamp(mixed,min(t[n],b.tempC),max(t[n],b.tempC));
         double[] p={b.waterKg,b.nativeKg,b.saltKg,b.acidKg};
@@ -253,6 +287,8 @@ public final class Immersion {
             range("temperature",temp[i],lo-1e-8,hi+1e-8);
             temp[i]=clamp(temp[i],lo,hi);
         }
+        for(int i=0;i<=n;i++) if(next[2][i]>saltLimit(next[0][i]))
+            throw new IllegalStateException("Salt concentration outside dissolved-only model");
         external+=drive*(reservoirC-temp[n]);
         m=next; t=temp; elapsed+=dt;
     }

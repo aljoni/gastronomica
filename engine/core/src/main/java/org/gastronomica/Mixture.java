@@ -11,7 +11,7 @@ import static org.gastronomica.Component.*;
 /**
  * Mutable, independent food system. One writer at a time, with external synchronization
  * for any shared access. Observations are immutable. Duration is explicit in seconds.
- * All material operations except split and combinedWith return this for chaining.
+ * All material operations except split, remove and combinedWith return this for chaining.
  * A failed operation leaves the old state intact.
  */
 public final class Mixture {
@@ -61,6 +61,20 @@ public final class Mixture {
         Batch next = state.copy();
         next.combine(Batch.from(ingredient, kg, temperatureC, models.size()), true);
         return commit(next);
+    }
+
+    /**
+     * Move the entire state and ledger into a transferable lot. The empty
+     * source keeps its clock and settings, with a fresh zero ledger.
+     */
+    public MaterialLot remove() {
+        requireMaterial();
+        var lot=new MaterialLot(new Mixture(this,state));
+        var empty=new Batch();
+        empty.seconds=state.seconds;
+        empty.memory=new double[models.size()];
+        state=empty;
+        return lot;
     }
 
     /**
