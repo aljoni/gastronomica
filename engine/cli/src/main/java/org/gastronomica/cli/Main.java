@@ -33,6 +33,7 @@ public final class Main {
                    gastronomica --oven FILE
                    gastronomica --study list
                    gastronomica --study fire|egg|mince OUTPUT [--summary] [--replay PREVIOUS]
+                   gastronomica --kitchen pair NEW_DIR [hz cells openPerS preheatS]
                    gastronomica --layers list
                    gastronomica --layers run|prepare OUTPUT [key=value ...]
                    gastronomica --layers bake PREPARED OUTPUT
@@ -93,6 +94,10 @@ public final class Main {
             return 0;
         }
         try {
+            if (args.length > 0 && args[0].equals("--kitchen")) {
+                OvenPair.run(args,out);
+                return 0;
+            }
             if (args.length > 0 && args[0].equals("--layers")) {
                 LayersStudy.run(args,out);
                 if (out.checkError()) throw new IOException("Failed to write layer study status");
