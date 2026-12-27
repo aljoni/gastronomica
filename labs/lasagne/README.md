@@ -12,11 +12,11 @@ The suggested output parent is created on the first request to save a run. You c
 
 | Platform | Suggested parent |
 |---|---|
-| Windows | %LOCALAPPDATA%\gastronomica-lab\experiments\lasagne |
-| Linux | $XDG_DATA_HOME/gastronomica-lab/experiments/lasagne, defaulting to ~/.local/share/gastronomica-lab/experiments/lasagne |
-| macOS | ~/Library/Application Support/Gastronomica/Lasagne |
+| Windows | `%LOCALAPPDATA%\gastronomica-lab\experiments\lasagne` |
+| Linux | `$XDG_DATA_HOME/gastronomica-lab/experiments/lasagne`, defaulting to `~/.local/share/gastronomica-lab/experiments/lasagne` |
+| macOS | `~/Library/Application Support/Gastronomica/Lasagne` |
 
-For [Windows and Linux](../desktop/README.md), use the launcher with **--layers** to open this window separately. Append an absolute recording directory to inspect a study immediately. Use **--layers-check** for headless checks of the bundled CLI, a shortened oven experiment, replay and controls. An optional recording directory adds manifest verification, full CLI replay and off-screen inspection of your recording. The check uses a new temporary directory and removes only that directory on exit. A desktop application can still require fonts and fontconfig even when tested off screen.
+For [Windows and Linux](../desktop/README.md), use the launcher with `--layers` to open this window separately. Append an absolute recording directory to inspect a study immediately. Use `--layers-check` for headless checks of the bundled CLI, a shortened oven experiment, replay and controls. An optional recording directory adds manifest verification, full CLI replay and off-screen inspection of your recording. The check uses a new temporary directory and removes only that directory on exit. A desktop application can still require fonts and fontconfig even when tested off screen.
 
 ## Start from this checkout
 

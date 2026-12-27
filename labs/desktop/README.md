@@ -2,7 +2,7 @@
 
 Choose **Experiment → The Art of Lasagne (research)…** to [run and inspect layered experiments](../lasagne/README.md). **New run…** reads 18 settings from the bundled CLI. Use the defaults for the film protocol. **Open…** selects the extracted recording folder from the separate numerical download. **Verify replay…** recomputes a checked recording and compares all 19 data files. Choose a writable parent each time. The suggested location is the lasagne subdirectory of your experiment folder. The panel starts a new folder for each run, leaving previous studies intact.
 
-The panel opens at oven exit. Compare the two oven conditions using the same probe, switch fields and choose **Transfer** for the source of each layer. The silent panel reads a recorded one-dimensional section. No cinematic renderer or separate JDK is required. Pause the main session first if you want its clock to stand still.
+A loaded study opens at oven exit. Compare the two oven conditions using the same probe, switch fields and choose **Transfer** for the source of each layer. The silent panel reads a recorded one-dimensional section. No cinematic renderer or separate JDK is required. Pause the main session first if you want its clock to stand still.
 
 Choose **Experiment → Live wok (research)…** for a separate [live diagnostic window](../wok/README.md). Add oil, insert the sample and try **Stir** and **Toss**. Click a parcel to follow its history. Pause and choose **Verify replay** to recompute in memory. The main session runs independently. Pause that clock too if you want to resume it from the same instant.
 
@@ -81,13 +81,13 @@ Append these options to either launcher or after `python3 build.py --run`. Use f
 
 | Option | Evidence |
 |---|---|
-| --layers [RECORDING] | Opens the layered study window independently of the GL workbench, optionally with a recording directory. Requires a graphical session. |
-| --layers-check [RECORDING] | Headless CLI defaults, edited run, replay, checksum rejection, probes and 39 field selections. Supply a whole extracted study directory to verify its manifest, replay it in temporary storage and test controls on it. |
+| `--layers [RECORDING]` | Opens the layered study window independently of the GL workbench, optionally with a recording directory. Requires a graphical session. |
+| `--layers-check [RECORDING]` | Headless CLI defaults, edited run, replay, checksum rejection, probes and 39 field selections. Supply a whole extracted study directory to verify its manifest, replay it in temporary storage and test controls on it. |
 | `--smoke` | Headless moving-egg replay and basic session checks |
 | `--test` | All example checkpoints, continuation, recovery, rejection, exports, timing, offline sound synthesis, headless wok controls and a short layered study including CLI replay. The source build's `--test` also runs the Swing control tests. |
 | `--probe DIRECTORY` | One small offscreen draw and driver identification |
 | `--gallery DIRECTORY` | 31 offscreen views plus a short orbit timing. Follow the [Metal comparison procedure](Rendering.md) for the 21 matched scenes. |
-| `--window-test DIRECTORY` | A temporary muted window tests stepping, playback, pause, replay, inspection and opening and closing the wok and lasagne panels. It writes two application captures and closes. |
+| `--window-test DIRECTORY` | A temporary muted window tests stepping, playback, pause, replay, inspection and the launch and shutdown of the wok and lasagne panels. It writes two application captures and closes. |
 | `--wok-test DIRECTORY` | Drives a short session, including heating, oil, probe selection, all eight maps, replay and reset. Captures only the wok panel. The console reports whether a graphics session was available. |
 
 On Windows, `Verify.cmd` runs the gallery, window, wok and short headless lasagne checks, writes logs and captures under `Verification`, then opens the interactive session. Keep or move that directory before repeating. Check the **reported renderer** and test camera movement, controls and audible sound separately. On Linux, `LAB_SOFTWARE=true` requests software rendering. Lab checks the actual renderer and stops before drawing if that request yields anything other than llvmpipe or softpipe. It also blocks V3D on Mesa 24.2.8. The experimental `LAB_GLES=true` path selects OpenGL ES 3. Neither option establishes compatibility with an untested device.

@@ -78,6 +78,19 @@ jobs:
           "$py" engine/tools/wok/verify.py engine/build/wok-films
           "$py" labs/wok/run.py --test
 
+      - name: Reproduce both lasagne ovens and verify transfers, ledgers and Lab controls
+        shell: bash
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          py=python3
+          if [[ "$RUNNER_OS" = Windows ]]; then py=python; fi
+          "$py" -B tools/layers.py engine/build/layers
+          "$py" -B labs/lasagne/run.py --test --cli-test engine/build/layers/reference
+          if [[ "$RUNNER_OS" != Windows ]]; then
+            sh lasagne/test_core.sh engine/core/build/libs/gastronomica-0.10.0.jar
+          fi
+
       - name: Regenerate The Science of Cooking histories and verify endpoint restores
         shell: bash
         run: |
@@ -90,7 +103,7 @@ jobs:
         working-directory: engine
         shell: bash
         run: |
-          result=$(java -cp core/build/libs/gastronomica-0.9.0.jar examples/FirstSlab.java)
+          result=$(java -cp core/build/libs/gastronomica-0.10.0.jar examples/FirstSlab.java)
           echo "$result"
           test "$result" = "31.40 g, mean 56.38 °C"
           mkdir -p build
@@ -131,9 +144,11 @@ jobs:
         run: |
           python -B build.py --test --target windows-x86_64
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $client = 'build\dist\Gastronomica-Lab-0.7.0-windows-x86_64'
+          $client = 'build\dist\Gastronomica-Lab-0.8.0-windows-x86_64'
           Expand-Archive -LiteralPath "$client.zip" -DestinationPath build\dist
           & "$client\Lab.cmd" --test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & "$client\Lab.cmd" --layers-check (Resolve-Path ../../engine/build/layers/reference).Path
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -B parity.py $client
 
@@ -142,16 +157,17 @@ jobs:
         working-directory: labs/desktop
         run: |
           python3 -B build.py --test --target linux-x86_64
-          client=build/dist/Gastronomica-Lab-0.7.0-linux-x86_64
+          client=build/dist/Gastronomica-Lab-0.8.0-linux-x86_64
           tar -xzf "$client.tar.gz" -C build/dist
           "$client/gastronomica-lab" --test
+          "$client/gastronomica-lab" --layers-check "$PWD/../../engine/build/layers/reference"
           python3 -B parity.py "$client"
 
       # A virtual display exercises GL and window lifecycle. Physical GPU checks run locally.
       - name: Exercise the Linux renderer and window under Xvfb and Mesa software GL
         if: matrix.os == 'ubuntu-24.04'
         timeout-minutes: 5
-        working-directory: labs/desktop/build/dist/Gastronomica-Lab-0.7.0-linux-x86_64
+        working-directory: labs/desktop/build/dist/Gastronomica-Lab-0.8.0-linux-x86_64
         env:
           LAB_SOFTWARE: 'true'
           LP_NUM_THREADS: '2'
