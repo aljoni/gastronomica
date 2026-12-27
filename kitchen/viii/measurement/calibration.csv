@@ -1,0 +1,1 @@
+calibration_set,channel,device_id,location,unit,reference_id,range_low,range_high,before_offset,after_offset,thermal_drift,noise_sd,limit_of_detection,sample_Hz,bandwidth_Hz,delay_us,u_delay_us,clock_id,u_value,correlation_group,raw_file,status,reason

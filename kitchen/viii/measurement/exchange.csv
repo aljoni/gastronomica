@@ -1,0 +1,1 @@
+run_id,specimen_id,trigger_id,cavity_id,path_id,from_region,to_region,start_us,end_us,air_mg,vapour_mg,liquid_mg,net_condensed_mg,heat_to_gas_mJ,flow_enthalpy_mJ,gauge_work_mJ,ambient_work_mJ,wall_energy_change_mJ,gas_energy_change_mJ,uncertainty_file,method,status,reason

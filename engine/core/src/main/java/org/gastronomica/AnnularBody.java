@@ -103,6 +103,8 @@ public final class AnnularBody {
         return r;
     }
     public double[] areasM2() { return Arrays.stream(rings).mapToDouble(s->s.tin.areaM2()).toArray(); }
+    // A coupled branch may debit only the material carried by this cell.
+    double condensedCapacityJK(int ring,int cell) { return rings[ring].cells[cell].b.heatCapacity(); }
     /** The component balances have internal exchange baselines. Use totals for external transfers. */
     public List<Reading> read() { return Arrays.stream(rings).map(CellularSlab::read).toList(); }
     public List<Cavities.History> history() { return Arrays.stream(rings).map(CellularSlab::history).toList(); }

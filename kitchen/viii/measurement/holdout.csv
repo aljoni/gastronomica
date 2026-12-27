@@ -1,0 +1,1 @@
+challenge_id,setting,test_unit,held_out_days,held_out_lots,primary_measure,contrast,unit,window,trigger_definition,observation_operator,mask_rules,minimum_blocks,tolerance,uncertainty_rule,decision_rule,protocol_digest,model_revision,prediction_digest,analysis_digest,custodian,locked_utc,unblind_utc,status,reason

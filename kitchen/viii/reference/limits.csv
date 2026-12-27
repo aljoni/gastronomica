@@ -1,0 +1,3 @@
+arm,s,rings,cells,hz,variant,dt_s,budget,step,reason
+closed,1500.0,4,32,4,coupled,1.0E-5,512,97,Axial iteration limit
+opened,1500.0,4,32,4,coupled,1.0E-5,512,97,Axial iteration limit

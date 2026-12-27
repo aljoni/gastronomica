@@ -1,0 +1,1 @@
+run_id,specimen_id,trigger_id,region_id,feature_id,event_type,last_absent_us,first_present_us,axial_mm,radial_mm,slip_mm,intact_area_mm2,force_N,u_force_N,temperature_C,water_fraction,mode,frame_id,reviewer,status,reason

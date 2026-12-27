@@ -1,0 +1,1 @@
+run_id,specimen_id,cavity_id,region_id,bake_s,trigger_id,elapsed_us,u_elapsed_us,ambient_abs_Pa,gauge_Pa,u_gauge_Pa,water_partial_Pa,gas_C,wall_C,volume_mm3,projected_mm2,u_projected_mm2,radial_mm,underside_mm,top_mm,aperture_mm,path_length_mm,exposure,flank_state,connected_to,frame_id,status,reason

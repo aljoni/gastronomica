@@ -1,0 +1,1 @@
+run_id,block_id,day_id,lot_id,split,setting,arm,order,protocol_id,specimen_id,operator,oven_id,cup_id,bore_mm,rim_mm,surface,flour_g,egg_g,milk_g,other_g,charge_g,start_C,mix_s,rest_s,density_g_mL,u_density_g_mL,preheat_s,setpoint_C,load_s,open_s,close_s,remove_s,probe_configuration,calibration_set,raw_manifest,status,reason

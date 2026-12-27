@@ -1,0 +1,19 @@
+104 closed-form checks, 21 dimensionless cylinder cases, 13 VII releases, 108 VIII releases, 41 matched pairs.
+Matched 56 published VII event fields and 82 original thermal heights at recorded precision.
+Verified 480 bond histories, 71 geometric frames, 680 pocket states and 17,017 trajectory rows.
+Peak absolute discrepancy air_kg 2.24463731022e-19
+Peak absolute discrepancy vapor_kg 3.5617735432e-19
+Peak absolute discrepancy air_flow_kg 1.05455601933e-19
+Peak absolute discrepancy vapor_flow_kg 0
+Peak absolute discrepancy mechanical_J 2.56500376494e-12
+Peak absolute discrepancy wall_J 1.30176425195e-11
+Peak absolute discrepancy gas_J 8.77520278664e-13
+Peak absolute discrepancy combined_J 1.09654507696e-11
+Peak absolute discrepancy momentum_Ns 9.23872089942e-13
+Peak absolute discrepancy support_Ns 6.82153986076e-13
+Peak absolute discrepancy mean_m 1.47451495458e-17
+Peak absolute discrepancy balance_N 3.88595355547e-10
+Peak absolute discrepancy load_error_Pa 1.42139623134e-07
+Peak fixed-volume split Pa 14940.7326304
+2 runs exceeded 512 sweeps. Peak sweeps 1075
+Experimental numerical checks only. No physical validation or food safety assessment.

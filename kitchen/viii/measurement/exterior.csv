@@ -1,0 +1,1 @@
+run_id,specimen_id,bake_s,u_bake_s,view_id,visible_fraction,highest_mm,lowest_mm,area_mean_mm,u_height_mm,underside_mm,rim_gap_mm,air_C,cup_C,net_mass_g,u_mass_g,spill_g,delay_s,event,frame_id,status,reason
