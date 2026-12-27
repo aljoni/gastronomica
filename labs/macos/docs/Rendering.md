@@ -10,7 +10,7 @@ For Lab 0.3 mechanical samples see [Strip rendering](StripRendering.md). It cove
 
 ## System boundary
 
-Gastronomica Core 0.7.0 runs in a private JVM. A narrow process boundary keeps graphics, native audio, file panels, scrolling, clocks and window events on the application side. A completed operation yields a detached set of columns. The bridge owns the recording. The UI owns drafts, the selected field, probe, zoom, camera, graphics tier and playback rate. No rendered quantity enters a numerical update.
+Gastronomica Core 0.8.0 runs in a private JVM. A narrow process boundary keeps graphics, native audio, file panels, scrolling, clocks and window events on the application side. A completed operation yields a detached set of columns. The bridge owns the recording. The UI owns drafts, the selected field, probe, zoom, camera, graphics tier and playback rate. No rendered quantity enters a numerical update.
 
 The same executable can publish observations for a real-time session, render a series of test cases or export a reproducible experiment. The three presets select initial conditions, supported actions, layout and material appearance. [The geometry assessment](GeometryReview.md) details the current constraints and extension points. The application never polls a recipe stage, doneness threshold or elapsed-time colour curve. No scientific state changes during orbiting, during section inspection or on idle frames.
 

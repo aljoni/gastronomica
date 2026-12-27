@@ -1,8 +1,14 @@
 # Recording and reproducing a Lab experiment
 
-## Lab 0.4 environments
+## Lab 0.6 and offline studies
 
-New action archives pair `gastronomica-lab/4` with `gastronomica/0.7.0`. The previous three version pairs are accepted. [Java actions and units](Worker.md) describe the portable adapter. GLAB 4 includes the independent plate and optional specimen. GOV 1 contains the prescribed enclosure, room, loading metadata, location, last vapour rate and optional [GMST 4](../../../engine/docs/state.md) slab. Checksums help detect damage. Verify provenance by replaying known actions. A checksum alone cannot confirm the initial formulation.
+This version writes the same action format, `gastronomica-lab/4`, with solver `gastronomica/0.8.0`. The four older pairs below remain readable. Older Lab builds may reject the new identifier. Archive the original files alongside their generating software.
+
+**Experiment → Film studies (offline)** opens a read-only report in your browser. [Reproduction instructions](../../studies/README.md) cover the recordings and configurations. The Science of Cooking also has worker replays. The spatial freezing and stirring studies use separate Core experiment runners. Their data do not encode Lab action files.
+
+## Lab 0.4 and 0.5 environments
+
+These releases pair `gastronomica-lab/4` with `gastronomica/0.7.0`. The previous three version pairs are accepted. [Java actions and units](Worker.md) describe the portable adapter. GLAB 4 includes the independent plate and optional specimen. GOV 1 contains the prescribed enclosure, room, loading metadata, location, last vapour rate and optional [GMST 4](../../../engine/docs/state.md) slab. Checksums help detect damage. Verify provenance by replaying known actions. A checksum alone cannot confirm the initial formulation.
 
 The top-level time is the environment age. In these two modes the history CSV adds specimen seconds, actual plate temperature, remaining medium mass in grams, air coefficient and vapour pressure. A blank means unavailable. `pan_C` remains the setpoint, or the common prescribed chamber temperature. The oven profile extends the original 53 fields with specimen age, gelatinised fraction, local setting, cell bubble CO₂ in g and whole-slab vented CO₂ in g. The last quantity repeats across cells. Empty environments have no physical cells. The snapshot retains a distinct `vessel` or `oven` observation.
 

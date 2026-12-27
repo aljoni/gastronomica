@@ -22,19 +22,20 @@ This local development build is ad hoc signed. It has no Developer ID signature,
 - A recent Apple toolchain with `xcrun swiftc`, the macOS SDK, `codesign` and `iconutil`. The tested compiler was Apple Swift 6.4.4 in Swift 5 language mode. No Xcode project or paid developer account is required. The app compiles `Shaders/Kitchen.metal` with Metal at runtime. It does not depend on the optional offline Metal compiler.
 - An arm64 JDK 21 including `javac`, `jar`, `jmods` and `jlink`. The scripts check `JAVA_HOME`, the keg-only Homebrew `openjdk@21` installation and a registered JDK found by `/usr/libexec/java_home -F -v 21`, in that order. To select a particular distribution, set `JAVA_HOME` to its `Contents/Home` directory.
 - A local, writable checkout. Avoid colons in directory names, which Java interprets as classpath separators. Spaces are supported. Keep the app and build tree outside cloud-synced folders where possible.
+- Python 3.10 or later with the standard library for the [offline reports](../../studies/README.md). No Python installation is necessary to run a packaged app.
 
-The standard build uses the included release and downloads nothing. The source option uses Gastronomica’s own Gradle wrapper and may need a network connection the first time it fills its cache.
+The default build uses the repository’s Gradle wrapper and may need network access to fill its cache. Use the local JAR option to build offline.
 
 ## Select the scientific library
 
 | Command | Input |
 |---|---|
-| `./build.sh` | Included `lib/gastronomica-0.7.0.jar` |
+| `./build.sh` | Core 0.8.0 built from this checkout |
 | `./build.sh --source` | `../../engine` via `./gradlew -q :core:jar` |
-| `GASTRONOMICA_ROOT=/path/to/gastronomica ./build.sh --source` | Another local checkout of 0.7.0 |
+| `GASTRONOMICA_ROOT=/path/to/gastronomica ./build.sh --source` | Another local checkout of the 0.8.0 engine |
 | `./build.sh --jar /absolute/path/to/release.jar` | A compatible local build of the Core API |
 
-The 0.4.0, 0.5.0 and 0.6.0 JARs support the archived research workers. The Core 0.7.0 JAR pinned in Lab is `4aed4e64b98e75308f3e0813160a1e5c6d4549baddb354865b1209e579954b38` (SHA-256). The downloadable standalone JAR carries additional licence and notice entries. Use its own release checksum. Each build prints the digest of its selected input. Record this digest with experiments if testing modified Core code. Every variant keeps the same bundle resource name. The scripts leave the included release untouched. Use the **same** Core build and Lab code for checkpoint comparisons. A passing compilation alone cannot establish scientific equivalence between different Core builds.
+The 0.4.0, 0.5.0 and 0.6.0 JARs support the archived research workers. The archived 0.7.0 JAR in lib/ is `4aed4e64b98e75308f3e0813160a1e5c6d4549baddb354865b1209e579954b38` (SHA-256). Releases may include additional licence and notice entries. Use the applicable release checksum. Each build prints the digest of its selected input. Record this digest with experiments if testing modified Core code. Every variant keeps the same bundle resource name. The scripts leave the included release untouched. Use the **same** Core build and Lab code for checkpoint comparisons. A passing compilation alone cannot establish scientific equivalence between different Core builds.
 
 ## Packaging and diagnostics
 
@@ -47,7 +48,8 @@ The script assembles a fresh temporary bundle, checks the nested Java binaries, 
 | `Resources/Kitchen.metal` | Source for the GPU pipeline |
 | `Resources/Lab.icns` | App icon drawn by `tools/Icon.swift` with Core Graphics and encoded by `iconutil` |
 | `Resources/engine.jar` | Java 21 application adapter compiled from `Engine/*.java` |
-| `Resources/gastronomica-0.7.0.jar` | Unmodified selected scientific library |
+| `Resources/studies/` | Offline film data and visualisation pages |
+| `Resources/gastronomica-0.8.0.jar` | Unmodified selected scientific library |
 | `Resources/runtime` | [Custom runtime image](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jlink.html) containing `java.base` and its notices |
 
 To check a build or isolate the worker without starting a graphical session, run these commands.
@@ -58,7 +60,7 @@ codesign --verify --deep --strict "$app"
 r="$app/Contents/Resources"
 "$r/runtime/bin/java" --list-modules
 printf 'new steak 1 28 8 40 210 22 250\nstep 1\nquit\n' |
-  "$r/runtime/bin/java" -cp "$r/engine.jar:$r/gastronomica-0.7.0.jar" LabEngine > build/smoke.jsonl
+  "$r/runtime/bin/java" -cp "$r/engine.jar:$r/gastronomica-0.8.0.jar" LabEngine > build/smoke.jsonl
 ```
 
 Expect `java.base@21…` and two JSON observations at 0 and 1 s. A new Core dependency on a different JDK module will require updating the `jlink` module list. Rebuild after changing a shader or JAR. Editing the bundle after signing invalidates its resource seal. A cloud file provider can also add Finder metadata after a successful build. This occurred during development inside Documents. See [Apple QA1940](https://developer.apple.com/library/archive/qa/qa1940/_index.html) and rebuild on local storage if strict verification reports resource forks or Finder information.

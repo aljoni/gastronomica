@@ -44,6 +44,9 @@ distributions.main.contents {
     from(rootProject.file('..')) {
         include 'LICENSE', 'NOTICE', 'third-party/gradle/LICENSE', 'third-party/gradle/NOTICE'
         include 'docs/expected/*.sha256', 'docs/AI-DEVELOPMENT.md', 'fire/graphs.py', 'stir/view.py'
+        filesMatching('docs/AI-DEVELOPMENT.md') {
+            filter { String line -> line.replace('](EVIDENCE.md)', '](' + source + 'docs/EVIDENCE.md)') }
+        }
     }
     from(rootProject.file('../THIRD_PARTY.md')) {
         filter { String line -> line.replaceAll(/\]\((engine|labs|docs)\//, '](' + source + '$1/') }

@@ -1,19 +1,21 @@
-# Gastronomica Lab 0.5.0 for Windows and Linux
+# Gastronomica Lab 0.6.0 for Windows and Linux
 
-This desktop client uses the same Java worker, Core 0.7.0 and [recorded experiments](../macos/examples) as the [native macOS application](../macos). The [qualification report](../../docs/CROSS-PLATFORM.md) distinguishes interactive tests, software rendering and numerical checks. The model is experimental. Its predictions and appearance cannot establish food safety.
+Open **Experiment → Film studies (offline)** and choose a title. [Four interactive reports](../studies/README.md) open in your browser with recorded numerical data. The live workbench keeps its own experiment and continues advancing if you leave it running. Pause before switching views to hold the current time.
+
+This desktop client uses the same Java worker, Core 0.8.0 and [recorded experiments](../macos/examples) as the [native macOS application](../macos). The [qualification report](../../docs/CROSS-PLATFORM.md) distinguishes interactive tests, software rendering and numerical checks. The model is experimental. Its predictions and appearance cannot establish food safety.
 
 ## Run a portable build
 
-[Windows x86-64](https://github.com/aljoni/gastronomica/releases/download/lab-v0.5.0/Gastronomica-Lab-0.5.0-windows-x86_64.zip) · [Linux x86-64 experimental preview](https://github.com/aljoni/gastronomica/releases/download/lab-v0.5.0/Gastronomica-Lab-0.5.0-linux-x86_64.tar.gz) · [SHA-256](https://github.com/aljoni/gastronomica/releases/download/lab-v0.5.0/SHA256SUMS)
+[Qualified downloads, platform limits and checksums](https://github.com/aljoni/gastronomica/releases/tag/lab-v0.6.0) · [Installation](../../README.md#run-lab)
 
-Windows passed interactive tests on a GeForce GTX 670. The Linux preview ran with Mesa llvmpipe on a virtual X11 display. A physical Linux GPU, interactive desktop and audible playback are unverified. The archived packages retain their original candidate labels. See [build provenance](../../docs/RELEASE.md#lab-050-build-provenance).
+Historical testing of **Lab 0.5.0** included interactive Windows use on a GeForce GTX 670 and a Linux preview with Mesa llvmpipe on a virtual X11 display. See [build provenance](../../docs/RELEASE.md#lab-050-build-provenance). Check the current release notes for which packages qualified and the coverage of each platform.
 
 Check the archive against the supplied SHA-256 manifest before extraction. Keep the complete folder together. The applications include Java 21 and run offline without administrator access. Both need a local graphical session and a working OpenGL 3.3 driver with at least 2,048-pixel textures and renderbuffers. A 96-cell, 22-column strip needs 2,112 texture rows.
 
 | Platform | Start |
 |---|---|
 | Windows x86-64 | Extract the ZIP to a writable directory. Double-click `Lab.cmd` or run `.\Lab.cmd` in PowerShell. The ZIP is unsigned. Leave system protections enabled. |
-| Linux x86-64 · **experimental preview** | Extract the tarball with `tar -xzf Gastronomica-Lab-0.5.0-linux-x86_64.tar.gz`. Enter the extracted directory and run `./gastronomica-lab`. Use X11 or XWayland, fonts and fontconfig, with ALSA for sound. |
+| Linux x86-64 · **experimental preview** | Extract the tarball with `tar -xzf Gastronomica-Lab-0.6.0-linux-x86_64.tar.gz`. Enter the extracted directory and run `./gastronomica-lab`. Use X11 or XWayland, fonts and fontconfig, with ALSA for sound. |
 | Linux ARM64 | **No graphical download.** The Pi 5 probe crashed inside Mesa. The Java smoke test covers replay only. |
 
 On Linux, place the directory at its permanent location before running `./desktop-entry install` for an optional per-user application menu entry. Run `./desktop-entry remove` from the same directory before moving or removing the application. On either platform, close Lab and remove only its extracted directory. Keep any experiments or verification captures you chose to store there.
@@ -43,7 +45,7 @@ Use **Inspect** to select a region and cell. Depth is measured from material fac
 The file chooser starts in `%LOCALAPPDATA%\gastronomica-lab\experiments` on Windows and `$XDG_DATA_HOME/gastronomica-lab/experiments` on Linux, defaulting to `~/.local/share/gastronomica-lab/experiments` when the base variable is unset. Choose another directory as needed. Save manually before closing.
 
 - **Experiment → Replay example** offers 17 recordings. Try **Bacon coupled** or **Bake cool**. **Replay and verify** runs the recorded commands from their origin and compares the final checkpoint before replacing the active session. The view opens at the endpoint.
-- **Open checkpoint** restores the endpoint directly, without reconstructing the earlier chart. Format 1 requires replay even when opening a checkpoint. The client reads Lab formats 1–4 with their matching solver identifiers and writes format 4. Recordings omit camera, audio and rendering preferences.
+- **Open checkpoint** restores the endpoint directly, without reconstructing the earlier chart. Format 1 requires replay even when opening a checkpoint. The client reads Lab formats 1–4 with their matching solver identifiers and writes format 4 with solver identifier `gastronomica/0.8.0`. Format 4 files from Core 0.7.0 are accepted as well. Older clients can reject new solver identifiers. Recordings omit camera, audio and rendering preferences.
 - The recorder rolls to a new checkpoint origin after 10,000 commands or before exceeding 20,000 simulated seconds. Save interim files to retain earlier actions. The JSON experiment limit is 8 MiB.
 - Export an observation as JSON or use the cell profile and history CSVs for analysis. History retains up to 4,096 accepted observations and the chart up to 600 points. A command can cover multiple seconds. Only **Save experiment** creates a replay file.
 
@@ -58,7 +60,7 @@ python3 build.py --target windows-x86_64
 python3 build.py --target linux-x86_64
 ```
 
-Use `--target candidates` for both x86-64 packages. The `all` option also builds the unsupported ARM64 engineering image. The first build downloads pinned dependencies to `build/`. Packaging also downloads the matching Eclipse Temurin JRE and source archive. Keep the source companion alongside the packages in `build/dist/` or the directory selected by `--out`. Retain the licence files, runtime legal directory and [notices](../../THIRD_PARTY.md). The script verifies [dependency](dependencies.sha256), [runtime](runtimes.sha256) and Core digests. It can assemble a foreign target on a development machine. Test the extracted package on its target OS separately.
+Use `--target candidates` for both x86-64 packages. The `all` option also builds the unsupported ARM64 engineering image. The build compiles Core from this checkout via the Gradle wrapper in the engine directory. The first build may need network access for Gradle. It downloads pinned desktop dependencies to `build/`. Packaging also downloads the matching Eclipse Temurin JRE and source archive. Keep the source companion alongside the packages in `build/dist/` or the directory selected by `--out`. Retain the licence files, runtime legal directory and [notices](../../THIRD_PARTY.md). The script verifies [dependency](dependencies.sha256), [runtime](runtimes.sha256) digests and prints the SHA-256 of the freshly built Core JAR. It can assemble a foreign target on a development machine. Test the extracted package on its target OS separately.
 
 For live CLI comparisons first run `./gradlew :cli:installDist` from `engine`. Return here and run `python3 parity.py` or `python3 parity.py PATH_TO_EXTRACTED_CLIENT` with a local installation for this OS. The [comparison harness](parity.py) uses the JDK for the CLI and the extracted runtime for the packaged worker.
 
