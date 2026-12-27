@@ -1,6 +1,6 @@
 allprojects {
     group = 'org.gastronomica'
-    version = '0.7.0'
+    version = '0.8.0'
 }
 subprojects {
     apply plugin: 'java'
@@ -37,5 +37,13 @@ subprojects {
     tasks.withType(Javadoc).configureEach {
         options.encoding = 'UTF-8'
         options.addBooleanOption('Xdoclint:all,-missing', true)
+    }
+}
+
+subprojects {
+    tasks.withType(Jar).configureEach {
+        metaInf {
+            from rootProject.file('../LICENSE'), rootProject.file('../NOTICE')
+        }
     }
 }

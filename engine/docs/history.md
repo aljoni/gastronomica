@@ -1,6 +1,6 @@
 # Research data and reproducibility
 
-This repository contains Core 0.7.0 and a selection of original experiments. It starts with one public source snapshot. The complete earlier research working files, including copies of observations used during development, remain outside the public history.
+This repository contains Core 0.8.0 and a selection of original experiments. It starts with one public source snapshot. The complete earlier research working files, including copies of observations used during development, remain outside the public history.
 
 ## Reproduce numerical behaviour
 
@@ -14,7 +14,7 @@ sh tools/reactions/run.sh
 for name in ramp sensitivity exposure; do
   cmp "tools/reactions/$name.tsv" "build/reactions/$name.tsv"
 done
-(cd tools/shrinkage && java -cp ../../core/build/libs/gastronomica-0.7.0.jar VerifyClosure.java)
+(cd tools/shrinkage && java -cp ../../core/build/libs/gastronomica-0.8.0.jar VerifyClosure.java)
 (cd tools/beam && shasum -a 256 -c freeze.sha256)
 cli/build/install/gastronomica/bin/gastronomica --json examples/long-proof.gastro
 ```

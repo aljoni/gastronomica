@@ -2,9 +2,9 @@
 set -eu
 base="$(CDPATH='' cd "$(dirname "$0")/../.." && pwd)"
 output="${1:-$base/core/build/baking-study}"
-jar="$base/core/build/libs/gastronomica-0.7.0.jar"
+jar="$base/core/build/libs/gastronomica-0.8.0.jar"
 if [ ! -f "$jar" ]; then
-    echo "Build the 0.7.0 JAR with ./gradlew :core:jar from engine first." >&2
+    echo "Build the 0.8.0 JAR with ./gradlew :core:jar from engine first." >&2
     exit 1
 fi
 mkdir -p "$output"

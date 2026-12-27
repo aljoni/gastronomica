@@ -1,6 +1,6 @@
 # Gastronomica
 
-Gastronomica 0.7.0 is a Java 21 library for simulating how food materials change together. A batch has constituent masses, a thermal state and a processing history. The engine has no recipe classifier. You can warm a stirred sauce, dry an apple slice or change which side of a cut touches a hot plate. The same local equations apply to every cell.
+Gastronomica 0.8.0 is a Java 21 library for simulating how food materials change together. A batch has constituent masses, a thermal state and a processing history. The engine has no recipe classifier. You can warm a stirred sauce, dry an apple slice or change which side of a cut touches a hot plate. The same local equations apply to every cell.
 
 **Experimental model.** Use it to compare simulated treatments. It cannot determine safe cooking temperatures, microbial risk, nutrition, shelf life or fitness for consumption.
 
@@ -13,7 +13,7 @@ Run [an empty plate and a separate specimen](docs/pan-lifecycle.md) or [a prescr
 ```sh
 ./gradlew build :cli:installDist
 cli/build/install/gastronomica/bin/gastronomica --oven examples/loaf.oven
-java -cp core/build/libs/gastronomica-0.7.0.jar examples/EmptyPan.java
+java -cp core/build/libs/gastronomica-0.8.0.jar examples/EmptyPan.java
 ```
 
 [CLI units and grammar](docs/oven-cli.md) · [Thermal and structural profiles](docs/baking-study.md) · [Heating time discrepancies](docs/toast-comparison.md)
@@ -53,7 +53,7 @@ Use [PorousFood](docs/moisture-api.md) for a fixed slab, cylinder or sphere when
 runner=cli/build/install/gastronomica/bin/gastronomica
 "$runner" examples/moisture/muscle-drained.gastro
 "$runner" --json examples/moisture/sear-turn-rest.gastro > sear.jsonl
-java -cp core/build/libs/gastronomica-0.7.0.jar examples/Layered.java > layered.csv
+java -cp core/build/libs/gastronomica-0.8.0.jar examples/Layered.java > layered.csv
 python3 tools/moisture.py build/moisture.html
 ```
 
@@ -127,7 +127,7 @@ The boundary sets reservoir temperature, whole-batch conductance in W/K, evapora
 
 ## Use the library
 
-The dependency-free runtime artifact is `core/build/libs/gastronomica-0.7.0.jar`. Copy it into the host classpath. With `import org.gastronomica.*;`, a short example inside a method is
+The dependency-free runtime artifact is `core/build/libs/gastronomica-0.8.0.jar`. Copy it into the host classpath. With `import org.gastronomica.*;`, a short example inside a method is
 
 ```java
 var stock = Ingredients.builtIn();
@@ -149,7 +149,7 @@ A mutable mixture has one owner. Independent systems run concurrently and return
 Run a separate client that adds a process model and compares two sauces.
 
 ```sh
-java -cp core/build/libs/gastronomica-0.7.0.jar examples/Compare.java
+java -cp core/build/libs/gastronomica-0.8.0.jar examples/Compare.java
 ```
 
 ## Experiments to try

@@ -27,3 +27,4 @@ labs/macos/examples/*.json linguist-generated=true
 engine/tools/pooling/plan.md whitespace=-blank-at-eof
 labs/desktop/licenses/** -whitespace
 labs/desktop/launcher/*.cmd text eol=lf
+*.json.gz binary

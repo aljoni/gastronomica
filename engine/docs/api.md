@@ -16,11 +16,11 @@ For fixed solids, [spatial projection](spatial-api.md) provides physical depth, 
 
 ## Bring the library into a host
 
-Run `./gradlew :core:build` and copy `core/build/libs/gastronomica-0.7.0.jar` into your application’s `libs` directory. In the host's Gradle build use
+Run `./gradlew :core:build` and copy `core/build/libs/gastronomica-0.8.0.jar` into your application’s `libs` directory. In the host's Gradle build use
 
 ```groovy
 dependencies {
-    implementation files('libs/gastronomica-0.7.0.jar')
+    implementation files('libs/gastronomica-0.8.0.jar')
 }
 ```
 
@@ -29,7 +29,7 @@ Alternatively run `./gradlew :core:publishToMavenLocal`, enable `mavenLocal()` i
 [Compare.java](../examples/Compare.java) is a complete standalone client. It registers a model, branches via serialization, evaluates a texture metric and optionally writes a checkpoint to a new path. Run it from the project root with a Java 21 JDK after building.
 
 ```sh
-java -cp core/build/libs/gastronomica-0.7.0.jar examples/Compare.java
+java -cp core/build/libs/gastronomica-0.8.0.jar examples/Compare.java
 ```
 
 To run a scenario from Java, import `org.gastronomica.*` and use the following in a method.
