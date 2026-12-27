@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release experiments · British Kitchen VII</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101818;--ink:#f8efdb;--sub:#b7c9c5;--line:#354944;--gold:#ffbe77;--teal:#78dfcc;--fail:#fb8a75}
+body{margin:auto;max-width:1510px;padding:clamp(16px,4vw,61px);background:var(--bg);color:var(--ink);font:16px/1.5 "Helvetica Neue",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,strong{font:normal 2rem/1.2 Georgia,serif;margin:.3em 0}
+h1{font-size:clamp(34px,4.1vw,62px)}
+h3,header,small{color:var(--gold);font-weight:bold;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding-bottom:1em;border-bottom:1px solid var(--line)}
+p,figcaption,footer{color:var(--sub);margin:.65em 0}
+button,select,a{font:inherit;color:var(--teal);border:1px solid var(--line);background:#16211f;border-radius:5px;padding:.35em .7em;cursor:pointer;text-decoration:none}
+label{display:flex;flex-direction:column;gap:6px;font-size:.91rem;color:var(--sub)}
+nav,section,.row{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin:1.5em 0}
+nav{position:sticky;top:0;background:var(--bg);padding:14px 0;border-block:1px solid var(--line);z-index:1}
+section{align-items:stretch}
+section>*{flex:1 1 380px;min-width:0;margin:0}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:1em;margin:1em 0}
+strong{display:block;font-size:1.7rem}
+svg{width:100%;font-family:inherit;color:var(--sub);font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem;white-space:nowrap}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:.52em .8em}
+th{color:var(--sub);font-weight:normal}
+tbody tr[data-id]{cursor:pointer}
+tbody tr[data-id]:hover,.selected{background:#213c38}
+.focus{color:var(--teal)}.bad{color:var(--fail)}
+footer{border-top:1px solid var(--line);margin-top:2em;padding-top:1.3em}
+@media(max-width:720px){nav{position:static}select{max-width:85vw}body{font-size:14px}}
+</style>
+<header>Gastronomica &nbsp; / &nbsp; The British Kitchen &nbsp; / &nbsp; Phase VII<span>Mechanical release</span></header>
+<h1>Where does the load go?</h1>
+<p>Choose a thermal snapshot, then follow the first milliseconds of independent axial motion. Each release starts afresh. The sealed gas law persists outside the tin. Extreme lift exposes a limitation of this test.</p>
+<nav>
+<label>Source time<select id="time"></select></label>
+<label>Oven history<select id="arm"><option value="closed">A · Uninterrupted</option><option value="opened">B · Door open 480–500 s</option></select></label>
+<label>Time since release (ms)<select id="ms"><option>0</option><option>1</option><option>5</option><option selected>10</option></select></label>
+<label>Highlight body<select id="body"></select></label>
+<label>Section colour<select id="mode"><option value="shift">Vertical shift</option><option value="temp">Temperature</option><option value="id">Identity</option></select></label>
+</nav>
+<div class="summary" id="summary"></div>
+<section>
+<figure>
+<h2>Material section</h2>
+<p id="legend"></p>
+<svg viewBox="0 0 560 340" id="shape" role="img" aria-label="Full diameter through the axis, equal horizontal and vertical scales"></svg>
+<figcaption>Millimetres, equal scales. Two sides of each annulus belong to the same body. The highlighted outline is a selection marker. Narrow gaps may be subpixel.</figcaption>
+</figure>
+<figure>
+<h2>Connections</h2>
+<p>Body IDs by ring and order, with schematic spacing.</p>
+<svg viewBox="0 0 560 340" id="network" role="img" aria-label="Schematic of assumed bonds and contact reactions"></svg>
+<figcaption><span class="focus">Teal</span> means an intact modelled bond. <span class="bad">Red dashes</span> mark failed bonds. Gold marks a reaction above 10⁻⁸ N at a stop or between bodies. Pressure is listed separately.</figcaption>
+</figure>
+</section>
+<div id="probe" class="summary" aria-live="polite"></div>
+<h2>Body forces</h2>
+<p>Positive points upwards. The sum uses recorded forces at this instant, including opposed contact and floor reactions. It can differ from an impulse divided by a step, especially near a break. Individual body IDs are local to a release.</p>
+<div class="scroll" id="forces"></div>
+<section>
+<div><h2>Pressure and contact</h2>
+<p>Gauge pressure acts on the upper body. Contact is compressive. Each force also acts oppositely on the lower body.</p>
+<div class="scroll" id="gas"></div></div>
+<div><h2>Inter-ring bonds</h2>
+<p>Mean shear on the inner body over the assumed initial interface. Local stress concentrations and crack geometry remain unresolved.</p>
+<div class="scroll" id="bonds"></div></div>
+</section>
+<h2>Diagnostic plates</h2>
+<div class="row"><a href="Sections.png">All releases</a><a href="Comparisons.png">V, VI and VII</a><a href="Onset.png">Gas paths before release</a><a href="Motion.png">First 10 ms</a><a href="Loads.png">Removal forces</a></div>
+<div class="row" id="images"></div>
+<p>Axisymmetric revolution of four piecewise constant annuli with sixteen cells each. Geometry comes from the numerical records. The illustrated metal and material colours supply no evidence of browning, texture or optical properties.</p>
+<footer>Conceived and directed by Alex Nicholson. Developed with substantial AI assistance from OpenAI Codex and ChatGPT. Computational research only. No physical validation or food safety assessment.</footer>
+<script>
+'use strict';
+const records=/*DATA*/[], trial=/*TRIAL*/false;
+const get=id=>document.getElementById(id), val=id=>get(id).value, set=(id,s)=>{get(id).innerHTML=s};
+function opt(id,text,value){get(id).add(new Option(text,value))}
+const times=records.filter(r=>r.frame.arm==='closed'&&r.frame.ms===0);
+for(let r of times) opt('time',r.frame.s+' s · '+r.frame.title,r.frame.s);
+get('time').value='1200';
+
+const all=records.flatMap(r=>r.cells), zmax=Math.max(31,...all.map(c=>c[7])),
+ dmax=Math.max(.1,...records.map(r=>r.frame.max_shift_mm)),
+ tmax=Math.max(200,...all.map(c=>c[8])), root='#101818',ink='#f7efdb',sub='#adc5bd',teal='#78dfcc',gold='#ffbe77',red='#fb8a75';
+const nice=x=>x===0?'0':Math.abs(x)<.0001?x.toExponential(2):Number(x.toPrecision(5)).toString();
+const line=(x,y,X,Y,c,w=1,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+const label=(x,y,t,c=sub)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'">'+t+'</text>';
+const rect=(x,y,w,h,c,style='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" '+style+'/>';
+function table(id,heads,rows){
+ set(id,rows.length?'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+
+ rows.map(([active,data,attrs])=>'<tr class="'+(active?'selected':'')+'" '+(attrs||'')+'>'+data.map(d=>'<td>'+d+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<p>None recorded.</p>');
+}
+function stats(id,items){set(id,items.map(([a,b])=>'<div><small>'+a+'</small><strong>'+b+'</strong></div>').join(''))}
+function show(reset){
+ const rec=records.find(r=>r.frame.s===+val('time')&&r.frame.ms===+val('ms')&&r.frame.arm===val('arm'));
+ const {bodies:b,frame:f,cells,bonds,gas}=rec, ids=Object.keys(b).map(Number), mode=val('mode');
+ if(reset||!val('body')){set('body','');for(let i of ids)opt('body','R'+b[i][0]+' · #'+i,i);
+ get('body').value=ids.reduce((x,y)=>b[x][6]>b[y][6]?x:y)}
+ const selected=+val('body'), chosen=b[selected], contact=Object.fromEntries(ids.map(i=>[i,0]));
+ for(let c of gas){contact[c.upper]+=c.contact_N;contact[c.lower]-=c.contact_N}
+ stats('summary',[['Phase VI depth',f.source_mm.toFixed(3)+' mm'],['Mean top now',f.mean_top_mm.toFixed(3)+' mm'],
+ ['Largest shift',f.max_shift_mm.toFixed(3)+' mm'],['Floor reaction',nice(f.base_N)+' N'],['Failed bonds',f.broken+' of '+f.bonds]]);
+ const scale=Math.min(7.8,280/zmax), px=r=>280+r*scale, py=z=>300-z*scale;
+ let svg='',outline='';
+ for(let z=0;z<=zmax;z+=10)svg+=line(px(-32),py(z),px(32),py(z),'#324440')+label(px(-32)-15,py(z)+4,z);
+ for(let x of [-32,-16,0,16,32])svg+=label(px(x),325,x);
+ svg+=line(px(-32),300,px(32),300,sub,2);
+ for(let sign of [-1,1])svg+=line(px(sign*32),py(30),px(sign*32),300,sub,2);
+ set('legend',mode==='id'?'Repeating categorical colours identify pieces.':mode==='temp'?'Violet to gold · 0 to '+tmax.toFixed(1)+' °C at release':'Blue down, grey zero, orange up · ±'+dmax.toFixed(3)+' mm');
+ const palette=['#6bc5c2','#f8be72','#acabd4','#cb8761','#72afcf','#a5b881'];
+ for(let [ring,j,h,id,a,o,lo,hi,temp] of cells){
+   let delta=1000*b[id][1]/dmax;
+   let c=mode==='id'?palette[id%palette.length]:mode==='temp'?'hsl('+(270-230*temp/tmax)+',64%,59%)':
+    'hsl('+(delta<0?205:28)+','+90*Math.abs(delta)+'%,'+(77-24*Math.abs(delta))+'%)';
+   for(let sign of [-1,1])svg+='<g data-id="'+id+'" style="cursor:pointer"><title>R'+ring+' cell '+j+' · body '+id+' · '+nice(temp)+' °C</title>'+
+      rect(px(sign<0?-o:a),py(hi),(o-a)*scale,(hi-lo)*scale,c,'shape-rendering="crispEdges"')+'</g>';
+ }
+ let graph='', at={};
+ for(let ring=0;ring<4;ring++){
+   let pieces=ids.filter(i=>b[i][0]===ring),x=80+133*ring;
+   graph+=label(x,24,'Ring '+ring);
+   pieces.forEach((id,i)=>{
+     let y=295-(i+.5)*235/pieces.length;
+     at[id]=[x,y];
+     if(b[id][3]>1e-8)graph+=line(x,y,x,310,gold,3)+line(x-20,310,x+20,310,gold,4);
+   })
+ }
+ for(let q of bonds)graph+=line(...at[q.left],...at[q.right],q.broken?red:teal,2,q.broken?'5 4':'');
+ for(let c of gas)if(c.contact_N>1e-8)graph+=line(...at[c.lower],...at[c.upper],gold,4);
+ for(let i of ids){
+   let [x,y]=at[i], r=cells.filter(c=>c[3]===i),a=r[0][4],o=r[0][5],lo=r[0][6],hi=r[r.length-1][7];
+   graph+='<g data-id="'+i+'" style="cursor:pointer"><circle cx="'+x+'" cy="'+y+'" r="14" stroke="'+(i===selected?gold:sub)+'" fill="'+(i===selected?gold:root)+'"/>'+label(x,y+5,i,i===selected?root:ink)+'</g>';
+   if(i===selected)for(let sign of [-1,1])outline+=rect(px(sign<0?-o:a),py(hi),(o-a)*scale,(hi-lo)*scale,'none','stroke="'+gold+'" stroke-width="2" pointer-events="none"');
+ }
+ set('network',graph);set('shape',svg+outline);
+ stats('probe',[['Body '+selected,'Ring '+chosen[0]],['Shift',nice(1000*chosen[1])+' mm'],['Velocity',nice(chosen[2])+' m/s'],['Weight',nice(chosen[6])+' N']]);
+ table('forces',['Ring','Body','Shift mm','Velocity m/s','Pressure N','Shear N','Contact N','Floor N','Gravity N','Sum N'],
+ ids.map(i=>{let [ring,shift,v,base,p,t,w]=b[i];return [i===selected,[ring,i,...[shift*1000,v,p,t,contact[i],base,-w,p+t+contact[i]+base-w].map(nice)],'data-id="'+i+'"']}));
+ table('gas',['Lower / upper','Gap mm','Gauge kPa','Area mm²','Thrust N','Contact N'],
+ gas.map(c=>[[c.lower,c.upper].includes(selected),[c.lower+' / '+c.upper,...[(c.high_m-c.low_m)*1000,(c.pressure_Pa-101325)/1000,c.area_m2*1e6,c.thrust_N,c.contact_N].map(nice)]]));
+ table('bonds',['Inner / outer','Radius mm','Area mm²','Shear kPa','Force N','State'],
+ bonds.map(c=>[[c.left,c.right].includes(selected),[c.left+' / '+c.right,...[c.radius_m*1000,c.area_m2*1e6,c.shear_Pa/1000,c.force_N].map(nice),c.broken?'<span class="bad">Failed</span>':'Intact']]));
+ set('images',trial&&f.s!==1200?'Preview plates cover removal only.':'<span>'+f.s+' s + 10 ms · both arms</span>'+
+ ['geometry','temperature','pressure','shift'].map(n=>'<a href="'+(trial?'HD':'UHD')+'/'+f.plate+'-'+n+'.png">'+n+'</a>').join(''));
+}
+for(let k of ['arm','ms','time','body','mode'])get(k).onchange=()=>show(k==='arm'||k==='time');
+document.addEventListener('click',e=>{let node=e.target.closest('[data-id]');if(node){get('body').value=node.dataset.id;show(false)}});
+show(true);
+</script>
+</html>

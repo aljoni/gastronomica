@@ -1,3 +1,20 @@
+# The British Kitchen · Phase VII
+
+**Global force balance and independent motion** · Computational research branch
+
+The top crossed the rim with all twelve assumed bonds intact in one test. In another, the central connection failed before the first crossing. Follow the same recorded material through short releases and separate movement of the base, opening of gaps and loss of support.
+
+[Results and reproduction](kitchen/vii/README.md) · [Mechanics](kitchen/vii/Model.md) · [Evidence](kitchen/vii/Evidence.md) · [Kitchen checkpoints](kitchen/vii/Restart.md) · [Rebuild the 3D inspector](kitchen/vii/render/README.md) · [Stable software](https://github.com/aljoni/gastronomica/tree/main)
+
+Use JDK 21 and Python 3.9+ from this checkout with an unused output directory.
+
+~~~sh
+python3 -B kitchen/vii/run.py ../vii-results
+python3 -B kitchen/vii/compare.py ../vii-results
+~~~
+
+These conditional release tests do not supply a new thermal bake history. They have no independent physical validation and cannot establish food safety or suitability for consumption. Earlier checkpoints follow in historical order, newest first.
+
 # The British Kitchen · Phase VI
 
 **Research checkpoint · Communicating cavities and structural support**

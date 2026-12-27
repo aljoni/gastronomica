@@ -1,0 +1,1 @@
+run_id,group_id,patch_id,time_s,u_time_s,gauge_Pa,u_gauge_Pa,ambient_Pa,gas_K,signed_projected_m2,u_projected_m2,contact_z_N,u_contact_z_N,bridge_z_N,u_bridge_z_N,bridge_m2,u_bridge_m2,connection_evidence,probe_id,calibration_id,mask_id,raw_id,status,reason

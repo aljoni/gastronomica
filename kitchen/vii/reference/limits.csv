@@ -1,0 +1,11 @@
+arm,s,rings,cells,hz,variant,failed_by_ms,reason
+closed,1500.0,4,16,4,zero_512,5,Axial iteration limit
+closed,1500.0,4,16,4,zero_512,10,Axial iteration limit
+opened,1500.0,4,16,4,zero_512,5,Axial iteration limit
+opened,1500.0,4,16,4,zero_512,10,Axial iteration limit
+closed,1500.0,4,32,4,nominal_512,1,Axial iteration limit
+closed,1500.0,4,32,4,nominal_512,5,Axial iteration limit
+closed,1500.0,4,32,4,nominal_512,10,Axial iteration limit
+opened,1500.0,4,32,4,nominal_512,1,Axial iteration limit
+opened,1500.0,4,32,4,nominal_512,5,Axial iteration limit
+opened,1500.0,4,32,4,nominal_512,10,Axial iteration limit

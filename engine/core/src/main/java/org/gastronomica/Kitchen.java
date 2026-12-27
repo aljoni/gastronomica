@@ -88,6 +88,33 @@ public final class Kitchen {
     }
     public record Deform(String id,Packet checkpoint,int hz,Climate climate) implements Task {}
     public record Expose(String id,Climate climate) implements Task {}
+    /** One-way switch from a communicating thermal body to a sealed mechanical probe.
+     * The kitchen retains its ID and source. No second admission or cooling clock. */
+    public record Release(String id,AxialAssembly.Law law) implements Task {
+        public Release {
+            Objects.requireNonNull(law);
+            if(law.ventPerS()!=0) throw new IllegalArgumentException("Release needs a sealed inventory");
+        }
+    }
+    /** During a short probe the archived thermal fields are held fixed. */
+    public record Isothermal() implements Climate {}
+    /** Only changes relative to the initial mechanical projection enter the kitchen.
+     * Gas work is internal. Mechanical and quadrature losses are explicit sinks. */
+    public record ReleaseBalance(CellularSlab.Balance source,double seconds,AxialAssembly.Report report,
+                                 AxialAssembly.Report initial) {
+        public double massErrorKg() {
+            return (report.massKg()-initial.massKg())+(report.gasKg()-initial.gasKg());
+        }
+        public double changeJ() {
+            return (report.energyJ()-initial.energyJ())+(report.gasEnergyJ()-initial.gasEnergyJ());
+        }
+        public double storedKg() { return source.storedKg()+massErrorKg(); }
+        public double storageJ() { return source.storageJ()+changeJ(); }
+        public double boundaryJ() {
+            return report.bathJ()+report.enthalpyJ()-report.ambientJ()-report.quadratureJ()-report.lossJ();
+        }
+        public double energyErrorJ() { return boundaryJ()-changeJ(); }
+    }
 
 
     public record Event(long tick,long order,Task operation) {}
@@ -134,24 +161,104 @@ public final class Kitchen {
     private sealed interface Occupant {
         byte[] save();
         Occupant branch();
-        void step(double dt, CellularSlab.Forcing forcing);
-        CellularSlab.Balance totals();
+        void count(Totals t);
         static Occupant restore(byte[] data) {
             if(data.length<4) throw new IllegalArgumentException("Truncated vessel");
             return switch(java.nio.ByteBuffer.wrap(data).getInt()) {
+                case AGK1 -> Probe.restore(data);
                 case SlabWire.MAGIC -> new Column(CellularSlab.restore(data));
                 case AnnularBody.MAGIC,AnnularBody.PORTS -> new Rings(AnnularBody.restore(data));
                 default -> throw new IllegalArgumentException("Unsupported deformable vessel");
             };
         }
     }
-    private record Column(CellularSlab slab) implements Occupant {
+    private sealed interface Thermal extends Occupant {
+        void step(double dt,CellularSlab.Forcing forcing);
+        CellularSlab.Balance totals();
+        default void count(Totals t) {
+            var b=totals();
+            t.store(b.storedKg(),b.storageJ());
+            t.arrive(b.inAirKg()+b.inVaporKg(),b.inJ());
+            t.dump(b.outAirKg()+b.outVaporKg(),b.outJ());
+            t.drive(0,b.heatJ()-b.atmosphereJ(),0);
+        }
+    }
+    private static final int AGK1=0x41474b31;
+    record Fixture(Packet origin,Packet motion) {}
+    private record Probe(Packet origin,CellularSlab.Balance source,AxialAssembly.Report initial,
+                         AxialAssembly motion) implements Occupant {
+        static Probe start(AnnularBody body,AxialAssembly.Law law) {
+            var packet=new Packet(body.save());
+            if(java.nio.ByteBuffer.wrap(packet.bytes()).getInt()!=AnnularBody.PORTS)
+                throw new IllegalArgumentException("Release requires a GRA2 frame");
+            var solver=AxialAssembly.from(body,law);
+            return new Probe(packet,body.totals(),solver.report(),solver);
+        }
+        public Probe branch() { return new Probe(origin,source,initial,motion.branch()); }
+        public byte[] save() {
+            return KitchenWire.encode(new Fixture(origin,new Packet(motion.save())),AGK1);
+        }
+        static Probe restore(byte[] data) {
+            var frame=KitchenWire.decode(data,Fixture.class,AGK1);
+            var current=AxialAssembly.restore(frame.motion.bytes());
+            if(current.law().ventPerS()!=0) throw new IllegalArgumentException("Unsealed release");
+            // Re-evaluate the zero of energy only. Never initialise live motion from thermal geometry.
+            var ref=start(AnnularBody.restore(frame.origin.bytes()),current.law());
+            checkDomain(ref.motion,current);
+            var result=new Probe(ref.origin,ref.source,ref.initial,current);
+            if(!Arrays.equals(result.save(),data)) throw new IllegalArgumentException("Noncanonical probe");
+            result.balance();
+            return result;
+        }
+        // A valid nested CRC alone does not bind the live fixture to its material.
+        private static void checkDomain(AxialAssembly start,AxialAssembly now) {
+            var a=start.pieces(); var b=now.pieces();
+            var c=start.pockets(); var d=now.pockets();
+            var e=start.bonds(); var f=now.bonds();
+            if(!start.ports().equals(now.ports()) || a.size()!=b.size() || c.size()!=d.size() || e.size()!=f.size())
+                throw new IllegalArgumentException("Release topology mismatch");
+            for(int i=0;i<a.size();i++) {
+                var x=a.get(i); var y=b.get(i);
+                if(x.ring()!=y.ring() || x.massKg()!=y.massKg() || x.setting()!=y.setting()
+                        || x.lowM()!=y.lowM() || x.highM()!=y.highM())
+                    throw new IllegalArgumentException("Release material mismatch");
+            }
+            for(int i=0;i<c.size();i++) {
+                var x=c.get(i); var y=d.get(i);
+                if(x.lower()!=y.lower() || x.upper()!=y.upper() || x.cell()!=y.cell()
+                        || x.areaM2()!=y.areaM2() || x.deadM3()!=y.deadM3() || x.tempC()!=y.tempC())
+                    throw new IllegalArgumentException("Release pocket mismatch");
+            }
+            for(int i=0;i<e.size();i++) {
+                var x=e.get(i); var y=f.get(i);
+                if(x.left()!=y.left() || x.right()!=y.right() || x.shear()!=y.shear()
+                        || x.radiusM()!=y.radiusM() || x.areaM2()!=y.areaM2()
+                        || x.stiffnessNm()!=y.stiffnessNm() || x.strengthPa()!=y.strengthPa())
+                    throw new IllegalArgumentException("Release bond mismatch");
+            }
+        }
+        ReleaseBalance balance() {
+            var r=motion.report();
+            var b=new ReleaseBalance(source,motion.seconds(),r,initial);
+            if(!(abs(r.massKg()-initial.massKg())<1e-12 && abs(r.airKg()-initial.airKg())<1e-12
+                    && abs(r.vaporKg()-initial.vaporKg())<1e-12 && r.inAirKg()==0 && r.inVaporKg()==0
+                    && abs(b.energyErrorJ())<1e-6))
+                throw new IllegalArgumentException("Unbalanced release");
+            return b;
+        }
+        public void count(Totals t) {
+            var b=balance();
+            t.store(b.storedKg(),b.storageJ());
+            t.drive(0,b.boundaryJ(),0);
+        }
+    }
+    private record Column(CellularSlab slab) implements Thermal {
         public byte[] save() { return slab.save(); }
         public Column branch() { return new Column(slab.branch()); }
         public void step(double dt,CellularSlab.Forcing f) { slab.step(dt,f); }
         public CellularSlab.Balance totals() { return slab.totals(); }
     }
-    private record Rings(AnnularBody material) implements Occupant {
+    private record Rings(AnnularBody material) implements Thermal {
         public byte[] save() { return material.save(); }
         public Rings branch() { return new Rings(material.branch()); }
         public void step(double dt,CellularSlab.Forcing f) { material.step(dt,f); }
@@ -231,14 +338,25 @@ public final class Kitchen {
     /** Single-column measurement. A spatial vessel has no unique column profile. */
     public CellularSlab.Reading body(String id) {
         if(get(w.bodies,id).occupied instanceof Column c) return c.slab.read();
-        throw new IllegalArgumentException("Annular body requires ring readings");
+        throw new IllegalArgumentException("Body has no single column reading");
     }
     public boolean isAnnular(String id) { return get(w.bodies,id).occupied instanceof Rings; }
     public List<CellularSlab.Reading> rings(String id) {
         if(get(w.bodies,id).occupied instanceof Rings r) return List.copyOf(r.material.read());
-        throw new IllegalArgumentException("Single column has no radial discretisation");
+        throw new IllegalArgumentException("Body has no active thermal rings");
     }
-    public CellularSlab.Balance bodyBalance(String id) { return get(w.bodies,id).occupied.totals(); }
+    public CellularSlab.Balance bodyBalance(String id) {
+        if(get(w.bodies,id).occupied instanceof Thermal t) return t.totals();
+        throw new IllegalArgumentException("Use releaseBalance for a structural test");
+    }
+    private Probe probe(String id) {
+        if(get(w.bodies,id).occupied instanceof Probe p) return p;
+        throw new IllegalArgumentException("Not a structural test");
+    }
+    public boolean isReleased(String id) { return get(w.bodies,id).occupied instanceof Probe; }
+    public byte[] releaseSource(String id) { return probe(id).origin.bytes(); }
+    public byte[] releaseFrame(String id) { return probe(id).motion.save(); }
+    public ReleaseBalance releaseBalance(String id) { return probe(id).balance(); }
     public byte[] bodyFrame(String id) { return get(w.bodies,id).occupied.save(); }
     public Climate climate(String id) { return get(w.bodies,id).climate; }
     public Immersion.Reading bath(String id) { return get(w.baths,id).contents.read(); }
@@ -261,7 +379,7 @@ public final class Kitchen {
         return frequency;
     }
     private static double energy(Observation b) {
-        return b.temperatureC()*b.heatCapacityJPerK()-Thermal.FUSION*b.iceKg();
+        return b.temperatureC()*b.heatCapacityJPerK()-org.gastronomica.Thermal.FUSION*b.iceKg();
     }
     private static void cavity(KitchenOven o,Totals t) {
         var r=o.read(); var d=o.design();
@@ -292,14 +410,7 @@ public final class Kitchen {
             sum.store(b.storedKg(),b.storedJ()); sum.drive(0,b.externalJ(),0);
         }
         for(var o:w.ovens.values()) cavity(o,sum);
-        for(var body:w.bodies.values()) {
-            var b=body.occupied.totals();
-            sum.store(b.storedKg(),b.storageJ());
-            sum.arrive(b.inAirKg()+b.inVaporKg(),b.inJ());
-            sum.dump(b.outAirKg()+b.outVaporKg(),b.outJ());
-            // Signed external work, positive on expansion against atmosphere.
-            sum.drive(0,b.heatJ()-b.atmosphereJ(),0);
-        }
+        for(var body:w.bodies.values()) body.occupied.count(sum);
         for(var plate:w.plates.values()) plate.count(sum);
         for(var pair:w.pairs.values()) {
             var p=pair.read();
@@ -336,6 +447,8 @@ public final class Kitchen {
     }
     private Body place(Occupant occupied,int steps,Climate climate) {
         frequency(steps);
+        if((occupied instanceof Probe)!=(climate instanceof Isothermal))
+            throw new IllegalArgumentException("Structural probes require an isothermal hold");
         if(Objects.requireNonNull(climate) instanceof Follow f &&
                 get(w.ovens,f.oven).design().hz()%steps!=0)
             throw new IllegalArgumentException("Body frequency must divide the oven frequency");
@@ -355,7 +468,7 @@ public final class Kitchen {
         for(int step=0;step<local/hz;step++) {
             var air=oven.read();
             for(var body:following) if(step%(local/body.hz)==0)
-                body.occupied.step(1./body.hz,((Follow)body.climate).forcing(air));
+                ((Thermal)body.occupied).step(1./body.hz,((Follow)body.climate).forcing(air));
             oven.advance(1);
         }
     }
@@ -364,8 +477,12 @@ public final class Kitchen {
         for(var b:w.baths.values()) for(int i=0;i<b.hz/hz;i++)
             b.contents.advance(1.0/b.hz,b.drive.reservoirC,b.drive.conductanceWK);
         w.ovens.forEach(this::advanceClimate);
-        for(var body:w.bodies.values()) if(body.climate instanceof Exposure e)
-            for(int j=0;j<body.hz/hz;j++) body.occupied.step(1./body.hz,e.boundary);
+        for(var body:w.bodies.values()) {
+            if(body.climate instanceof Exposure e)
+                for(int j=0;j<body.hz/hz;j++) ((Thermal)body.occupied).step(1./body.hz,e.boundary);
+            else if(body.occupied instanceof Probe p)
+                for(int j=0;j<body.hz/hz;j++) p.motion.advance(1./body.hz);
+        }
         for(var p:w.plates.values()) p.advance(hz);
         w.pairs.replaceAll((id,p)->p.advance(1.0/hz));
         var end=totals();
@@ -493,8 +610,15 @@ public final class Kitchen {
             }
             case Lift x -> get(w.plates,x.plate).liftCoating();
             case Deform x -> {
-                var b=admit(x).occupied.totals();
-                book.arrive(b.storedKg(),b.storageJ());
+                var stock=new Totals();
+                admit(x).occupied.count(stock);
+                book.arrive(stock.kg,stock.j);
+            }
+            case Release x -> {
+                var old=get(w.bodies,x.id);
+                if(!(old.occupied instanceof Rings r)) throw new IllegalArgumentException("Release requires rings");
+                var released=Probe.start(r.material,x.law);
+                w.bodies.put(x.id,place(released,hz,new Isothermal()));
             }
             case Expose x -> {
                 var old=get(w.bodies,x.id);
@@ -565,7 +689,7 @@ public final class Kitchen {
         var base=image();
         // A pending deformable operation must be versioned even before its first admission.
         if(w.bodies.isEmpty() && w.pending.stream().noneMatch(e->
-                e.operation instanceof Deform || e.operation instanceof Expose))
+                e.operation instanceof Deform || e.operation instanceof Expose || e.operation instanceof Release))
             return KitchenWire.encode(base);
         return KitchenWire.encode(new Extended(base,loaded()),GKI2);
     }

@@ -1,0 +1,1 @@
+run_id,coupon_id,region,mode,time_s,T_K,water_mass_fraction,rate_s_inv,extension_m,slip_m,true_area_m2,u_area_m2,force_N,u_force_N,frequency_Hz,storage_Pa,loss_Pa,fracture_plane,residue_kg,calibration_id,raw_id,status,reason

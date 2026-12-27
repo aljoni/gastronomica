@@ -1,0 +1,1 @@
+registered_utc,protocol_id,run_id,lot_id,day_id,arm,role,model_commit,predictions_sha256,variants_sha256,analysis_sha256,mask_rule,physical_loading,window_start_s,window_end_s,group_rule,endpoint,units,tolerance,systematic_bound,numerical_bound,custodian,status,reason

@@ -1,0 +1,12 @@
+Bench observations 80 release rows 928 paired controls 41
+Isolated reservoirs, unconstrained availability J 0.294462626898 0.20892560483
+Peak absolute energy_error_J 1.60760294e-13
+Peak absolute momentum_error_Ns 9.04831765e-14
+Peak absolute balance_N 1.02381437e-11
+Peak absolute air_error_kg 4.31457408e-21
+Peak absolute vapor_error_kg 5.42101086e-20
+Peak absolute split_Pa 2393.53113
+Peak absolute load_record_Pa 1.7300772e-07
+Peak absolute iterations 1085
+Failed 512-sweep interval probes 10
+No physical validation. No food safety assessment.
