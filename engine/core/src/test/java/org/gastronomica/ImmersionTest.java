@@ -196,6 +196,14 @@ class ImmersionTest {
         assertThrows(IllegalArgumentException.class, () -> Liquid.from(b, .001));
     }
 
+    @Test void independentIsothermalBenchmarkHalvesOnlyTheRelaxablePartAfterLag() {
+        var fit = new Relaxation(log(2) / 60, .2, 30);
+        assertEquals(1, fit.remaining(30));
+        assertEquals(.6, fit.remaining(90), 1e-14);
+        assertEquals(.4, fit.remaining(150), 1e-14);
+        assertThrows(IllegalArgumentException.class, () -> fit.remaining(-1));
+    }
+
     @Test void invalidParametersAndActionsCannotCorruptAnExistingRun() {
         assertThrows(IllegalArgumentException.class, () -> coat(-.1));
         assertThrows(IllegalArgumentException.class, () -> new Immersion(COLD, coat(1), HOT, 0));
