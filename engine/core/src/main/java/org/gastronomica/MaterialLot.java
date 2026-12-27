@@ -2,6 +2,7 @@ package org.gastronomica;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * Single-owner, clock-preserving handoff of a well mixed specimen.
@@ -9,8 +10,13 @@ import java.util.Objects;
  * Blending is explicit. Holding a lot does not simulate elapsed kitchen time.
  */
 public final class MaterialLot {
-    public enum Operation { REMOVE, PORTION, REMAINDER, BLEND }
-    public record History(Operation operation, Observation snapshot, List<History> parents) {
+    public enum Operation { REMOVE, PORTION, REMAINDER, BLEND, ADVANCE }
+    public record Exposure(double seconds, Environment environment, Action action, double intensity) {}
+    public record History(Operation operation, Observation snapshot, List<History> parents,
+                          Optional<Exposure> exposure) {
+        private History(Operation op, Observation observation, List<History> parents) {
+            this(op,observation,parents,Optional.empty());
+        }
         public History { parents=List.copyOf(parents); }
     }
     private Mixture owner;
@@ -27,6 +33,20 @@ public final class MaterialLot {
         if(consumed()) throw new IllegalStateException("Lot already transferred");
         return record.snapshot;
     }
+    /**
+     * Evolve the current owner for one explicit interval. Keep the boundary and
+     * the endpoint in the ancestry, without archiving every internal substep.
+     */
+    public MaterialLot advance(double seconds,Environment environment,Action action,double intensity) {
+        observe();
+        var next=owner.copy().advance(seconds,environment,action,intensity);
+        if(seconds==0) return this;
+        var exposure=new Exposure(seconds,environment,action,intensity);
+        record=new History(Operation.ADVANCE,next.observe(),List.of(record),Optional.of(exposure));
+        owner=next;
+        return this;
+    }
+
     /** Withdraw a representative fraction. Both portions keep their age and extensive histories. */
     public MaterialLot split(double fraction) {
         observe();

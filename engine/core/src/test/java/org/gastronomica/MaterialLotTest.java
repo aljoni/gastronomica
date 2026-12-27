@@ -220,4 +220,32 @@ class MaterialLotTest {
         assertEquals(.014, edge.read().bath().saltKg(), 1e-14);
         assertEquals(0, edge.read().energyErrorJ(), 1e-7);
     }
+
+    @Test void dividedPopulationsCanEvolveBeforeReunitingAtOneInstant() {
+        var cool = batch("egg_white", .048, 12).remove();
+        var hot = cool.split(.25);
+        var branched = hot.history();
+        var heat = new Environment(96, 2, .00001, .4);
+        assertThrows(IllegalArgumentException.class, () -> hot.advance(90, heat, Action.REST, .5));
+        assertSame(branched, hot.history());
+        hot.advance(180, heat, Action.STIR, .4);
+        cool.advance(180, Environment.insulated(), Action.REST, 0);
+        assertEquals(new MaterialLot.Exposure(180, heat, Action.STIR, .4), hot.history().exposure().orElseThrow());
+        assertSame(branched, hot.history().parents().getFirst());
+        var a = hot.observe();
+        var b = cool.observe();
+        assertTrue(a.texture().denatured() > b.texture().denatured());
+        assertTrue(a.ledger().evaporatedKg() > 0);
+        var joint = cool.combine(hot);
+        var j = joint.observe();
+        assertEquals(List.of(cool.history(), hot.history()), joint.history().parents());
+        assertEquals(180, j.seconds());
+        assertEquals(.048, j.massKg() + j.ledger().evaporatedKg(), 1e-12);
+        assertEquals(a.unfrozenEnthalpyJ() + b.unfrozenEnthalpyJ(), j.unfrozenEnthalpyJ(), 1e-8);
+        assertEquals(a.kg(Component.PROTEIN) * a.texture().denatured()
+                + b.kg(Component.PROTEIN) * b.texture().denatured(),
+                j.kg(Component.PROTEIN) * j.texture().denatured(), 1e-14);
+        assertEquals(b, joint.history().parents().getFirst().snapshot());
+        assertEquals(a, joint.history().parents().getLast().snapshot());
+    }
 }

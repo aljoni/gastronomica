@@ -47,9 +47,11 @@ public final class Haricot {
     private static Law material(int n,double coat,double ratio,double ea,double sol,boolean fixed) {
         return new Law(n,coat,ratio,16,DM,ea,XE,sol,.4,250,fixed);
     }
-    private Mixture sauce() {
+    private MaterialLot sauce(boolean record) {
         var cat=Ingredients.builtIn();
-        var pot=new Mixture().add(cat.get("tomato"),.06,22).add(cat.get("salt"),.0005,22);
+        var donor=new Mixture().add(cat.get("tomato"),.06,22).add(cat.get("salt"),.0005,22);
+        var pot=donor.remove();
+        if(donor.observe().massKg()!=0) throw new IllegalStateException("Duplicate mass");
         // Marker reclassifies part of the existing other solids, never adds acid mass.
         Liquid result=null;
         for (int t=0;t<=600;t+=30) {
@@ -58,7 +60,7 @@ public final class Haricot {
             var l=b.ledger();
             if (!(abs(result.joules()-b.unfrozenEnthalpyJ())<1e-8 && abs(l.residualKg(b.massKg()))<1e-12))
                 throw new IllegalStateException("Sauce transfer");
-            row(heat,t,b.massKg(),result.waterKg(),result.saltKg(),result.acidKg(),result.tempC(),
+            if(record) row(heat,t,b.massKg(),result.waterKg(),result.saltKg(),result.acidKg(),result.tempC(),
                     l.evaporatedKg(),result.joules(),l.heatJ(),l.vaporEnthalpyJ(),l.residualKg(b.massKg()));
         }
         return pot;
@@ -80,7 +82,7 @@ public final class Haricot {
         if (!(abs(q.massErrorKg())<1e-10 && q.maxSpeciesErrorKg()<1e-10 && abs(q.energyErrorJ())<1e-4))
             throw new ArithmeticException("Balance at "+q.seconds()+" s: "+q.energyErrorJ()+" J");
     }
-    private void treatment(String name,Mixture preparation,boolean reference) {
+    private void treatment(String name,Observation preparation,boolean reference) {
         int count=switch(name){case "small"->200;case "large"->50;default->100;};
         int grid=switch(name){case "n12"->12;case "n48"->48;default->24;};
         int dt=switch(name){case "dt1"->1;case "dt10"->10;default->5;};
@@ -96,7 +98,6 @@ public final class Haricot {
         var p=new Immersion(seed(count,DRY,X0,24),law,plain(.100,soakC),skin);
         double r0=r(p.read()),maxK=0,maxJ=0,maxS=0,hot=0;
         // Each treatment is a separate world. Debit its own physical donor only once.
-        var donor=added<0?null:preparation.copy();
         String label=(reference?"effective_":"")+name;
         for (String phase:List.of("soak","hot","rest")) {
             int duration=switch(phase){case "soak"->soak;case "hot"->7200;default->1800;};
@@ -106,10 +107,10 @@ public final class Haricot {
                 if(t>0) p.advance(dt,temperature,g);
                 if (phase.equals("hot") && t==added) {
                     point(label,"before",t,p.read(),r0);
-                    var material=donor.remove();
+                    var material=sauce(false);
                     var state=material.observe();
                     p.receive(material,name.endsWith("Blank")?0:.06*.006,Projection.SUSPENSION);
-                    if (!material.consumed() || donor.observe().massKg()!=0 || p.admissions().size()!=1
+                    if (!material.consumed() || !state.equals(preparation) || p.admissions().size()!=1
                             || !p.admissions().getFirst().history().snapshot().equals(state)
                             || p.admissions().getFirst().seconds()!=soak+t)
                         throw new IllegalStateException("Invalid sauce ownership");
@@ -167,7 +168,7 @@ public final class Haricot {
         var h=new Haricot(Path.of(args[0]));
         try {
             h.references();
-            var sauce=h.sauce();
+            var sauce=h.sauce(true).observe();
             for(String v:List.of("delayed","early","unsoaked","warm","small","large","water","earlyBlank","lateBlank",
                     "permeable","barrier","wholeFit","lowE","highE","constant","fixed","sealedSolute","mobileSolute",
                     "n12","n48","dt1","dt10","skin4","skin16")) h.treatment(v,sauce,false);
