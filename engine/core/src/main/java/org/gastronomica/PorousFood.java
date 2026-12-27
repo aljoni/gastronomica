@@ -172,6 +172,16 @@ public final class PorousFood {
 
     private PorousFood advance(double seconds, Boundary low, Boundary high, boolean drainLow, boolean drainHigh,
                                double[] contactM2KPerW) {
+        return advance(seconds, low, high, drainLow, drainHigh, contactM2KPerW, null);
+    }
+
+    /** Use a fresh collector for each attempt. Discard it if the transaction fails. */
+    void advanceReportingUpper(double seconds, Boundary low, Boundary high, PorousSolver.UpperFlux upperFlux) {
+        advance(seconds, low, high, false, false, null, upperFlux);
+    }
+
+    private PorousFood advance(double seconds, Boundary low, Boundary high, boolean drainLow, boolean drainHigh,
+                               double[] contactM2KPerW, PorousSolver.UpperFlux upperFlux) {
         range("seconds", seconds, 0, 1e12 - totals.seconds);
         Objects.requireNonNull(low);
         Objects.requireNonNull(high);
@@ -182,6 +192,7 @@ public final class PorousFood {
         if (count < 1 || count > 10_000_000) throw new IllegalArgumentException("Invalid porous step count");
         var next = copy();
         var solver = new PorousSolver(next, low, high, drainLow, drainHigh).contacts(contactM2KPerW);
+        solver.upperFlux = upperFlux;
         for (int i = 0; i < count; i++) solver.step(seconds / count);
         next.totals.seconds += seconds;
         for (Batch b : next.cells) b.seconds += seconds;

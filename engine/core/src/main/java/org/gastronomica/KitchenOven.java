@@ -219,6 +219,27 @@ public final class KitchenOven {
             throw new IllegalArgumentException("Thermal coupling too stiff. Increase tick frequency");
     }
 
+    // Split the accepted heat between the parallel air and wall paths at the
+    // common surface. Their ratio changes at each internal food step, even
+    // though the reservoirs and footprint stay fixed during this oven tick.
+    private static final class UpperHeat implements PorousSolver.UpperFlux {
+        private final Boundary face;
+        private final double area;
+        double radiantJ, peakRad;
+
+        UpperHeat(Boundary face, double area) {
+            this.face = face;
+            this.area = area;
+        }
+
+        @Override public void accepted(double dt, double startC, double heatJ) {
+            double rad = ThermalProbe.radiation(face, startC);
+            double hc = face.convectionWPerM2K();
+            radiantJ += rad / (hc + rad) * (heatJ + hc * area * dt * (face.radiantC() - face.airC()));
+            peakRad = max(peakRad, rad);
+        }
+    }
+
     private void step(World x) {
         double dt = 1.0 / d.hz;
         double fraction = -expm1(-.5 * dt * (x.open ? d.openPerS : d.closedPerS));
@@ -254,18 +275,15 @@ public final class KitchenOven {
                 double area = body.geometry().scale();
                 gt += area * tin.contactWM2K;
                 var old = body.totals.copy();
-                double rad = ThermalProbe.radiation(face, body.cells[body.cells.length-1].temperatureC);
-                body.advance(dt, Boundary.contact(s.t, tin.contactWM2K), face);
+                var upper = new UpperHeat(face, area);
+                body.advanceReportingUpper(dt, Boundary.contact(s.t, tin.contactWM2K), face, upper);
                 var now = body.totals;
                 qt -= now.lowHeat - old.lowHeat;
                 double q = now.highHeat - old.highHeat;
-                double hc = face.convectionWPerM2K();
-                // Resolve the integrated upper heat using the frozen parallel-film ratio.
-                double qRad = rad / (hc + rad) * (q + hc * area * dt * (face.radiantC() - face.airC()));
-                qw += qRad;
-                qa += q - qRad;
-                h += hc * area;
-                r += rad * area;
+                qw += upper.radiantJ;
+                qa += q - upper.radiantJ;
+                h += face.convectionWPerM2K() * area;
+                r += upper.peakRad * area;
                 double dm = (now.evaporated - old.evaporated) - (now.condensed - old.condensed);
                 double j = now.vaporJ - old.vaporJ;
                 if (s.inside) { vapor += dm; air += j; }

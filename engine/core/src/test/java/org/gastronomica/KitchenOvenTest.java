@@ -62,6 +62,44 @@ class KitchenOvenTest {
         balance(o);
     }
 
+    @Test void radiationTracksEachAcceptedFoodStepWithinOneOvenTick() {
+        // Isolate a hot wall from 20 °C air. Its only heat loss is radiation to the slab.
+        var o = new KitchenOven(new Design(1, 20, 900, 1, 1000, 750,
+                5000, 4, 0, 0, 0, 0, 0, 0, 0));
+        o.target(180);
+        o.advance(40);
+        o.target(0);
+        var r = o.read();
+        assertEquals(220, r.wallC());
+        o.register("tin", new Tin(120, 0, 0, 0), 20, true);
+        double dt = .01, area = .1;
+        var mix = new Mixture(new Parameters(dt, 1, 1, .06))
+                .add(Ingredients.builtIn().get("egg"), .010, 20);
+        var direct = PorousFood.uniform(mix, Geometry.slab(.0001, area, 4),
+                Transport.defaults(), MoistureMaterial.defaults());
+        o.admit("tin", "layer", direct);
+        o.advance(1);
+
+        var top = new Boundary(r.airC(), 12, r.wallC(), .9, .012, r.vaporPa(), 0);
+        double expected = 0;
+        for (int i = 0; i < 100; i++) {
+            var start = direct.observe();
+            var cell = start.cells().getLast();
+            double k = cell.conductivityWPerMK();
+            double film = ThermalProbe.radiation(top, cell.food().temperatureC());
+            direct.advance(dt, Boundary.insulated(), top);
+            var end = direct.observe();
+            double q = end.balance().highHeatJ() - start.balance().highHeatJ();
+            // Independently reconstruct the surface from the half-cell resistance.
+            double surface = end.cells().getLast().food().temperatureC()
+                    + q / (area * dt) * start.geometry().widthM(3) / (2 * k);
+            expected += area * dt * film * (r.wallC() - surface);
+        }
+        assertEquals(direct.observe().balance().highHeatJ(), o.holder("tin").profile().balance().highHeatJ(), 1e-10);
+        assertEquals(expected, 1000 * (r.wallC() - o.read().wallC()), 1e-9);
+        balance(o);
+    }
+
     private static KitchenOven loaded(String first, String last) {
         var o = cavity();
         o.target(180);

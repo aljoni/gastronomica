@@ -21,6 +21,14 @@ final class PorousSolver {
     private boolean towardHigh;
     private double[] contactM2KPerW;
 
+    /** Optional upper-face accounting on accepted steps only. The linearisation
+     * uses the incoming cell temperature, even when a failed trial was bisected. */
+    @FunctionalInterface
+    interface UpperFlux {
+        void accepted(double dt, double startC, double heatJ);
+    }
+    UpperFlux upperFlux;
+
     PorousSolver contacts(double[] resistances) {
         contactM2KPerW = resistances;
         return this;
@@ -229,7 +237,9 @@ final class PorousSolver {
             a.lowDripJ += s.drip * CP * t;
         }
         if (i == n - 1) {
+            double before = a.highHeat;
             a.highHeat += s.heat;
+            if (upperFlux != null) upperFlux.accepted(dt, b.temperatureC, a.highHeat - before);
             a.highAreaTime += dt * grid.areaM2(n);
             a.highDrip += s.drip;
             a.highDripJ += s.drip * CP * t;
