@@ -1,0 +1,64 @@
+PASS  Independent snapshot and balance audit
+32 arms, 9632 traces, 39520 cell observations
+Exact repeated observations. Closed and opened states identical through 480 s.
+Mass and energy budgets include tin, specimen and interfaces. Oven forcing is external.
+Gap, wall and free areas reconstructed. Wall work bounded between recorded states.
+Dissipation and endpoint defect are internal. Spring bounds use sampled states.
+Additive spring identities apply only in intervals without a damage or peel event.
+These checks do not resolve the physics between samples or validate the model.
+Maximum absolute discrepancies
+aggregate_coagulated 6.66134e-16
+aggregate_gelatinized 4.44089e-16
+aggregate_mean_C 7.10543e-14
+aggregate_pressure_Pa 1.16415e-10
+aggregate_support 3.33067e-16
+air_kg 3.63208e-18
+area_m2 4.33681e-19
+atmosphere_J 3.10862e-13
+cell_m3 2.71051e-20
+centre_C 2.84217e-14
+centred_gap_m 6.93889e-18
+conductivity_WmK 9.43690e-16
+constituents_m3 8.13152e-20
+dry_kg 2.16840e-18
+energy_J 1.47781e-07
+energy_meter_J 7.79210e-12
+fixed_spring_J 4.74534e-15
+fixed_stress_Pa 1.70076e-10
+free_m2 1.39591e-18
+gap_m3 2.71051e-20
+height_m 0.00000e+00
+ideal_gas_Pa 8.73115e-11
+initial_C 3.55271e-15
+initial_Pa 5.82077e-11
+initial_gas_m3 4.23516e-22
+interface_J 4.33681e-19
+inventory_kg 2.77556e-17
+largest_gap_m 0.00000e+00
+liquid_kg 2.70617e-16
+mass_kg 2.22418e-16
+mass_meter_kg 3.55413e-17
+matrix_J 9.66338e-13
+mixture_kg 2.08167e-17
+modulus_Pa 0.00000e+00
+opening_m3 4.06576e-20
+peak_Pa 0.00000e+00
+peak_void 0.00000e+00
+peel_J 1.62630e-19
+side_m2 4.33681e-19
+spring_J 2.66454e-15
+storage_J 1.00044e-11
+sum_air_kg 6.77626e-21
+sum_gas_m3 4.06576e-20
+sum_liquid_kg 1.04083e-17
+sum_vapor_kg 8.13152e-20
+tin_J 4.58385e-10
+top_C 0.00000e+00
+total_contact_m2 8.67362e-19
+total_free_m2 8.67362e-19
+vapor_equilibrium_Pa 2.00962e-08
+viscosity_Pas 8.88178e-16
+void 3.66374e-15
+volume_m3 2.71051e-20
+water_kg 2.18575e-16
+wet_fraction 9.99201e-16

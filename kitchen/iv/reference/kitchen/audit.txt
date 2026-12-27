@@ -1,0 +1,21 @@
+PASS  Independent kitchen accounting and continuation
+Two separate GKI2 restart points and a door branch. Five checkpoint CRCs and SHA-256 values.
+Open interface restored in main at 480 s and in resting moved at 700 s.
+Three occupied vessels. 76 control and 52 intervention times. All 52 restart times matched.
+Ten Phase III legacy endpoint and intermediate measurements matched at published precision.
+An imposed climate supplies external heat and gas. No two-way oven loading.
+These tests do not validate expansion, adhesion, fracture or collapse.
+Standalone Phase IV comparison passed at all 128 shared control and door observations.
+Maximum absolute discrepancies
+admission_J 9.778887e-09
+admission_kg 4.024558e-16
+conversion_J 0.000000e+00
+electric_J 0.000000e+00
+energy_J 5.308539e-08
+heat_J 3.492460e-10
+mass_kg 3.747003e-16
+out_J 1.164153e-10
+out_kg 3.469447e-18
+stocks_J 4.656613e-10
+stocks_kg 1.387779e-17
+work_J 2.065015e-14
