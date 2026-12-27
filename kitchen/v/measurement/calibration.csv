@@ -1,0 +1,1 @@
+calibration_id,instrument_id,utc,stage,quantity,unit,reference_id,reference_value,reference_standard_uncertainty,raw_reading,applied_correction,corrected_reading,resolution,repeat_sd,combined_standard_uncertainty,drift,lag_s,location,environment_C,record_ref,status

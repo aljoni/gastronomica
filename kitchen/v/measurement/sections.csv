@@ -1,0 +1,1 @@
+run_id,cut_id,removed_s,weighed_s,cut_s,photographed_s,orientation_deg,offset_mm,cup_and_contents_g,drift_correction_g,cup_residue_g,recovered_fragments_g,spill_g,mm_per_pixel,envelope_mm2,enclosed_void_mm2,largest_enclosed_mm2,open_depression_mm2,unresolved_mm2,minimum_shell_mm,visible_contact_mm,visible_perimeter_mm,reader_id,photo_ref,mask_ref,status,reason

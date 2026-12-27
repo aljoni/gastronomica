@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Gastronomica · Across the cup</title>
+<style>
+:root{color-scheme:dark;--bg:#101615;--panel:#18211f;--line:#364541;--text:#f8f0df;--soft:#bdcbc6;--a:#79ded1;--b:#ffc17b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1290px;margin:auto;padding:20px 3% 36px}
+header,.row,nav,.tick,.probes,.scale,.pairs,.timebar,.labels{display:flex;align-items:center;gap:12px}
+header,.row,.labels,.scale,.probes,.pairs{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:15px;color:var(--soft);font-size:13px}
+.wordmark{font-size:18px;font-weight:650;color:var(--text);letter-spacing:-.5px}
+.wordmark svg{width:22px;height:22px;vertical-align:-4px;margin-right:7px}
+small,.tag{color:var(--b);text-transform:uppercase;font:bold 11px/1.45 system-ui;letter-spacing:1.6px}
+h1,h2,output{display:block;font:normal clamp(34px,4vw,49px)/1.1 Georgia,serif;margin:0}
+h1{margin:19px 0 6px;letter-spacing:-1.1px}
+h2{font-size:23px}
+p{color:var(--soft);margin:5px 0 18px}
+a{color:var(--a);text-underline-offset:3px}
+button,select{max-width:100%;min-width:0;color:var(--text);font:14px system-ui;background:#24302d;border:1px solid #475651;border-radius:6px;padding:8px 10px;cursor:pointer}
+button:enabled:hover,select:hover{border-color:var(--b)}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true],#play{background:var(--b);border-color:var(--b);color:var(--bg)}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+input{width:100%;min-width:20px;accent-color:var(--b);cursor:pointer;margin:0}
+label,.sub,.sheet,footer,summary{font-size:13px;color:var(--soft)}
+select{width:100%}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choices label{display:grid;gap:8px;align-items:center;min-width:0;grid-template-columns:auto minmax(0,1fr)}
+.a,.a output{color:var(--a)}
+.b,.b output{color:var(--b)}
+.choices b{font-size:15px}.choices .sub{grid-column:2;font-size:12px;line-height:1.25}
+.frame{padding:17px 19px;background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0}
+.transport{padding:16px 0 20px}
+.timebar{margin:0 0 10px}
+.adjacent{display:flex;gap:4px}
+.adjacent button{font:22px/1 system-ui;padding:4px 9px 7px}
+#stage{white-space:nowrap}
+#previous,#next{font-weight:500}
+#time{white-space:nowrap}
+#signal,#view,#format{overflow:hidden;text-overflow:ellipsis}
+#method{max-width:98ch}
+
+.reading{display:flex;flex-wrap:wrap;column-gap:12px;row-gap:3px;color:var(--soft);font-size:12px;margin:6px 0 9px}
+.reading span{display:inline-flex;align-items:center;gap:6px}
+.reading i{display:inline-block;width:11px;height:8px}
+.reading .space{background:#070c0c;outline:1px solid #a6b2b1}
+.reading .hatch{background:repeating-linear-gradient(45deg,#1c2929 0 2px,#c3cebf 2px 5px)}
+.reading .side{background:#f3dda8}
+.reading .cut{border:1.5px dashed #ff8469}.reading .off{border-right:3px solid #ff8469;width:8px}
+#balanceA h3,#balanceB h3{overflow-wrap:anywhere}
+.details{margin:9px 0 4px;color:var(--soft);font-size:12px}
+#selected{margin-bottom:12px}
+#selected summary{padding:6px 0 1px}
+#selected div{overflow-x:auto}
+table{border-collapse:collapse;width:100%;text-align:left;color:var(--soft);font-size:13px}
+td,th{padding:5px 3px;border-bottom:1px solid var(--line)}
+td{text-align:right}
+th{font-weight:500}
+th:last-child,th:nth-child(2){text-align:right}
+td:nth-child(2){color:var(--a)}
+td:nth-child(3){color:var(--b)}
+#selected{margin:2px 0}
+nav button{min-height:30px}
+
+#traceNote{line-height:1.42}
+.choices .sub{overflow-wrap:anywhere}
+#balance{margin-bottom:14px}
+#balance p{margin:8px 0 0}
+#balance .row{margin-bottom:16px;flex-wrap:wrap}
+.accounts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.account{display:grid;gap:4px 9px;grid-template-columns:100px minmax(0,1fr) 85px;align-items:center;font-size:13px}
+.account>span{color:var(--soft)}
+.account output{font:500 14px system-ui;text-align:right}
+.account>div{height:18px;position:relative;background:#24302d}
+.account h3{grid-column:1/-1;padding:0 0 5px;margin:0;font-weight:600;font-size:14px}
+.account i{position:absolute;display:block;top:4px;bottom:4px}
+.account>div::after{content:"";width:1px;height:100%;background:#dcebe480;position:absolute;top:0;left:50%}
+#balance .a i{background:var(--a)}
+#balance .b i{background:var(--b)}
+@media(max-width:810px){.accounts{grid-template-columns:1fr;gap:16px}}
+@media(max-width:460px){.account{font-size:12px;grid-template-columns:82px minmax(0,1fr) 78px}.account output{font-size:13px}.adjacent button{padding-left:7px;padding-right:7px}}
+@media(max-width:340px){.adjacent{order:3}.timebar{gap:5px!important}.timebar select{padding-inline:4px!important}}
+
+#play{min-width:63px}
+#time{font-size:24px;min-width:85px}
+#rate{width:auto;flex:none}
+nav{flex-wrap:wrap;gap:5px}
+nav button{padding:4px 9px;font-size:13px;background:transparent}
+#stage{font-size:13px;margin-left:auto;color:var(--b)}
+.work{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.pairs{margin-top:18px;font-size:13px;flex-wrap:wrap}
+.pairs output{font-size:clamp(21px,2vw,28px);margin-top:3px;white-space:nowrap}
+.line{display:inline-block;width:17px;border-top:2px solid currentColor;vertical-align:middle;margin-right:6px}
+.b .line{border-top-style:dashed}
+.chart{margin:15px 0 8px}
+canvas{display:block;cursor:crosshair;width:100%;height:230px;touch-action:pan-y}
+#history{height:229px}
+
+.labels{margin-top:6px;gap:5px}
+.labels select{width:auto}
+#signal{flex:1}
+#format{flex:0 1 auto}
+#view{width:100%}
+#legend{height:8px;flex:1;border-radius:2px}
+.scale{margin-top:12px;gap:8px;font-size:12px}
+.scale span{white-space:nowrap}
+.probes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:9px 0 3px}
+.probes > div{border-left:3px solid currentColor;padding-left:9px;min-width:0}
+.probes output{font-size:20px;overflow-wrap:anywhere;margin-bottom:2px}
+.probes span{display:block;font-size:12px;color:var(--soft)}
+.tick{gap:9px}
+.tick label{flex:none}
+#heatmap{height:267px}
+.sheet{margin-top:4px}
+.timeline p{margin-top:4px;margin-bottom:0}
+.follow{display:flex;gap:8px;align-items:center}.follow input{width:auto}
+summary{padding:18px 0;color:var(--b);font-weight:600;cursor:pointer}
+details{margin-top:7px}
+details p,details li{max-width:95ch}
+details ul{padding:0 20px;color:var(--soft)}
+details p:last-child{margin-bottom:20px}
+footer{border-top:1px solid var(--line);padding-top:16px}
+code{overflow-wrap:anywhere}
+#warning{border-left:2px solid #ffc17b;padding:8px 14px;margin:-6px 0 16px;background:#ffc17b0a;font-size:13px;color:var(--soft)}
+#warning button{font-size:12px;padding:3px 6px;color:#ffd7a5;margin:5px 8px 2px 0}
+#warning strong{color:#ffd7a5;margin-right:7px}
+#limit{display:block}
+#traceNote{margin-top:5px;min-height:36px}
+[hidden]{display:none!important}
+@media(max-width:900px){.work{grid-template-columns:1fr}.pairs output{font-size:27px}}
+@media(max-width:630px){
+ main{padding:14px}.frame{padding:13px}header{font-size:12px;gap:5px}header small{font-size:10px;letter-spacing:.9px;text-align:right}
+ .wordmark{font-size:16px}.wordmark svg{width:19px;height:19px}
+ .choices{grid-template-columns:1fr}.timebar,.row,.tick{gap:8px}
+ .timebar{flex-wrap:wrap}#time{font-size:21px;min-width:70px}#scrub{order:4;flex-basis:100%}#rate{margin-left:auto}
+ #stage{width:100%;margin-top:4px}
+ h1{margin-top:17px}h2{font-size:21px}
+ select{font-size:13px;padding:8px 6px}
+ .pairs{gap:9px;justify-content:flex-start}.pairs>div{flex:1 1 auto}.pairs output{font-size:20px}
+ #history{height:208px}.probes output{font-size:18px}.probes span{font-size:11px}
+ .labels{flex-wrap:wrap}#signal{min-width:150px}#traceNote{min-height:0}
+ .timeline .row{flex-wrap:wrap}
+}
+#sectionHead,.controls{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+#sectionHead .sub{margin-top:3px}
+#sectionHead select{max-width:225px}
+#sectionHead .row{gap:18px;justify-content:start}
+#sectionHead .scale{margin-top:0}
+#sectionHead h2{font-size:24px}
+#spatial,.work{margin-bottom:14px}
+.sectionPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.sectionPair figure{margin:0;position:relative}
+figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-weight:600}
+figcaption span{font-size:12px}
+figcaption span:last-child{font-weight:400;color:var(--soft)}
+#sectionA,#sectionB{height:232px;margin:3px 0 1px}
+#phase{font-size:11px;color:#d6e3de;font-weight:650;letter-spacing:1.5px;text-transform:uppercase}
+.reading{margin:12px 0}
+.probes{margin-top:12px;gap:16px}
+.probes > div{display:grid;grid-template-columns:1fr max-content;column-gap:8px;align-items:center}
+.probes output{font:500 18px system-ui;margin:0;grid-area:1/2/3/3}
+#warning{margin:0 0 14px}
+#warning button{margin-bottom:0}
+#spatial .tick{display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+.tick span{font-size:12px;color:var(--soft)}
+.controls{background:#121a19;border:1px solid #32423f;border-radius:6px;padding:8px 12px}
+#mapNote{margin:12px 0 0}#orientation{flex:1;min-width:148px;width:auto}#trajectory{flex-wrap:wrap;margin-top:6px;gap:8px}
+#spatial .frame{padding:10px}
+#history,#heatmap{height:240px}
+#note{margin:7px 0 0;font-size:13px}
+#method{margin:0;padding-top:6px}
+#how{margin-top:0}
+#traceNote{margin-top:5px}
+#stage{font-variant-numeric:tabular-nums}
+.work{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#sectionTime{font-size:13px;font-weight:500;color:var(--b)}
+#settings th{overflow-wrap:anywhere}
+#sectionHead select{flex-basis:100%}
+.details{margin-top:5px}
+#mid{margin:9px 0 0;color:var(--soft);font-size:12px}
+#boundary{margin-top:2px;padding-top:9px;color:var(--soft);font-size:12px;border-top:1px solid var(--line)}
+@media(max-width:935px){
+ .probes > div{display:block}.probes output{font-size:16px}.tick{gap:7px}
+ #sectionHead .row{gap:12px}#sectionHead h2{font-size:21px}
+ .work{grid-template-columns:1fr}
+}
+@media(max-width:790px){
+ #sectionHead,.sectionPair,.controls{grid-template-columns:1fr;gap:10px}
+ #sectionHead .row{justify-content:space-between;flex-wrap:wrap}
+ #sectionHead select{max-width:none;flex:1;min-width:165px}
+ .sectionPair figure:last-child{border-top:1px solid var(--line);padding-top:8px}
+ .controls{margin-top:8px}.reading{margin:8px 0}
+ #sectionHead .scale{max-width:100%}.probes{gap:8px}
+ #settings td{overflow-wrap:anywhere}
+}
+@media(max-width:480px){#sectionA,#sectionB{height:165px}
+ #selected table{font-size:12px;table-layout:fixed}#settings td{padding:5px 1px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<span class="wordmark"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#ffc17b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 15H22L17 21H7Z"/><path d="M5 11C9 8 3 6 7 3M11 11C15 8 9 6 13 3M17 11C21 8 15 6 19 3"/></g></svg>Gastronomica</span>
+<small>The British Kitchen &nbsp; / &nbsp; V</small>
+</header>
+<h1>Across the cup</h1>
+<p>Follow heat, moisture and gas through moving rings of material. Compare recorded sections of two simulated bakes.</p>
+<div class="choices">
+<label class="a"><b>A</b><select id="armA" aria-label="Preparation A"></select><span class="sub" id="conditionsA"></span></label>
+<label class="b"><b>B</b><select id="armB" aria-label="Preparation B"></select><span class="sub" id="conditionsB"></span></label>
+</div>
+<details id="selected">
+<summary>Compare starting conditions and model assumptions</summary>
+<div><table><thead><tr><th>Protocol input</th><th>A</th><th>B</th></tr></thead><tbody id="settings"></tbody></table></div>
+</details>
+<div class="transport" role="group" aria-label="Recorded time">
+<div class="timebar">
+<button id="play">Play</button><div class="adjacent">
+<button id="previous" aria-label="Earlier section" title="Earlier section">‹</button><button id="next" aria-label="Later section" title="Later section">›</button>
+</div><output id="time"></output>
+<input id="scrub" type="range" min="0" aria-label="Recorded sample">
+<select id="rate" aria-label="Playback rate"><option>1×</option><option>15×</option><option selected>60×</option><option>120×</option></select>
+</div>
+<nav id="jumps" aria-label="Recorded events"></nav>
+</div>
+<section class="frame" id="spatial">
+<div id="sectionHead">
+<div class="row"><h2>Radial section</h2><select id="view" aria-label="Section quantity"></select></div>
+<div class="scale"><span id="lo"></span><i id="legend"></i><span id="hi"></span></div>
+</div>
+<div class="reading"><span id="sectionTime"></span><span><i class="space"></i>Open gap</span><span><i class="side"></i>Wall contact</span><span><i class="off"></i>Wall released</span><span><i class="cut"></i>Damaged band</span><span><i class="hatch"></i>≥74% dispersed gas</span></div>
+<div class="sectionPair">
+<figure>
+<figcaption class="a"><span id="captionA"></span><span id="summaryA"></span></figcaption>
+<canvas id="sectionA" role="img" aria-label="Preparation A, radial cut through the axis in millimetres"></canvas>
+</figure>
+<figure>
+<figcaption class="b"><span id="captionB"></span><span id="summaryB"></span></figcaption>
+<canvas id="sectionB" role="img" aria-label="Preparation B, radial cut through the axis in millimetres"></canvas>
+</figure>
+</div>
+<div class="controls">
+<div class="tick"><label for="ring">Ring</label><input id="ring" type="range" min="0" aria-label="Ring from centre to wall"><span>Centre → wall</span></div>
+<div class="tick"><label for="probe">Layer</label><input id="probe" type="range" min="0" aria-label="Layer from base to top"><span>Base → top</span></div>
+</div>
+<div class="probes">
+<div class="a"><output id="probeA"></output><span id="rangeA"></span><span id="stateA"></span></div>
+<div class="b"><output id="probeB"></output><span id="rangeB"></span><span id="stateB"></span></div>
+</div>
+<p id="boundary">Select a cell on either side of the axis. Radius and height use the same millimetre scale. A thin gap can fall below one pixel. The recorded aperture is available at the probe.<br><span id="vents"></span></p>
+</section>
+<aside id="warning" hidden><strong>Gas fraction warning</strong> <span id="extreme"></span>
+<div id="pores"></div>
+<span>Hatching marks a dispersed fraction of 74% or more. This is a geometry warning. Bubble connectivity and load-bearing capacity remain unresolved.</span></aside>
+<div class="work">
+<section class="frame">
+<small>Recorded history</small>
+<div class="labels">
+<select id="signal" aria-label="Recorded quantity"></select>
+<select id="format" aria-label="Chart type"><option>Both runs</option><option>B − A</option></select>
+</div>
+<div class="pairs">
+<div class="a"><span class="line"></span>A<output id="va"></output></div>
+<div class="b"><span class="line"></span>B<output id="vb"></output></div>
+<div>B − A<output id="diff"></output></div>
+</div>
+<div class="chart"><canvas id="history" role="img" aria-label="Selected quantity over recorded time"></canvas></div>
+<div class="sub" id="traceNote"></div>
+<div class="details" id="interfaces"></div>
+</section>
+
+<section class="frame timeline">
+<small>Material history</small>
+<div class="row" id="trajectory">
+<select id="orientation" aria-label="Direction of history plot"><option>Depth of one ring</option><option>Radius by layer</option></select>
+<label class="follow"><input type="checkbox" id="track">Follow cell</label></div>
+<div class="sub" id="mapNote"></div>
+<canvas id="heatmap" role="img" aria-label="Field through a ring or across a material layer over time"></canvas>
+<p class="sub" id="method"></p>
+</section>
+</div>
+<section class="frame" id="balance">
+<div class="row"><h2>What changed the volume?</h2><span class="sub" id="balanceNote"></span></div>
+<div class="accounts">
+<div class="account a" id="balanceA"></div>
+<div class="account b" id="balanceB"></div>
+</div>
+<p class="sub" id="balanceLabel"></p>
+</section>
+
+<details>
+<summary>Reading the experiment · Methods and checksums</summary>
+<div id="about">
+<p>The model resolves concentric rings of material. A section through the axis reflects the same calculated rings left and right. There are no independent values around the circumference. Each rectangle uses the recorded radial boundaries, base and top of one material cell. Radial displacement follows the outer edge of a ring. Vertical displacement follows the upper face of a cell, including the effects of area changes. A dark interior interval is a plane of separation within a ring. The gas and both faces share one cell state. Neighbouring openings need not form a connected cavity.</p>
+<p>The reference oven stays closed. Where one ring rises above the next, only the solid part of the side ledge exchanges convective heat. The reference treatment adds no gas outlet at a slit revealed by the step in height. The two exposed slit runs add an outlet proportional to the exposed fraction of the slit edge, including any edge above the rim. This is a sensitivity test. An apparently open path in the section cannot establish measured gas escape.</p>
+<p>The white outline follows the probed cell. A dashed coral boundary marks irreversible separation in a material band. It can remain visible after the opening closes. Wall markers occupy only the relevant vertical extent of the outer ring. Released wall contact is a model flag. It cannot resolve the width of a lateral air film. The fixed base is outside the side contact diagnostic. The plot crops the 30 mm wall above the displayed height if all samples remain below it.</p>
+<p>Ring 1 adjoins the symmetry axis and layer 1 adjoins the base. When comparing different meshes, the controls select the closest relative indices across the two preparations. Physical positions can differ. One colour range applies to both experiments across all field samples. The local total gas fraction includes the plane. The dispersed fraction removes the planar gap from both gas and cell volumes. The warning uses a geometric reference for equal spheres.</p>
+<p>Minutes along the plots are simulated time. Lines connect successive trace samples. Blocks in the material chart hold each recorded field until its next sample. In the depth view an interval represents a material layer or an open gap. The radius view uses a fixed layer index across all rings. The top of its vertical scale is the cup wall. Different ring heights mean the selected layer need not lie in one horizontal plane. The section time reports the latest recorded field at or before the inspection clock. The chevrons advance between field samples. A bookmark for a physical event identifies the first section showing it. It does not determine the exact instant of failure. In the door run the oven opens at 480 s and closes at 500 s. The rest interval begins at 1,200 s.</p>
+<p>Pressure is relative to 101.325 kPa. The CSV files retain absolute pressure and are authoritative. B − A reports percentage points for fractions and kelvin for temperatures. The inspector uses binary64 values with no temporal smoothing. A close match between histories cannot establish physical accuracy. The results depend on model parameters, sampling and spatial resolution. No measurements establish an actual pudding shape or collapse in this study.</p>
+</div>
+<div id="sources" class="sub"></div>
+</details>
+<footer>
+Experimental model. No assessment of food safety or suitability for consumption.<br>
+Conceived and directed by Alex Nicholson. Developed with substantial AI assistance from OpenAI Codex and ChatGPT.
+</footer>
+</main>
+<script>
+"use strict";
+const experiment=__PAYLOAD__;
+__PROGRAM__
+</script>
+</body>
+</html>

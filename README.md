@@ -1,3 +1,22 @@
+# The British Kitchen · Phase V
+
+**Research checkpoint · Spatial mechanics and experimental evidence**
+
+Where does an expanding batter move when only its outer material touches a hot wall? Observe pressure, heat, water, separation and support in moving rings. Compare two preparations through a door opening and cooling, or resume a kitchen with one vessel resting and two still heating.
+
+[Results and reproduction](kitchen/v/README.md) · [Equations](kitchen/v/Model.md) · [Gap connectivity](kitchen/v/Overlap.md) · [Measurement programme and blank forms](kitchen/v/measurement/README.md) · [Saved kitchens](kitchen/v/Restart.md) · [Phase IV](kitchen/iv/README.md) · [Stable project](https://github.com/aljoni/gastronomica/tree/main)
+
+Use JDK 21, Python 3.9+ and an unused output path. Open the generated Inspector.html offline.
+
+~~~sh
+python3 -B kitchen/v/run.py ../phase-v
+python3 -B kitchen/v/compare.py ../phase-v
+~~~
+
+Spatial resolution changes the answer substantially. Pressure can differ across openings that appear connected. The contribution of the oven door remains unresolved. No new physical measurements or claims of predictive validation. This research cannot assess food safety or suitability for consumption.
+
+---
+
 # The British Kitchen · Phase IV
 
 **Experimental research branch.** Follow a heated material as gas moves between layers, the wall loses contact and internal gaps open or close. Save three occupied vessels on a shared kitchen clock, resume in another process and compare a twenty-second oven intervention with uninterrupted heating.

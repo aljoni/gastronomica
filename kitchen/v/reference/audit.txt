@@ -1,0 +1,54 @@
+PASS 30 arms, 9030 traces, 2280 sections, 138624 cells
+Exact repeat and paired agreement through intervention onset.
+Maximum absolute differences at recorded times
+admission_C 3.552714e-15
+admission_gas_m3 3.308722e-23
+admission_water_kg 3.469447e-18
+air_kg 7.589415e-19
+atmosphere_J 7.638334e-14
+axis_m 0.000000e+00
+bore_m 0.000000e+00
+cell_m3 2.032879e-20
+centre_m 1.387779e-17
+conductivity_WmK 1.415534e-15
+depth_m 3.469447e-17
+dispersed 1.437739e-14
+displacement_m 0.000000e+00
+dry_kg 2.168404e-18
+energy_J 1.590385e-07
+energy_meter_J 7.867040e-12
+exposure_m2 1.301043e-18
+gap_m3 2.032879e-20
+ideal_gas_Pa 1.164153e-10
+initial_tin_C 0.000000e+00
+interface_J 1.734723e-18
+largest_gap_m 0.000000e+00
+liquid_kg 2.255141e-16
+mass_kg 1.774720e-16
+mass_meter_kg 1.983201e-17
+matrix_J 7.389644e-13
+mean_C 1.563194e-13
+moisture 1.387779e-15
+opening_m3 1.694066e-20
+peak_Pa 0.000000e+00
+peak_dispersed 0.000000e+00
+rim_m 0.000000e+00
+shape_J 3.469447e-18
+start_area_ratio 2.220446e-16
+stiffness_Pa 0.000000e+00
+storage_J 7.275958e-12
+stored_kg 3.469447e-17
+sum_air_kg 4.065758e-20
+sum_contact_m2 8.673617e-19
+sum_free_m2 1.734723e-18
+sum_gas_m3 5.421011e-20
+sum_liquid_kg 1.734723e-17
+sum_vapor_kg 3.388132e-20
+support 2.553513e-15
+volume_change_m3 1.084202e-19
+wall_load_Pa 1.787726e-11
+wall_m2 4.336809e-19
+water_kg 1.804112e-16
+Dry heat capacity inferred from initial matrix enthalpy.
+The checks reconstruct sampled states, not trajectories between samples.
+They provide no independent physical validation.

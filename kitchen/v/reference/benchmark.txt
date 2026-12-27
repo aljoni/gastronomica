@@ -1,0 +1,5 @@
+Rigid insulated cylinder, first nonconstant radial Neumann mode.
+Fourier number 0.04, J1 root 3.8317059702075125, residual -5.429778964797217E-17
+32 rings, 16 steps, RMS K 0.48970401435817396
+32 rings, 8192 steps, RMS K 0.0015726373450179589
+Final joint refinement order 1.9972930298251705

@@ -1,0 +1,1 @@
+lot_id,sample_id,role,assay,apparatus_id,calibration_id,material_state,thermal_path_ref,water_wet_basis,thickness_mm,area_mm2,orientation,substrate,rate,rate_unit,dwell_s,mean_pressure_Pa,delta_pressure_Pa,gas_temperature_C,gas_composition,volume_flow_m3_s,flow_reference,peak_force_N,work_J,separated_area_mm2,residue_g,failure_mode,raw_ref,status,reason

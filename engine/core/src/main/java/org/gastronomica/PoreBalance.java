@@ -80,6 +80,12 @@ final class PoreBalance {
     /** Pressure-driven upstream gas plus diffusive partial-pressure exchange.
      * The sum of both constituent fluxes, expressed as nRT, is
      * (slip+diff)*gasVolume*(p-ATM). Film exchange bypasses the pocket. */
+    private double onset,drag;
+    void restrict(double opening,double ratio) { onset=opening; drag=spring*ratio; }
+    static double apertureIncrement(double before,double after,double onset) {
+        return max(0,after-onset)-max(0,before-onset);
+    }
+    private double extra(double dilation) { return drag*apertureIncrement(old.x,dilation,onset); }
     private void equilibrate(double c) {
         double k=c+K0;
         double airRT=old.air*RA*k/old.ref;
@@ -95,6 +101,12 @@ final class PoreBalance {
         for(int step=0;step<90;step++) {
             x=old.x+u;
             pressure=ATM+old.stress+stiff*u;
+            double tangent=stiff;
+            if(drag>0) {
+                pressure+=extra(x);
+                if(x>onset) tangent+=drag;
+                if(pressure<=0) { lo=u; u=.5*(lo+hi); continue; }
+            }
             double excess=pressure-ATM;
             double d=1+diff+slip*max(0,excess)/pressure;
             double pa=(airRT/x+diff*outerAir-slip*min(0,excess)*outerAir/ATM)/d;
@@ -117,9 +129,9 @@ final class PoreBalance {
                 return;
             }
             if(residual>0) hi=u; else lo=u;
-            double da=(-airRT/(x*x)-slip*stiff*(excess>0 ? pa*ATM/(pressure*pressure):outerAir/ATM))/d;
-            double derivative=stiff-da;
-            double lost=scale*(total+x*stiff*(1+slip+diff))+waterFilm*derivative;
+            double da=(-airRT/(x*x)-slip*tangent*(excess>0 ? pa*ATM/(pressure*pressure):outerAir/ATM))/d;
+            double derivative=tangent-da;
+            double lost=scale*(total+x*tangent*(1+slip+diff))+waterFilm*derivative;
             double next=u-residual/(derivative+(liquid>0?law.dpdw*lost:0));
             if(!(next>lo && next<hi) || next==u || step>24) next=.5*(lo+hi);
             u=next;
@@ -157,6 +169,7 @@ final class PoreBalance {
                 m.evap+=max(0,water-old.vap-liquid); m.cond+=max(0,old.vap+liquid-water);
                 m.work+=ATM*dv; m.loss+=loss; m.gain+=gain;
                 m.diss+=(stiff-spring)*(x-old.x)*dv;
+                if(drag>0) m.diss+=extra(x)*dv;
                 m.numeric+=.5*spring*(x-old.x)*dv;
                 if(!(abs(a+aFlow-old.air)<1e-13 && abs(v+liquid+vFlow+surface-water)<1e-13 &&
                         next.elastic>=-1e-10 && next.p>0 && next.air>=0 && next.vap>=0 &&

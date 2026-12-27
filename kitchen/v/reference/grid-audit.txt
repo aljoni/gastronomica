@@ -1,0 +1,10 @@
+128 runs, 126 complete, 2 rejected quadratic branches retained.
+190797 whole-second samples, 3010 trace matches and 18 Phase IV controls.
+max_mass_error_kg 3.920475055707584e-16
+max_energy_error_J 8.063834684435278e-07
+peak_local_m 4.3156393729717095
+peak_dispersed 0.8950803910238035
+500 s door minus uninterrupted range (mm) -0.7727392926123282 -0.044594600320146255
+600 s door minus uninterrupted range (mm) -0.10661070880657597 0.3963526338005771
+1200 s door minus uninterrupted range (mm) -0.14409111513929637 0.1434445914881323
+1500 s door minus uninterrupted range (mm) -0.08166752156887717 0.1096608621104743

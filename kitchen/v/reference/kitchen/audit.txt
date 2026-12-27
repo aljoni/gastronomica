@@ -1,0 +1,27 @@
+PASS  Independent spatial kitchen accounting and continuation
+Two separate GKI2 restart points and a door branch. Five checkpoint CRCs and SHA-256 values.
+Main and moved owners share initial bytes and remain identical until exposure paths diverge.
+Three occupied vessels. 76 control and 52 intervention times. All 52 restart times matched.
+Ten Phase IV legacy endpoint and intermediate measurements matched at published precision.
+An imposed climate supplies external heat and gas. No two-way oven loading.
+These checks do not validate expansion, adhesion, fracture or collapse.
+Standalone Phase V comparison passed at all 128 shared control and door observations.
+Maximum absolute discrepancies
+admission_J 6.984919e-09
+admission_kg 2.914335e-16
+conversion_J 0.000000e+00
+electric_J 0.000000e+00
+energy_J 3.073364e-08
+heat_J 2.910383e-10
+mass_kg 3.469447e-16
+out_J 1.164153e-10
+out_kg 3.469447e-18
+shape_storage_J 1.818989e-12
+stocks_J 4.656613e-10
+stocks_kg 1.387779e-17
+work_J 3.419487e-14
+Control restart observations from the numerical histories
+480 s main oven  max radial displacement 1.50218 mm  slits 22.7444 mL  damaged 4  detached 4  shape 0.000799409 J
+480 s moved oven  max radial displacement 1.50218 mm  slits 22.7444 mL  damaged 4  detached 4  shape 0.000799409 J
+700 s main oven  max radial displacement 1.91783 mm  slits 30.1837 mL  damaged 6  detached 4  shape 0.00112616 J
+700 s moved room  max radial displacement 1.88375 mm  slits 27.0676 mL  damaged 4  detached 4  shape 0.000955716 J

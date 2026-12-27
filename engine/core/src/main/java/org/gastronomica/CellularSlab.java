@@ -81,16 +81,26 @@ public final class CellularSlab {
             surfaceIn=f.surfaceIn; surfaceOut=f.surfaceOut; contact=f.contact; free=f.free;
         }
     }
-    private final Vessel tin;
+    Vessel tin;
     private final Network network;
     private final Transport transport;
     private final MoistureMaterial sorption;
     private final Parameters initialParameters;
-    private final double initialKg,initialJ;
-    private Cell[] cells;
+    // For an embedded annular control volume these are reference amounts
+    // plus net exchanges. AnnularBody retains the immutable initial stocks.
+    private double initialKg,initialJ;
+    void receive(double kg,double j) { initialKg+=kg; initialJ+=j; }
+    void metal(double c) { receive(0,(c-tinC)*tin.capacityJK); tinC=c; }
+    double metal() { return tinC; }
+    Transport properties() { return transport; }
+    boolean compatible(CellularSlab other) {
+        return transport.equals(other.transport) && network.equals(other.network) &&
+                sorption.equals(other.sorption) && initialParameters.equals(other.initialParameters);
+    }
+    Cell[] cells;
     private double time,tinC;
     private Meters m=new Meters();
-    private Cavities.State cavities;
+    Cavities.State cavities;
 
     public CellularSlab(Mixture input,Vessel tin,double initialTinC,int count,double gasFraction,
                         Network network,Transport transport,MoistureMaterial sorption,Cavities.Law law) {
@@ -198,7 +208,8 @@ public final class CellularSlab {
     }
 
     /** One communication interval. All cells commit together after closure. */
-    public void step(double dt,Forcing env) {
+    public void step(double dt,Forcing env) { advance(dt,env,null,null,null); }
+    void advance(double dt,Forcing env,AnnularBody.Coupling spatial,double[] ledge,double[] visible) {
         range("time step",dt,1e-5,1);
         int n=cells.length;
         double[] width=new double[n],k=new double[n],resistance=new double[n],liquidG=new double[n];
@@ -217,6 +228,10 @@ public final class CellularSlab {
             boolean cut=shape!=null && (cavities.law().instantRewet()?gap>0:
                     cavities.plane()[i/(n/cavities.law().bands())]==i);
             resistance[i]=diff==0 || cut ? Double.POSITIVE_INFINITY : .5*dz*dz/(diff*a.dry);
+            if(cut && spatial!=null && spatial.bridgeM()>0 && diff>0) {
+                double recovery=max(0,1-gap/spatial.bridgeM());
+                if(recovery>0) resistance[i]=.5*dz*dz/(diff*a.dry*recovery*recovery);
+            }
             if(i>0) liquidG[i]=dt/(resistance[i-1]+resistance[i]);
             water.diag[i]=a.dry;
             water.q[i]=a.b.kg(WATER);
@@ -226,6 +241,7 @@ public final class CellularSlab {
                     dt*shape[i].contactM2()*tin.sideWM2K;
             if(i==0) wall[i]+=dt*tin.areaM2*tin.baseWM2K/(1+.5*dz*tin.baseWM2K/k[i]);
             free[i]=shape==null?(i==n-1?tin.areaM2:0)+tin.perimeterM*(dz-side):shape[i].freeM2();
+            if(ledge!=null) free[i]+=ledge[i];
             double r=ThermalProbe.radiation(air,a.b.temperatureC);
             film[i]=dt*free[i]*(air.convectionWPerM2K()+r);
             source[i]=dt*free[i]*(air.convectionWPerM2K()*air.airC()+r*air.radiantC()+air.fluxWPerM2());
@@ -281,7 +297,17 @@ public final class CellularSlab {
                 a=new Cell(a);
                 a.air=gas.air()[i]; a.vap=gas.vapor()[i]; target+=gas.heat()[i];
             }
-            new PoreBalance(a,law,response(i),dt,air,free[i],w+a.vap,target).solve(b,ledger,predicted);
+            var mode=response(i);
+            if(visible!=null && visible[i]>0 && mode.reliefPerS()==0) {
+                mode=new Network(mode.nativePa(),mode.settingPa(),mode.liquidPas(),mode.slopePerK(),
+                        mode.setPas(),cavities.law().openPerS()*visible[i],0);
+            }
+            var phase=new PoreBalance(a,law,mode,dt,air,free[i],w+a.vap,target);
+            if(spatial!=null && spatial.dampingS()>0) {
+                int band=i/(n/cavities.law().bands());
+                if(cavities.plane()[band]==i) phase.restrict(cavities.onset()[band],spatial.dampingS()/dt);
+            }
+            phase.solve(b,ledger,predicted);
             b.b.seconds+=dt;
             Structure.limitDispersion(b.b);
             if(transport.transformations()) {

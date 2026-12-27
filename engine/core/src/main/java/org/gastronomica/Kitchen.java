@@ -129,7 +129,35 @@ public final class Kitchen {
     record Vessel(int hz,Drive drive,Immersion contents) {}
     record LiquidState(int hz,Drive drive,Immersion.Frame frame) {}
     record Pair(String id,PhaseExchange state) {}
-    record Body(CellularSlab slab,int hz,Climate climate) {}
+    // Keep the scheduler independent of geometry. A packet contains exactly
+    // one occupied vessel. Its own version selects a closed set of solvers.
+    private sealed interface Occupant {
+        byte[] save();
+        Occupant branch();
+        void step(double dt, CellularSlab.Forcing forcing);
+        CellularSlab.Balance totals();
+        static Occupant restore(byte[] data) {
+            if(data.length<4) throw new IllegalArgumentException("Truncated vessel");
+            return switch(java.nio.ByteBuffer.wrap(data).getInt()) {
+                case SlabWire.MAGIC -> new Column(CellularSlab.restore(data));
+                case AnnularBody.MAGIC -> new Rings(AnnularBody.restore(data));
+                default -> throw new IllegalArgumentException("Unsupported deformable vessel");
+            };
+        }
+    }
+    private record Column(CellularSlab slab) implements Occupant {
+        public byte[] save() { return slab.save(); }
+        public Column branch() { return new Column(slab.branch()); }
+        public void step(double dt,CellularSlab.Forcing f) { slab.step(dt,f); }
+        public CellularSlab.Balance totals() { return slab.totals(); }
+    }
+    private record Rings(AnnularBody material) implements Occupant {
+        public byte[] save() { return material.save(); }
+        public Rings branch() { return new Rings(material.branch()); }
+        public void step(double dt,CellularSlab.Forcing f) { material.step(dt,f); }
+        public CellularSlab.Balance totals() { return material.totals(); }
+    }
+    private record Body(Occupant occupied,int hz,Climate climate) {}
     record Extended(Image kitchen,Deform[] bodies) {}
     private static final int GKI2=0x474b4932;
     record Entry(Event event,Source[] before,Source[] after,double admittedKg,double admittedJ,
@@ -165,7 +193,7 @@ public final class Kitchen {
             other.baths.forEach((k,b)->baths.put(k,new Vessel(b.hz,b.drive,Immersion.resume(b.contents.frame()))));
             other.ovens.forEach((k,o)->ovens.put(k,o.copy()));
             other.plates.forEach((k,p)->plates.put(k,new KitchenPlate(p)));
-            other.bodies.forEach((k,b)->bodies.put(k,new Body(b.slab.branch(),b.hz,b.climate)));
+            other.bodies.forEach((k,b)->bodies.put(k,new Body(b.occupied.branch(),b.hz,b.climate)));
         }
         void reserve(String id) {
             if(!id.matches("[A-Za-z0-9_-]{1,48}") || !allocated.add(id))
@@ -200,8 +228,18 @@ public final class Kitchen {
     public Observation batch(String id) { return get(w.batches,id).material.observe(); }
     public String location(String id) { return get(w.batches,id).zone; }
     public Set<String> bodies() { return Collections.unmodifiableSet(new TreeSet<>(w.bodies.keySet())); }
-    public CellularSlab.Reading body(String id) { return get(w.bodies,id).slab.read(); }
-    public byte[] bodyFrame(String id) { return get(w.bodies,id).slab.save(); }
+    /** Single-column measurement. A spatial vessel has no unique column profile. */
+    public CellularSlab.Reading body(String id) {
+        if(get(w.bodies,id).occupied instanceof Column c) return c.slab.read();
+        throw new IllegalArgumentException("Annular body requires ring readings");
+    }
+    public boolean isAnnular(String id) { return get(w.bodies,id).occupied instanceof Rings; }
+    public List<CellularSlab.Reading> rings(String id) {
+        if(get(w.bodies,id).occupied instanceof Rings r) return List.copyOf(r.material.read());
+        throw new IllegalArgumentException("Single column has no radial discretisation");
+    }
+    public CellularSlab.Balance bodyBalance(String id) { return get(w.bodies,id).occupied.totals(); }
+    public byte[] bodyFrame(String id) { return get(w.bodies,id).occupied.save(); }
     public Climate climate(String id) { return get(w.bodies,id).climate; }
     public Immersion.Reading bath(String id) { return get(w.baths,id).contents.read(); }
     public PhaseExchange.Reading contact(String id) { return get(w.pairs,id).read(); }
@@ -255,7 +293,7 @@ public final class Kitchen {
         }
         for(var o:w.ovens.values()) cavity(o,sum);
         for(var body:w.bodies.values()) {
-            var b=body.slab.totals();
+            var b=body.occupied.totals();
             sum.store(b.storedKg(),b.storageJ());
             sum.arrive(b.inAirKg()+b.inVaporKg(),b.inJ());
             sum.dump(b.outAirKg()+b.outVaporKg(),b.outJ());
@@ -296,15 +334,15 @@ public final class Kitchen {
                     + sugar*(CARAMEL.cp()-SUCROSE.cp()));
         }
     }
-    private Body place(CellularSlab slab,int steps,Climate climate) {
+    private Body place(Occupant occupied,int steps,Climate climate) {
         frequency(steps);
         if(Objects.requireNonNull(climate) instanceof Follow f &&
                 get(w.ovens,f.oven).design().hz()%steps!=0)
             throw new IllegalArgumentException("Body frequency must divide the oven frequency");
-        return new Body(slab,steps,climate);
+        return new Body(occupied,steps,climate);
     }
     private Body admit(Deform entry) {
-        var body=place(CellularSlab.restore(entry.checkpoint.bytes()),entry.hz,entry.climate);
+        var body=place(Occupant.restore(entry.checkpoint.bytes()),entry.hz,entry.climate);
         w.reserve(entry.id);
         w.bodies.put(entry.id,body);
         return body;
@@ -317,7 +355,7 @@ public final class Kitchen {
         for(int step=0;step<local/hz;step++) {
             var air=oven.read();
             for(var body:following) if(step%(local/body.hz)==0)
-                body.slab.step(1./body.hz,((Follow)body.climate).forcing(air));
+                body.occupied.step(1./body.hz,((Follow)body.climate).forcing(air));
             oven.advance(1);
         }
     }
@@ -327,7 +365,7 @@ public final class Kitchen {
             b.contents.advance(1.0/b.hz,b.drive.reservoirC,b.drive.conductanceWK);
         w.ovens.forEach(this::advanceClimate);
         for(var body:w.bodies.values()) if(body.climate instanceof Exposure e)
-            for(int j=0;j<body.hz/hz;j++) body.slab.step(1./body.hz,e.boundary);
+            for(int j=0;j<body.hz/hz;j++) body.occupied.step(1./body.hz,e.boundary);
         for(var p:w.plates.values()) p.advance(hz);
         w.pairs.replaceAll((id,p)->p.advance(1.0/hz));
         var end=totals();
@@ -455,12 +493,12 @@ public final class Kitchen {
             }
             case Lift x -> get(w.plates,x.plate).liftCoating();
             case Deform x -> {
-                var b=admit(x).slab.totals();
+                var b=admit(x).occupied.totals();
                 book.arrive(b.storedKg(),b.storageJ());
             }
             case Expose x -> {
                 var old=get(w.bodies,x.id);
-                w.bodies.put(x.id,place(old.slab,old.hz,x.climate));
+                w.bodies.put(x.id,place(old.occupied,old.hz,x.climate));
             }
         }
         account().verify();
@@ -520,7 +558,7 @@ public final class Kitchen {
     private Deform[] loaded() {
         return w.bodies.entrySet().stream().map(e->{
             var b=e.getValue();
-            return new Deform(e.getKey(),new Packet(b.slab.save()),b.hz,b.climate);
+            return new Deform(e.getKey(),new Packet(b.occupied.save()),b.hz,b.climate);
         }).toArray(Deform[]::new);
     }
     public byte[] save() {

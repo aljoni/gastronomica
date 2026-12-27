@@ -1,0 +1,1 @@
+run_id,marker_id,elapsed_s,imaging_modality,calibration_id,registered_x_mm,registered_y_mm,z_from_base_mm,u_radial_mm,u_axial_mm,track_confidence,visibility,raw_ref,reader_id,status,reason
