@@ -1,6 +1,6 @@
 # Reproduce the film experiments with Java 21
 
-Gastronomica CLI 0.8.0 records the matched numerical experiments behind *Fire and Ice*, *Breaking Apart* and *The Art of Scrambling*. The commands below run the same [freezing panel recorder](../../fire/Trial.java) and [moving bed recorder](../../stir/Study.java) as the cinematic research scripts. They need no display, Metal, Python, recordings, music or network access once you have the CLI and Java 21. These are unvalidated research models. Never use the output to assess food safety or suitability for consumption.
+Gastronomica CLI 0.9.0 records the matched numerical experiments behind *Breath of the Wok*, *Fire and Ice*, *Breaking Apart* and *The Art of Scrambling*. The commands below run the same [wok recorder](../../wok/Trial.java), [freezing panel recorder](../../fire/Trial.java) and [moving bed recorder](../../stir/Study.java) as the cinematic research scripts. They need no display, Metal, Python, recordings, music or network access once you have the CLI and Java 21. These are unvalidated research models. Never use the output to assess food safety or suitability for consumption.
 
 ## Start from a CLI distribution
 
@@ -26,9 +26,32 @@ sh bin/gastronomica --study egg runs/egg-again --replay runs/egg
 .\bin\gastronomica.bat --study egg runs\egg-again --replay runs\egg
 ```
 
-**Building from source** · Keep the repository layout. From `engine/`, run `./gradlew :cli:installDist` or `.\gradlew.bat :cli:installDist` on Windows. The same commands then work inside `cli/build/install/gastronomica/`. The CLI compiles the two experiment files into its own JAR, alongside its adapter in the Java package `org.gastronomica`. The classpath supplies Core separately. The library has no dependency on that adapter or the film tools. For a manual Java build include both recorder sources when compiling the CLI.
+**Building from source** · Keep the repository layout. From `engine/`, run `./gradlew :cli:installDist` or `.\gradlew.bat :cli:installDist` on Windows. The same commands then work inside `cli/build/install/gastronomica/`. The CLI compiles the three experiment files into its own JAR, alongside its adapter in the Java package `org.gastronomica`. The classpath supplies Core separately. The library has no dependency on that adapter or the film tools. Both stand-alone trials are named `org.gastronomica.Trial`. The Gradle `wokDriver` task gives the wok class and its constructor the distinct name `WokTrial` in the CLI build. Both original source files remain independently runnable.
 
-## What to expect
+## Breath of the Wok
+
+```text
+gastronomica --wok TRIAL OUTPUT [PREVIOUS]
+```
+
+Use `--wok list` for all 12 trial names. Run these commands in the extracted CLI folder. In PowerShell replace `sh bin/gastronomica` with `.\bin\gastronomica.bat`. The four runs below require approximately 520 MiB.
+
+```sh
+sh bin/gastronomica --wok centre runs/centre
+sh bin/gastronomica --wok still runs/still
+sh bin/gastronomica --wok toss runs/toss
+sh bin/gastronomica --wok toss runs/toss-again runs/toss
+```
+
+- `centre` heats the empty steel from 22 °C for 60 s. Compare it with the same instant in `still` to isolate burner placement.
+- `still` and `toss` run for 270 s. Each starts at 1,650 W absorbed, adds 12 g oil and reduces power to 950 W at 86 s, then loads 91 parcels at 90 s. The first has no prescribed motion. The second alternates blade and vessel actions from 93 s. `stir` and `only` isolate the blade and vessel respectively.
+- Read `foodC`, `onS` and `lostG` in the final row of each summary CSV. Mean temperature, average direct contact and total mass lost reach about 48.78 °C, 115.79 s and 8.70 g for `still` and 51.18 °C, 76.70 s and 4.89 g for `toss`. These outcomes depend on the time step and contact model. No aroma, combustion or food safety conclusion follows.
+
+Each output directory contains the trial’s `.csv` observations, `-actions.csv` schedule, `-parcels.csv` histories and `.f32` field recording, plus a SHA-256 manifest written only on success. The optional third argument names an earlier directory. Replay reads its actions, solves the experiment again and compares all four output files byte for byte. No `--summary` or `--replay` switch is needed in this mode.
+
+Verify the four entries in `runs/toss/SHA256SUMS` against the four `toss` entries in the [full reference](../../wok/expected/inputs.sha256). In the CLI ZIP the reference is `docs/expected/wok.sha256`. From a source checkout with the CLI installed by Gradle, run `python3 engine/tools/wok/verify.py engine/build/check-wok` to record, replay and independently hash the three film treatments. Use a fresh directory and allow 1 GiB. The [study guide](../../wok/README.md) describes all variants, including the excluded `flat` rim-guard stress case and the paired sensitivity tests.
+
+## Earlier film studies
 
 | ID | Matched experiment | Files before manifest | Full / summary, approx. |
 |---|---|---:|---:|

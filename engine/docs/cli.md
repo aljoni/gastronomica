@@ -1,5 +1,7 @@
 # Scenario runner
 
+Use `--wok list` or `--study list` to discover [recording and replay commands for the film experiments](studies.md).
+
 Use [the oven runner](oven-cli.md) for empty preheating, an aerated dough slab and rack cooling.
 
 For a bonded multi-column sample use [the strip runner](strip-cli.md). It accepts a separate command language and emits JSON Lines.

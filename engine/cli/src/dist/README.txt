@@ -8,6 +8,9 @@ sh bin/gastronomica --study list     .\bin\gastronomica.bat --study list
 Use --study mince runs/mince or --study egg runs/egg for matched treatments.
 Use --study fire runs/fire for the paired freezing experiment.
 Append --summary to omit the large binary fields. Use a new path each time.
+For Breath of the Wok, use --wok list, then --wok toss runs/toss.
+Check every output with --wok toss runs/again runs/toss.
+Use --wok still runs/still for the matched control. These include full fields.
 Run --oven examples/loaf.oven to exercise the prepared dough scenario.
 
 Read docs/studies.md for offline recording, replay, optional field viewers,

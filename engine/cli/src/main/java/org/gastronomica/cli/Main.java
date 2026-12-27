@@ -33,6 +33,9 @@ public final class Main {
                    gastronomica --oven FILE
                    gastronomica --study list
                    gastronomica --study fire|egg|mince OUTPUT [--summary] [--replay PREVIOUS]
+                   gastronomica --wok list
+                   gastronomica --wok TRIAL OUTPUT [PREVIOUS]
+            --wok records a curved vessel study or replays an earlier recording.
             --study records a film experiment in a new directory. See docs/studies.md.
             --oven reads empty, baking and cooling commands and emits JSON Lines.
             See docs/oven-cli.md and examples/loaf.oven for units and commands.
@@ -86,8 +89,9 @@ public final class Main {
             return 0;
         }
         try {
-            if (args.length > 0 && args[0].equals("--study")) {
-                FilmStudies.run(args, out);
+            if (args.length > 0 && (args[0].equals("--study") || args[0].equals("--wok"))) {
+                if (args[0].equals("--wok")) FilmStudies.wok(args, out);
+                else FilmStudies.run(args, out);
                 if (out.checkError()) throw new IOException("Failed to write study status");
                 return 0;
             }

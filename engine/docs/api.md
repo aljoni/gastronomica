@@ -16,20 +16,20 @@ For fixed solids, [spatial projection](spatial-api.md) provides physical depth, 
 
 ## Bring the library into a host
 
-Run `./gradlew :core:build` and copy `core/build/libs/gastronomica-0.8.0.jar` into your application’s `libs` directory. In the host's Gradle build use
+Run `./gradlew :core:build` and copy `core/build/libs/gastronomica-0.9.0.jar` into your application’s `libs` directory. In the host's Gradle build use
 
 ```groovy
 dependencies {
-    implementation files('libs/gastronomica-0.8.0.jar')
+    implementation files('libs/gastronomica-0.9.0.jar')
 }
 ```
 
-Alternatively run `./gradlew :core:publishToMavenLocal`, enable `mavenLocal()` in the host and use `implementation 'org.gastronomica:gastronomica:0.7.0'`. The publication is local. The build also emits a sources JAR and a Javadoc JAR. Browse `core/build/docs/javadoc/index.html` after building.
+Alternatively run `./gradlew :core:publishToMavenLocal`, enable `mavenLocal()` in the host and use `implementation 'org.gastronomica:gastronomica:0.9.0'`. The publication is local. The build also emits a sources JAR and a Javadoc JAR. Browse `core/build/docs/javadoc/index.html` after building.
 
 [Compare.java](../examples/Compare.java) is a complete standalone client. It registers a model, branches via serialization, evaluates a texture metric and optionally writes a checkpoint to a new path. Run it from the project root with a Java 21 JDK after building.
 
 ```sh
-java -cp core/build/libs/gastronomica-0.8.0.jar examples/Compare.java
+java -cp core/build/libs/gastronomica-0.9.0.jar examples/Compare.java
 ```
 
 To run a scenario from Java, import `org.gastronomica.*` and use the following in a method.
@@ -105,3 +105,21 @@ Implement `ProcessModel`. Its ASCII key must match `[A-Za-z0-9_.-]{1,80}` and un
 Return a `Change` with an immutable map of **signed kg changes** summing to zero, signed heat in J and the new memory value. Negative changes are limited to the available pool. Changes are allowed for WATER (liquid only), STARCH, GLUCOSE, SUCROSE, LACTOSE, OTHER, CARAMEL and MAILLARD. This deliberately keeps protein, lipid and gas sub-ledgers under the built-in models' control. New starch starts ungelatinized. It has no additional enzyme budget. A change of composition is isothermal before heat is added. The resulting enthalpy is resolved for freezing or boiling. Exceptions reject out-of-bounds input, excessive heat after complete evaporation and a net mass discrepancy above 10⁻¹³ times the sum of absolute changes.
 
 The one memory scalar per model starts at zero, survives copy and restore, and blends by mass. Use intensive quantities with meaningful mixture averages. Heat per step and absolute memory values are each bounded by 10¹². A frozen API version does not make arbitrary extension code deterministic. Do not use untrusted plugins. To change built-in constitutive laws or add new exclusive mass pools, extend the core, update validation and version the checkpoint layout.
+
+## Curved vessel experiment
+
+`WokExperiment` is an experimental, single-writer fixture in Core 0.9. The public constructor selects curved versus flat geometry, ring versus centre heating, and initial steel temperature in °C. This example uses the first 90 s of the [film schedule](../../wok/Trial.java). Import `org.gastronomica.WokExperiment`.
+
+```java
+var wok = new WokExperiment(true, true, 22);
+for (int i = 0; i < 86 * 60; i++) wok.advance(1650, "rest");
+wok.addOil(12);
+for (int i = 0; i < 4 * 60; i++) wok.advance(950, "rest");
+wok.insert();
+var loaded = wok.snapshot();
+System.out.println(loaded.stats().get("steelC"));
+```
+
+One call advances by 1/60 s at the specified absorbed power in watts. A `"stir"` or `"toss"` command occupies 180 calls. Complete that cycle before switching commands. Add oil once, in grams. Insertion loads the standard assembly at rest. A snapshot exposes detached statistics, parcel fields and shell fields. See the [array layout](../../wok/film/Scene.md) for units and ordering. Discard the instance after a failed solver step.
+
+This fixture exposes a controlled geometry and composition. The underlying shell and motion types are internal. For film records, the complete input schedule and byte-level replay, use the [study CLI](studies.md). Temperature trajectories and transformations depend on discretisation and contact assumptions.

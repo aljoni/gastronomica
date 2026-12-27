@@ -93,4 +93,52 @@ class FilmStudiesTest {
             assertEquals(240 * 50 + 2, trajectory.count());
         }
     }
+
+    @Test void wokTrialsAreDiscoverableAndProtectPriorOutput(@TempDir Path dir) throws IOException {
+        assertTrue(run("--help").output().contains("--wok list"));
+        Result list = run("--wok", "list");
+        assertEquals(0, list.status());
+        assertEquals(list, run("--wok", "--help"));
+        for (String item : List.of("Breath of the Wok", "toss", "still", "centre", "food safety"))
+            assertTrue(list.output().contains(item), item);
+        String out = dir.resolve("unused").toString();
+        assertEquals(2, run("--wok", "invalid", out).status());
+        assertEquals(2, run("--wok", "toss", out, "--summary").status());
+        assertEquals(1, run("--wok", "still", out, dir.toString()).status());
+        assertFalse(Files.exists(Path.of(out)));
+        Path keep = Files.writeString(dir.resolve("still.csv"), "retain");
+        assertEquals(1, run("--wok", "still", dir.toString()).status());
+        assertEquals("retain", Files.readString(keep));
+        assertFalse(Files.exists(dir.resolve("SHA256SUMS")));
+    }
+
+    @Test void wokReplayRequiresRecordedActionsAtTheCorrectTick(@TempDir Path dir) throws IOException {
+        for (String suffix : List.of(".csv", ".f32", "-parcels.csv"))
+            Files.createFile(dir.resolve("centre" + suffix));
+        Files.writeString(dir.resolve("centre-actions.csv"),
+                "tick,absorbedW,action,coatG,insert\n" + "1,1650,rest,0,0\n".repeat(3601));
+        Path out = dir.resolve("check");
+        Result result = run("--wok", "centre", out.toString(), dir.toString());
+        assertEquals(1, result.status());
+        assertTrue(result.error().contains("Action at 0"), result.error());
+        assertFalse(Files.exists(out.resolve("SHA256SUMS")));
+    }
+
+    @Test void emptySteelRunMatchesTheFourFilmReferencesAndReplays(@TempDir Path dir) throws IOException {
+        String out = dir.resolve("first run").toString();
+        Result record = run("--wok", "centre", out);
+        assertEquals(0, record.status(), record.error());
+        String expected = """
+                09fcdfdf26e1d04df55cf51d483e528acd9dad626c2cb33ac8a7ab6ffa943c25  centre-actions.csv
+                77e04e33fa670de1c526c6a8c4edcd2a412206cf4518c9d507a335a1b1ccd647  centre-parcels.csv
+                68ffdfb9c3b8bf22733e7beea52e6853f1bc585d4de6a6c3614a05fd0af2e018  centre.csv
+                1367edf1d817a74ae7efae743ca4af3afefc0ddcb6cad6dafd677092c21ca85f  centre.f32
+                """;
+        assertEquals(expected, Files.readString(Path.of(out, "SHA256SUMS")));
+        Path again = dir.resolve("second run");
+        Result replay = run("--wok", "centre", again.toString(), out);
+        assertEquals(0, replay.status(), replay.error());
+        assertEquals(expected, Files.readString(again.resolve("SHA256SUMS")));
+        assertTrue(replay.output().contains("Replay matched"));
+    }
 }

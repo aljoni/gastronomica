@@ -136,7 +136,7 @@ Run in the Core repository with Java 21 and Python 3.9+.
 ```sh
 ./gradlew :core:jar :core:test --tests '*StripMechanicsTest'
 cd tools/beam
-java -cp ../../core/build/libs/gastronomica-0.8.0.jar LaminateStudy.java
+java -cp ../../core/build/libs/gastronomica-0.9.0.jar LaminateStudy.java
 python3 -B figures.py
 ```
 

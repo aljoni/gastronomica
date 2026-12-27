@@ -70,6 +70,14 @@ jobs:
           "$py" fire/verification/check-baseline.py .
           "$py" tools/studies.py engine/build/film-studies --summary
 
+      - name: Replay all three wok film inputs and check the offline scientific window
+        shell: bash
+        run: |
+          py=python3
+          if [[ "$RUNNER_OS" = Windows ]]; then py=python; fi
+          "$py" engine/tools/wok/verify.py engine/build/wok-films
+          "$py" labs/wok/run.py --test
+
       - name: Regenerate The Science of Cooking histories and verify endpoint restores
         shell: bash
         run: |
@@ -82,7 +90,7 @@ jobs:
         working-directory: engine
         shell: bash
         run: |
-          result=$(java -cp core/build/libs/gastronomica-0.8.0.jar examples/FirstSlab.java)
+          result=$(java -cp core/build/libs/gastronomica-0.9.0.jar examples/FirstSlab.java)
           echo "$result"
           test "$result" = "31.40 g, mean 56.38 °C"
           mkdir -p build
@@ -123,7 +131,7 @@ jobs:
         run: |
           python -B build.py --test --target windows-x86_64
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $client = 'build\dist\Gastronomica-Lab-0.6.0-windows-x86_64'
+          $client = 'build\dist\Gastronomica-Lab-0.7.0-windows-x86_64'
           Expand-Archive -LiteralPath "$client.zip" -DestinationPath build\dist
           & "$client\Lab.cmd" --test
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -134,7 +142,7 @@ jobs:
         working-directory: labs/desktop
         run: |
           python3 -B build.py --test --target linux-x86_64
-          client=build/dist/Gastronomica-Lab-0.6.0-linux-x86_64
+          client=build/dist/Gastronomica-Lab-0.7.0-linux-x86_64
           tar -xzf "$client.tar.gz" -C build/dist
           "$client/gastronomica-lab" --test
           python3 -B parity.py "$client"
@@ -143,7 +151,7 @@ jobs:
       - name: Exercise the Linux renderer and window under Xvfb and Mesa software GL
         if: matrix.os == 'ubuntu-24.04'
         timeout-minutes: 5
-        working-directory: labs/desktop/build/dist/Gastronomica-Lab-0.6.0-linux-x86_64
+        working-directory: labs/desktop/build/dist/Gastronomica-Lab-0.7.0-linux-x86_64
         env:
           LAB_SOFTWARE: 'true'
           LP_NUM_THREADS: '2'

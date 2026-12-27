@@ -2,9 +2,23 @@ apply plugin: 'application'
 dependencies { implementation project(':core') }
 // Package the exact film fixtures on the CLI class path. Their solvers are in Core.
 // Keep sibling verification probes and all generated data out of the distribution.
+// Both archived drivers are named org.gastronomica.Trial. Rename only the
+// wok driver's class and constructor in a generated copy. Its action schedule,
+// output format and numerical calls stay in the one canonical source.
+def wokDriver = tasks.register('wokDriver', Sync) {
+    from rootProject.file('../wok/Trial.java')
+    into layout.buildDirectory.dir('generated/wok')
+    rename 'Trial.java', 'WokTrial.java'
+    filteringCharset = 'UTF-8'
+    filter { String line ->
+        line.replace('public final class Trial {', 'public final class WokTrial {')
+            .replace('private Trial() {}', 'private WokTrial() {}')
+    }
+}
 sourceSets.main.java {
+    srcDir wokDriver
     srcDirs rootProject.file('../fire'), rootProject.file('../stir')
-    include 'org/**/*.java', 'Trial.java', 'Study.java'
+    include 'org/**/*.java', 'Trial.java', 'Study.java', 'WokTrial.java'
 }
 sourceSets.test.resources.srcDir(rootProject.file('examples'))
 application {
@@ -48,8 +62,12 @@ distributions.main.contents {
             filter { String line -> line.replace('](EVIDENCE.md)', '](' + source + 'docs/EVIDENCE.md)') }
         }
     }
+    from(rootProject.file('../wok/expected/inputs.sha256')) {
+        into 'docs/expected'
+        rename 'inputs.sha256', 'wok.sha256'
+    }
     from(rootProject.file('../THIRD_PARTY.md')) {
-        filter { String line -> line.replaceAll(/\]\((engine|labs|docs)\//, '](' + source + '$1/') }
+        filter { String line -> line.replaceAll(/\]\((engine|labs|docs|wok)\//, '](' + source + '$1/') }
     }
     from(rootProject.file('examples')) {
         into 'examples'
@@ -60,7 +78,8 @@ distributions.main.contents {
         include 'studies.md', 'brine.tsv', 'cli.md', 'oven-cli.md', 'strip-cli.md', 'moisture-cli.md'
         filesMatching('*.md') {
             filter { String line ->
-                line.replace('](../../docs/expected/', '](expected/')
+                line.replace('](../../wok/expected/inputs.sha256)', '](expected/wok.sha256)')
+                    .replace('](../../docs/expected/', '](expected/')
                     .replace('](../../', '](' + source)
                     .replaceAll(/\]\(\.\.\/(core|cli)\//, '](' + source + 'engine/$1/')
                     .replaceAll(/\]\((?!studies|cli|oven-cli|strip-cli|moisture-cli)([\w-]+\.md)/,

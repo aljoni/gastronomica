@@ -1,14 +1,27 @@
 # Gastronomica
 
-Gastronomica 0.8.0 is a Java 21 library for simulating how food materials change together. A batch has constituent masses, a thermal state and a processing history. The engine has no recipe classifier. You can warm a stirred sauce, dry an apple slice or change which side of a cut touches a hot plate. The same local equations apply to every cell.
+Gastronomica 0.9.0 is a Java 21 library for simulating how food materials change together. A batch has constituent masses, a thermal state and a processing history. The engine has no recipe classifier. You can warm a stirred sauce, dry an apple slice or change which side of a cut touches a hot plate. The same local equations apply to every cell.
 
 **Experimental model.** Use it to compare simulated treatments. It cannot determine safe cooking temperatures, microbial risk, nutrition, shelf life or fitness for consumption.
 
 Read the [material architecture assessment](docs/general-materials.md) for where catalogue keys stop, how material properties select reactions and what new profiles can express today. The [fragmented materials benchmark](docs/fragments.md) outlines a future comparison of whole, loose and compacted material at equal constituent masses.
 
+## Curved vessels in 0.9.0
+
+A finite steel shell responds to local heating, surface losses, a moving oil film and changing contact. The experimental [Java fixture](docs/api.md#curved-vessel-experiment) couples that shell to a seeded assembly of 91 moving parcels. Their heat and material histories persist through tilting, lifting and landing. The [model notes](../wok/Model.md) explain what the oil calculation resolves and why the experiment cannot predict flavour.
+
+Record the combined blade and vessel treatment of *Breath of the Wok* and check it by re-running the recorded commands. Choose unused paths. The [CLI study guide](docs/studies.md) covers all 12 variants and the expected hashes.
+
+```sh
+./gradlew :cli:installDist
+runner=cli/build/install/gastronomica/bin/gastronomica
+"$runner" --wok toss runs/toss
+"$runner" --wok toss runs/repeat runs/toss
+```
+
 ## Dynamic materials in 0.8.0
 
-[CLI study presets](docs/studies.md) provide the public entry points to experimental phase panels and moving beds. These implementations are package-private. Both extend the conservative column model. The [frozen panel](../fire/Cold-evidence.md) exchanges heat between neighbouring columns. The [moving bed](../stir/Mechanics.md) carries the material inventory and previous transformations with each parcel. The Gradle CLI build needs the sibling `fire` and `stir` directories. Core still builds separately.
+[CLI study presets](docs/studies.md) provide the public entry points to experimental phase panels and moving beds. These implementations are package-private. Both extend the conservative column model. The [frozen panel](../fire/Cold-evidence.md) exchanges heat between neighbouring columns. The [moving bed](../stir/Mechanics.md) carries the material inventory and previous transformations with each parcel. The Gradle CLI build needs the sibling `fire`, `stir` and `wok` directories. Core still builds separately.
 
 ## Cooking environments in 0.7.0
 
@@ -17,7 +30,7 @@ Run [an empty plate and a separate specimen](docs/pan-lifecycle.md) or [a prescr
 ```sh
 ./gradlew build :cli:installDist
 cli/build/install/gastronomica/bin/gastronomica --oven examples/loaf.oven
-java -cp core/build/libs/gastronomica-0.8.0.jar examples/EmptyPan.java
+java -cp core/build/libs/gastronomica-0.9.0.jar examples/EmptyPan.java
 ```
 
 [CLI units and grammar](docs/oven-cli.md) · [Thermal and structural profiles](docs/baking-study.md) · [Heating time discrepancies](docs/toast-comparison.md)
@@ -57,7 +70,7 @@ Use [PorousFood](docs/moisture-api.md) for a fixed slab, cylinder or sphere when
 runner=cli/build/install/gastronomica/bin/gastronomica
 "$runner" examples/moisture/muscle-drained.gastro
 "$runner" --json examples/moisture/sear-turn-rest.gastro > sear.jsonl
-java -cp core/build/libs/gastronomica-0.8.0.jar examples/Layered.java > layered.csv
+java -cp core/build/libs/gastronomica-0.9.0.jar examples/Layered.java > layered.csv
 python3 tools/moisture.py build/moisture.html
 ```
 
@@ -131,7 +144,7 @@ The boundary sets reservoir temperature, whole-batch conductance in W/K, evapora
 
 ## Use the library
 
-The dependency-free runtime artifact is `core/build/libs/gastronomica-0.8.0.jar`. Copy it into the host classpath. With `import org.gastronomica.*;`, a short example inside a method is
+The dependency-free runtime artifact is `core/build/libs/gastronomica-0.9.0.jar`. Copy it into the host classpath. With `import org.gastronomica.*;`, a short example inside a method is
 
 ```java
 var stock = Ingredients.builtIn();
@@ -153,7 +166,7 @@ A mutable mixture has one owner. Independent systems run concurrently and return
 Run a separate client that adds a process model and compares two sauces.
 
 ```sh
-java -cp core/build/libs/gastronomica-0.8.0.jar examples/Compare.java
+java -cp core/build/libs/gastronomica-0.9.0.jar examples/Compare.java
 ```
 
 ## Experiments to try

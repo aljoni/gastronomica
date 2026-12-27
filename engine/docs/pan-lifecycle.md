@@ -8,7 +8,7 @@ From `engine/`, use Java 21.
 
 ```sh
 ./gradlew :core:jar
-java -cp core/build/libs/gastronomica-0.8.0.jar examples/EmptyPan.java
+java -cp core/build/libs/gastronomica-0.9.0.jar examples/EmptyPan.java
 ```
 
 [EmptyPan.java](../examples/EmptyPan.java) prints CSV. For a 700 J/K finite plate starting at 22 °C, a 900 W power cap and 2.5 W/K loss, these are representative simulation outputs. Plate capacity follows the [0.6 plate scenario](pool.md). Power and loss are illustrative engineering inputs, without appliance calibration. The new power cap lets the unloaded example reach a higher target than the original 500 W trial. The old trial remains available.
