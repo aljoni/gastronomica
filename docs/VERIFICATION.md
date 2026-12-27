@@ -1,6 +1,6 @@
 # Local verification of the public source tree
 
-For the current release see the [0.8.0 / 0.6.0 qualification record](DYNAMIC.md#qualification-record). Earlier results follow.
+See the [wok qualification and replication guide](WOK.md) and the [0.8.0 / 0.6.0 qualification record](DYNAMIC.md#qualification-record). Earlier results follow.
 
 For Core and CLI 0.7.0 and Lab 0.4.0 see the [development report and checks](BAKING.md). The results below refer to the initial public tree.
 

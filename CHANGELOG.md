@@ -1,5 +1,12 @@
 # Changelog
 
+## Core and CLI 0.9.0 · Lab 0.7.0 · Breath of the Wok
+
+- Add a finite-capacity curved shell, two absorbed-power profiles, motion in the moving vessel frame, blade support, release and flight. Parcels carry their existing depth, moisture and reaction histories.
+- Bound local coating transport by the available head. Preserve the failed pilot comparison, spatial and time-step sensitivity and the excluded flat-surface stress test in the [numerical record](wok/expected/README.md).
+- Run twelve reproducible protocols with [`--wok`](engine/docs/studies.md). Explore [eight live diagnostic views](labs/wok/README.md) with in-memory replay. Keep the pan, oven and four prior film studies.
+- [Download and qualification](docs/WOK.md) · [Known cinematic limitations](wok/film/diagnostics/README.md). The standalone workbench is silent. Rendering the film still requires Apple Silicon and Metal.
+
 ## Core and CLI 0.8.0 · Lab 0.6.0 · Dynamic Food Materials
 
 - Integrate the experimental phase and parcel solvers with the existing Java transport and inventory code. Preserve prior modes and pinned investigations.

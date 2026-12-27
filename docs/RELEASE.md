@@ -1,5 +1,11 @@
 # Versioning and release checks
 
+## Breath of the Wok
+
+The annotated component tags `core-v0.9.0` and `lab-v0.7.0` identify the same source tree. The [release](https://github.com/aljoni/gastronomica/releases/tag/lab-v0.7.0) is attached to the Lab tag. [Build 1a81693](https://github.com/aljoni/gastronomica/commit/1a816934e297a798a383f1882323041d3fd3809a) supplied the binaries. Subsequent changes concern documentation and verification. The Java distribution must reproduce the approved [48 digests](../wok/expected/inputs.sha256). Keep the [Temurin source](../labs/wok/Runtime.txt) with all three client archives. The old Homebrew packaging recipe below applies to previous releases only.
+
+Run the [qualification protocol](WOK.md), including replay from the extracted CLI. Rebuild Windows and Linux with `python3 build.py --test --target candidates` under `labs/desktop`. For Apple Silicon follow the [Temurin packaging steps](../labs/wok/README.md). Inspect native and software rendering separately. Qualify a new version on all CI platforms before attaching any archive. Verify the final source and asset digests independently.
+
 ## Dynamic Food Materials
 
 Annotated tags `core-v0.8.0` and `lab-v0.6.0` identify the same reviewed tree. The [combined release](https://github.com/aljoni/gastronomica/releases/tag/lab-v0.6.0) uses the Lab tag. Download the [Homebrew JDK source](https://github.com/aljoni/gastronomica/releases/download/lab-v0.6.0/jdk-21.0.13.1-ga.tar.gz) and [Temurin source](https://github.com/aljoni/gastronomica/releases/download/lab-v0.6.0/OpenJDK21U-jdk-sources_21.0.13.1_2.tar.gz) alongside the corresponding applications. Runtime versions and notices carry forward from Lab 0.5.0. The 0.5.0 references in bundled notices identify the same dependencies. The applications now carry Core 0.8.0.
@@ -56,7 +62,7 @@ git status --short --branch
 git diff --check
 python3 tools/check.py
 (cd engine && ./gradlew --no-daemon clean build :cli:installDist)
-(cd engine && java -cp core/build/libs/gastronomica-0.7.0.jar examples/FirstSlab.java)
+(cd engine && java -cp core/build/libs/gastronomica-0.9.0.jar examples/FirstSlab.java)
 (cd labs/macos && ./research/mechanics/reproduce.sh)
 ```
 

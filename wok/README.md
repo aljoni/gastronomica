@@ -2,7 +2,7 @@
 
 A 36 cm steel shell, two ways of distributing heat and 91 pieces that can slide, pile up and lose contact. Watch the same material through every movement. An experiment prescribes what the burner, utensil and vessel do. Each parcel carries its own thermal and chemical history.
 
-**Local research branch.** The released Lab 0.6.0 and Java 0.8.0 packages predate this work. The local builds retain the base version numbers. Identify them by commit and digest. No production release is implied.
+**Core and CLI 0.9.0 · Lab 0.7.0**. [Download the matched packages and run the three film protocols](../docs/WOK.md). Previous versions predate this study.
 
 [Results and charts](expected/README.md) · [Physics and references](Model.md) · [Contact solver](Motion.md) · [Live research window](../labs/wok/README.md) · [Film workflow](film/Production.md)
 

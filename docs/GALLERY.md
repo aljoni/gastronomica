@@ -1,5 +1,15 @@
 # Inside Gastronomica Lab
 
+## The live wok in Lab 0.7.0
+
+These three application-only captures come from the extracted packages. The workbench projects a short control sequence, independent of the [longer film protocols](WOK.md). Choose a parcel and compare its thermochemical history across a change in support. The contact field counts pieces. The elevation view projects off-axis pieces onto a central profile.
+
+| Windows · contact | Apple Silicon · elevation | Linux · oil depth |
+|---|---|---|
+| ![Windows parcel probe](media/wok-contact.png) | ![Mac elevation view](media/wok-elevation.png) | ![Linux oil field](media/wok-oil.png) |
+
+## Earlier investigations
+
 See [Lab 0.6.0 offline film studies](../labs/studies/README.md) for four interactive comparisons and the [release evidence](DYNAMIC.md) for their source records. The captures below retain their original versions.
 
 [Run the application](../README.md#run-lab) · [Repeat the research](EVIDENCE.md) · [Field mapping](../labs/macos/docs/StripRendering.md)

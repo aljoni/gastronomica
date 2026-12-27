@@ -1,5 +1,7 @@
 # Reproducing the science
 
+[Curved-vessel experiments](WOK.md) · [Corrected mass and heat balance, trajectories and sensitivity](../wok/expected/README.md) · [Model assumptions and literature](../wok/Model.md) · [Renderer diagnostics](../wok/film/diagnostics/README.md)
+
 The [Dynamic Food Materials qualification record](DYNAMIC.md) adds the [phase experiment](../fire/Cold-evidence.md), [moving-bed evidence](../stir/science/Literature.md) and [original film schedules](../cinema/experiments.json). Earlier comparisons retain their original evidential status.
 
 Start with one question. **Does allowing a strip to lift change the way it cooks?** Compare the same strip under imposed full thermal contact and under a gap-dependent boundary. Keep the receiver off in both runs. The [eight-minute experiment](../labs/macos/docs/Mechanics.md) also reports the effect of adding a receiver and finite cookware. The source of the baseline was an earlier simulation.

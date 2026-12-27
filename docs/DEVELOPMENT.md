@@ -46,8 +46,8 @@ Run from the repository root. The first two groups are independent of the native
 ```sh
 python3 tools/check.py
 (cd engine && ./gradlew clean build :cli:installDist)
-(cd engine && java -cp core/build/libs/gastronomica-0.8.0.jar examples/FirstSlab.java)
-(cd engine && java -cp core/build/libs/gastronomica-0.8.0.jar examples/Compare.java)
+(cd engine && java -cp core/build/libs/gastronomica-0.9.0.jar examples/FirstSlab.java)
+(cd engine && java -cp core/build/libs/gastronomica-0.9.0.jar examples/Compare.java)
 ```
 
 Gradle 9.5.0 uses the wrapper's pinned distribution digest. On first use allow downloads for Gradle and Maven Central. For a prepared cache use `./gradlew --offline build`. On Windows the test command is `.\engine\gradlew.bat -p engine build :cli:installDist` in PowerShell. Do not infer platform support from the presence of a wrapper.

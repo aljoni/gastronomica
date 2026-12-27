@@ -1,5 +1,7 @@
 # From a film to a numerical experiment
 
+For the fifth film, see [Breath of the Wok](../docs/WOK.md), [scene definitions and edit](../wok/film/Production.md) and [renderer limitations](../wok/film/diagnostics/README.md). The original production follows.
+
 Each sequence starts with a material, boundaries and an action history. The renderer can revisit a recorded instant, display a cross-section or advance several simulated minutes in a few seconds. The edit never advances the solver. **The numerical studies require no GPU, media downloads, music or installed Lab application.**
 
 | Study | Recreate and check the simulation | Optional production tools for Apple Silicon |
