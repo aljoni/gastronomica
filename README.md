@@ -4,6 +4,10 @@
 
 > **AI-assisted development.** Alex Nicholson conceived and directs Gastronomica. OpenAI Codex and ChatGPT contributed substantially to research, implementation, testing and documentation. [How the project is developed and verified](docs/AI-DEVELOPMENT.md)
 
+**Local research branch · [Breath of the Wok](wok/README.md)**
+
+Reproduce the corrected 91-parcel study, [explore the measurements](wok/expected/README.md), [launch the live workbench](labs/wok/README.md) or [rebuild the films](wok/film/Production.md). The older public downloads below do not include this study. No validated aroma or food safety prediction is available.
+
 A cold region can draw heat from its neighbour. A blade can lift a parcel off a hot surface, break its links and bring the opposite face into contact. Follow the same material through those changes, then replay the experiment with a different initial condition or action schedule.
 
 [Run Lab](#run-lab) · [Use Java](#use-core-from-java) · [Reproduce a study](#reproduce-a-study) · [Gallery](docs/GALLERY.md) · [Evidence](docs/EVIDENCE.md) · [Contribute](CONTRIBUTING.md) · [Apache 2.0](LICENSE)
