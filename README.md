@@ -1,3 +1,20 @@
+# The British Kitchen · Phase IV
+
+**Experimental research branch.** Follow a heated material as gas moves between layers, the wall loses contact and internal gaps open or close. Save three occupied vessels on a shared kitchen clock, resume in another process and compare a twenty-second oven intervention with uninterrupted heating.
+
+[Results and reproduction](kitchen/iv/README.md) · [Mechanics](kitchen/iv/Model.md) · [Physical evidence and measurement plan](kitchen/iv/Evidence.md) · [Kitchen checkpoints](kitchen/iv/Checkpoint.md) · [Reference data](kitchen/iv/reference) · [Stable project](https://github.com/aljoni/gastronomica/tree/main)
+
+Use JDK 21, Python 3.9+ and a new directory. Open the generated Inspector.html offline.
+
+~~~sh
+python3 -B kitchen/iv/run.py ../phase-iv
+python3 -B kitchen/iv/compare.py ../phase-iv
+~~~
+
+The numerical study underpredicts expansion in a related batter. The direction of the door effect changes with resolution. Physical cavity formation and collapse remain unvalidated. No food safety or consumption assessment is supported. Earlier research and the stable release guide follow below.
+
+---
+
 # The British Kitchen · Phase III
 
 **Research branch.** Follow water and air through a deforming material in a heated cup. Compare two oven histories and inspect the same layers through cooling. The solver underpredicts expansion in a related batter. The hottest milk preparation is strongly mesh dependent. Actual pudding rise and collapse remain unresolved.
