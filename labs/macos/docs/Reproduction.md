@@ -1,5 +1,9 @@
 # Recording and reproducing a Lab experiment
 
+## Lab 0.7 and live wok sessions
+
+Lab 0.7 writes pan and oven recordings in format `gastronomica-lab/4` with `gastronomica/0.9.0`. It also accepts the five older version pairs below. The [live wok](../../wok/README.md) uses an independent in-memory journal. Verify it before closing the window. For persistent recordings, use the [controlled runner](../../../wok/README.md).
+
 ## Lab 0.6 and offline studies
 
 This version writes the same action format, `gastronomica-lab/4`, with solver `gastronomica/0.8.0`. The four older pairs below remain readable. Older Lab builds may reject the new identifier. Archive the original files alongside their generating software.

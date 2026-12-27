@@ -26,10 +26,9 @@ if [[ "${1:-}" == --source ]]; then
 else
     "${check[@]}" LabEngineTest
 fi
-if [[ -f "$resources/wok.jar" ]]; then
-    "$JAVA_HOME/bin/javac" --release 21 -encoding UTF-8 -cp "$classpath:$resources/wok.jar" -d "$testClasses" ../wok/tests/WokLabTest.java
-    "$java" -Djava.awt.headless=true -Xmx256m -cp "$testClasses:$classpath:$resources/wok.jar" org.gastronomica.WokLabTest
-fi
+test -s "$resources/wok.jar"
+"$JAVA_HOME/bin/javac" --release 21 -encoding UTF-8 -cp "$classpath:$resources/wok.jar" -d "$testClasses" ../wok/tests/WokLabTest.java
+"$java" -Djava.awt.headless=true -Xmx256m -cp "$testClasses:$classpath:$resources/wok.jar" org.gastronomica.WokLabTest
 "${check[@]}" PanSessionTest
 "${check[@]}" RefinementTest
 if "$stress"; then "${check[@]}" MechanicsTest long; else "${check[@]}" MechanicsTest; fi

@@ -10,7 +10,7 @@ From the repository root, these shell commands use a JDK 21 and the local Core b
 
 ```sh
 (cd engine && ./gradlew :core:jar)
-core=engine/core/build/libs/gastronomica-0.8.0.jar
+core=engine/core/build/libs/gastronomica-0.9.0.jar
 classes=labs/macos/build/worker-classes
 mkdir -p "$classes"
 javac --release 21 -encoding UTF-8 -cp "$core" -d "$classes" labs/macos/Engine/*.java

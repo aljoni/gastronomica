@@ -124,7 +124,7 @@ private struct LabRequest {
 
 private struct LabRecording: Codable {
     static let schema = "gastronomica-lab/4"
-    static let engine = "gastronomica/0.8.0"
+    static let engine = "gastronomica/0.9.0"
     var legacy:Bool {format=="gastronomica-lab/1" && solver=="gastronomica/0.4.0"}
     static let maxTicks = 20_000
     static let maxActions = 10_000
@@ -140,7 +140,7 @@ private struct LabRecording: Codable {
     static func read(_ data: Data) throws -> LabRecording {
         let invalid = LabFailure.state("Invalid experiment format, version or tick sequence.")
         guard data.count <= maxBytes, let doc = try? JSONDecoder().decode(Self.self, from: data),
-              ((doc.format == schema && (doc.solver == engine || doc.solver == "gastronomica/0.7.0")) || (doc.format=="gastronomica-lab/3" && doc.solver=="gastronomica/0.6.0") || (doc.format=="gastronomica-lab/2" && doc.solver=="gastronomica/0.5.0") || doc.legacy), doc.tickSeconds == 1,
+              ((doc.format == schema && ([engine, "gastronomica/0.8.0", "gastronomica/0.7.0"].contains(doc.solver))) || (doc.format=="gastronomica-lab/3" && doc.solver=="gastronomica/0.6.0") || (doc.format=="gastronomica-lab/2" && doc.solver=="gastronomica/0.5.0") || doc.legacy), doc.tickSeconds == 1,
               (0...1_000_000_000_000).contains(doc.startTick),
               !doc.actions.isEmpty, doc.actions.count <= maxActions else { throw invalid }
         if let base = doc.startCheckpoint {

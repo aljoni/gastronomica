@@ -1,14 +1,14 @@
-# Gastronomica Lab 0.6.0 · Apple Silicon
+# Gastronomica Lab 0.7.0 · Apple Silicon
 
-**Research branch.** Choose **Experiment → Live wok (research)…** in a local source build. The [shared diagnostic window](../wok/README.md) advances the curved vessel and persistent parcels in real time. Published 0.6.0 downloads predate this work.
+Choose **Experiment → Live wok (research)…** in Lab 0.7.0. The [shared diagnostic window](../wok/README.md) advances the curved vessel and persistent parcels in real time. Published 0.6.0 downloads predate this work.
 
 Open **Experiment → Film studies (offline)** and choose a title. [Four interactive reports](../studies/README.md) open in your browser with recorded numerical data. The live workbench keeps its own experiment and continues advancing if you leave it running. Pause before switching views to hold the current time.
 
-[Qualified downloads, platform limits and checksums](https://github.com/aljoni/gastronomica/releases/tag/lab-v0.6.0) · [Installation](../../README.md#run-lab)
+[Previous 0.6.0 release](https://github.com/aljoni/gastronomica/releases/tag/lab-v0.6.0) · [Installation](../../README.md#run-lab)
 
 The native Metal application retains the 0.4 controls, renderer and version 4 experiments. Windows and Linux use the [portable application](../desktop/README.md) and the same Java worker.
 
-A native Apple Silicon cooking station for **Gastronomica Core 0.8.0**. SwiftUI and Metal display the state calculated by the Java library. A synthesiser responds to the same observations. All work is local.
+A native Apple Silicon cooking station for **Gastronomica Core 0.9.0**. SwiftUI and Metal display the state calculated by the Java library. A synthesiser responds to the same observations. All work is local.
 
 **Experimental software. Never use these readings, images, sounds or times to decide whether real food is safe to eat.**
 
@@ -21,7 +21,7 @@ cd labs/macos
 ./run.sh
 ```
 
-To rebuild, run `./build.sh`. The equivalent explicit source command is `./build.sh --source`. To use an external compatible release, use `./build.sh --jar /path/to/gastronomica-0.8.0.jar`. See [build instructions, prerequisites and licences](docs/Build.md). Target macOS 14+ arm64 with Metal. The app is locally ad hoc signed.
+To rebuild, run `./build.sh`. The equivalent explicit source command is `./build.sh --source`. To use an external compatible release, use `./build.sh --jar /path/to/gastronomica-0.9.0.jar`. See [build instructions, prerequisites and licences](docs/Build.md). Target macOS 14+ arm64 with Metal. The app is locally ad hoc signed.
 
 ## Start with an empty environment
 

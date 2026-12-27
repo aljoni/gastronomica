@@ -4,7 +4,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 
 APP="$PWD/build/Gastronomica Lab.app"
 ROOT="${GASTRONOMICA_ROOT:-$PWD/../../engine}"
-CORE=gastronomica-0.8.0.jar
+CORE=gastronomica-0.9.0.jar
 SWIFT=(xcrun swiftc -swift-version 5 -target arm64-apple-macos14.0 -O -module-cache-path "$PWD/build/ModuleCache")
 
 select_jdk() {
@@ -49,20 +49,15 @@ build_lab() {
     echo "Core: $(shasum -a 256 "$core")"
     "$JAVA_HOME/bin/javac" --release 21 -encoding UTF-8 -cp "$core" -d "$STAGE/classes" Engine/*.java
     "$JAVA_HOME/bin/jar" --create --file "$res/engine.jar" --main-class LabEngine -C "$STAGE/classes" .
-    local modules=java.base
     "$JAVA_HOME/bin/jar" tf "$core" > "$STAGE/files"
-    if grep -qx 'org/gastronomica/WokExperiment.class' "$STAGE/files"; then
-        mkdir "$STAGE/wok"
-        "$JAVA_HOME/bin/javac" --release 21 -encoding UTF-8 -cp "$core" -d "$STAGE/wok" ../wok/*.java
-        "$JAVA_HOME/bin/jar" --create --file "$res/wok.jar" -C "$STAGE/wok" .
-        modules=java.desktop
-        # A distinct identity keeps the research app separate from installed releases.
-        local plist="$app/Contents/Info.plist"
-        plutil -replace CFBundleIdentifier -string org.gastronomica.lab.wok.research "$plist"
-        plutil -replace CFBundleName -string 'Gastronomica Lab — Wok Research' "$plist"
-        plutil -replace CFBundleDisplayName -string 'Gastronomica Lab — Wok Research' "$plist"
-    fi
-    "$JAVA_HOME/bin/jlink" --add-modules "$modules" --strip-debug --no-header-files --no-man-pages \
+    grep -qx 'org/gastronomica/WokExperiment.class' "$STAGE/files" || {
+        echo 'Lab 0.7.0 requires Core 0.9.0 with WokExperiment.' >&2
+        return 1
+    }
+    mkdir "$STAGE/wok"
+    "$JAVA_HOME/bin/javac" --release 21 -encoding UTF-8 -cp "$core" -d "$STAGE/wok" ../wok/*.java
+    "$JAVA_HOME/bin/jar" --create --file "$res/wok.jar" -C "$STAGE/wok" .
+    "$JAVA_HOME/bin/jlink" --add-modules java.desktop --strip-debug --no-header-files --no-man-pages \
         --compress=zip-6 --output "$runtime"
     test -s "$runtime/legal/java.base/LICENSE"
     echo 'Compiling native application and generating icon…'

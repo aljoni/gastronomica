@@ -65,7 +65,7 @@ final class LabApplication:NSObject,NSApplicationDelegate {
             let size=NSSize(width:min(1392,max(1080,available.width-40)),height:min(866,max(700,available.height-40)))
             let w=NSWindow(contentRect:CGRect(origin:.zero,size:size),
                   styleMask:[.titled,.resizable,.closable,.miniaturizable,.fullSizeContentView],backing:.buffered,defer:false)
-            w.title=m.hasWok ? "Gastronomica Lab — Wok Research":"Gastronomica Lab"
+            w.title="Gastronomica Lab 0.7.0"
             w.isReleasedWhenClosed=false
             w.titleVisibility = .hidden
             w.titlebarAppearsTransparent=true

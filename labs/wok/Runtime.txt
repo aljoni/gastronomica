@@ -1,8 +1,8 @@
-Gastronomica Lab — Wok Research · Apple Silicon local review
+Gastronomica Lab 0.7.0 · Apple Silicon
 Runtime components and provenance
 
-This separate experimental Mac build links the desktop stack from Eclipse
-Temurin 21.0.13.1+2, not the Homebrew java.base image in the public release.
+This version links the desktop stack from Eclipse Temurin 21.0.13.1+2.
+The previous release used a Homebrew java.base image.
 The app includes the OpenJDK GPLv2 terms, relevant exceptions and third-party
 notices in Contents/Resources/runtime/legal. Preserve the complete legal tree.
 The runtime recipe is in labs/macos/build.sh. See JAVA-MODULES.txt for the
@@ -22,5 +22,5 @@ https://github.com/aljoni/gastronomica/releases/download/lab-v0.6.0/OpenJDK21U-j
 Build infrastructure
 https://github.com/adoptium/temurin-build
 
-The local preview is not a public distribution. Review dependency licences,
-supply matching sources and rerun release qualification before publication.
+Keep the corresponding source archive with any redistribution. The included
+build-recipe.sh is a copy of labs/macos/build.sh for use in the source tree.

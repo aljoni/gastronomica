@@ -60,7 +60,7 @@ final class Studio:ObservableObject {
         self.resources=resources
         self.renderer=renderer
         worker=try LabBridge(java:resources.appendingPathComponent("runtime/bin/java"),
-                             classpath:["engine.jar","gastronomica-0.8.0.jar"].map{resources.appendingPathComponent($0).path}.joined(separator:":"))
+                             classpath:["engine.jar","gastronomica-0.9.0.jar"].map{resources.appendingPathComponent($0).path}.joined(separator:":"))
         s=try worker.send(SampleSetup().create)
         view.region=1
         view.cell=19
@@ -83,7 +83,7 @@ final class Studio:ObservableObject {
         }
         research.environment=environment
         research.executableURL=resources.appendingPathComponent("runtime/bin/java")
-        let jars=["wok.jar","gastronomica-0.8.0.jar"].map{resources.appendingPathComponent($0).path}
+        let jars=["wok.jar","gastronomica-0.9.0.jar"].map{resources.appendingPathComponent($0).path}
         research.arguments=["-Xmx256m","-Xdock:name=Gastronomica Lab · Wok",
                             "-cp",jars.joined(separator:":"),"org.gastronomica.WokLab"]
         if smoke { research.arguments?.append("--window-check") }
