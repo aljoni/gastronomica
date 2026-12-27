@@ -1,8 +1,8 @@
-Gastronomica Lab 0.7.0 · Apple Silicon
+Gastronomica Lab 0.8.0 · Apple Silicon
 Runtime components and provenance
 
 This version links the desktop stack from Eclipse Temurin 21.0.13.1+2.
-The previous release used a Homebrew java.base image.
+The same build supplied the desktop runtime in Lab 0.7.0.
 The app includes the OpenJDK GPLv2 terms, relevant exceptions and third-party
 notices in Contents/Resources/runtime/legal. Preserve the complete legal tree.
 The runtime recipe is in labs/macos/build.sh. See JAVA-MODULES.txt for the

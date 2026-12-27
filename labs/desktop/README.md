@@ -1,8 +1,12 @@
-# Gastronomica Lab 0.7.0 for Windows and Linux
+# Gastronomica Lab 0.8.0 for Windows and Linux
+
+Choose **Experiment → The Art of Lasagne (research)…** to [run and inspect layered experiments](../lasagne/README.md). **New run…** reads 18 settings from the bundled CLI. Use the defaults for the film protocol. **Open…** selects the extracted recording folder from the separate numerical download. **Verify replay…** recomputes a checked recording and compares all 19 data files. Choose a writable parent each time. The suggested location is the lasagne subdirectory of your experiment folder. The panel starts a new folder for each run, leaving previous studies intact.
+
+The panel opens at oven exit. Compare the two oven conditions using the same probe, switch fields and choose **Transfer** for the source of each layer. The silent panel reads a recorded one-dimensional section. No cinematic renderer or separate JDK is required. Pause the main session first if you want its clock to stand still.
 
 Choose **Experiment → Live wok (research)…** for a separate [live diagnostic window](../wok/README.md). Add oil, insert the sample and try **Stir** and **Toss**. Click a parcel to follow its history. Pause and choose **Verify replay** to recompute in memory. The main session runs independently. Pause that clock too if you want to resume it from the same instant.
 
-The wok window shows eight 2D fields. It is silent and closes without saving. For the exact schedules, observations and checksums in *Breath of the Wok*, follow the [film trial guide](../../wok/README.md). Recompute the combined motion case with CLI 0.9.0 in a fresh directory.
+The wok window shows eight 2D fields. It is silent and closes without saving. For the exact schedules, observations and checksums in *Breath of the Wok*, follow the [film trial guide](../../wok/README.md). Recompute the combined motion case with CLI 0.10.0 in a fresh directory.
 
 ```sh
 gastronomica --wok toss first-run
@@ -11,7 +15,7 @@ gastronomica --wok toss second-run first-run
 
 Open **Experiment → Film studies (offline)** and choose a title. [Four interactive reports](../studies/README.md) open in your browser with recorded numerical data. The live workbench keeps its own experiment and continues advancing if you leave it running. Pause before switching views to hold the current time.
 
-This desktop client uses the same Java worker, Core 0.9.0 and [recorded experiments](../macos/examples) as the [native macOS application](../macos). The [qualification report](../../docs/CROSS-PLATFORM.md) distinguishes interactive tests, software rendering and numerical checks. The model is experimental. Its predictions and appearance cannot establish food safety.
+This desktop client uses the same Java worker, Core 0.10.0 and [recorded experiments](../macos/examples) as the [native macOS application](../macos). The [qualification report](../../docs/CROSS-PLATFORM.md) distinguishes interactive tests, software rendering and numerical checks. The model is experimental. Its predictions and appearance cannot establish food safety.
 
 ## Run a portable build
 
@@ -24,7 +28,7 @@ Check the archive against the supplied SHA-256 manifest before extraction. Keep 
 | Platform | Start |
 |---|---|
 | Windows x86-64 | Extract the ZIP to a writable directory. Double-click `Lab.cmd` or run `.\Lab.cmd` in PowerShell. The ZIP is unsigned. Leave system protections enabled. |
-| Linux x86-64 · **experimental preview** | Extract the tarball with `tar -xzf Gastronomica-Lab-0.7.0-linux-x86_64.tar.gz`. Enter the extracted directory and run `./gastronomica-lab`. Use X11 or XWayland, fonts and fontconfig, with ALSA for sound. |
+| Linux x86-64 · **experimental preview** | Extract the tarball with `tar -xzf Gastronomica-Lab-0.8.0-linux-x86_64.tar.gz`. Enter the extracted directory and run `./gastronomica-lab`. Use X11 or XWayland, fonts and fontconfig, with ALSA for sound. |
 | Linux ARM64 | **No graphical download.** The Pi 5 probe crashed inside Mesa. The Java smoke test covers replay only. |
 
 On Linux, place the directory at its permanent location before running `./desktop-entry install` for an optional per-user application menu entry. Run `./desktop-entry remove` from the same directory before moving or removing the application. On either platform, close Lab and remove only its extracted directory. Keep any experiments or verification captures you chose to store there.
@@ -54,7 +58,7 @@ Use **Inspect** to select a region and cell. Depth is measured from material fac
 The file chooser starts in `%LOCALAPPDATA%\gastronomica-lab\experiments` on Windows and `$XDG_DATA_HOME/gastronomica-lab/experiments` on Linux, defaulting to `~/.local/share/gastronomica-lab/experiments` when the base variable is unset. Choose another directory as needed. Save manually before closing.
 
 - **Experiment → Replay example** offers 17 recordings. Try **Bacon coupled** or **Bake cool**. **Replay and verify** runs the recorded commands from their origin and compares the final checkpoint before replacing the active session. The view opens at the endpoint.
-- **Open checkpoint** restores the endpoint directly, without reconstructing the earlier chart. Format 1 requires replay even when opening a checkpoint. The client reads Lab formats 1–4 with their matching solver identifiers and writes format 4 with solver identifier `gastronomica/0.9.0`. Format 4 files from Core 0.7.0 and 0.8.0 are accepted as well. Older clients can reject new solver identifiers. Recordings omit camera, audio and rendering preferences.
+- **Open checkpoint** restores the endpoint directly, without reconstructing the earlier chart. Format 1 requires replay even when opening a checkpoint. The client reads Lab formats 1–4 with their matching solver identifiers and writes format 4 with solver identifier `gastronomica/0.10.0`. Format 4 files from Core 0.7.0, 0.8.0 and 0.9.0 are accepted as well. Older clients can reject new solver identifiers. Recordings omit camera, audio and rendering preferences.
 - The recorder rolls to a new checkpoint origin after 10,000 commands or before exceeding 20,000 simulated seconds. Save interim files to retain earlier actions. The JSON experiment limit is 8 MiB.
 - Export an observation as JSON or use the cell profile and history CSVs for analysis. History retains up to 4,096 accepted observations and the chart up to 600 points. A command can cover multiple seconds. Only **Save experiment** creates a replay file.
 
@@ -69,7 +73,7 @@ python3 build.py --target windows-x86_64
 python3 build.py --target linux-x86_64
 ```
 
-Use `--target candidates` for both x86-64 packages. The `all` option also builds the unsupported ARM64 engineering image. The build compiles Core from this checkout via the Gradle wrapper in the engine directory. The first build may need network access for Gradle. It downloads pinned desktop dependencies to `build/`. Packaging also downloads the matching Eclipse Temurin JRE and source archive. Keep the source companion alongside the packages in `build/dist/` or the directory selected by `--out`. Retain the licence files, runtime legal directory and [notices](../../THIRD_PARTY.md). The script verifies [dependency](dependencies.sha256), [runtime](runtimes.sha256) digests and prints the SHA-256 of the freshly built Core JAR. It can assemble a foreign target on a development machine. Test the extracted package on its target OS separately.
+Use `--target candidates` for both x86-64 packages. The `all` option also builds the unsupported ARM64 engineering image. The build compiles Core and CLI from this checkout via the Gradle wrapper in the engine directory. The first build may need network access for Gradle. It downloads pinned desktop dependencies to `build/`. Packaging also downloads the matching Eclipse Temurin JRE and source archive. Keep the source companion alongside the packages in `build/dist/` or the directory selected by `--out`. Retain the licence files, runtime legal directory and [notices](../../THIRD_PARTY.md). The script verifies [dependency](dependencies.sha256), [runtime](runtimes.sha256) digests and prints SHA-256 digests for the freshly built Core and CLI JARs. It can assemble a foreign target on a development machine. Test the extracted package on its target OS separately.
 
 For live CLI comparisons first run `./gradlew :cli:installDist` from `engine`. Return here and run `python3 parity.py` or `python3 parity.py PATH_TO_EXTRACTED_CLIENT` with a local installation for this OS. The [comparison harness](parity.py) uses the JDK for the CLI and the extracted runtime for the packaged worker.
 
@@ -77,14 +81,16 @@ Append these options to either launcher or after `python3 build.py --run`. Use f
 
 | Option | Evidence |
 |---|---|
+| --layers [RECORDING] | Opens the layered study window independently of the GL workbench, optionally with a recording directory. Requires a graphical session. |
+| --layers-check [RECORDING] | Headless CLI defaults, edited run, replay, checksum rejection, probes and 39 field selections. Supply a whole extracted study directory to verify its manifest, replay it in temporary storage and test controls on it. |
 | `--smoke` | Headless moving-egg replay and basic session checks |
-| `--test` | All example checkpoints, continuation, recovery, rejection, exports, timing, offline sound synthesis and headless wok controls. The source build's `--test` also runs the Swing control tests. |
+| `--test` | All example checkpoints, continuation, recovery, rejection, exports, timing, offline sound synthesis, headless wok controls and a short layered study including CLI replay. The source build's `--test` also runs the Swing control tests. |
 | `--probe DIRECTORY` | One small offscreen draw and driver identification |
 | `--gallery DIRECTORY` | 31 offscreen views plus a short orbit timing. Follow the [Metal comparison procedure](Rendering.md) for the 21 matched scenes. |
-| `--window-test DIRECTORY` | A temporary muted window tests stepping, playback, pause, replay, inspection and the live wok launch action. It writes two application captures and closes. |
+| `--window-test DIRECTORY` | A temporary muted window tests stepping, playback, pause, replay, inspection and opening and closing the wok and lasagne panels. It writes two application captures and closes. |
 | `--wok-test DIRECTORY` | Drives a short session, including heating, oil, probe selection, all eight maps, replay and reset. Captures only the wok panel. The console reports whether a graphics session was available. |
 
-On Windows, `Verify.cmd` runs the gallery, window and wok checks, writes logs and captures under `Verification`, then opens the interactive session. Keep or move that directory before repeating. Check the **reported renderer** and test camera movement, controls and audible sound separately. On Linux, `LAB_SOFTWARE=true` requests software rendering. Lab checks the actual renderer and stops before drawing if that request yields anything other than llvmpipe or softpipe. It also blocks V3D on Mesa 24.2.8. The experimental `LAB_GLES=true` path selects OpenGL ES 3. Neither option establishes compatibility with an untested device.
+On Windows, `Verify.cmd` runs the gallery, window, wok and short headless lasagne checks, writes logs and captures under `Verification`, then opens the interactive session. Keep or move that directory before repeating. Check the **reported renderer** and test camera movement, controls and audible sound separately. On Linux, `LAB_SOFTWARE=true` requests software rendering. Lab checks the actual renderer and stops before drawing if that request yields anything other than llvmpipe or softpipe. It also blocks V3D on Mesa 24.2.8. The experimental `LAB_GLES=true` path selects OpenGL ES 3. Neither option establishes compatibility with an untested device.
 
 ## Architecture and maintenance
 

@@ -39,8 +39,10 @@ final class LabApplication:NSObject,NSApplicationDelegate {
                 item.representedObject=job.rawValue
             }
             file.addItem(.separator())
-            if m.hasWok {
-                file.addItem(withTitle:"Live wok (research)…",action:#selector(wokAction),keyEquivalent:"").target=self
+            for tool in m.researchTools {
+                let item=file.addItem(withTitle:tool.title,action:#selector(researchAction(_:)),keyEquivalent:"")
+                item.target=self
+                item.representedObject=tool.rawValue
             }
             let studies=NSMenu(title:"Film studies (offline)")
             file.addItem(withTitle:studies.title,action:nil,keyEquivalent:"").submenu=studies
@@ -65,7 +67,7 @@ final class LabApplication:NSObject,NSApplicationDelegate {
             let size=NSSize(width:min(1392,max(1080,available.width-40)),height:min(866,max(700,available.height-40)))
             let w=NSWindow(contentRect:CGRect(origin:.zero,size:size),
                   styleMask:[.titled,.resizable,.closable,.miniaturizable,.fullSizeContentView],backing:.buffered,defer:false)
-            w.title="Gastronomica Lab 0.7.0"
+            w.title="Gastronomica Lab 0.8.0"
             w.isReleasedWhenClosed=false
             w.titleVisibility = .hidden
             w.titlebarAppearsTransparent=true
@@ -79,10 +81,14 @@ final class LabApplication:NSObject,NSApplicationDelegate {
             w.center()
             w.makeKeyAndOrderFront(nil)
             if !gallery { NSApp.activate(ignoringOtherApps:true) }
-            if m.hasWok && args.count==2 && args[1]=="--wok" { m.openWok() }
-            if args.count==2 && args[1]=="--wok-smoke" {
-                guard m.hasWok else {exit(1)}
-                m.openWok(smoke:true)
+            if args.count==2 {
+                switch args[1] {
+                case "--wok": m.openResearch(.wok)
+                case "--wok-smoke": m.openResearch(.wok,smoke:true)
+                case "--layers": m.openResearch(.layers)
+                case "--layers-check": m.openResearch(.layers,smoke:true)
+                default: break
+                }
             }
             if gallery {
                 Task { @MainActor in
@@ -102,7 +108,10 @@ final class LabApplication:NSObject,NSApplicationDelegate {
             exit(1)
         }
     }
-    @objc func wokAction() { model?.openWok() }
+    @objc func researchAction(_ sender:NSMenuItem) {
+        guard let key=sender.representedObject as? String,let tool=ResearchTool(rawValue:key) else {return}
+        model?.openResearch(tool)
+    }
     @objc func studyAction(_ sender:NSMenuItem) {
         guard let key=sender.representedObject as? String,let study=FilmStudy(rawValue:key) else {return}
         model?.openStudy(study)

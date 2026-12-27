@@ -1,6 +1,30 @@
 import UniformTypeIdentifiers
 import SwiftUI
 
+enum ResearchTool:String,CaseIterable {
+    case wok, layers
+    static let core = "gastronomica-0.10.0.jar"
+    var title:String { self == .wok ? "Live wok (research)…" : "The Art of Lasagne (research)…" }
+    private var jars:[String] {
+        self == .wok ? ["wok.jar",Self.core] : ["lasagne.jar","cli-0.10.0.jar",Self.core]
+    }
+    func available(in resources:URL) -> Bool {
+        jars.allSatisfy { FileManager.default.isReadableFile(atPath:resources.appendingPathComponent($0).path) }
+    }
+    func arguments(in resources:URL, smoke:Bool) -> [String] {
+        let classpath=jars.map{resources.appendingPathComponent($0).path}.joined(separator:":")
+        let label=self == .wok ? "Wok":"Lasagne"
+        var args=[self == .wok ? "-Xmx256m":"-Xmx512m","-Xdock:name=Gastronomica Lab · "+label,
+                  "-Xdock:icon="+resources.appendingPathComponent("Lab.icns").path,"-cp",classpath]
+        switch self {
+        case .wok: args.append("org.gastronomica.WokLab")
+        case .layers: args += ["org.gastronomica.lab.layers.LasagneLab","--bundled"]
+        }
+        if smoke { args.append("--window-check") }
+        return args
+    }
+}
+
 enum FilmStudy:String,CaseIterable {
     case cooking="Cooking", fire="Fire", mince="Mince", egg="Egg"
     var title:String {
@@ -26,8 +50,8 @@ final class Studio:ObservableObject {
     weak var stage:Stage?
     private let worker:LabBridge
     private let resources:URL
-    private var wok:Process?
-    var hasWok:Bool { FileManager.default.fileExists(atPath:resources.appendingPathComponent("wok.jar").path) }
+    private var sessions=[ResearchTool:Process]()
+    let researchTools:[ResearchTool]
     private let lane=DispatchQueue(label:"org.gastronomica.experiment",qos:.userInitiated)
     let gallery:Bool
     private let audio=FryingAudio()
@@ -58,9 +82,10 @@ final class Studio:ObservableObject {
     init(_ renderer:KitchenRenderer,resources:URL,gallery:Bool) throws {
         self.gallery=gallery
         self.resources=resources
+        researchTools=ResearchTool.allCases.filter { $0.available(in:resources) }
         self.renderer=renderer
         worker=try LabBridge(java:resources.appendingPathComponent("runtime/bin/java"),
-                             classpath:["engine.jar","gastronomica-0.9.0.jar"].map{resources.appendingPathComponent($0).path}.joined(separator:":"))
+                             classpath:["engine.jar",ResearchTool.core].map{resources.appendingPathComponent($0).path}.joined(separator:":"))
         s=try worker.send(SampleSetup().create)
         view.region=1
         view.cell=19
@@ -69,11 +94,15 @@ final class Studio:ObservableObject {
         timer=pulse
         RunLoop.main.add(pulse,forMode:.common)
     }
-    // Separate solver and UI. Do not send wok commands to the pan/oven worker.
-    func openWok(smoke:Bool=false) {
-        guard hasWok else {return}
-        if let wok,wok.isRunning {
-            NSRunningApplication(processIdentifier:wok.processIdentifier)?.activate(options:[])
+    // Each research tool has a separate process. Neither shares the pan/oven worker's clock.
+    func openResearch(_ tool:ResearchTool,smoke:Bool=false) {
+        guard researchTools.contains(tool) else {
+            if smoke { fputs("Missing research application resources.\n",stderr); exit(1) }
+            error="The research application is missing. Extract the complete Lab package."
+            return
+        }
+        if let running=sessions[tool],running.isRunning {
+            NSRunningApplication(processIdentifier:running.processIdentifier)?.activate(options:[])
             return
         }
         let research=Process()
@@ -83,10 +112,7 @@ final class Studio:ObservableObject {
         }
         research.environment=environment
         research.executableURL=resources.appendingPathComponent("runtime/bin/java")
-        let jars=["wok.jar","gastronomica-0.9.0.jar"].map{resources.appendingPathComponent($0).path}
-        research.arguments=["-Xmx256m","-Xdock:name=Gastronomica Lab · Wok",
-                            "-cp",jars.joined(separator:":"),"org.gastronomica.WokLab"]
-        if smoke { research.arguments?.append("--window-check") }
+        research.arguments=tool.arguments(in:resources,smoke:smoke)
         research.terminationHandler={ [weak self] child in
             if smoke {
                 DispatchQueue.main.async {
@@ -96,13 +122,13 @@ final class Studio:ObservableObject {
                 return
             }
             guard child.terminationStatus != 0,child.terminationReason == .exit else {return}
-            DispatchQueue.main.async { [weak self] in self?.error="The live wok session closed unexpectedly." }
+            DispatchQueue.main.async { [weak self] in self?.error="The \(tool == .wok ? "live wok" : "lasagne") session closed unexpectedly." }
         }
         do {
             try research.run()
-            wok=research
+            sessions[tool]=research
         } catch {
-            if smoke { fputs("Could not launch the wok test window.\n",stderr);exit(1) }
+            if smoke { fputs("Could not launch the research test window.\n",stderr);exit(1) }
             self.error=error.localizedDescription
         }
     }
@@ -114,7 +140,7 @@ final class Studio:ObservableObject {
         }
     }
     func close() {
-        if let wok,wok.isRunning { wok.terminate() }
+        for child in sessions.values where child.isRunning { child.terminate() }
         timer?.invalidate()
         audio.stop()
         // Never wait on a long replay from the main thread. Process exit also closes the pipes.

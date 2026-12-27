@@ -289,6 +289,21 @@ final class Studio extends LabWidget {
                     "Offline film study",JOptionPane.INFORMATION_MESSAGE);
         }
     }
+    private Window layers;
+    Window openLayers() {
+        if (layers==null || !layers.isDisplayable())
+            layers=org.gastronomica.lab.layers.LasagneLab.open(SwingUtilities.getWindowAncestor(this));
+        else {
+            layers.toFront();
+            layers.requestFocus();
+        }
+        return layers;
+    }
+    boolean closeLayers() {
+        if (layers==null || !layers.isDisplayable()) return true;
+        layers.dispatchEvent(new WindowEvent(layers,WindowEvent.WINDOW_CLOSING));
+        return !layers.isDisplayable();
+    }
     private Window wok;
     Window openWok() {
         if (wok == null || !wok.isDisplayable()) {
@@ -314,6 +329,7 @@ final class Studio extends LabWidget {
         }
         menu.add(examples);
         menu.add(item("Live wok (research)…",this::openWok));
+        menu.add(item("The Art of Lasagne (research)…",this::openLayers));
         JMenu studies=new JMenu("Film studies (offline)");
         studies.setUI(new javax.swing.plaf.basic.BasicMenuUI());
         studies.add(item("The Science of Cooking",()->openStudy("Cooking")));
@@ -345,7 +361,7 @@ final class Studio extends LabWidget {
             "Space    Play / pause           .    Advance one second\n"+
             "T            Turn meat               R    Move between heat and rest\n"+
             "I             Inspect                    C    Cross-section\n\n"+
-            "Core 0.9.0 uses through-depth columns and provisional mechanics.\n"+
+            "Core 0.10.0 uses through-depth columns and provisional mechanics.\n"+
             "Colour, steam and sound are illustrative. The experimental model\n"+
             "cannot establish food safety.", Lab.TITLE,JOptionPane.PLAIN_MESSAGE)));
         menu.show(invoker,-80,invoker.getHeight());

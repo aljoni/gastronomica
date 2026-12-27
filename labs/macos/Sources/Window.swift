@@ -69,7 +69,7 @@ struct Workbench:View {
             HStack(spacing:9) {
                 glyph("flame.fill",21).foregroundStyle(ember)
                 Text("Gastronomica").font(.system(size:19,weight:.semibold,design:.rounded))
-                Text(m.hasWok ? "LAB · RESEARCH":"LAB").font(.system(size:10,weight:.bold)).tracking(1).foregroundStyle(ember)
+                Text(m.researchTools.isEmpty ? "LAB":"LAB · RESEARCH").font(.system(size:10,weight:.bold)).tracking(1).foregroundStyle(ember)
                     .padding(.horizontal,6).padding(.vertical,3).background(ember.opacity(0.12),in:RoundedRectangle(cornerRadius:4))
                 Spacer()
                 Button {sound.toggle()} label:{glyph(m.volume==0 ? "speaker.slash":"speaker.wave.2").frame(width:30,height:31)}
@@ -80,7 +80,9 @@ struct Workbench:View {
                     Button("Save experiment…"){m.document(.save)}
                     Button("Open checkpoint…"){m.document(.resume)}
                     Button("Replay and verify…"){m.document(.verify)}
-                    if m.hasWok { Button("Live wok (research)…"){m.openWok()} }
+                    ForEach(m.researchTools,id:\.self) { tool in
+                        Button(tool.title){m.openResearch(tool)}
+                    }
                     Menu("Film studies (offline)") {
                         ForEach(FilmStudy.allCases,id:\.self) { study in
                             Button(study.title) {m.openStudy(study)}
@@ -128,10 +130,11 @@ struct Workbench:View {
     }
     var guide:some View {
         VStack(alignment:.leading,spacing:12) {
-            Text("Gastronomica Lab   0.4").font(.headline)
+            Text("Gastronomica Lab   0.8.0").font(.headline)
             Text("Drag to orbit, scroll or pinch to zoom, double-click to reset. Pan and Oven start empty. Insert food from the right panel to keep the current environment. Header buttons start fresh experiments. Save first to keep the current run.")
             Text("Space   Play or pause\n.           Advance one second\nT          Turn bacon or steak\nR          Move to board or return\nI           Inspect\nC          Cross-section")
-            Text("Core 0.9.0 solves through-depth columns. Strip modes couple them through bending and support contact. Strain, drainage and contact laws are provisional. Colour, steam and sound are qualitative. Temperatures and transport are experimental. Never use this model to determine food safety.").foregroundStyle(ash)
+            Text("The Experiment menu opens separate research windows for live wok sessions and recorded lasagne studies. These keep their own clocks.")
+            Text("Core 0.10.0 solves through-depth columns. Strip modes couple them through bending and support contact. Strain, drainage and contact laws are provisional. Colour, steam and sound are qualitative. Temperatures and transport are experimental. Never use this model to determine food safety.").foregroundStyle(ash)
         }.lineSpacing(3).padding(20).frame(width:343)
     }
     var playback:some View {

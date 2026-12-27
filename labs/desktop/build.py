@@ -18,7 +18,8 @@ B = ROOT / "build"
 MAC = ROOT.parent / "macos"
 REPO = ROOT.parents[1]
 ENGINE = REPO / "engine"
-CORE = ENGINE / "core/build/libs/gastronomica-0.9.0.jar"
+CORE = ENGINE / "core/build/libs/gastronomica-0.10.0.jar"
+CLI = ENGINE / "cli/build/libs/cli-0.10.0.jar"
 TEMURIN = "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/"
 MAVEN = "https://repo.maven.apache.org/maven2/"
 TARGETS = {
@@ -78,17 +79,19 @@ def dependencies(platform):
 
 def compile_lab():
     wrapper = ENGINE / ("gradlew.bat" if os.name == "nt" else "gradlew")
-    subprocess.run([str(wrapper), "-q", ":core:jar"], cwd=ENGINE, check=True)
+    subprocess.run([str(wrapper), "-q", ":core:jar", ":cli:jar"], cwd=ENGINE, check=True)
     print("Core SHA-256", sha(CORE))
+    print("CLI SHA-256", sha(CLI))
     subprocess.run([sys.executable, "-B", ROOT.parent / "studies/build.py", B / "studies"], check=True)
     deps = dependencies("none")
     subprocess.run([sys.executable, "-B", "shaders.py"], check=True)
     with tempfile.TemporaryDirectory(dir=B) as tmp:
         classes = Path(tmp)
-        cp = os.pathsep.join(str(j) for j in deps + [CORE])
+        cp = os.pathsep.join(str(j) for j in deps + [CORE, CLI])
         subprocess.run([tool("javac"), "--release", "21", "-encoding", "UTF-8", "-d", classes,
                         "-cp", cp, *sorted((MAC / "Engine").glob("*.java")),
                         *sorted((ROOT.parent / "wok").glob("*.java")), "../wok/tests/WokLabTest.java",
+                        *sorted((ROOT.parent / "lasagne").glob("*.java")), "../lasagne/tests/LasagneLabTest.java",
                         *sorted(Path("src").glob("*.java"))], check=True)
         shutil.copy("icon.png", classes)
         for shader in ("surface", "shadow", "cloud", "resolve"):
@@ -126,7 +129,7 @@ def install_runtime(flavour, dest, output):
 
 def distribute(target, output, jar):
     platform, flavour = TARGETS[target]
-    top = "Gastronomica-Lab-0.7.0-" + target
+    top = "Gastronomica-Lab-0.8.0-" + target
     windows = target.startswith("windows")
     with tempfile.TemporaryDirectory(dir=B) as tmp:
         dest = Path(tmp) / top
@@ -136,7 +139,7 @@ def distribute(target, output, jar):
             page = name + ".html"
             shutil.copyfile(B / "studies" / page, dest / "studies" / page)
         install_runtime(flavour, dest, output)
-        for f in [jar, CORE, *dependencies(platform)]:
+        for f in [jar, CORE, CLI, *dependencies(platform)]:
             shutil.copyfile(f, dest / "lib" / f.name)
         for f in ["LICENSE", "NOTICE", "THIRD_PARTY.md"]:
             shutil.copyfile(REPO / f, dest / f)
@@ -195,7 +198,7 @@ def main():
         platform = ("macosx-universal" if sys.platform == "darwin" else
                     "windows-amd64" if os.name == "nt" else
                     "linux-aarch64" if os.uname().machine == "aarch64" else "linux-amd64")
-        cp = os.pathsep.join(str(j) for j in [jar, CORE, *dependencies(platform)])
+        cp = os.pathsep.join(str(j) for j in [jar, CORE, CLI, *dependencies(platform)])
         cmd = [tool("java"), *JVM, "-Dlab.home=" + str(MAC), "-Dlab.studies=" + str(B / "studies"), "-cp", cp, "Lab"]
         if args.test:
             subprocess.run(cmd + ["--test"], check=True)

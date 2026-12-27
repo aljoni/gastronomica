@@ -19,6 +19,10 @@ echo Checking wok controls, fields and replay in a temporary research window.
 call Lab.cmd --wok-test "%CHECK%\wok" > "%CHECK%\wok.log" 2>&1
 if errorlevel 1 goto failed
 type "%CHECK%\wok.log"
+echo Checking the Lasagne panel, CLI inputs and replay off screen.
+call Lab.cmd --layers-check > "%CHECK%\lasagne.log" 2>&1
+if errorlevel 1 goto failed
+type "%CHECK%\lasagne.log"
 echo The captures are in Verification. Opening Lab for interactive checks.
 call Lab.cmd
 exit /b 0

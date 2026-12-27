@@ -73,8 +73,8 @@ struct BridgeTests {
                     cell.bulkVolumeMm3 == nil, "missing observations must remain unavailable")
         let egg = try bridge.archive()
         let header = try JSONSerialization.jsonObject(with: egg) as! [String: Any]
-        try require(header["solver"] as? String == "gastronomica/0.9.0", "current solver label")
-        for solver in ["gastronomica/0.7.0", "gastronomica/0.8.0"] {
+        try require(header["solver"] as? String == "gastronomica/0.10.0", "current solver label")
+        for solver in ["gastronomica/0.7.0", "gastronomica/0.8.0", "gastronomica/0.9.0"] {
             let previous = try modify(egg) { $0["solver"] = solver }
             try require(try bridge.replay(previous) == heated, "format 4 compatibility with \(solver)")
         }

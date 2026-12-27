@@ -1,6 +1,6 @@
 # Offline film studies
 
-Choose **Experiment → Film studies (offline)** in Lab 0.7.0. The reports open in a JavaScript-enabled browser using only local files. Pause before opening a study if you want the live workbench to stay at its current time. Changing the report time leaves the simulation untouched.
+Choose **Experiment → Film studies (offline)** in Lab 0.8.0. The reports open in a JavaScript-enabled browser using only local files. Pause before opening a study if you want the live workbench to stay at its current time. Changing the report time leaves the simulation untouched.
 
 | Film | What to explore | How to recompute |
 |---|---|---|
@@ -9,7 +9,7 @@ Choose **Experiment → Film studies (offline)** in Lab 0.7.0. The reports open 
 | Breaking Apart | Track one parcel, compare groups and inspect heating for three motion schedules. | [Mechanical experiments](../../stir/README.md) · `gastronomica --study mince new-folder` |
 | The Art of Scrambling | Compare aggregation, contact, mass and individual trajectories. Connected groups are a proxy for curds. | [Mechanical experiments](../../stir/README.md) · `gastronomica --study egg new-folder` |
 
-Each CLI command requires CLI 0.9.0 and its own new output directory. Use `gastronomica --study list` for available presets. These studies display recorded numerical observations. They do not add editable three-dimensional workbench models. A reproduced experiment confirms computation only. Predictions are experimental and cannot assess food safety or suitability for consumption.
+Each CLI command requires CLI 0.10.0 and its own new output directory. Use `gastronomica --study list` for available presets. These studies display recorded numerical observations. They do not add editable three-dimensional workbench models. A reproduced experiment confirms computation only. Predictions are experimental and cannot assess food safety or suitability for consumption.
 
 **Breath of the Wok** has a separate [live diagnostic window](../wok/README.md) under **Experiment → Live wok (research)…**. See the [controlled trials](../../wok/README.md) for the precise film histories.
 

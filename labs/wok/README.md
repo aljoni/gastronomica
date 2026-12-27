@@ -36,14 +36,14 @@ The shared Swing/Java2D window is a diagnostic tool. The main Lab’s natural Me
 
 ## macOS package
 
-Lab 0.7.0 uses the project’s standard application identifier and a versioned application filename. The Homebrew JDK can depend on an existing Homebrew installation for `java.desktop`. For a self-contained package, use the matching Apple Silicon Temurin JDK listed in [the runtime notice](Runtime.txt), verify the digest and point `JAVA_HOME` at the extracted `Contents/Home`. Build in a separate checkout.
+Lab 0.8.0 uses the project’s standard application identifier and a versioned application filename. The Homebrew JDK can depend on an existing Homebrew installation for `java.desktop`. For a self-contained package, use the matching Apple Silicon Temurin JDK listed in [the runtime notice](Runtime.txt), verify the digest and point `JAVA_HOME` at the extracted `Contents/Home`. Build in a separate checkout.
 
 ```sh
 (cd labs/macos && ./build.sh --source)
-bash labs/wok/package-mac.sh /tmp/Gastronomica-Lab-0.7.0-macos-arm64.zip
+bash labs/wok/package-mac.sh /tmp/Gastronomica-Lab-0.8.0-macos-arm64.zip
 ```
 
-Supply a new output path. The packaging script checks the application identifier and version, runtime version, signature and dynamic library references. It transfers the signed contents without extra Finder metadata and keeps relative licence links. Verify the checksum, then extract in a separate local folder with Finder and open **Gastronomica Lab 0.7.0.app**. To remove it, quit both windows and remove that extracted folder after saving any experiments you wish to keep elsewhere. The app is signed ad hoc without Developer ID or notarisation. Keep normal macOS protections enabled. Do not install over an earlier release. For a launch check, run the extracted app’s `Contents/MacOS/Lab` executable with `--wok-smoke`. It opens both native and research windows, verifies the loaded observation and exits. Use `--wok` to start with both windows visible for exploration.
+Supply a new output path. The packaging script checks the application identifier and version, Core and CLI digests, runtime version, signature and dynamic library references. It transfers the signed contents without extra Finder metadata and keeps relative licence links. Verify the checksum, then extract in a separate local folder with Finder and open **Gastronomica Lab 0.8.0.app**. To remove it, quit all Lab windows and remove that extracted folder after saving any experiments you wish to keep elsewhere. The app is signed ad hoc without Developer ID or notarisation. Keep normal macOS protections enabled. Do not install over an earlier release. For a launch check, run the extracted app’s `Contents/MacOS/Lab` executable with `--wok-smoke`. It opens both native and research windows, verifies the loaded observation and exits. Use `--wok` to start with both windows visible for exploration. The [lasagne panel](../lasagne/README.md) has analogous `--layers-check` and `--layers` modes.
 
 ## Checks
 

@@ -15,7 +15,7 @@ if hashlib.sha256(source.read_bytes()).hexdigest() != '222ab0f4f790dc93fc244eca0
 stage = tempfile.TemporaryDirectory()
 app = Path(stage.name) / 'Gastronomica Lab.app'
 if subprocess.check_output(['plutil','-extract','CFBundleShortVersionString','raw',mac / 'build/Gastronomica Lab.app/Contents/Info.plist'], text=True).strip() != '0.6.0':
-    raise ValueError('Historical Homebrew package only. For Lab 0.7.0 use labs/wok/package-mac.sh with Temurin.')
+    raise ValueError('Historical Homebrew package only. For Lab 0.8.0 use labs/wok/package-mac.sh with Temurin.')
 subprocess.run(['ditto','--norsrc','--noextattr',mac / 'build/Gastronomica Lab.app',app],check=True)
 subprocess.run(['codesign','--verify','--strict','--deep',app], check=True)
 if '21.0.13.1' not in (app / 'Contents/Resources/runtime/release').read_text():

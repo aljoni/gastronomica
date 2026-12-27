@@ -1,4 +1,4 @@
-Gastronomica Lab 0.7.0  /  Breath of the Wok
+Gastronomica Lab 0.8.0  /  The Art of Lasagne
 ===================================================
 
 This is experimental software. Predictions are unvalidated. Do not use it to
@@ -27,6 +27,17 @@ a recording and checks the saved endpoint. Try Bake cool and Bacon coupled.
 Independent-pan experiments preserve the plate and any cooking medium when
 the specimen moves. The oven has prescribed temperatures.
 
+Experiment > The Art of Lasagne (research) opens the layered study panel.
+New run reads 18 inputs from the bundled CLI. Accept defaults to start from
+the film protocol, or change settings. Choose a writable parent for the new
+timestamped folder. The chooser suggests lasagne inside the default save
+location below. Open selects a whole, extracted study folder containing
+config.txt and the data. The reference recording is a separate download.
+Verify replay recomputes a checked study in a fresh folder. Keep all 19 files
+and SHA256SUMS together. Playback reads observations from disk. Inspect Layers
+at oven exit, switch between oven settings and use Transfer to trace a layer.
+The panel runs silently. Pause the main clock separately to keep it still.
+
 Experiment > Live wok (research) opens a separate, silent 2D workbench.
 Pause the main session if you want its clock to stand still. Add oil, insert
 the sample, choose Stir and advance three seconds. Select Toss, switch to
@@ -34,14 +45,14 @@ Contact and step by frame to see a loss of support. Pause and use Verify
 replay to check this session. Closing or resetting the workbench clears its
 history. The pan and oven save and load commands do not cover wok sessions.
 For the controlled film trials see wok/README.md in the matching source.
-With CLI 0.9.0, run gastronomica --wok toss first-run and then
+With CLI 0.10.0, run gastronomica --wok toss first-run and then
 gastronomica --wok toss second-run first-run in a fresh working directory.
 
 Experiment > Film studies (offline) opens recorded numerical studies in
 your default browser. Alternatively open Cooking.html, Fire.html, Mince.html
 or Egg.html in the studies folder. Leave Stir.html alongside those files.
 The studies use local JavaScript and do not control the live simulation.
-Run gastronomica --study list with CLI 0.9.0 for the ice and stirring trials.
+Run gastronomica --study list with CLI 0.10.0 for the ice and stirring trials.
 The release source includes cinema/reproduce.py for The Science of Cooking.
 
 Experiment files are compatible with the macOS version. Default save locations
@@ -56,6 +67,12 @@ to verify the live window, --gallery for offscreen GL views and --wok-test
 for controls, replay and wok maps. Each of these last three checks takes a
 fresh writable directory as its second argument.
 Relative paths are resolved from the installation directory.
+Use --layers to open the layered study panel directly, and --layers-check
+for a headless recording, replay and controls check. Either option can take
+an absolute path to an extracted study folder. With that path, --layers-check
+also checks its SHA-256 manifest, recomputes the trial in temporary storage
+and compares all 19 files. The panel needs a graphical session. The headless
+test does not. Both use the included Java runtime, Core and CLI.
 
 Keep runtime/legal, licenses, LICENSE, NOTICE, THIRD_PARTY.md and the matching
 Temurin source companion with any proposed distribution. See RUNTIME.txt.

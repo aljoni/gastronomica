@@ -1,5 +1,13 @@
 # Recording and reproducing a Lab experiment
 
+## Lab 0.8 and recorded layer studies
+
+Lab 0.8 writes pan and oven recordings in format `gastronomica-lab/4` with `gastronomica/0.10.0`. It also reads the older version pairs below. Keep original recordings alongside their generating software for historical reproduction.
+
+**Experiment → The Art of Lasagne (research)…** launches the [shared panel](../../lasagne/README.md) in an independent Java process. Use **New run** to choose inputs. It starts from CLI defaults when no study is loaded. If one is open, **Use CLI defaults** restores the reference settings. Choose a writable destination. On macOS the suggested parent is `~/Library/Application Support/Gastronomica/Lasagne`. Keep the entire generated directory together. **Open** reads a complete study and checks the local manifest if present. **Verify replay** requires a manifest and recomputes into a fresh directory. The CLI compares all 19 payload files byte for byte. A matching replay establishes numerical reproducibility, without proving that the model predicts a real dish accurately.
+
+Layered studies are directories. Use their own panel instead of **Open checkpoint** or **Replay & verify**, which handle single-file pan and oven experiments. Finish active computations before quitting the main app. An interrupted directory may be incomplete. Use a fresh destination for a retry.
+
 ## Lab 0.7 and live wok sessions
 
 Lab 0.7 writes pan and oven recordings in format `gastronomica-lab/4` with `gastronomica/0.9.0`. It also accepts the five older version pairs below. The [live wok](../../wok/README.md) uses an independent in-memory journal. Verify it before closing the window. For persistent recordings, use the [controlled runner](../../../wok/README.md).

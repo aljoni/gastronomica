@@ -186,9 +186,13 @@ final class RenderCheck {
                 Checks.check(wok.isShowing() && wok.getOwner()==app.frame,"Missing live wok dialog");
                 Checks.check(app.studio.openWok()==wok,"Duplicate research session");
                 wok.dispose();
+                Window layers=app.studio.openLayers();
+                Checks.check(layers.isShowing() && layers.getOwner()==app.frame,"Missing layered study dialog");
+                Checks.check(app.studio.openLayers()==layers,"Duplicate layered study");
+                Checks.check(app.studio.closeLayers() && !layers.isDisplayable(),"Layered study failed to close");
             });
             Checks.check(app.settledTick()==2460,"Opening the research session changed the oven clock");
-            System.out.println("PASS live window, advance, pause, replay, camera, inspection and live wok launch");
+            System.out.println("PASS live window, advance, pause, replay, camera, inspection, live wok and Lasagne launch");
         } finally {EventQueue.invokeAndWait(app::close);}
     }
 }
