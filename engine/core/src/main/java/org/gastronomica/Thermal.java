@@ -9,7 +9,7 @@ import static java.lang.StrictMath.*;
 final class Thermal {
     static final double ICE_CP = 2060;
     static final double WATER_CP = Component.WATER.cp();
-    private static final double FUSION = 333_600;
+    static final double FUSION = 333_600;
     private static final double BOILING = 100;
     private static final double VAPORIZATION = 2_256_400;
     private static final double VAPOR_CP_DIFFERENCE = 2445;

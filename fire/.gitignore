@@ -1,0 +1,11 @@
+/film/cache/
+/film/states/
+/film/sound/*.wav
+/film/sound/*.txt
+/film/edit.csv
+/film/*.png
+/film/*.jpg
+/film/shotlist.csv
+
+/film/qc/
+/analysis/

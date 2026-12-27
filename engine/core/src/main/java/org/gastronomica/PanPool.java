@@ -172,6 +172,20 @@ public final class PanPool {
         return result;
     }
 
+    // Research branch only. The assembly exclusively owns the columns and supplies
+    // conservative lateral powers at the beginning of a short split step. A failed
+    // trial must be discarded, unlike the public transactional advance.
+    PanPool movingStep(double seconds, double room, Patch[] patches, boolean[] reversed,
+                       double[][] linkW, double[] zero) {
+        State next = s.copy();
+        next.step(seconds, room, true, false, patches, reversed, linkW, zero);
+        next.time += seconds;
+        next.rate = (next.evap - s.evap) / seconds;
+        var result = new PanPool(next);
+        result.validate();
+        return result;
+    }
+
     // A single shared surface temperature across contact paths. Subtracting the mean
     // reconciles each component with heat actually delivered by the finite-volume step.
     private record Path(Boundary boundary, double wetH, double bathH) {
@@ -220,6 +234,11 @@ public final class PanPool {
         }
 
         void step(double dt, double room, boolean onPan, boolean turned, Patch[] patches) {
+            step(dt, room, onPan, turned, patches, null, null, null);
+        }
+
+        void step(double dt, double room, boolean onPan, boolean defaultTurn, Patch[] patches,
+                  boolean[] reversed, double[][] links, double[] zero) {
             double footprint = 0, demand = 0, covered = 0;
             if (onPan) for (Patch patch : patches) {
                 double a = patch.food.grid.scale();
@@ -231,8 +250,8 @@ public final class PanPool {
             if (dt < 1e-7) throw new IllegalArgumentException("Reduce plate coupling stiffness");
             if (capacity > 0 && dt * (demand + WET_H * area()
                     + (bath == null ? 0 : bath.charge().panH() * bath.areaM2())) > .4 * capacity) {
-                step(dt / 2, room, onPan, turned, patches);
-                step(dt / 2, room, onPan, turned, patches);
+                step(dt / 2, room, onPan, defaultTurn, patches, reversed, links, zero);
+                step(dt / 2, room, onPan, defaultTurn, patches, reversed, links, zero);
                 return;
             }
             double before = plate + bathPan();
@@ -240,15 +259,19 @@ public final class PanPool {
             if (bath != null) bath = bath.advance(dt, pan, room, footprint);
             double qPool = 0, qCharge = 0, qDirect = 0;
             double water = 0, fat = 0, sensibleWater = 0, sensibleFat = 0;
-            for (Patch patch : patches) {
+            for (int index = 0; index < patches.length; index++) {
+                Patch patch = patches[index];
+                boolean turned = reversed == null ? defaultTurn : reversed[index];
                 var column = patch.food;
                 Path flux = onPan ? path(patch.down, patch.gapM, footprint) : new Path(patch.down, 0, 0);
                 Boundary low = turned ? patch.up : flux.boundary;
                 Boundary high = turned ? flux.boundary : patch.up;
                 var a = column.traffic(turned);
                 double oldFat = column.lipidKg(), oldJ = column.lipidJ();
-                new PorousSolver(column, low, high, true, true)
-                        .draining(onPan ? patch.drainRatePerS : 0, turned).step(dt);
+                var solver = new PorousSolver(column, low, high, true, true)
+                        .draining(onPan ? patch.drainRatePerS : 0, turned);
+                if (links != null) solver.forces(links[index], zero);
+                solver.step(dt);
                 column.totals.seconds += dt;
                 for (Batch b : column.cells) b.seconds += dt;
                 if (!onPan) continue;

@@ -1,0 +1,10 @@
+/build/
+/film/cache/
+/film/states/
+/film/sound/*.wav
+/film/sound/*.raw
+/film/sound/*.bin
+/film/edit-*.csv
+/film/shots-*.csv
+*.pyc
+__pycache__/

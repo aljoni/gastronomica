@@ -20,6 +20,15 @@ final class PorousSolver {
     private double evacuationM2PerS;
     private boolean towardHigh;
 
+    // Only the experimental panel enables this branch. The public GMST state
+    // still excludes ice and cannot serialise these columns.
+    private FreezeCurve curve;
+    PorousSolver freezing(FreezeCurve law) {
+        curve = law;
+        for (Node s : nodes) s.curve = law;
+        return this;
+    }
+
     PorousSolver draining(double ratePerS, boolean highFace) {
         evacuationM2PerS = ratePerS * .002 * .002;
         towardHigh = highFace;
@@ -72,8 +81,13 @@ final class PorousSolver {
             s.w = s.b.kg(WATER);
             s.c = s.b.heatCapacity();
             s.extraJ = dt * (s.linkW + s.edgeW);
-            s.k = food.transport.conductivity(s.b, s.volume);
+            s.k = curve == null ? food.transport.conductivity(s.b, s.volume)
+                    : curve.conductivity(s.b, s.volume, food.transport);
             s.m.prepare(s.b, s.volume, food.peaks[i], food.transport);
+            if (curve != null && s.t < 0) {
+                // Close water paths at subzero start-of-step. Preserve conduction.
+                s.m.liquidD = s.m.gasD = s.m.hydraulic = 0;
+            }
             if (i > 0) {
                 Node a = nodes[i - 1];
                 if (food.aerated() || food.deformation.collapse() > 0) {
@@ -117,9 +131,15 @@ final class PorousSolver {
             }
             if (factor < 1e-10) return false;
             for (Node s : nodes) {
+                // Use enthalpy coordinates across the steep phase interval. The
+                // linearised system above solves for a tangent temperature increment.
+                if (curve != null && (s.t < curve.onset() || s.t + factor*s.dt < curve.onset())) {
+                    double h = curve.energy(s.b,s.w,s.t) + factor * (s.dt*curve.dT(s.b,s.w,s.t)
+                            + s.dw*curve.dW(s.b,s.w,s.t));
+                    s.t = curve.temperature(s.b, s.w + factor*s.dw, h);
+                } else s.t += factor * s.dt;
                 s.w += factor * s.dw;
-                s.t += factor * s.dt;
-                if (s.t < -20 || s.t > 350) return false;
+                if (!Double.isFinite(s.t) || s.t < (curve == null ? -20 : -50) || s.t > 350) return false;
             }
         }
         return false;
@@ -187,7 +207,7 @@ final class PorousSolver {
         Batch b = s.b;
         double t = s.t;
         if (abs(t) < 1e-12) t = 0;
-        Checks.range("porous °C (freezing unsupported)", t, 0, 280);
+        Checks.range("porous °C", t, curve == null ? 0 : -40, 280);
         if (!open && s.m.pressure > ATM + .01)
             throw new IllegalArgumentException("Supersaturated cell needs an open atmospheric vent");
         var a = food.totals;
@@ -216,18 +236,20 @@ final class PorousSolver {
         a.vaporJ += exported - in * vaporH(i == 0 ? low.airC() : high.airC());
         a.drip += s.drip;
         a.dripJ += s.drip * CP * t;
-        double old = s.c * b.temperatureC;
+        double old = curve == null ? s.c * b.temperatureC : b.enthalpy();
         double migration = s.w - b.kg(WATER) + out + s.drip - in;
         b.inputKg += in + max(0, migration);
         b.drainedKg += s.drip + max(0, -migration);
         b.evaporatedKg += out;
         b.vaporEnthalpyJ += exported;
         b.setKg(WATER, s.w);
+        if (curve != null) b.iceKg = curve.ice(b, s.w, t);
         b.temperatureC = b.surfaceC = t;
         food.peaks[i] = max(food.peaks[i], t);
-        double heated = b.heatCapacity() * t;
+        double heated = curve == null ? b.heatCapacity() * t : b.enthalpy();
         b.heatJ += heated + exported - old;
         Structure.limitDispersion(b);
+        if (curve != null && t <= 0) return;
         if (evacuationM2PerS > 0 && b.denatured > 0 && b.kg(FAT) > 0) {
             // Mean first passage from material centre to the gravity-side outlet.
             // The other end reflects. This is an effective path, not cell advection.
@@ -324,6 +346,7 @@ final class PorousSolver {
     }
 
     private static final class Node {
+        FreezeCurve curve;
         final Batch b;
         final MoistureLaw m;
         double volume, linkW, edgeW, extraJ;
@@ -345,17 +368,25 @@ final class PorousSolver {
             external = gain * (h + rad);
             forcing = gain * (h * f.airC() + rad * f.radiantC() + f.fluxWPerM2());
             film = scale * f.transferMPerS() / (RV * (f.airC() + 273.15));
+            if (curve != null && t < 0) film = 0;
             drain = enabled ? scale * m.hydraulic * 2 / dx : 0;
         }
 
         void storage() {
-            m.evaluate(w, t);
+            if (curve != null && t < 0) {
+                m.evaluate(w, 0);
+                m.dpdt = 0; // subzero extension capped at the liquid endpoint
+            } else m.evaluate(w, t);
             steam = 0;
             mass = w - b.kg(WATER);
             energy = c * (t - b.temperatureC) + CP * t * mass - extraJ;
             left.set(0, 0, 0, 0);
             right.set(0, 0, 0, 0);
-            diag.set(1, 0, CP * t, c + CP * mass);
+            if (curve == null) diag.set(1, 0, CP * t, c + CP * mass);
+            else {
+                energy = curve.energy(b,w,t) - b.enthalpy() - extraJ;
+                diag.set(1, 0, curve.dW(b,w,t), curve.dT(b,w,t));
+            }
         }
 
         void exchange(Boundary f) {
