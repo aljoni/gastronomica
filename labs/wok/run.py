@@ -20,7 +20,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--test", action="store_true", help="Run the controls without a display")
     args = parser.parse_args()
-    files = sorted((CORE / "java/org/gastronomica").glob("*.java")) + sorted(HERE.glob("*.java"))
+    files = sorted((CORE / "java/org/gastronomica").rglob("*.java")) + sorted(HERE.glob("*.java"))
     entry = "org.gastronomica.WokLab"
     opts = ["-Xmx256m"]
     if args.test:

@@ -72,8 +72,8 @@ def reading(s, clock):
 
 def compile_worker(folder):
     core = SOURCE / 'engine/core/src/main'
-    sources = sorted((core / 'java/org/gastronomica').glob('*.java'))
-    sources += sorted((SOURCE / 'labs/macos/Engine').glob('*.java'))
+    sources = sorted((core / 'java/org/gastronomica').rglob('*.java'))
+    sources += sorted((SOURCE / 'labs/macos/Engine').rglob('*.java'))
     subprocess.run(['javac', '-encoding', 'UTF-8', '--release', '21', '-d', folder, *sources],
                    check=True)
     return os.pathsep.join([str(folder), str(core / 'resources')])
