@@ -1,7 +1,6 @@
 """Rebuild every perturbation from the original study, preserve rejected solves."""
 import csv
 import io
-from contextlib import redirect_stdout
 from pathlib import Path
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
@@ -22,8 +21,7 @@ def run(case):
     a, p = audit(dest, 'closed')
     b, q = audit(dest, 'opened')
     with_text = io.StringIO()
-    with redirect_stdout(with_text):
-        compare(a,b)
+    compare(a,b,stream=with_text)
     (dest/'audit.txt').write_text(with_text.getvalue())
     delta = lambda t, key: b[t][key]-a[t][key]
     peak = max(range(480,1201), key=lambda t: abs(delta(t,'centreC')))

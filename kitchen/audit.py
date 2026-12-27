@@ -72,25 +72,28 @@ def audit(folder, name):
     return rows, peaks
 
 
-def compare(closed, opened):
+def compare(closed, opened, stream=None):
+    def emit(*args):
+        print(*args, file=stream)
+
     for t, (x, y) in enumerate(zip(closed, opened)):
         if x["seconds"] != y["seconds"] or (t <= OPEN and any(
                 x[k] != y[k] for k in x if k != "door")):
             raise ValueError(f"Clock or common history differs at {t} s")
-    print("Paired differences, opened minus closed. Times in bake seconds.")
-    print("field        at closure      final      max absolute (signed)    time")
+    emit("Paired differences, opened minus closed. Times in bake seconds.")
+    emit("field        at closure      final      max absolute (signed)    time")
     for k in "airC wallC rackC tinC vaporPa meanC centreC topC massG waterG depthMm electricJ ventJ".split():
         delta = [y[k] - x[k] for x, y in zip(closed, opened)]
         peak = max(range(OPEN, END + 1), key=lambda i: abs(delta[i]))
         when = str(peak) if delta[peak] else "none"
-        print(f"{k:10} {delta[CLOSE]:+12.6g} {delta[-1]:+12.6g} {delta[peak]:+20.6g} {when:>10}")
+        emit(f"{k:10} {delta[CLOSE]:+12.6g} {delta[-1]:+12.6g} {delta[peak]:+20.6g} {when:>10}")
     air = [y["airC"] - x["airC"] for x, y in zip(closed, opened)]
     # Re-entry into a reporting band may be temporary when thermostat phases differ.
     near = [t for t in range(CLOSE, END + 1) if abs(air[t]) <= 1]
-    print("First air gap within 1 K from closure (s)", near[0] - CLOSE if near else "unobserved")
+    emit("First air gap within 1 K from closure (s)", near[0] - CLOSE if near else "unobserved")
     outside = [t for t in range(CLOSE, END + 1) if abs(air[t]) > 1]
-    print("Last air gap outside 1 K (bake s)", outside[-1] if outside else "none")
-    print("The 1 K band describes sampled air only. It does not establish recovery of all states.")
+    emit("Last air gap outside 1 K (bake s)", outside[-1] if outside else "none")
+    emit("The 1 K band describes sampled air only. It does not establish recovery of all states.")
 
 
 if __name__ == "__main__":
