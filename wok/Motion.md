@@ -53,24 +53,44 @@ Contact and flight clocks advance every mechanical step. Travel accumulates cent
 Run from the checkout root with JDK 21.
 
 ```sh
-(cd engine && ./gradlew :core:test --tests org.gastronomica.BowlMotionTest)
+(cd engine && ./gradlew :core:test --tests org.gastronomica.BowlMotionTest --tests org.gastronomica.WokOilStabilityTest)
 ```
 
 [Nine tests](../engine/core/src/test/java/org/gastronomica/BowlMotionTest.java) cover malformed and discontinuous inputs, exact free trajectories under moving coordinates, inclined-plane stick/slip, detachment under super-gravitational floor acceleration and recontact, free pair momentum and centre of mass, stacked support, mirrored slides and the guard, blade roll-off, and repeated and refined tosses.
 
 An initial midpoint estimate of vessel velocity applied at the step endpoint produced about 30 µm of spurious clearance and 57 ms reported flight for a lone centre parcel. The endpoint estimate removes those brief hops in the 300 and 600 Hz regression. A first guard test expected exact saturation at the rim. The subsequent tangential floor correction moves that case 13.625 µm inward at 300 Hz. The test now checks both the zero-friction radius and the predicted friction correction.
 
-End of the [recorded trials](Trial.java), 270 s elapsed, 180 s loaded. Travel and durations are means per parcel. Turns count all face toggles. The last column reports peak residual pair compression as a percentage of scaled separation.
+### The coating can change the trajectory
+
+The first coating solver conserved mass but developed a persistent alternation between deep and shallow pools after tilting. This can change the temperature history, evaporation and hence the mass used in subsequent contact impulses. The earlier pilot is excluded from the results below.
+
+For each [shell](../engine/core/src/main/java/org/gastronomica/HeatedShell.java) step, freeze the pitch b and let c = cos b. In the study range c is positive. The head of a tile of area A and normalised coating volume h = V/A is H = x sin b + (y + h)c. Each exchange transfers volume down a head difference, capped at one eighth of the smaller face-adjacent tile area times |ΔH|/c. Define G = c |ΔV|/|ΔH| on that edge, zero for equal heads. Then the updated H at tile i is
+
+```text
+H′ᵢ = (1 − sᵢ) Hᵢ + Σⱼ (Gᵢⱼ/Aᵢ) Hⱼ
+sᵢ = Σⱼ Gᵢⱼ/Aᵢ ≤ 4 × ⅛ = ½
+```
+
+Consequently the step stays inside the previous neighbour range and retains at least half of its own head. The area-weighted sum of squared heads cannot increase under the same prescribed tilt because the weights are convex and edge conductances are symmetric. The donor cap separately protects non-negative inventories. This bound controls the coating step alone. It says nothing about convergence of heat exchange, mechanical trajectories or physical oil viscosity. When active it limits the effective levelling rate in a grid- and step-dependent way.
+
+[Five more tests](../engine/core/src/test/java/org/gastronomica/WokOilStabilityTest.java) check a pulse crossing the outer seam, a partly dry pool at rest on level and tilted shells, an alternating angular mode, local head bounds and settling, and refusal to insert a load through an active blade. The four coating cases run on both 12 × 24 and 18 × 32 meshes at 22 °C. The settling test starts with a 12 g annulus, holds level for 5 seconds, applies 0.2 rad pitch for one second and holds level for six more. The largest change per step at **any** radius during the last second must stay below 0.01 mm. In the corrected combined trial the largest inter-frame change during its final second is 0.000432 mm on the reference mesh and 0.000190 mm on the finer mesh. Checking local changes matters because a conserved total or stable mean radius can conceal alternating values.
+
+### Corrected mechanical results
+
+End of the [recorded trials](Trial.java) using the revised head limit, 270 s elapsed, 180 s loaded. Travel and durations are means per parcel. Direct contact means nominal support by the steel footprint, including coated locations. Turns count all face toggles. The last column reports peak residual pair compression as a percentage of scaled separation.
 
 | Trial | Travel (m) | Direct (s) | Flight (s) | Turns | Guard | Compression (%) |
 |---|---:|---:|---:|---:|---:|---:|
-| plane | 0 | 180.00 | 0 | 0 | 0 | 0 |
-| still | 0.038 | 116.07 | 0 | 0 | 0 | 0.36 |
-| stir | 3.594 | 82.59 | 1.165 | 111 | 0 | 1.70 |
-| only | 8.617 | 103.41 | 0.846 | 0 | 0 | 0.98 |
-| toss | 11.525 | 77.33 | 2.275 | 136 | 0 | 1.36 |
-| time | 11.517 | 80.94 | 2.368 | 203 | 0 | 1.21 |
-| friction | 9.783 | 75.38 | 2.425 | 96 | 0 | 1.85 |
+| plane | 0.000 | 180.00 | 0.000 | 0 | 0 | 0.00 |
+| still | 0.037 | 115.79 | 0.000 | 0 | 0 | 0.36 |
+| stir | 3.592 | 81.52 | 1.120 | 111 | 0 | 1.45 |
+| only | 8.582 | 102.47 | 0.854 | 0 | 0 | 1.00 |
+| toss | 11.521 | 76.70 | 2.249 | 139 | 0 | 1.42 |
+| time | 11.520 | 81.57 | 2.449 | 231 | 0 | 1.31 |
+| fine | 11.521 | 77.01 | 2.229 | 152 | 0 | 1.63 |
+| depth | 11.604 | 76.21 | 2.222 | 131 | 0 | 1.45 |
+| dry | 11.518 | 76.80 | 2.328 | 141 | 0 | 1.75 |
+| friction | 9.800 | 73.88 | 2.516 | 114 | 0 | 1.95 |
 | flat | 7.992 | 146.09 | 4.352 | 0 | 54,595 | 1.37 |
 
-The still bowl self-redistributes under gravity. Stirring alone causes short flights as pieces leave the tool. Compare `only` (vessel motion alone) with `toss` (alternating blade and vessel motion) before attributing every airborne interval to rocking. Doubling both update rates barely changes mean travel but increases the face count from 136 to 203, exposing substantial sensitivity in the roll-off approximation. Raising friction also changes travel and turning. The moving flat trial repeatedly hits the artificial guard and cannot support an open-pan trajectory claim. None of the trajectories, contact durations or turn counts has been validated against a matching physical experiment.
+The still bowl self-redistributes under gravity. Stirring alone causes short flights as pieces leave the tool. Compare `only` (vessel motion alone) with `toss` (alternating blade and vessel motion) before attributing every airborne interval to rocking. Doubling both update rates barely changes mean travel but increases the face count from 139 to 231, exposing substantial sensitivity in the roll-off approximation. Raising friction also changes travel and turning. The moving flat trial repeatedly hits the artificial guard and cannot support an open-pan trajectory claim. None of the trajectories, contact durations or turn counts has been validated against a matching physical experiment.

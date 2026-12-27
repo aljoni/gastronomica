@@ -120,7 +120,13 @@ final class HeatedShell {
             double dh=abs(head[i]-head[j]);
             double visc=RHO*9.81*h*h*h*ratio[e]*dh/(3*.009);
             double vol=min(visc,h*edgeWidth[e]*sqrt(2*9.81*dh));
-            double m=min(.20*oil[donor],dt*RHO*vol);
+            // Each of at most four edges can relax at most 1/8 of a head
+            // difference on either side. At fixed pitch the depth-to-head
+            // Jacobian is cos(pitch)/area per transferred volume. This leaves
+            // at least half of every head on its diagonal, preventing alternating
+            // deep pools even where the explicit cubic flux is very stiff.
+            double stable=.125*RHO*min(area[i],area[j])*dh/max(1e-12,c);
+            double m=min(stable,min(.20*oil[donor],dt*RHO*vol));
             if(m<dt*RHO*visc)limited++;
             dm[donor]-=m;dm[dest]+=m;
             double adv=m*OIL_CP*t[donor];

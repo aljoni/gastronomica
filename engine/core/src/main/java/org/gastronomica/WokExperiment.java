@@ -45,7 +45,7 @@ public final class WokExperiment {
     }
     /** Matched cut samples. Pepper colours are two visual labels of one formulation. */
     public void insert(){
-        if(load!=null || !pose.equals(ShellLoad.REST))throw new IllegalStateException("Insert once at rest");
+        if(load!=null || blade!=null || !pose.equals(ShellLoad.REST))throw new IllegalStateException("Insert once at rest");
         Ingredient pepper=new Ingredient("pepper",Map.of(WATER,.9221,PROTEIN,.0099,FAT,.003,
             FIBRE,.021,GLUCOSE,.04,MINERALS,.004),0,0,0,5.5,.015,.01,965,.1,-10,.6,80);
         var catalogue=Ingredients.builtIn();
