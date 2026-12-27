@@ -1,0 +1,6 @@
+Mechanical closure and post-exchange pressure at damaged sites.
+closed  site-steps 36115  maximum difference Pa 2211.6778862843494  max matrix check Pa 8.731149137020111E-11  max work check J 4.743810336686436E-16
+opened  site-steps 35972  maximum difference Pa 2232.532703420249  max matrix check Pa 1.1641532182693481E-10  max work check J 4.427024762947032E-16
+blocked  site-steps 34710  maximum difference Pa 1.4410464791581035E-4  max matrix check Pa 1.4551915228366852E-10  max work check J 4.941087790981378E-16
+wide  site-steps 35679  maximum difference Pa 5960.66746012315  max matrix check Pa 8.731149137020111E-11  max work check J 4.881991173052911E-16
+internal  site-steps 35906  maximum difference Pa 3599.5549347525957  max matrix check Pa 1.1641532182693481E-10  max work check J 3.8038674269864627E-16

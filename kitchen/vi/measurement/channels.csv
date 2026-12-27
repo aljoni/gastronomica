@@ -1,0 +1,1 @@
+run_id,elapsed_s,scan_id,region_a,region_b,pressure_a_Pa,pressure_b_Pa,u_difference_Pa,ambient_Pa,temperature_a_C,temperature_b_C,perturbation_ref,response_s,u_response_s,flow_m3_s,flow_reference,blank_ref,imaged_route,measured_communication,trace_ref,status,reason

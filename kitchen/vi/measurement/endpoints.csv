@@ -1,0 +1,1 @@
+study_id,endpoint_id,role,observable,unit,time_rule,spatial_mask,operator_ref,forecast_file,forecast_sha256,eligible_arms,numerical_bound,systematic_bound,tolerance,minimum_effect,blank_rule,minimum_persistence_s,minimum_resolution,quality_rule,missing_rule,replication_rule,scoring_ref,registered_utc

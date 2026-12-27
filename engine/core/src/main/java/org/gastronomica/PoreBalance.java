@@ -80,6 +80,7 @@ final class PoreBalance {
     /** Pressure-driven upstream gas plus diffusive partial-pressure exchange.
      * The sum of both constituent fluxes, expressed as nRT, is
      * (slip+diff)*gasVolume*(p-ATM). Film exchange bypasses the pocket. */
+    CavitySystem.Pair pair;
     private double onset,drag;
     void restrict(double opening,double ratio) { onset=opening; drag=spring*ratio; }
     static double apertureIncrement(double before,double after,double onset) {
@@ -93,6 +94,7 @@ final class PoreBalance {
         // Resolve a dilation increment directly. A stiff dashpot amplifies
         // rounding if the change is obtained by subtracting two large volumes.
         double lo=max(-old.x,-(ATM+old.stress)/stiff);
+        if(pair!=null) lo=-old.x;
         // A trial temperature can demand much more vapour volume than the
         // energy-conserving root. Bracket the inner solve independently.
         double hi=lo+101;
@@ -102,6 +104,11 @@ final class PoreBalance {
             x=old.x+u;
             pressure=ATM+old.stress+stiff*u;
             double tangent=stiff;
+            if(pair!=null) {
+                pressure=ATM+pair.solve(u,old.stress,stiff);
+                tangent=pair.tangent(stiff);
+                if(pressure<=0) { lo=u; u=.5*(lo+hi); continue; }
+            }
             if(drag>0) {
                 pressure+=extra(x);
                 if(x>onset) tangent+=drag;
@@ -138,9 +145,25 @@ final class PoreBalance {
         }
         throw new IllegalStateException("Pore mass root did not converge");
     }
+    private double outgoing(double c) {
+        loss=max(0,aFlow)*CA*c+(max(0,vFlow)+max(0,surface))*vaporH(c);
+        return loss;
+    }
+    private double incoming() {
+        gain=max(0,-aFlow)*CA*ambientC+(max(0,-vFlow)+max(0,-surface))*vaporH(ambientC);
+        return gain;
+    }
     private double energyError(double c) {
         equilibrate(c);
         double dv=(x-old.x)*old.ref;
+        double surfaceWork=0;
+        if(pair!=null) {
+            surfaceWork=pair.cost();
+            stress=old.stress+spring*pair.dz;
+            elastic=old.elastic+.5*(old.stress+stress)*pair.dz*old.ref;
+            return (old.b.dryCapacity()+liquid*WATER.cp())*c+gasEnergy(c,a,v)+elastic+surfaceWork
+                    +ATM*dv+outgoing(c)-incoming()-target;
+        }
         stress=old.stress+spring*(x-old.x);
         elastic=old.elastic+.5*(old.stress+stress)*dv;
         loss=max(0,aFlow)*CA*c+(max(0,vFlow)+max(0,surface))*vaporH(c);
@@ -168,9 +191,13 @@ final class PoreBalance {
                 m.surfaceOut+=max(0,surface); m.surfaceIn+=max(0,-surface);
                 m.evap+=max(0,water-old.vap-liquid); m.cond+=max(0,old.vap+liquid-water);
                 m.work+=ATM*dv; m.loss+=loss; m.gain+=gain;
-                m.diss+=(stiff-spring)*(x-old.x)*dv;
+                if(pair!=null) {
+                    double z=pair.dz,d=pair.y-pair.y0;
+                    m.diss+=old.ref*((stiff-spring)*z*z+pair.loss*d*d);
+                    m.numeric+=.5*old.ref*(spring*z*z+pair.k*d*d);
+                } else m.diss+=(stiff-spring)*(x-old.x)*dv;
                 if(drag>0) m.diss+=extra(x)*dv;
-                m.numeric+=.5*spring*(x-old.x)*dv;
+                if(pair==null) m.numeric+=.5*spring*(x-old.x)*dv;
                 if(!(abs(a+aFlow-old.air)<1e-13 && abs(v+liquid+vFlow+surface-water)<1e-13 &&
                         next.elastic>=-1e-10 && next.p>0 && next.air>=0 && next.vap>=0 &&
                         abs(next.mass()-old.mass()-water+old.b.kg(WATER)+old.vap+

@@ -89,6 +89,13 @@ public final class CellularSlab {
     // For an embedded annular control volume these are reference amounts
     // plus net exchanges. AnnularBody retains the immutable initial stocks.
     private double initialKg,initialJ;
+    // Convert an internal receiver transaction into a measured external exchange.
+    void outlet(double air,double steam,double energy) {
+        receive(air+steam,energy);
+        m.outAir+=max(0,air); m.inAir+=max(0,-air);
+        m.outV+=max(0,steam); m.inV+=max(0,-steam);
+        m.loss+=max(0,energy); m.gain+=max(0,-energy);
+    }
     void receive(double kg,double j) { initialKg+=kg; initialJ+=j; }
     void metal(double c) { receive(0,(c-tinC)*tin.capacityJK); tinC=c; }
     double metal() { return tinC; }
@@ -157,7 +164,7 @@ public final class CellularSlab {
         return new Balance(initialKg,initialJ,kg,j,f.heat,f.loss,f.gain,f.work,f.diss,elastic,
                 f.outAir,f.outV,f.inAir,f.inV,f.evap,f.cond,f.surfaceOut,f.surfaceIn,f.contact,f.free,f.numeric);
     }
-    private Network response(int i) {
+    Network response(int i) {
         return cavities==null?network:Cavities.response(cavities,cells.length,i,network);
     }
     // Series resistance for a centred gap. Gas elsewhere is dispersed.
@@ -210,6 +217,9 @@ public final class CellularSlab {
     /** One communication interval. All cells commit together after closure. */
     public void step(double dt,Forcing env) { advance(dt,env,null,null,null); }
     void advance(double dt,Forcing env,AnnularBody.Coupling spatial,double[] ledge,double[] visible) {
+        advance(dt,env,spatial,ledge,visible,null);
+    }
+    void advance(double dt,Forcing env,AnnularBody.Coupling spatial,double[] ledge,double[] visible,CavitySystem.Pair[] pairs) {
         range("time step",dt,1e-5,1);
         int n=cells.length;
         double[] width=new double[n],k=new double[n],resistance=new double[n],liquidG=new double[n];
@@ -280,6 +290,7 @@ public final class CellularSlab {
         double metal=range("metal",num/den,0,275);
         var next=new Cell[n];
         var ledger=new Meters(m);
+        double[] matrix=pairs==null?null:cavities.onset().clone();
         ledger.heat+=input-g*metal;
         var gas=cavities==null?null:PoreFlow.move(cells,width,cavities.law(),tin.areaM2,dt,air,ledger);
         var law=new MoistureLaw(sorption);
@@ -303,11 +314,18 @@ public final class CellularSlab {
                         mode.setPas(),cavities.law().openPerS()*visible[i],0);
             }
             var phase=new PoreBalance(a,law,mode,dt,air,free[i],w+a.vap,target);
-            if(spatial!=null && spatial.dampingS()>0) {
+            if(pairs!=null) phase.pair=pairs[i];
+            else if(spatial!=null && spatial.dampingS()>0) {
                 int band=i/(n/cavities.law().bands());
                 if(cavities.plane()[band]==i) phase.restrict(cavities.onset()[band],spatial.dampingS()/dt);
             }
             phase.solve(b,ledger,predicted);
+            if(phase.pair!=null) {
+                double remaining=b.x-phase.pair.y;
+                if(!(remaining>0)) throw new IllegalStateException("Exhausted pore matrix");
+                matrix[i/(n/matrix.length)]=remaining;
+                receive(0,-phase.pair.work);
+            }
             b.b.seconds+=dt;
             Structure.limitDispersion(b.b);
             if(transport.transformations()) {
@@ -315,6 +333,8 @@ public final class CellularSlab {
                 b.support=max(a.support,MaterialState.thermalGel(b.b));
             }
         }
+        if(matrix!=null) cavities=new Cavities.State(cavities.law(),cavities.broken(),cavities.detached(),matrix,
+                cavities.fractureJ(),cavities.plane(),cavities.throughAirKg(),cavities.throughVaporKg(),cavities.interfaceJ());
         var updated=cavities==null?null:Cavities.advance(next,cavities,tin,network,gas);
         var balance=account(next,metal,ledger,updated);
         if(!(abs(balance.massErrorKg())<1e-10 && abs(balance.energyErrorJ())<1e-5))

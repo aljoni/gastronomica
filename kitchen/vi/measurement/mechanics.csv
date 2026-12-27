@@ -1,0 +1,1 @@
+sample_id,assay_id,elapsed_s,mode,thermal_path_ref,temperature_C,water_wet_basis,frequency_Hz,normal_force_N,shear_force_N,displacement_mm,area_mm2,strain,storage_Pa,loss_Pa,residual_strain,work_J,failure_mode,compliance_ref,uncertainty_ref,trace_ref,status,reason

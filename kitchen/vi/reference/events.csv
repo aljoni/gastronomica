@@ -1,0 +1,9 @@
+arm,event,s
+closed,peak,555.0
+closed,first_break,160.25
+closed,first_gap,160.5
+closed,first_link,165.75
+opened,peak,577.0
+opened,first_break,160.25
+opened,first_gap,160.5
+opened,first_link,165.75

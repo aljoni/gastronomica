@@ -1,0 +1,1 @@
+run_id,elapsed_s,scan_id,calibration_id,reader_id,mask_ref,threshold_rule,voxel_adjacency,voxel_um,resolution_um,region_id,component_id,exterior_class,component_volume_mm3,u_volume_mm3,minimum_neck_um,minimum_film_um,shape_ref,previous_ids,status,reason

@@ -1,0 +1,1 @@
+sample_id,assay_id,elapsed_s,configuration,path_id,load_Pa,water_wet_basis,temperature_C,gas,humidity_ref,length_m,area_m2,pressure_in_abs_Pa,pressure_out_abs_Pa,flow_m3_s,flow_pressure_Pa,flow_temperature_C,u_net_flow_m3_s,blank_id,calibration_id,trace_ref,status,reason

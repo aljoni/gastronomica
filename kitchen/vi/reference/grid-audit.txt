@@ -1,0 +1,10 @@
+Door 500 s: -0.462670724 to -0.048223225 mm, 0/27 positive
+Door 600 s: -0.141673753 to 0.173471040 mm, 17/27 positive
+Door 1200 s: -0.164210712 to 0.138699126 mm, 23/27 positive
+Door 1500 s: -0.063226509 to 0.034264419 mm, 22/27 positive
+Maximum closed vs nominal mm, rings, layers, Hz, seconds: (7.401092650203122, 2, 8, 8, 1120)
+Maximum opened vs nominal mm, rings, layers, Hz, seconds: (7.39203109122851, 2, 8, 8, 1120)
+max_error_kg 3.469446951953614e-16
+max_error_J 9.867708286037669e-07
+peak_dispersed 0.9766862194460563
+150 full runs, 75 matched interventions, 26 detailed arms, exact nominal repeat. No incomplete trajectories.

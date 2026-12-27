@@ -1,0 +1,43 @@
+Kitchen continuation checks for two connected preparations and two earlier models.
+closed at 1500 s. Main preparation, 5 link openings, 5 closures, 0.00012007503 kg cumulative vapour traffic.
+opened at 1500 s. Main preparation, 5 link openings, 5 closures, 0.00011915039 kg cumulative vapour traffic.
+Five GKI2 identities and CRCs, 128 sampled times and 16 earlier numerical values checked.
+Standalone comparisons passed at 76 control and 52 intervention times.
+One-way prescribed forcing. No independent physical validation.
+Maximum absolute discrepancies
+air_kg 1.9481758e-19
+aperture_m 0.0000000e+00
+balance_J 3.5139237e-08
+composition_kg 1.7347235e-17
+conversion_J 0.0000000e+00
+coupling_J 5.2041704e-18
+dry_kg 0.0000000e+00
+electric_J 0.0000000e+00
+face_J 5.5511151e-17
+geometry_m3 5.4210109e-20
+gravity_J 1.0842022e-18
+heat_J 4.0745363e-10
+in_J 7.9162419e-09
+in_kg 3.6082248e-16
+kitchen_energy_J 8.3353370e-08
+kitchen_mass_kg 5.2735594e-16
+liquid_kg 2.2204460e-16
+out_J 1.7462298e-10
+out_kg 6.9388939e-18
+pv_relative 4.4408921e-16
+slit_m3 3.3881318e-21
+species_kg 0.0000000e+00
+standalone_air_kg 0.0000000e+00
+standalone_contact_m2 0.0000000e+00
+standalone_depth_m 0.0000000e+00
+standalone_gap_m3 0.0000000e+00
+standalone_gas_m3 0.0000000e+00
+standalone_interface_J 0.0000000e+00
+standalone_liquid_kg 0.0000000e+00
+standalone_support 0.0000000e+00
+standalone_vapor_kg 0.0000000e+00
+storage_J 7.2759576e-12
+stored_J 9.3132257e-10
+stored_kg 2.7755576e-17
+water_kg 9.7144515e-17
+work_J 3.4194869e-14

@@ -101,7 +101,7 @@ final class RingExchange {
         apply(left,a,-liquid,-dry,-steam,-e);
         apply(right,b,liquid,dry,steam,e);
     }
-    private static void apply(CellularSlab owner,Cell c,double water,double air,double vapor,double joules) {
+    static void apply(CellularSlab owner,Cell c,double water,double air,double vapor,double joules) {
         double before=c.storage();
         c.b.setKg(WATER,c.b.kg(WATER)+water);
         c.air+=air; c.vap+=vapor;

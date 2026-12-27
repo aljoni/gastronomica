@@ -1,3 +1,22 @@
+# The British Kitchen · Phase VI
+
+**Research checkpoint · Communicating cavities and structural support**
+
+What supports the upper material when a gas opening spans the entire cup and the walls have released? Compare two calculated sections, inspect pressure and stored energy, and check the vertical force that would be needed to sustain each shape. The new formulation still lacks a demonstrated global load path.
+
+[Findings and commands](kitchen/vi/README.md) · [Load paths](kitchen/vi/Support.md) · [Equations](kitchen/vi/Model.md) · [Reconstruct 3D sections](kitchen/vi/render/README.md) · [Measurements](kitchen/vi/measurement/README.md) · [Prior research](kitchen/v/README.md) · [Stable project](https://github.com/aljoni/gastronomica/tree/main)
+
+Use JDK 21 and Python 3.9+ with an unused destination. Open Inspector.html offline.
+
+~~~sh
+python3 -B kitchen/vi/run.py ../vi-results
+python3 -B kitchen/vi/compare.py ../vi-results
+~~~
+
+Experimental research only. No independent physical validation or food safety assessment. Earlier research notes follow in historical order, newest first.
+
+---
+
 # The British Kitchen · Phase V
 
 **Research checkpoint · Spatial mechanics and experimental evidence**

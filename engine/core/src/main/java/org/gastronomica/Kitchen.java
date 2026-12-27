@@ -140,7 +140,7 @@ public final class Kitchen {
             if(data.length<4) throw new IllegalArgumentException("Truncated vessel");
             return switch(java.nio.ByteBuffer.wrap(data).getInt()) {
                 case SlabWire.MAGIC -> new Column(CellularSlab.restore(data));
-                case AnnularBody.MAGIC -> new Rings(AnnularBody.restore(data));
+                case AnnularBody.MAGIC,AnnularBody.PORTS -> new Rings(AnnularBody.restore(data));
                 default -> throw new IllegalArgumentException("Unsupported deformable vessel");
             };
         }

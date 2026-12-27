@@ -1,0 +1,3 @@
+Matched five GKI2 frames and both sets of continuation records.
+Direct changes and delayed unsupported transfers rolled back byte for byte.
+Rest and door checkpoints also reached matching terminal bytes in single advances.

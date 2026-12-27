@@ -34,7 +34,26 @@ public final class AnnularBody {
     private final Coupling law;
     private final double kg,joules,volume;
     private CellularSlab[] rings;
+    static final int PORTS=0x47524132;
+    record Connected(Frame body,CavitySystem.Snapshot state) {}
+    private CavitySystem ports;
     private double load,shape;
+    public AnnularBody(Mixture food,Vessel tin,double tinC,int layers,double phi,Network network,
+                       Transport transport,MoistureMaterial sorption,Cavities.Law fracture,Coupling coupling,
+                       CavitySystem.Law law) {
+        this(food,tin,tinC,layers,phi,network,transport,sorption,fracture,coupling);
+        if(coupling.exposed()) throw new IllegalArgumentException("Two slit outlets are ambiguous");
+        ports=new CavitySystem(law,rings,kg,tin.areaM2());
+    }
+    public CavitySystem.Law cavityLaw() {return ports==null?null:ports.law();}
+    private CavitySystem system() {
+        if(ports==null) throw new IllegalStateException("No cavity system");
+        return ports;
+    }
+    public CavitySystem.Stats communication() {return system().stats();}
+    public List<CavitySystem.Face> faces() {return system().faces(rings);}
+    public List<CavitySystem.Link> links() {return system().links();}
+    public double couplingJ() {return system().coupling();}
     private Traffic traffic=new Traffic(0,0,0,0,0,0);
     private static double fraction(int i,int n) { return (2.*i+1)/(n*n); }
     private static Vessel checkCup(Vessel cup) {
@@ -67,6 +86,7 @@ public final class AnnularBody {
     }
     private AnnularBody(AnnularBody b) {
         cup=b.cup; law=b.law; kg=b.kg; joules=b.joules; volume=b.volume;
+        ports=b.ports==null?null:b.ports.branch();
         traffic=b.traffic; load=b.load; shape=b.shape;
         rings=new CellularSlab[b.rings.length];
         for(int i=0;i<rings.length;i++) rings[i]=b.rings[i].branch();
@@ -112,6 +132,7 @@ public final class AnnularBody {
             e+=s.evaporatedKg(); f+=s.condensedKg(); g+=s.surfaceOutKg(); h+=s.surfaceInKg();
             t+=s.tinToFoodJ(); u+=s.freeHeatJ(); v+=s.endpointDefectJ();
         }
+        if(ports!=null) j+=ports.stats().faceJ()+ports.stats().gravityJ();
         return new Balance(kg,joules,m,j,q,out,in,w,diss,elastic,a,b,c,d,e,f,g,h,t,u,v);
     }
 
@@ -174,7 +195,7 @@ public final class AnnularBody {
         }
         return e;
     }
-    private void deform(double dt,RingExchange meter) {
+    private void deform(double dt,RingExchange meter,double refund) {
         int n=rings.length;
         double[] free=natural(),a=areasM2();
         double mean=0,cap=0,metal=0;
@@ -204,7 +225,7 @@ public final class AnnularBody {
         double next=energy(free);
         // Closed operator split. Pay the change in stored distortion energy
         // from sensible heat at fixed water, void inventory and geometry.
-        double correction=(shape-next)/cap;
+        double correction=(shape-next+refund)/cap;
         if(!(abs(correction)<.05)) throw new IllegalStateException("Excess shape temperature correction");
         meter.correction=max(meter.correction,abs(correction));
         if(correction!=0) for(var s:rings) for(var c:s.cells) {
@@ -223,6 +244,7 @@ public final class AnnularBody {
         var b=candidate.totals();
         if(!(abs(b.massErrorKg())<1e-10 && abs(b.energyErrorJ())<1e-5))
             throw new IllegalStateException("Body balance");
+        ports=candidate.ports;
         rings=candidate.rings; traffic=candidate.traffic; shape=candidate.shape; load=candidate.load;
     }
     private void advance(double dt,Forcing forcing) {
@@ -233,20 +255,28 @@ public final class AnnularBody {
         }
         var meter=new RingExchange(traffic);
         var mesh=new RingExchange.Mesh(rings,radiiM());
+        if(ports!=null) ports.exchange(rings,mesh.r,forcing.air(),dt/2);
         meter.transmit(mesh,rings,law.radialScale*dt);
+        var pairs=ports==null?null:ports.prepare(rings,dt);
         for(int i=0;i<rings.length;i++) {
             // Rack conductance is extensive, in W/K for the whole vessel.
             var local=new Forcing(forcing.air(),forcing.rackC(),forcing.rackWK()*fraction(i,rings.length));
-            rings[i].advance(dt,local,law,mesh.ledge[i],law.exposed?mesh.exposed[i]:null);
+            rings[i].advance(dt,local,law,mesh.ledge[i],law.exposed?mesh.exposed[i]:null,pairs==null?null:pairs[i]);
         }
-        deform(dt,meter);
+        deform(dt,meter,ports==null?0:ports.settle(rings,pairs));
+        if(ports!=null) {
+            ports.update(rings);
+            ports.exchange(rings,radiiM(),forcing.air(),dt/2);
+            ports.update(rings);
+        }
         traffic=meter.total();
     }
     public byte[] save() {
-        return KitchenWire.encode(new Frame(cup,law,kg,joules,volume,load,shape,traffic,totals(),
-                Arrays.stream(rings).map(CellularSlab::save).toArray(byte[][]::new)),MAGIC);
+        var f=new Frame(cup,law,kg,joules,volume,load,shape,traffic,totals(),
+                Arrays.stream(rings).map(CellularSlab::save).toArray(byte[][]::new));
+        return ports==null?KitchenWire.encode(f,MAGIC):KitchenWire.encode(new Connected(f,ports.save()),PORTS);
     }
-    private AnnularBody(Frame f) {
+    private AnnularBody(Frame f,CavitySystem.Snapshot state) {
         cup=checkCup(f.cup); law=f.law; kg=f.kg; joules=f.joules; volume=f.volume;
         load=f.workPa; shape=f.shapeJ; traffic=f.traffic;
         if(!(kg>0 && volume>0 && shape>=0 && f.states.length==law.rings && traffic.heatJ>=0
@@ -283,13 +313,21 @@ public final class AnnularBody {
         }
         if(!(abs(load-reaction)<1e-7*max(1,abs(reaction))))
             throw new IllegalArgumentException("Area reaction");
+        if(state!=null) {
+            if(law.exposed) throw new IllegalArgumentException("Conflicting outlets");
+            ports=CavitySystem.restore(state,rings,kg,cup.areaM2());
+        }
         if(abs(sum-cup.areaM2())>1e-14 || (law.rings>1 && abs(shape-energy(natural()))>1e-12)
                 || !f.balance.equals(totals()) || kg!=f.balance.initialKg() || joules!=f.balance.initialJ())
             throw new IllegalArgumentException("Body geometry or balance");
         SlabWire.meters(f.balance);
     }
     public static AnnularBody restore(byte[] data) {
-        var body=new AnnularBody(KitchenWire.decode(data,Frame.class,MAGIC));
+        AnnularBody body;
+        if(data.length>=4 && java.nio.ByteBuffer.wrap(data).getInt()==PORTS) {
+            var frame=KitchenWire.decode(data,Connected.class,PORTS);
+            body=new AnnularBody(frame.body,frame.state);
+        } else body=new AnnularBody(KitchenWire.decode(data,Frame.class,MAGIC),null);
         if(!Arrays.equals(data,body.save())) throw new IllegalArgumentException("Noncanonical body");
         return body;
     }
