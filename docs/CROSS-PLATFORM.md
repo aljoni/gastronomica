@@ -1,6 +1,6 @@
 # Lab 0.5.0 · Cross-platform qualification
 
-**Historical report.** For the current downloads see [Lab 0.6.0 qualification](DYNAMIC.md#distribution-and-compatibility).
+**Historical report.** For the current downloads see [Lab 0.8.0 qualification](LASAGNE.md).
 
 **Lab 0.5.0 · 26 December 2026 · Core and CLI 0.7.0.** The same experiment runs in two graphical clients. Apple Silicon keeps the original Swift and Metal application. Windows and Linux share one Java client. The earlier [baking release](https://github.com/aljoni/gastronomica/releases/tag/core-v0.7.0) remains available alongside the [Lab 0.5.0 downloads](https://github.com/aljoni/gastronomica/releases/tag/lab-v0.5.0).
 

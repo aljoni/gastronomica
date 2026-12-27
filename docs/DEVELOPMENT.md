@@ -8,9 +8,13 @@ engine/
   cli/                  text scenarios, JSON Lines and film study adapter
   examples/             public Java clients and inputs
   docs/   tools/        model notes, archived tables, study drivers
+lasagne/                research, model controls, analysis and film sources
+wok/                    curved vessel study and offline renderer
 fire/  stir/            experimental recorders, protocols, offline renderers
 cinema/                 original histories, digest checks and production recipes
 labs/
+  lasagne/              layered study and replay inspector
+  wok/                  curved vessel controls and macOS packaging
   studies/              recorded data and offline inspector packaging
   desktop/
     src/      tests/    Windows and Linux UI, graphics, audio and checks
@@ -25,6 +29,10 @@ labs/
 docs/                   project guides, evidence and gallery
 tools/                  repository checks and media capture
 ```
+
+## From a mixture to a layered domain
+
+The [Core review](../lasagne/Architecture.md) traces state and dependencies through the public library. [CoreOnly.java](../lasagne/CoreOnly.java) exercises the APIs with only Java base and Core. The CLI specifies ingredient schedules and geometry. Lab delegates runs to that CLI and reads the resulting files. The cinematic workflow consumes the same histories independently.
 
 ## Independent environments
 
@@ -46,6 +54,8 @@ Run from the repository root. The first two groups are independent of the native
 ```sh
 python3 tools/check.py
 (cd engine && ./gradlew clean build :cli:installDist)
+python3 -B tools/layers.py engine/build/layers
+python3 -B labs/lasagne/run.py --test --cli-test engine/build/layers/reference
 (cd engine && java -cp core/build/libs/gastronomica-0.10.0.jar examples/FirstSlab.java)
 (cd engine && java -cp core/build/libs/gastronomica-0.10.0.jar examples/Compare.java)
 ```
@@ -84,4 +94,4 @@ python3 build.py --target candidates
 
 ## Automation boundary
 
-[CI](../.github/workflows/verify.yml) has read-only repository permission. The matrix builds and tests Core and CLI on three OS families, including Linux ARM64. The study matrix compares the 21 summary streams and repeats each schedule. Windows and x86-64 Linux check their extracted portable packages and CLI parity. Linux also runs a virtual display with Mesa software rendering, the Java example, reaction and mechanics regressions. macOS exercises native worker, sound and controls alongside portable headless checks. A genuine GPU, audible sound and manual input still need local verification. Inspect the [Actions runs](https://github.com/aljoni/gastronomica/actions/workflows/verify.yml) for the exact commit before citing hosted results.
+[CI](../.github/workflows/verify.yml) has read-only repository permission. The matrix builds and tests Core and CLI on three OS families, including Linux ARM64. The study matrix compares the 21 summary streams and repeats each schedule. The layered study verifies the single-command, split and replay paths against the same 19 digests and adds a delayed assembly control. Windows and x86-64 Linux check their extracted portable packages and CLI parity. Linux also runs a virtual display with Mesa software rendering, the Java example, reaction and mechanics regressions. macOS exercises native worker, sound and controls alongside portable headless checks. A genuine GPU, audible sound and manual input still need local verification. Inspect the [Actions runs](https://github.com/aljoni/gastronomica/actions/workflows/verify.yml) for the exact commit before citing hosted results.

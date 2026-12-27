@@ -4,9 +4,30 @@
 
 > **AI-assisted development.** Alex Nicholson conceived and directs Gastronomica. OpenAI Codex and ChatGPT contributed substantially to research, implementation, testing and documentation. [How the project is developed and verified](docs/AI-DEVELOPMENT.md)
 
+## The Art of Lasagne
+
+**Core and CLI 0.10.0 · Lab 0.8.0** · [Download the release](https://github.com/aljoni/gastronomica/releases/tag/lab-v0.8.0) · [Run the study](lasagne/README.md) · [Inspect the data offline](https://github.com/aljoni/gastronomica/releases/download/lab-v0.8.0/Gastronomica-Lasagne-evidence.zip) · [Installation and limits](docs/LASAGNE.md)
+
+**Where does the water go after the oven switches off?** In a simulated 15-minute rest, the dish lost 11.8 g while its five pasta sheets gained 33.1 g of water between them. Follow one sheet and the picture changes again. The lowest sheet lost water during baking and regained only part of it during rest.
+
+![Recorded water by mass over 45 simulated minutes, with a probe on the top cell and a trace for each oven](docs/media/lasagne-moisture.png)
+
+Start with individual ingredients. Heat and mix the sauces, form and portion a sheet, then follow the prepared materials into 21 layers. In **Experiment → The Art of Lasagne (research)…** select **New run…** to compare two oven conditions. Use **Open…** on the extracted evidence folder’s `reference` directory to inspect the same experiment without recalculating it.
+
+With Java 21 and the [CLI ZIP](https://github.com/aljoni/gastronomica/releases/download/lab-v0.8.0/Gastronomica-CLI-0.10.0.zip), open the extracted folder containing `bin` and `lib`. Use fresh output names. On Windows substitute `.\\bin\\gastronomica.bat` for `sh bin/gastronomica`.
+
+```sh
+sh bin/gastronomica --layers run study
+sh bin/gastronomica --layers replay study second
+```
+
+The [Core example](lasagne/CoreOnly.java) uses the library independently of the recipe, Lab and film. The [model](lasagne/Layers.md) resolves a vertical column. Local results depend strongly on water transport and spatial resolution. Rolling gaps are prescribed and the cutaway is diagnostic. These are research calculations without matched validation of the dish. Never use them to assess food safety or suitability for consumption.
+
+[Research and ingredient choices](lasagne/Research.md) · [Library boundaries](lasagne/Architecture.md) · [Dough model comparison](lasagne/Viscoelasticity.md) · [Explore the fields](labs/lasagne/README.md) · [Expected digests](lasagne/reference.sha256)
+
 ## Breath of the Wok
 
-**Core and CLI 0.9.0 · Lab 0.7.0** · [Download](https://github.com/aljoni/gastronomica/releases/tag/lab-v0.7.0) · [Reproduce the experiment](docs/WOK.md) · [Explore the observations](wok/expected/README.md)
+**Core and CLI 0.9.0 · Lab 0.7.0** · [Earlier release](https://github.com/aljoni/gastronomica/releases/tag/lab-v0.7.0) · [Reproduce the experiment](docs/WOK.md) · [Explore the observations](wok/expected/README.md)
 
 How can a load finish warmer after spending **39 seconds less** in direct contact with hot steel? Follow 91 pieces through a heated bowl. In the moving trial less heat passed through contact, but evaporative losses fell too. At three minutes the mass-weighted mean was 51.18 °C, compared with 48.78 °C without stirring. The size of that difference depends on the numerical time step.
 
@@ -18,17 +39,17 @@ A cold region can draw heat from its neighbour. A blade can lift a parcel off a 
 
 [Run Lab](#run-lab) · [Use Java](#use-core-from-java) · [Reproduce a study](#reproduce-a-study) · [Gallery](docs/GALLERY.md) · [Evidence](docs/EVIDENCE.md) · [Contribute](CONTRIBUTING.md) · [Apache 2.0](LICENSE)
 
-**[Watch The Science of Cooking](https://youtu.be/MLorS1j9eEc)** · **[Download Gastronomica Lab 0.7.0](https://github.com/aljoni/gastronomica/releases/tag/lab-v0.7.0)** · [Compare captures](docs/GALLERY.md#the-live-wok-in-lab-070)
+**[Watch The Science of Cooking](https://youtu.be/MLorS1j9eEc)** · **[Download Gastronomica Lab 0.8.0](https://github.com/aljoni/gastronomica/releases/tag/lab-v0.8.0)** · [Compare captures](docs/GALLERY.md#the-live-wok-in-lab-070)
 
-| Lab 0.7.0 · Java included | What was tested |
+| Lab 0.8.0 · Java included | What was tested |
 |---|---|
-| [Windows x86-64 · ZIP](https://github.com/aljoni/gastronomica/releases/download/lab-v0.7.0/Gastronomica-Lab-0.7.0-windows-x86_64.zip) | Windows 11, GeForce GTX 670. 31 OpenGL views, window controls, replay and procedural audio synthesis checked. |
-| [Apple Silicon macOS · ZIP](https://github.com/aljoni/gastronomica/releases/download/lab-v0.7.0/Gastronomica-Lab-0.7.0-macos-arm64.zip) | Native Metal application. Live window and rendering checks on M2 Max. |
-| [Linux x86-64 · experimental preview](https://github.com/aljoni/gastronomica/releases/download/lab-v0.7.0/Gastronomica-Lab-0.7.0-linux-x86_64.tar.gz) | Debian 13, Mesa llvmpipe software rendering under Xvfb. Physical GPU performance, interactive desktop use and speaker output remain unverified. |
+| [Windows x86-64 · ZIP](https://github.com/aljoni/gastronomica/releases/download/lab-v0.8.0/Gastronomica-Lab-0.8.0-windows-x86_64.zip) | Windows 11, GeForce GTX 670. 31 OpenGL views, window controls, replay and procedural audio synthesis checked. |
+| [Apple Silicon macOS · ZIP](https://github.com/aljoni/gastronomica/releases/download/lab-v0.8.0/Gastronomica-Lab-0.8.0-macos-arm64.zip) | Native Metal application. Live window and rendering checks on M2 Max. |
+| [Linux x86-64 · experimental preview](https://github.com/aljoni/gastronomica/releases/download/lab-v0.8.0/Gastronomica-Lab-0.8.0-linux-x86_64.tar.gz) | Debian 13, Mesa llvmpipe software rendering under Xvfb. Physical GPU performance, interactive desktop use and speaker output remain unverified. |
 
-**Linux ARM64 graphics are unavailable.** Java CLI checks passed on a Raspberry Pi 5. The earlier graphics driver failure remains unresolved. See [driver findings and qualification limits](docs/CROSS-PLATFORM.md).
+**Linux ARM64 graphics are unavailable.** The portable Core and CLI use Java 21. ARM64 verification for this release uses a Linux CI runner. The earlier graphics driver failure remains unresolved. See [driver findings and qualification limits](docs/CROSS-PLATFORM.md).
 
-[SHA-256](https://github.com/aljoni/gastronomica/releases/download/lab-v0.7.0/SHA256SUMS) · [Source](https://github.com/aljoni/gastronomica/releases/download/lab-v0.7.0/Gastronomica-0.9.0-source.zip) · [Wok recordings and numerical evidence](https://github.com/aljoni/gastronomica/releases/download/lab-v0.7.0/Gastronomica-Wok-evidence.zip) · [Core 0.9.0 JAR](https://github.com/aljoni/gastronomica/releases/download/lab-v0.7.0/gastronomica-0.9.0.jar) · [Java CLI 0.9.0](https://github.com/aljoni/gastronomica/releases/download/lab-v0.7.0/Gastronomica-CLI-0.9.0.zip)
+[SHA-256](https://github.com/aljoni/gastronomica/releases/download/lab-v0.8.0/SHA256SUMS) · [Source](https://github.com/aljoni/gastronomica/releases/download/lab-v0.8.0/Gastronomica-0.10.0-source.zip) · [Lasagne recordings and numerical evidence](https://github.com/aljoni/gastronomica/releases/download/lab-v0.8.0/Gastronomica-Lasagne-evidence.zip) · [Core 0.10.0 JAR](https://github.com/aljoni/gastronomica/releases/download/lab-v0.8.0/gastronomica-0.10.0.jar) · [Java CLI 0.10.0](https://github.com/aljoni/gastronomica/releases/download/lab-v0.8.0/Gastronomica-CLI-0.10.0.zip)
 
 ![A proofed wheat slab after 35 simulated minutes, with live temperatures, volume and moisture](docs/media/baking-loaf.jpg)
 
@@ -36,7 +57,7 @@ A cold region can draw heat from its neighbour. A blade can lift a parcel off a 
 
 ## Reproduce a film
 
-The [wok guide](docs/WOK.md) reproduces the fifth film. The four earlier studies remain available. In Lab, choose **Experiment → Film studies (offline)** to inspect the recorded results in your browser. To repeat the calculations, use Java 21 and the [CLI ZIP](https://github.com/aljoni/gastronomica/releases/download/lab-v0.7.0/Gastronomica-CLI-0.9.0.zip). From its extracted directory run
+The [layered materials guide](lasagne/README.md) reproduces the sixth film. The [wok guide](docs/WOK.md) reproduces the fifth film. The four earlier studies remain available. In Lab, choose **Experiment → Film studies (offline)** to inspect the recorded results in your browser. To repeat the calculations, use Java 21 and the [CLI ZIP](https://github.com/aljoni/gastronomica/releases/download/lab-v0.8.0/Gastronomica-CLI-0.10.0.zip). From its extracted directory run
 
 ```sh
 sh bin/gastronomica --study mince first
@@ -48,6 +69,7 @@ On Windows use `.\bin\gastronomica.bat` in place of `sh bin/gastronomica`. Each 
 | Film | Experiment | Reproduce |
 |---|---|---|
 | [The Science of Cooking](https://youtu.be/MLorS1j9eEc) | Five histories from an egg to a proofed slab, including dry and butter comparisons | [From source](cinema/README.md) with Python 3 and JDK 21 · `python3 cinema/reproduce.py first-film` |
+| [The Art of Lasagne](lasagne/README.md) | Track material through preparation, assembly, baking and rest | [`--layers run study` and `--layers replay study second`](engine/docs/studies.md#the-art-of-lasagne) |
 | [Breath of the Wok](docs/WOK.md) | Compare identical loads on heated steel with and without blade and vessel motion | [`--wok centre`, `--wok still` and `--wok toss`](engine/docs/studies.md#breath-of-the-wok) |
 | Fire and Ice | Follow latent heat, ice and lateral transfer through an asymmetric thaw | [`--study fire`](fire/README.md) |
 | Breaking Apart | Trace one parcel through 318 seconds under three stirring schedules | [`--study mince`](stir/Findings.md#mince--318-s) |
@@ -59,7 +81,7 @@ The four earlier studies are recorded comparisons in Lab. Their solvers run inde
 
 ## What happens as dough sets?
 
-In **Lab 0.7.0**, choose **Oven**, set the temperature and start the clock. Insert a proofed slab, change the oven conditions, inspect a section, then lift it out to cool. The oven prescribes the air, wall and tray temperatures immediately. The **Pan** alternative starts cold, has finite thermal capacity and can take butter before a specimen arrives.
+In **Lab 0.8.0**, choose **Oven**, set the temperature and start the clock. Insert a proofed slab, change the oven conditions, inspect a section, then lift it out to cool. The oven prescribes the air, wall and tray temperatures immediately. The **Pan** alternative starts cold, has finite thermal capacity and can take butter before a specimen arrives.
 
 | A section after 35 minutes | Temperature after 15 minutes |
 |---|---|
@@ -89,15 +111,15 @@ These numbers describe simulations. The first turn reaches the model’s 45° ro
 
 ## Run Lab
 
-Download one package and [SHA256SUMS](https://github.com/aljoni/gastronomica/releases/download/lab-v0.7.0/SHA256SUMS). Compare the full SHA-256 digest before opening the archive. Each application includes Java and 17 examples. Extract into a fresh directory and preserve earlier installations and saved experiments.
+Download one package and [SHA256SUMS](https://github.com/aljoni/gastronomica/releases/download/lab-v0.8.0/SHA256SUMS). Compare the full SHA-256 digest before opening the archive. Each application includes Java and 17 examples. Extract into a fresh directory and preserve earlier installations and saved experiments.
 
 | Platform | Verify the download and launch |
 |---|---|
-| Windows 11 x86-64 | In PowerShell run `Get-FileHash .\Gastronomica-Lab-0.7.0-windows-x86_64.zip -Algorithm SHA256`. Extract the entire ZIP to a writable folder. Double-click **Lab.cmd**. This portable application is unsigned. |
-| Apple Silicon, macOS 14+ target | Run `shasum -a 256 Gastronomica-Lab-0.7.0-macos-arm64.zip`. Extract in Finder and open **Gastronomica Lab 0.7.0.app**. The signature is ad hoc, without Developer ID or notarisation. macOS may block launch. Consult [Apple’s guidance](https://support.apple.com/en-us/102445) and keep system protections enabled. |
-| Linux x86-64 · **experimental preview** | Run `sha256sum Gastronomica-Lab-0.7.0-linux-x86_64.tar.gz` then `tar -xzf Gastronomica-Lab-0.7.0-linux-x86_64.tar.gz`. From the extracted directory run `./gastronomica-lab` under X11 or XWayland. Software rendering was too slow for smooth play. |
+| Windows 11 x86-64 | In PowerShell run `Get-FileHash .\Gastronomica-Lab-0.8.0-windows-x86_64.zip -Algorithm SHA256`. Extract the entire ZIP to a writable folder. Double-click **Lab.cmd**. This portable application is unsigned. |
+| Apple Silicon, macOS 14+ target | Run `shasum -a 256 Gastronomica-Lab-0.8.0-macos-arm64.zip`. Extract in Finder and open **Gastronomica Lab 0.8.0.app**. The signature is ad hoc, without Developer ID or notarisation. macOS may block launch. Consult [Apple’s guidance](https://support.apple.com/en-us/102445) and keep system protections enabled. |
+| Linux x86-64 · **experimental preview** | Run `sha256sum Gastronomica-Lab-0.8.0-linux-x86_64.tar.gz` then `tar -xzf Gastronomica-Lab-0.8.0-linux-x86_64.tar.gz`. From the extracted directory run `./gastronomica-lab` under X11 or XWayland. Software rendering was too slow for smooth play. |
 
-The Windows and Linux clients need OpenGL 3.3. See [versioned qualification and installation limits](docs/WOK.md) for signing, drivers, graphics tests and removal.
+The Windows and Linux clients need OpenGL 3.3. See [versioned qualification and installation limits](docs/LASAGNE.md) for signing, drivers, graphics tests and removal.
 
 Choose **Bacon**, press **Space**, select **12×** and choose **Tip**. Pause and press **T** to change the contact geometry at the same instant. Toggle **Support map** and step once with **.** to see the new thermal boundary take effect. **C** opens a section and **I** opens the scientific inspector. Select **Oven** to start a separate empty environment.
 
@@ -116,7 +138,7 @@ Lab exposes selected operations. The Java [mixture API](engine/docs/api.md) also
 Build with Python 3 and JDK 21. The wrapper builds Core from source. The first run may download Gradle. The repository includes source and scientific inputs. Build the application locally.
 
 ```sh
-git clone --branch lab-v0.7.0 https://github.com/aljoni/gastronomica.git
+git clone --branch lab-v0.8.0 https://github.com/aljoni/gastronomica.git
 cd gastronomica/labs/macos
 ./build.sh
 ./run.sh
@@ -145,12 +167,12 @@ sh bin/gastronomica --oven examples/loaf.oven
 
 The command prints five JSON Lines observations. The [CLI guide](engine/docs/oven-cli.md) describes the intervals in this short example. For the longer native run load Lab’s `examples/bake-cool.json` using **Experiment → Replay & verify**.
 
-[Core 0.9.0](engine/README.md) is a standalone library with no runtime dependencies. Java applications can use its JAR without Swift, Metal, an application process or a network connection. From the repository root, use a JDK 21 and the checked-in Gradle wrapper. The first build may download Gradle and test dependencies.
+[Core 0.10.0](engine/README.md) is a standalone library with no runtime dependencies. Java applications can use its JAR without Swift, Metal, an application process or a network connection. From the repository root, use a JDK 21 and the checked-in Gradle wrapper. The first build may download Gradle and test dependencies.
 
 ```sh
 cd engine
 ./gradlew build :cli:installDist
-java -cp core/build/libs/gastronomica-0.9.0.jar examples/FirstSlab.java
+java -cp core/build/libs/gastronomica-0.10.0.jar examples/FirstSlab.java
 ```
 
 This [complete example](engine/examples/FirstSlab.java) heats one face of a 6 mm, 0.005 m² slab for 60 simulated seconds. The plate is at 170 °C with a contact coefficient of 310 W/(m² K). The opposite side exchanges heat and moisture with air.
@@ -218,6 +240,7 @@ The first runs moisture transport diagnostics. The second verifies the 0.5.0 bas
 | Area | Available today | Scientific status |
 |---|---|---|
 | Mixtures | Combine, portion, mix, knead, rest, heat and cool | Constituent accounting with approximate rheology and sensory proxies |
+| Preparation and layers | Transfer prepared states, portion a sheet, resolve interfaces above a finite base and replay both ovens | Imposed rolling geometry, uncertain transport, no lateral resolution or mechanical cutting |
 | Reactions | Protein transformation, starch, fermentation, gas retention, browning and dry exposure | Material-dependent approximations. Yolk gelation occurs too early and the dry index cannot predict char or volatile loss |
 | Transport | Bulk mode, slabs, cylinders and spheres, coupled moisture transport, independent faces | Analytical and conservation checks. Food-specific temperature and yield discrepancies persist |
 | Environments | Empty and loaded finite plates, prescribed oven, rack cooling and re-entry | Independent clocks. No oven warm-up, airflow or side-wall solve |

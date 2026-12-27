@@ -1,5 +1,11 @@
 # Versioning and release checks
 
+## The Art of Lasagne
+
+The [combined release](https://github.com/aljoni/gastronomica/releases/tag/lab-v0.8.0) uses annotated tags `core-v0.10.0` and `lab-v0.8.0` at the same commit. [Build 2061759](https://github.com/aljoni/gastronomica/commit/2061759d6e25d316441c46b8235139c57b20971f) identifies the Lab and engine sources. Later changes cover CI, verification and documentation. The Mac archive retains the guides as formatted at build time. The bundled wok guide refers to the 0.7.0 introduction of that workbench. Rebuild the Java distribution from the tag and compare both JARs and the CLI ZIP. Signing metadata and native toolchains are outside the Java byte comparison.
+
+Follow the [qualification record](LASAGNE.md) and [science protocol](../lasagne/README.md). Each package must reproduce the [19 reference digests](../lasagne/reference.sha256). Use the [runtime source](https://github.com/aljoni/gastronomica/releases/download/lab-v0.8.0/OpenJDK21U-jdk-sources_21.0.13.1_2.tar.gz) and retain [the notices](../THIRD_PARTY.md). From `labs/desktop` use `python3 build.py --test --target candidates` for the two x86-64 archives. For macOS see [native build instructions](../labs/macos/docs/Build.md) and [runtime identity](../labs/wok/Runtime.txt).
+
 ## Breath of the Wok
 
 The annotated component tags `core-v0.9.0` and `lab-v0.7.0` identify the same source tree. The [release](https://github.com/aljoni/gastronomica/releases/tag/lab-v0.7.0) is attached to the Lab tag. [Build 1a81693](https://github.com/aljoni/gastronomica/commit/1a816934e297a798a383f1882323041d3fd3809a) supplied the binaries. Subsequent changes concern documentation and verification. The Java distribution must reproduce the approved [48 digests](../wok/expected/inputs.sha256). Keep the [Temurin source](../labs/wok/Runtime.txt) with all three client archives. The old Homebrew packaging recipe below applies to previous releases only.

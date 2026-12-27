@@ -1,5 +1,7 @@
 # Reproducing the science
 
+[The Art of Lasagne](LASAGNE.md) includes transferable preparations, independent mass and energy accounts and 21 paired oven comparisons. [Repeat the calculations](../lasagne/README.md), [compare the dough models](../lasagne/Viscoelasticity.md) and [inspect the spatial limitations](../lasagne/Layers.md).
+
 [Curved-vessel experiments](WOK.md) · [Corrected mass and heat balance, trajectories and sensitivity](../wok/expected/README.md) · [Model assumptions and literature](../wok/Model.md) · [Renderer diagnostics](../wok/film/diagnostics/README.md)
 
 The [Dynamic Food Materials qualification record](DYNAMIC.md) adds the [phase experiment](../fire/Cold-evidence.md), [moving-bed evidence](../stir/science/Literature.md) and [original film schedules](../cinema/experiments.json). Earlier comparisons retain their original evidential status.

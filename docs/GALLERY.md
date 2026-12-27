@@ -1,5 +1,13 @@
 # Inside Gastronomica Lab
 
+## The Art of Lasagne in Lab 0.8.0
+
+The [research panel](../labs/lasagne/README.md) follows both oven conditions. Vertical position is height above the base. Select one material cell and the lower plot follows that cell even when the height changes. The colour scale shows mass fraction. The thickness of a colour band alone cannot give the water mass.
+
+![The 180 °C study after rest, showing a local water probe and the paired 160 °C trace](media/lasagne-moisture.png)
+
+This application-only view comes from the extracted Apple Silicon package running the [reference recording](../lasagne/reference.sha256). It is a scientific display of the column. [Film rendering](../lasagne/film/Picture.md) uses a separate Mac pipeline.
+
 ## The live wok in Lab 0.7.0
 
 These three application-only captures come from the extracted packages. The workbench projects a short control sequence, independent of the [longer film protocols](WOK.md). Choose a parcel and compare its thermochemical history across a change in support. The contact field counts pieces. The elevation view projects off-axis pieces onto a central profile.

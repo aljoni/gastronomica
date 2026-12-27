@@ -7,10 +7,10 @@ authors:
     given-names: Alex
 repository-code: https://github.com/aljoni/gastronomica
 license: Apache-2.0
-version: "0.9.0"
+version: "0.10.0"
 abstract: >-
   A computational food science library and command-line interface for material
-  mixtures, thermochemical transformations, transport, deformation, curved vessels and dynamic contact.
+  mixtures, thermochemical transformations, transport, deformation, dynamic contact, persistent transfers and layered cooking.
   Gastronomica Lab visualises simulated states on macOS, Windows and Linux.
   The software is experimental and cannot determine food safety.
 keywords:

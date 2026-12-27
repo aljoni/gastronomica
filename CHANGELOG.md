@@ -1,5 +1,12 @@
 # Changelog
 
+## Core and CLI 0.10.0 · Lab 0.8.0 · The Art of Lasagne
+
+- Core adds finite heated mixture preparation, sheet forming and portioning, a separate small-strain shear spectrum and a layered heat and moisture calculation. Stored state and ingredient histories cross preparation boundaries.
+- CLI adds [`--layers`](engine/docs/studies.md#the-art-of-lasagne) with run, prepare, bake and replay operations, parameter overrides, checkpoints and per-file SHA-256. The [reference study](lasagne/README.md) compares two ovens from one preparation.
+- [Lab](labs/lasagne/README.md) can record, open, inspect and verify the experiment using bundled Java. Probe a cell, compare both histories and inspect the transfer into each layer. Earlier workbench recordings remain readable.
+- Retain the failed single-mode comparison, sensitivity to cell depth and moisture mobility, and the limitations of the diagnostic cutaway. See [qualification and scientific limits](docs/LASAGNE.md).
+
 ## Core and CLI 0.9.0 · Lab 0.7.0 · Breath of the Wok
 
 - Add a finite-capacity curved shell, two absorbed-power profiles, motion in the moving vessel frame, blade support, release and flight. Parcels carry their existing depth, moisture and reaction histories.
