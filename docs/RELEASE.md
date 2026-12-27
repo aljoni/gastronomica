@@ -1,5 +1,15 @@
 # Versioning and release checks
 
+## Dynamic Food Materials
+
+Annotated tags `core-v0.8.0` and `lab-v0.6.0` identify the same reviewed tree. The [combined release](https://github.com/aljoni/gastronomica/releases/tag/lab-v0.6.0) uses the Lab tag. Download the [Homebrew JDK source](https://github.com/aljoni/gastronomica/releases/download/lab-v0.6.0/jdk-21.0.13.1-ga.tar.gz) and [Temurin source](https://github.com/aljoni/gastronomica/releases/download/lab-v0.6.0/OpenJDK21U-jdk-sources_21.0.13.1_2.tar.gz) alongside the corresponding applications. Runtime versions and notices carry forward from Lab 0.5.0. The 0.5.0 references in bundled notices identify the same dependencies. The applications now carry Core 0.8.0.
+
+The Lab binaries were built from `91ffe78`. `8540d97` updated guides and corrected an offline attribution link in the CLI distribution. The Java JARs in both clean builds matched byte for byte. The worker classes match across all three Lab packages and the two portable clients share one Lab JAR. The Git archive includes the production source, README and qualification updates. Compare the signed or packaged application hashes with `SHA256SUMS`. Signing metadata is outside the Java byte comparison.
+
+For new builds use the [local checks](DEVELOPMENT.md), [film study procedure](DYNAMIC.md), [desktop builder](../labs/desktop/README.md) and [native build guide](../labs/macos/docs/Build.md). Run extracted packages in fresh directories. Review all archives, licences and runtime companions, check the clean public history and inspect CI on the exact commit before publishing. Retain old tags. Verify the public SHA-256 list against the originals and rebuild the studies from an anonymous checkout.
+
+Historical procedures and provenance follow.
+
 Core and CLI share a version. Lab has its own version and identifies the tested Core build. The initial public tree starts with Core and CLI 0.6.0 and Lab 0.3.0. The [changelog](../CHANGELOG.md) describes earlier work. This repository starts from a reviewed source export. Earlier development commits and research archives are outside the public history.
 
 ## Baking milestone

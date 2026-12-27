@@ -1,5 +1,12 @@
 # Changelog
 
+## Core and CLI 0.8.0 · Lab 0.6.0 · Dynamic Food Materials
+
+- Integrate the experimental phase and parcel solvers with the existing Java transport and inventory code. Preserve prior modes and pinned investigations.
+- Add [CLI study fixtures](engine/docs/studies.md), tool-trace replay, original film schedules and archived reference hashes. Provide [four offline studies](labs/studies/README.md) in both graphical clients. Existing 0.7.0 format-4 recordings remain readable.
+- Add [scientific and platform checks](docs/DYNAMIC.md), local cinematic source workflows and Java CI coverage for Linux ARM64. The Linux x86-64 graphical application remains a preview. No ARM Linux GUI is distributed.
+- [Release and matching runtime sources](https://github.com/aljoni/gastronomica/releases/tag/lab-v0.6.0) · [Research roadmap](docs/ROADMAP.md)
+
 Versions identify the components independently. This repository starts with a single import of existing work. Earlier entries describe preserved deliverables and evidence. There are no reconstructed commits or backdated tags.
 
 ## Lab 0.5.0 · The Cross-Platform Update

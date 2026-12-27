@@ -8,7 +8,7 @@ Conceived and directed by Alex Nicholson. Developed with substantial AI assistan
 
 | Goal | Read or open |
 |---|---|
-| Investigate the results | Open the accompanying **Explore.html** in a browser with JavaScript enabled. It works offline. The [findings](Findings.md) give the interpretation, numerical sensitivity and discrepancies. |
+| Investigate the results | Open **Stir.html** from the release evidence ZIP or your own **Explore.html** in a browser with JavaScript enabled. It works offline. The [findings](Findings.md) give the interpretation, numerical sensitivity and discrepancies. |
 | Understand the physics | [Study plan](Plan.md) · [Mechanics and balances](Mechanics.md) · [Published evidence and protein probes](science/Literature.md) |
 | Inspect the code | [Experimental fixtures](Study.java) · [Moving bed](../engine/core/src/main/java/org/gastronomica/MovingBed.java) · [Controlled interventions](Channels.java) · [Regression tests](../engine/core/src/test/java/org/gastronomica/MovingBedTest.java) |
 | Reproduce the evidence | [Recorder](record.sh) · [Replay and sensitivity](verify.sh) · [Accounting audit](audit.py) · [Geometry audit](science/GeometryAudit.py) · [Viewer generator](view.py) |
@@ -16,7 +16,7 @@ Conceived and directed by Alex Nicholson. Developed with substantial AI assistan
 
 In the viewer, choose an experiment, drag the time slider or select a point on the graph. Choose a map field, select a parcel in any treatment and use **Plot this parcel** to follow its original material ID in all three runs. For egg, compare aggregation at the planned 120 s endpoint with the exploratory 240 s observation. For mince, inspect group size as connectivity reaches the parcel limit. A connected group can include liquid material. A warm upward face and a lifted downward face describe different cells and boundary conditions.
 
-The Java calculation, numerical checks and browser viewer work independently of the native movie tools. These experimental fixtures live on a research branch. They do not add a released CLI command or an interactive stirring mode to Lab. The original software, the [earlier scientific investigations](../engine/docs/verification.md) and the native renderer retain their own documentation.
+The Java calculation, numerical checks and browser viewer work independently of the native movie tools. The [CLI](../engine/docs/studies.md) runs these fixtures. Lab 0.6.0 opens the reports through **Experiment → Film studies (offline)**. Live stirring in the workbench remains outside scope. The original software, the [earlier scientific investigations](../engine/docs/verification.md) and the native renderer retain their own documentation.
 
 ## Reproduction
 
@@ -35,18 +35,9 @@ javac -version
 python3 -c 'import numpy; print(numpy.__version__)'
 ```
 
-### Inspect the supplied histories without rerunning the solver
+### Inspect recorded histories
 
-Extract **Mechanical-Recordings.zip** into a new directory. Its six full histories are at the archive root, with the 18 additional summaries and companion files in `check/`. Replays are deliberately omitted because the verification compares them byte for byte. Run the following after setting `archive` to the actual ZIP path. Skip this block if generating all data from source.
-
-```bash
-unzip -q "$archive" -d "$out/supplied"
-python3 stir/view.py "$out/supplied" "$out/supplied.html"
-python3 stir/audit.py "$out/supplied" "$out/readback"
-python3 stir/science/GeometryAudit.py "$out/supplied" > "$out/readback/GeometryAudit.csv"
-```
-
-The viewer reads the six nominal CSV and parcel streams. The balance audit additionally requires nominal depth files and the summary variants. Geometry checks use the full records including the tool and group streams. These steps create new files outside the archive.
+The [release evidence](../docs/DYNAMIC.md) includes CSVs and the interactive viewer. To audit the raw fields use the full generation procedure below. Only the primary recordings and sensitivity cases are needed for the audit. The replay check independently compares each stream.
 
 ### Build and run tests
 
@@ -54,7 +45,7 @@ The viewer reads the six nominal CSV and parcel streams. The balance audit addit
 (cd engine && bash gradlew --no-daemon build :cli:installDist)
 ```
 
-The recorded clean build passed 227 Core and 48 CLI tests. See the HTML test reports under `engine/core/build/reports/tests/test/` and `engine/cli/build/reports/tests/test/`. The new moving-bed cases cover equal and reversed heat links, vertical overlap, inversion, damage with byte-preserved parcel inventories, gel junctions, material renaming, public pool parity, a seeded stress run and invalid inputs. They exercise the package-private solver. Run the study scripts separately for the scientific comparisons.
+The research build passed 227 Core and 48 CLI tests. The [0.8.0 release](../docs/DYNAMIC.md) adds five CLI tests. See the HTML test reports under `engine/core/build/reports/tests/test/` and `engine/cli/build/reports/tests/test/`. The new moving-bed cases cover equal and reversed heat links, vertical overlap, inversion, damage with byte-preserved parcel inventories, gel junctions, material renaming, public pool parity, a seeded stress run and invalid inputs. They exercise the package-private solver. Run the study scripts separately for the scientific comparisons.
 
 ### Generate the six primary histories, replay them and vary the assumptions
 

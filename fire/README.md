@@ -1,6 +1,6 @@
 # Fire and Ice  ·  experimental workbench
 
-This directory belongs to the isolated `experiment/fire-and-ice` branch based on Lab 0.5.0 at `84749a9713bcd67383f48d8b25a41330e69e8fb6`. The experiment adds package-private Java transport code and an offline Metal renderer. It does not update the shipping CLI, file format, desktop app or pinned historical JARs. Never substitute an experimental JAR for the release JAR with the same version string.
+This research started on a separate branch based on Lab 0.5.0. Core 0.8.0 contains the experimental package-private solver. See [CLI recording and replay](../engine/docs/studies.md) or inspect both histories in Lab 0.6.0 via **Experiment → Film studies (offline)**. The independent Metal workflow remains optional.
 
 Start with the [design](Plan.md), [capability audit and equations](Cold-evidence.md), [numerical tests](verification/test-design.md) and [unaltered release checks](verification/baseline-check.md). All times in this study refer to a virtual model. No nitrogen exposure, microbial process or safety assessment is represented.
 

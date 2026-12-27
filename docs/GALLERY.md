@@ -1,5 +1,7 @@
 # Inside Gastronomica Lab
 
+See [Lab 0.6.0 offline film studies](../labs/studies/README.md) for four interactive comparisons and the [release evidence](DYNAMIC.md) for their source records. The captures below retain their original versions.
+
 [Run the application](../README.md#run-lab) · [Repeat the research](EVIDENCE.md) · [Field mapping](../labs/macos/docs/StripRendering.md)
 
 These captures show the native interface and the local scientific reports. Each pair comes from a controlled history. The pictures are outputs of the model. They do not establish cooking quality or safety.

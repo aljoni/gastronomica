@@ -6,6 +6,10 @@ Gastronomica 0.8.0 is a Java 21 library for simulating how food materials change
 
 Read the [material architecture assessment](docs/general-materials.md) for where catalogue keys stop, how material properties select reactions and what new profiles can express today. The [fragmented materials benchmark](docs/fragments.md) outlines a future comparison of whole, loose and compacted material at equal constituent masses.
 
+## Dynamic materials in 0.8.0
+
+[CLI study presets](docs/studies.md) provide the public entry points to experimental phase panels and moving beds. These implementations are package-private. Both extend the conservative column model. The [frozen panel](../fire/Cold-evidence.md) exchanges heat between neighbouring columns. The [moving bed](../stir/Mechanics.md) carries the material inventory and previous transformations with each parcel. The Gradle CLI build needs the sibling `fire` and `stir` directories. Core still builds separately.
+
 ## Cooking environments in 0.7.0
 
 Run [an empty plate and a separate specimen](docs/pan-lifecycle.md) or [a prescribed oven and cooling rack](docs/oven.md). An optional setting law feeds gas and water volume changes back into one-dimensional transport. The wheat preparation calls the ordinary mixture and fermentation APIs.
@@ -67,7 +71,7 @@ Open the generated HTML locally. Only the reporting and audit scripts require Py
 | [Sear and turn](examples/moisture/sear-turn-rest.gastro) and [bake](examples/moisture/porous-bake.gastro) | Peak versus current temperature, browning, transformations and water profiles. |
 | [Layered client](examples/Layered.java) | A porous cap and a pressure-bearing interior, separate constitutive laws and checkpoint continuation. |
 
-The [application contract](docs/moisture-api.md) distinguishes physical fields from qualitative indicators. [Changing geometry](docs/evolving-geometry.md) and [vacuum and freeze-drying](docs/pressure-roadmap.md) are research plans. The 0.5.0 slab implements partial volume change. Spatial ice and general remeshing remain unsupported.
+The [application contract](docs/moisture-api.md) distinguishes physical fields from qualitative indicators. [Changing geometry](docs/evolving-geometry.md) and [vacuum and freeze-drying](docs/pressure-roadmap.md) are research plans. The 0.5.0 slab implements partial volume change. Spatial ice is confined to the experimental panel. General remeshing remains unsupported.
 
 ## Spatial transport in 0.3.0
 

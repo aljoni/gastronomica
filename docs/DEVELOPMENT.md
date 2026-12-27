@@ -1,14 +1,17 @@
 # Architecture and development
 
-The Gradle root is [engine](../engine). It has no reference to a native build. The macOS project builds with a pinned library, a checkout or a supplied JAR. A new client is free to use the Java library in process or to introduce a transport adapter. It should consume the same observable state.
+The Gradle root is [engine](../engine). It has no reference to a native build. The macOS project builds with the checkout or a supplied JAR. A new client is free to use the Java library in process or to introduce a transport adapter. It should consume the same observable state.
 
 ```text
 engine/
   core/                 Java 21 scientific library
-  cli/                  text scenarios and JSON Lines
+  cli/                  text scenarios, JSON Lines and film study adapter
   examples/             public Java clients and inputs
   docs/   tools/        model notes, archived tables, study drivers
+fire/  stir/            experimental recorders, protocols, offline renderers
+cinema/                 original histories, digest checks and production recipes
 labs/
+  studies/              recorded data and offline inspector packaging
   desktop/
     src/      tests/    Windows and Linux UI, graphics, audio and checks
     launcher/ licenses/ portable entry points and third-party terms
@@ -43,8 +46,8 @@ Run from the repository root. The first two groups are independent of the native
 ```sh
 python3 tools/check.py
 (cd engine && ./gradlew clean build :cli:installDist)
-(cd engine && java -cp core/build/libs/gastronomica-0.7.0.jar examples/FirstSlab.java)
-(cd engine && java -cp core/build/libs/gastronomica-0.7.0.jar examples/Compare.java)
+(cd engine && java -cp core/build/libs/gastronomica-0.8.0.jar examples/FirstSlab.java)
+(cd engine && java -cp core/build/libs/gastronomica-0.8.0.jar examples/Compare.java)
 ```
 
 Gradle 9.5.0 uses the wrapper's pinned distribution digest. On first use allow downloads for Gradle and Maven Central. For a prepared cache use `./gradlew --offline build`. On Windows the test command is `.\engine\gradlew.bat -p engine build :cli:installDist` in PowerShell. Do not infer platform support from the presence of a wrapper.
@@ -81,4 +84,4 @@ python3 build.py --target candidates
 
 ## Automation boundary
 
-[CI](../.github/workflows/verify.yml) has read-only repository permission. The matrix builds and tests Core and CLI on three OS families. Windows and Linux check their extracted portable packages and CLI parity. Linux also runs a virtual display with Mesa software rendering, the Java example, reaction and mechanics regressions. macOS exercises native worker, sound and controls alongside portable headless checks. A genuine GPU, audible sound and manual input still need local verification. Inspect the [Actions runs](https://github.com/aljoni/gastronomica/actions/workflows/verify.yml) for the exact commit before citing hosted results.
+[CI](../.github/workflows/verify.yml) has read-only repository permission. The matrix builds and tests Core and CLI on three OS families, including Linux ARM64. The study matrix compares the 21 summary streams and repeats each schedule. Windows and x86-64 Linux check their extracted portable packages and CLI parity. Linux also runs a virtual display with Mesa software rendering, the Java example, reaction and mechanics regressions. macOS exercises native worker, sound and controls alongside portable headless checks. A genuine GPU, audible sound and manual input still need local verification. Inspect the [Actions runs](https://github.com/aljoni/gastronomica/actions/workflows/verify.yml) for the exact commit before citing hosted results.
