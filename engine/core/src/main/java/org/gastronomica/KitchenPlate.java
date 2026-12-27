@@ -95,13 +95,14 @@ final class KitchenPlate {
     void advance(int clockHz) {
         double dt=1.0/hz;
         String on=attached();
-        if(on!=null) replace(on,strips.get(on).advance(1.0/clockHz,dt,room));
-        else for(int i=0;i<hz/clockHz;i++) {
-            if(oil==null) pan=pan.advance(dt,room,false,false,List.of());
+        // Keep the integer subcycle count. ceil(1/(1/49.0)) would take 50 steps.
+        for(int i=0;i<hz/clockHz;i++) {
+            if(on!=null) replace(on,strips.get(on).advance(dt,dt,room));
+            else if(oil==null) pan=pan.advance(dt,room,false,false,List.of());
             else oil.advance(dt,resting);
+            for(var e:strips.entrySet()) if(!e.getKey().equals(on))
+                e.setValue(e.getValue().advance(dt,dt,room));
         }
-        for(var e:strips.entrySet()) if(!e.getKey().equals(on))
-            e.setValue(e.getValue().advance(1.0/clockHz,dt,room));
     }
 
     void count(Totals t) {

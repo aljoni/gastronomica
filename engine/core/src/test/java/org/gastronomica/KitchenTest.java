@@ -207,4 +207,27 @@ class KitchenTest {
         }
         assertArrayEquals(k.save(),b.save()); budget(b);
     }
+    @Test void awkwardPlateFrequencyHasExactlyTheSameStepsAcrossCommunicationRates() {
+        var air=Boundary.air(22,10,.9,.008,1200);
+        var slab=PorousFood.uniform(make("beef",.004,8),Geometry.slab(.004,.001,16),
+                Transport.defaults(),MoistureMaterial.muscle()).deform(Deformation.isotropic(.5));
+        var lane=new StripAssembly.Lane(slab,StripMechanics.Material.fibrous(0),PanPool.DEFAULT_DRAIN_RATE);
+        var body=StripAssembly.start(73,.15,9.81,true,Collections.nCopies(7,List.of(lane)),null,
+                new StripAssembly.Environment(0,310,air,false,false));
+        var mount=new Mount("p","a",new Packet(body.save()));
+        var slow=new Kitchen(1);
+        var fast=new Kitchen(49);
+        for(var k:List.of(slow,fast)) {
+            k.apply(new Plate("p",165,700,900,2.5,22,170,49),mount);
+            k.advanceTo(k.hz());
+            budget(k);
+        }
+        assertEquals(slow.plate("p"),fast.plate("p"));
+        for(var k:List.of(slow,fast)) {
+            k.apply(new Unload("p",air));
+            k.advanceTo(2L*k.hz());
+            budget(k);
+        }
+        assertEquals(slow.plate("p"),fast.plate("p"));
+    }
 }
