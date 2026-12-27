@@ -35,3 +35,34 @@ tasks.register('spatialBenchmark', JavaExec) {
     classpath = sourceSets.main.runtimeClasspath
     jvmArgs '-Xms256m', '-Xmx256m'
 }
+
+// Bundle offline examples, film viewers and reference hashes. Point background
+// reading at the corresponding tagged source, keeping local references local.
+distributions.main.contents {
+    def source = "https://github.com/aljoni/gastronomica/blob/core-v${project.version}/"
+    filteringCharset = 'UTF-8'
+    from(rootProject.file('..')) {
+        include 'LICENSE', 'NOTICE', 'third-party/gradle/LICENSE', 'third-party/gradle/NOTICE'
+        include 'docs/expected/*.sha256', 'docs/AI-DEVELOPMENT.md', 'fire/graphs.py', 'stir/view.py'
+    }
+    from(rootProject.file('../THIRD_PARTY.md')) {
+        filter { String line -> line.replaceAll(/\]\((engine|labs|docs)\//, '](' + source + '$1/') }
+    }
+    from(rootProject.file('examples')) {
+        into 'examples'
+        exclude '**/*.java'
+    }
+    from(rootProject.file('docs')) {
+        into 'docs'
+        include 'studies.md', 'brine.tsv', 'cli.md', 'oven-cli.md', 'strip-cli.md', 'moisture-cli.md'
+        filesMatching('*.md') {
+            filter { String line ->
+                line.replace('](../../docs/expected/', '](expected/')
+                    .replace('](../../', '](' + source)
+                    .replaceAll(/\]\(\.\.\/(core|cli)\//, '](' + source + 'engine/$1/')
+                    .replaceAll(/\]\((?!studies|cli|oven-cli|strip-cli|moisture-cli)([\w-]+\.md)/,
+                                '](' + source + 'engine/docs/$1')
+            }
+        }
+    }
+}

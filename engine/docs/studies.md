@@ -55,7 +55,7 @@ The manifest records SHA-256 for the generated data, in filename order. Verify a
 
 - [Fire and Ice](../../docs/expected/fire.sha256) · [Breaking Apart](../../docs/expected/mince.sha256) · [The Art of Scrambling](../../docs/expected/egg.sha256)
 
-With a source checkout, start at the repository root and replace `RUN` below with your actual output directory. A successful comparison prints nothing.
+Start at the CLI distribution or source repository root and replace `RUN` below with your actual output directory. A successful comparison prints nothing.
 
 ```sh
 cmp docs/expected/egg.sha256 RUN/SHA256SUMS
@@ -71,12 +71,14 @@ For a summary recording, compare only the reference lines without `.f32`. Files 
 
 The [fire reader](../../fire/README.md#read-the-evidence) documents the spatial field axes. The [stirring guide](../../stir/README.md) covers both motion experiments, including group, trajectory and depth records. The full sensitivity sets require the additional source commands in those guides. Neither sensitivity variants nor film rendering are needed for the primary CLI runs.
 
-The optional offline viewers use Python 3 from the repository root. If the example output directories live under `runs/` there, the commands below generate both HTML pages. The stirring viewer expects all six recordings in a single directory. The staging step needs an extra 400 MiB of free space and creates a fresh folder.
+The optional offline viewers use Python 3.10+ from the CLI distribution or repository root. If the example output directories live under `runs/` there, the commands below generate both HTML pages. The stirring viewer expects all six recordings in a single directory. The staging step needs an extra 400 MiB of free space and creates a fresh folder.
 
 ```sh
 python3 fire/graphs.py runs/fire.html --states runs/fire
-python3 -c "from pathlib import Path; from shutil import copyfile; d=Path('runs/matched'); d.mkdir(); [copyfile(p,d/p.name) for n in ('egg','mince') for p in (d.parent/n).glob(n+'-*') if p.suffix in ('.csv','.f32')]"
+mkdir runs/matched
+cp runs/egg/egg-* runs/matched/
+cp runs/mince/mince-* runs/matched/
 python3 stir/view.py runs/matched runs/stirring.html
 ```
 
-Use `python` in place of `python3` where appropriate. Open the resulting HTML files in a browser. The viewers sample the numerical records for display. Quantitative checks should use the complete CSV and binary data.
+On Windows PowerShell use `python` in place of `python3`, `New-Item -ItemType Directory runs/matched` for the fresh folder and `Copy-Item` for each `cp`. Open the resulting HTML files in a browser. The viewers sample the numerical records for display. Quantitative checks should use the complete CSV and binary data.
