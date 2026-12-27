@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="888" viewBox="0 0 1320 888">
+<title>Turn counts were sensitive to the time step</title>
+<desc>One perturbation at a time around the combined treatment. Values are endpoints after 180 seconds with food present.</desc>
+<rect x="0.00" y="0.00" width="1320.00" height="888.00" rx="0" fill="#10191d"/>
+<text x="54.00" y="52.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="15" fill="#ffb065" text-anchor="start">G A S T R O N O M I C A     /     B R E A T H   O F   T H E   W O K</text>
+<text x="1266.00" y="52.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="15" fill="#acbfc5" text-anchor="end">VIRTUAL EXPERIMENT    /    03</text>
+<text x="52.00" y="119.00" font-family="Georgia, serif" font-weight="400" font-size="49" fill="#fcf6e8" text-anchor="start">Turn counts were sensitive to the time step</text>
+<text x="54.00" y="160.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="21" fill="#acbfc5" text-anchor="start">One perturbation at a time around the combined treatment. Values are endpoints after 180 seconds with food present.</text>
+<path d="M54.00 831.00L1266.00 831.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="54.00" y="862.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="start">Gastronomica    /    Deterministic model outputs     •     No experimental uncertainty estimates</text>
+<text x="1266.00" y="862.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="end">Not for food safety assessment</text>
+<rect x="54.00" y="201.00" width="1212.00" height="498.00" rx="10" fill="#19252b"/>
+<text x="400.00" y="245.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="19" fill="#acbfc5" text-anchor="middle">Mean °C</text>
+<text x="585.00" y="245.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="19" fill="#acbfc5" text-anchor="middle">Loss g</text>
+<text x="770.00" y="245.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="19" fill="#acbfc5" text-anchor="middle">Contact s</text>
+<text x="955.00" y="245.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="19" fill="#acbfc5" text-anchor="middle">Turns</text>
+<text x="1140.00" y="245.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="19" fill="#acbfc5" text-anchor="middle">Protein %</text>
+<text x="78.00" y="245.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="19" fill="#acbfc5" text-anchor="start">Treatment</text>
+<path d="M76.00 261.00L1244.00 261.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="78.00" y="298.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="20" fill="#59d5bc" text-anchor="start">Both · reference</text>
+<text x="400.00" y="292.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#59d5bc" text-anchor="middle">51.18</text>
+<text x="585.00" y="292.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#59d5bc" text-anchor="middle">4.89</text>
+<text x="770.00" y="292.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#59d5bc" text-anchor="middle">76.70</text>
+<text x="955.00" y="292.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#59d5bc" text-anchor="middle">139</text>
+<text x="1140.00" y="292.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#59d5bc" text-anchor="middle">24.02</text>
+<path d="M76.00 333.00L1244.00 333.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="78.00" y="370.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="20" fill="#fcf6e8" text-anchor="start">Finer shell</text>
+<text x="400.00" y="364.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">51.95</text>
+<path d="M328.00 385.00L472.00 385.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M400.00 378.00L400.00 392.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M400.00 385.00L411.00 385.00" stroke="#59d5bc" stroke-width="5" stroke-linecap="round"/>
+<text x="585.00" y="364.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">4.73</text>
+<path d="M513.00 385.00L657.00 385.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M585.00 378.00L585.00 392.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M585.00 385.00L577.05 385.00" stroke="#59d5bc" stroke-width="5" stroke-linecap="round"/>
+<text x="770.00" y="364.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">77.01</text>
+<path d="M698.00 385.00L842.00 385.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M770.00 378.00L770.00 392.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M770.00 385.00L772.79 385.00" stroke="#59d5bc" stroke-width="5" stroke-linecap="round"/>
+<text x="955.00" y="364.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">152</text>
+<path d="M883.00 385.00L1027.00 385.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M955.00 378.00L955.00 392.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M955.00 385.00L964.36 385.00" stroke="#59d5bc" stroke-width="5" stroke-linecap="round"/>
+<text x="1140.00" y="364.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">27.67</text>
+<path d="M1068.00 385.00L1212.00 385.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M1140.00 378.00L1140.00 392.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M1140.00 385.00L1153.13 385.00" stroke="#59d5bc" stroke-width="5" stroke-linecap="round"/>
+<path d="M76.00 405.00L1244.00 405.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="78.00" y="442.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="20" fill="#fcf6e8" text-anchor="start">Twice the depth cells</text>
+<text x="400.00" y="436.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">52.29</text>
+<path d="M328.00 457.00L472.00 457.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M400.00 450.00L400.00 464.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M400.00 457.00L415.94 457.00" stroke="#59d5bc" stroke-width="5" stroke-linecap="round"/>
+<text x="585.00" y="436.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">5.21</text>
+<path d="M513.00 457.00L657.00 457.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M585.00 450.00L585.00 464.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M585.00 457.00L600.42 457.00" stroke="#59d5bc" stroke-width="5" stroke-linecap="round"/>
+<text x="770.00" y="436.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">76.21</text>
+<path d="M698.00 457.00L842.00 457.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M770.00 450.00L770.00 464.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M770.00 457.00L765.60 457.00" stroke="#59d5bc" stroke-width="5" stroke-linecap="round"/>
+<text x="955.00" y="436.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">131</text>
+<path d="M883.00 457.00L1027.00 457.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M955.00 450.00L955.00 464.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M955.00 457.00L949.24 457.00" stroke="#59d5bc" stroke-width="5" stroke-linecap="round"/>
+<text x="1140.00" y="436.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">31.13</text>
+<path d="M1068.00 457.00L1212.00 457.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M1140.00 450.00L1140.00 464.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M1140.00 457.00L1165.59 457.00" stroke="#59d5bc" stroke-width="5" stroke-linecap="round"/>
+<path d="M76.00 477.00L1244.00 477.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="78.00" y="514.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="20" fill="#fcf6e8" text-anchor="start">Half time steps</text>
+<text x="400.00" y="508.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">55.01</text>
+<path d="M328.00 529.00L472.00 529.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M400.00 522.00L400.00 536.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M400.00 529.00L455.12 529.00" stroke="#ffb065" stroke-width="5" stroke-linecap="round"/>
+<text x="585.00" y="508.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">4.79</text>
+<path d="M513.00 529.00L657.00 529.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M585.00 522.00L585.00 536.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M585.00 529.00L580.38 529.00" stroke="#ffb065" stroke-width="5" stroke-linecap="round"/>
+<text x="770.00" y="508.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">81.57</text>
+<path d="M698.00 529.00L842.00 529.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M770.00 522.00L770.00 536.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M770.00 529.00L813.81 529.00" stroke="#ffb065" stroke-width="5" stroke-linecap="round"/>
+<text x="955.00" y="508.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">231</text>
+<path d="M883.00 529.00L1027.00 529.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M955.00 522.00L955.00 536.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M955.00 529.00L1021.24 529.00" stroke="#ffb065" stroke-width="5" stroke-linecap="round"/>
+<text x="1140.00" y="508.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">40.80</text>
+<path d="M1068.00 529.00L1212.00 529.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M1140.00 522.00L1140.00 536.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M1140.00 529.00L1200.39 529.00" stroke="#ffb065" stroke-width="5" stroke-linecap="round"/>
+<path d="M76.00 549.00L1244.00 549.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="78.00" y="586.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="20" fill="#fcf6e8" text-anchor="start">More friction</text>
+<text x="400.00" y="580.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">51.75</text>
+<path d="M328.00 601.00L472.00 601.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M400.00 594.00L400.00 608.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M400.00 601.00L408.14 601.00" stroke="#59d5bc" stroke-width="5" stroke-linecap="round"/>
+<text x="585.00" y="580.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">5.19</text>
+<path d="M513.00 601.00L657.00 601.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M585.00 594.00L585.00 608.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M585.00 601.00L599.14 601.00" stroke="#59d5bc" stroke-width="5" stroke-linecap="round"/>
+<text x="770.00" y="580.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">73.88</text>
+<path d="M698.00 601.00L842.00 601.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M770.00 594.00L770.00 608.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M770.00 601.00L744.58 601.00" stroke="#59d5bc" stroke-width="5" stroke-linecap="round"/>
+<text x="955.00" y="580.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">114</text>
+<path d="M883.00 601.00L1027.00 601.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M955.00 594.00L955.00 608.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M955.00 601.00L937.00 601.00" stroke="#59d5bc" stroke-width="5" stroke-linecap="round"/>
+<text x="1140.00" y="580.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">24.89</text>
+<path d="M1068.00 601.00L1212.00 601.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M1140.00 594.00L1140.00 608.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M1140.00 601.00L1143.13 601.00" stroke="#59d5bc" stroke-width="5" stroke-linecap="round"/>
+<path d="M76.00 621.00L1244.00 621.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="78.00" y="658.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="20" fill="#fcf6e8" text-anchor="start">No added oil</text>
+<text x="400.00" y="652.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">52.33</text>
+<path d="M328.00 673.00L472.00 673.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M400.00 666.00L400.00 680.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M400.00 673.00L416.48 673.00" stroke="#59d5bc" stroke-width="5" stroke-linecap="round"/>
+<text x="585.00" y="652.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">4.08</text>
+<path d="M513.00 673.00L657.00 673.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M585.00 666.00L585.00 680.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M585.00 673.00L545.83 673.00" stroke="#59d5bc" stroke-width="5" stroke-linecap="round"/>
+<text x="770.00" y="652.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">76.80</text>
+<path d="M698.00 673.00L842.00 673.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M770.00 666.00L770.00 680.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M770.00 673.00L770.90 673.00" stroke="#59d5bc" stroke-width="5" stroke-linecap="round"/>
+<text x="955.00" y="652.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">141</text>
+<path d="M883.00 673.00L1027.00 673.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M955.00 666.00L955.00 680.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M955.00 673.00L956.44 673.00" stroke="#59d5bc" stroke-width="5" stroke-linecap="round"/>
+<text x="1140.00" y="652.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="23" fill="#fcf6e8" text-anchor="middle">26.51</text>
+<path d="M1068.00 673.00L1212.00 673.00" stroke="#34474e" stroke-width="3" stroke-linecap="round"/>
+<path d="M1140.00 666.00L1140.00 680.00" stroke="#acbfc5" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M1140.00 673.00L1148.97 673.00" stroke="#59d5bc" stroke-width="5" stroke-linecap="round"/>
+<text x="54.00" y="741.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="17" fill="#acbfc5" text-anchor="start">Bars show change from the reference. Full scales from zero are ±5 °C, ±1.5 g, ±8 s, ±100 turns and ±20 percentage points.</text>
+<text x="54.00" y="775.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="17" fill="#acbfc5" text-anchor="start">Protein is the fraction denatured, weighted by protein mass. The orange row halves each motion and thermal step.</text>
+<text x="54.00" y="807.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="17" fill="#fcf6e8" text-anchor="start">Small changes in the mean temperature can coexist with substantial differences in discrete turnover and transformation.</text>
+</svg>

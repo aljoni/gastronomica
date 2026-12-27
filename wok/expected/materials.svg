@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="888" viewBox="0 0 1320 888">
+<title>A common average hides different exposures</title>
+<desc>At 180 seconds after loading, the same mechanical treatment can heat one group while cooling another relative to rest.</desc>
+<rect x="0.00" y="0.00" width="1320.00" height="888.00" rx="0" fill="#10191d"/>
+<text x="54.00" y="52.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="15" fill="#ffb065" text-anchor="start">G A S T R O N O M I C A     /     B R E A T H   O F   T H E   W O K</text>
+<text x="1266.00" y="52.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="15" fill="#acbfc5" text-anchor="end">VIRTUAL EXPERIMENT    /    02</text>
+<text x="52.00" y="119.00" font-family="Georgia, serif" font-weight="400" font-size="49" fill="#fcf6e8" text-anchor="start">A common average hides different exposures</text>
+<text x="54.00" y="160.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="21" fill="#acbfc5" text-anchor="start">At 180 seconds after loading, the same mechanical treatment can heat one group while cooling another relative to rest.</text>
+<path d="M54.00 831.00L1266.00 831.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="54.00" y="862.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="start">Gastronomica    /    Deterministic model outputs     •     No experimental uncertainty estimates</text>
+<text x="1266.00" y="862.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="end">Not for food safety assessment</text>
+<rect x="54.00" y="202.00" width="391.00" height="555.00" rx="10" fill="#19252b"/>
+<text x="75.00" y="254.00" font-family="Georgia, serif" font-weight="400" font-size="35" fill="#fcf6e8" text-anchor="start">Beef</text>
+<text x="420.00" y="251.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="17" fill="#acbfc5" text-anchor="end">38 parcels</text>
+<text x="75.00" y="301.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="19" fill="#fcf6e8" text-anchor="start">Mean temperature   /   °C</text>
+<path d="M153.00 321.00L153.00 464.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="153.00" y="489.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="15" fill="#acbfc5" text-anchor="middle">0</text>
+<path d="M259.50 321.00L259.50 464.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="259.50" y="489.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="15" fill="#acbfc5" text-anchor="middle">40</text>
+<path d="M366.00 321.00L366.00 464.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="366.00" y="489.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="15" fill="#acbfc5" text-anchor="middle">80</text>
+<text x="75.00" y="343.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#c8d5dd" text-anchor="start">Rest</text>
+<path d="M153.00 337.00L226.83 337.00" stroke="#c8d5dd" stroke-width="6" stroke-linecap="round"/>
+<text x="418.00" y="343.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#c8d5dd" text-anchor="end">27.7</text>
+<text x="75.00" y="380.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#ffb065" text-anchor="start">Blade</text>
+<path d="M153.00 374.00L275.77 374.00" stroke="#ffb065" stroke-width="6" stroke-linecap="round"/>
+<text x="418.00" y="380.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#ffb065" text-anchor="end">46.1</text>
+<text x="75.00" y="417.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#a299ff" text-anchor="start">Toss</text>
+<path d="M153.00 411.00L233.04 411.00" stroke="#a299ff" stroke-width="6" stroke-linecap="round"/>
+<text x="418.00" y="417.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#a299ff" text-anchor="end">30.1</text>
+<text x="75.00" y="454.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#59d5bc" text-anchor="start">Both</text>
+<path d="M153.00 448.00L266.92 448.00" stroke="#59d5bc" stroke-width="6" stroke-linecap="round"/>
+<text x="418.00" y="454.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#59d5bc" text-anchor="end">42.8</text>
+<text x="75.00" y="533.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="19" fill="#fcf6e8" text-anchor="start">Mean contact   /   s</text>
+<path d="M153.00 553.00L153.00 696.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="153.00" y="721.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="15" fill="#acbfc5" text-anchor="middle">0</text>
+<path d="M259.50 553.00L259.50 696.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="259.50" y="721.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="15" fill="#acbfc5" text-anchor="middle">90</text>
+<path d="M366.00 553.00L366.00 696.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="366.00" y="721.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="15" fill="#acbfc5" text-anchor="middle">180</text>
+<text x="75.00" y="575.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#c8d5dd" text-anchor="start">Rest</text>
+<path d="M153.00 569.00L202.79 569.00" stroke="#c8d5dd" stroke-width="6" stroke-linecap="round"/>
+<text x="418.00" y="575.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#c8d5dd" text-anchor="end">42.1</text>
+<text x="75.00" y="612.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#ffb065" text-anchor="start">Blade</text>
+<path d="M153.00 606.00L231.35 606.00" stroke="#ffb065" stroke-width="6" stroke-linecap="round"/>
+<text x="418.00" y="612.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#ffb065" text-anchor="end">66.2</text>
+<text x="75.00" y="649.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#a299ff" text-anchor="start">Toss</text>
+<path d="M153.00 643.00L212.23 643.00" stroke="#a299ff" stroke-width="6" stroke-linecap="round"/>
+<text x="418.00" y="649.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#a299ff" text-anchor="end">50.1</text>
+<text x="75.00" y="686.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#59d5bc" text-anchor="start">Both</text>
+<path d="M153.00 680.00L223.69 680.00" stroke="#59d5bc" stroke-width="6" stroke-linecap="round"/>
+<text x="418.00" y="686.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#59d5bc" text-anchor="end">59.7</text>
+<rect x="464.00" y="202.00" width="391.00" height="555.00" rx="10" fill="#19252b"/>
+<text x="485.00" y="254.00" font-family="Georgia, serif" font-weight="400" font-size="35" fill="#fcf6e8" text-anchor="start">Pepper</text>
+<text x="830.00" y="251.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="17" fill="#acbfc5" text-anchor="end">36 parcels</text>
+<text x="485.00" y="301.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="19" fill="#fcf6e8" text-anchor="start">Mean temperature   /   °C</text>
+<path d="M563.00 321.00L563.00 464.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="563.00" y="489.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="15" fill="#acbfc5" text-anchor="middle">0</text>
+<path d="M669.50 321.00L669.50 464.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="669.50" y="489.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="15" fill="#acbfc5" text-anchor="middle">40</text>
+<path d="M776.00 321.00L776.00 464.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="776.00" y="489.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="15" fill="#acbfc5" text-anchor="middle">80</text>
+<text x="485.00" y="343.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#c8d5dd" text-anchor="start">Rest</text>
+<path d="M563.00 337.00L759.39 337.00" stroke="#c8d5dd" stroke-width="6" stroke-linecap="round"/>
+<text x="828.00" y="343.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#c8d5dd" text-anchor="end">73.8</text>
+<text x="485.00" y="380.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#ffb065" text-anchor="start">Blade</text>
+<path d="M563.00 374.00L727.17 374.00" stroke="#ffb065" stroke-width="6" stroke-linecap="round"/>
+<text x="828.00" y="380.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#ffb065" text-anchor="end">61.7</text>
+<text x="485.00" y="417.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#a299ff" text-anchor="start">Toss</text>
+<path d="M563.00 411.00L748.92 411.00" stroke="#a299ff" stroke-width="6" stroke-linecap="round"/>
+<text x="828.00" y="417.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#a299ff" text-anchor="end">69.8</text>
+<text x="485.00" y="454.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#59d5bc" text-anchor="start">Both</text>
+<path d="M563.00 448.00L728.77 448.00" stroke="#59d5bc" stroke-width="6" stroke-linecap="round"/>
+<text x="828.00" y="454.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#59d5bc" text-anchor="end">62.3</text>
+<text x="485.00" y="533.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="19" fill="#fcf6e8" text-anchor="start">Mean contact   /   s</text>
+<path d="M563.00 553.00L563.00 696.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="563.00" y="721.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="15" fill="#acbfc5" text-anchor="middle">0</text>
+<path d="M669.50 553.00L669.50 696.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="669.50" y="721.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="15" fill="#acbfc5" text-anchor="middle">90</text>
+<path d="M776.00 553.00L776.00 696.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="776.00" y="721.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="15" fill="#acbfc5" text-anchor="middle">180</text>
+<text x="485.00" y="575.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#c8d5dd" text-anchor="start">Rest</text>
+<path d="M563.00 569.00L776.00 569.00" stroke="#c8d5dd" stroke-width="6" stroke-linecap="round"/>
+<text x="828.00" y="575.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#c8d5dd" text-anchor="end">180.0</text>
+<text x="485.00" y="612.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#ffb065" text-anchor="start">Blade</text>
+<path d="M563.00 606.00L668.04 606.00" stroke="#ffb065" stroke-width="6" stroke-linecap="round"/>
+<text x="828.00" y="612.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#ffb065" text-anchor="end">88.8</text>
+<text x="485.00" y="649.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#a299ff" text-anchor="start">Toss</text>
+<path d="M563.00 643.00L749.12 643.00" stroke="#a299ff" stroke-width="6" stroke-linecap="round"/>
+<text x="828.00" y="649.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#a299ff" text-anchor="end">157.3</text>
+<text x="485.00" y="686.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#59d5bc" text-anchor="start">Both</text>
+<path d="M563.00 680.00L673.79 680.00" stroke="#59d5bc" stroke-width="6" stroke-linecap="round"/>
+<text x="828.00" y="686.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#59d5bc" text-anchor="end">93.6</text>
+<rect x="874.00" y="202.00" width="391.00" height="555.00" rx="10" fill="#19252b"/>
+<text x="895.00" y="254.00" font-family="Georgia, serif" font-weight="400" font-size="35" fill="#fcf6e8" text-anchor="start">Onion</text>
+<text x="1240.00" y="251.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="17" fill="#acbfc5" text-anchor="end">17 parcels</text>
+<text x="895.00" y="301.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="19" fill="#fcf6e8" text-anchor="start">Mean temperature   /   °C</text>
+<path d="M973.00 321.00L973.00 464.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="973.00" y="489.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="15" fill="#acbfc5" text-anchor="middle">0</text>
+<path d="M1079.50 321.00L1079.50 464.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="1079.50" y="489.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="15" fill="#acbfc5" text-anchor="middle">40</text>
+<path d="M1186.00 321.00L1186.00 464.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="1186.00" y="489.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="15" fill="#acbfc5" text-anchor="middle">80</text>
+<text x="895.00" y="343.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#c8d5dd" text-anchor="start">Rest</text>
+<path d="M973.00 337.00L1150.38 337.00" stroke="#c8d5dd" stroke-width="6" stroke-linecap="round"/>
+<text x="1238.00" y="343.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#c8d5dd" text-anchor="end">66.6</text>
+<text x="895.00" y="380.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#ffb065" text-anchor="start">Blade</text>
+<path d="M973.00 374.00L1141.06 374.00" stroke="#ffb065" stroke-width="6" stroke-linecap="round"/>
+<text x="1238.00" y="380.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#ffb065" text-anchor="end">63.1</text>
+<text x="895.00" y="417.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#a299ff" text-anchor="start">Toss</text>
+<path d="M973.00 411.00L1106.98 411.00" stroke="#a299ff" stroke-width="6" stroke-linecap="round"/>
+<text x="1238.00" y="417.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#a299ff" text-anchor="end">50.3</text>
+<text x="895.00" y="454.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#59d5bc" text-anchor="start">Both</text>
+<path d="M973.00 448.00L1120.31 448.00" stroke="#59d5bc" stroke-width="6" stroke-linecap="round"/>
+<text x="1238.00" y="454.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#59d5bc" text-anchor="end">55.3</text>
+<text x="895.00" y="533.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="19" fill="#fcf6e8" text-anchor="start">Mean contact   /   s</text>
+<path d="M973.00 553.00L973.00 696.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="973.00" y="721.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="15" fill="#acbfc5" text-anchor="middle">0</text>
+<path d="M1079.50 553.00L1079.50 696.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="1079.50" y="721.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="15" fill="#acbfc5" text-anchor="middle">90</text>
+<path d="M1186.00 553.00L1186.00 696.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="1186.00" y="721.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="15" fill="#acbfc5" text-anchor="middle">180</text>
+<text x="895.00" y="575.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#c8d5dd" text-anchor="start">Rest</text>
+<path d="M973.00 569.00L1144.09 569.00" stroke="#c8d5dd" stroke-width="6" stroke-linecap="round"/>
+<text x="1238.00" y="575.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#c8d5dd" text-anchor="end">144.6</text>
+<text x="895.00" y="612.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#ffb065" text-anchor="start">Blade</text>
+<path d="M973.00 606.00L1091.81 606.00" stroke="#ffb065" stroke-width="6" stroke-linecap="round"/>
+<text x="1238.00" y="612.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#ffb065" text-anchor="end">100.4</text>
+<text x="895.00" y="649.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#a299ff" text-anchor="start">Toss</text>
+<path d="M973.00 643.00L1095.57 643.00" stroke="#a299ff" stroke-width="6" stroke-linecap="round"/>
+<text x="1238.00" y="649.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#a299ff" text-anchor="end">103.6</text>
+<text x="895.00" y="686.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#59d5bc" text-anchor="start">Both</text>
+<path d="M973.00 680.00L1066.22 680.00" stroke="#59d5bc" stroke-width="6" stroke-linecap="round"/>
+<text x="1238.00" y="686.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="17" fill="#59d5bc" text-anchor="end">78.8</text>
+<text x="54.00" y="790.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="17" fill="#acbfc5" text-anchor="start">The two pepper colours share one formulation. Temperatures use remaining mass. Contact uses equal weights within a group.</text>
+<text x="54.00" y="814.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="17" fill="#acbfc5" text-anchor="start">Group placement and thickness also vary. The differences cannot be attributed to composition alone.</text>
+</svg>

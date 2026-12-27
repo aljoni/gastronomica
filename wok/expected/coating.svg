@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="888" viewBox="0 0 1320 888">
+<title>An unstable pool survived the balance checks</title>
+<desc>A fixed cell alternated between deep and shallow oil in the pilot. The vessel was at rest during this interval.</desc>
+<rect x="0.00" y="0.00" width="1320.00" height="888.00" rx="0" fill="#10191d"/>
+<text x="54.00" y="52.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="15" fill="#ffb065" text-anchor="start">G A S T R O N O M I C A     /     B R E A T H   O F   T H E   W O K</text>
+<text x="1266.00" y="52.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="15" fill="#acbfc5" text-anchor="end">VIRTUAL EXPERIMENT    /    06</text>
+<text x="52.00" y="119.00" font-family="Georgia, serif" font-weight="400" font-size="49" fill="#fcf6e8" text-anchor="start">An unstable pool survived the balance checks</text>
+<text x="54.00" y="160.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="21" fill="#acbfc5" text-anchor="start">A fixed cell alternated between deep and shallow oil in the pilot. The vessel was at rest during this interval.</text>
+<path d="M54.00 831.00L1266.00 831.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="54.00" y="862.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="start">Gastronomica    /    Deterministic model outputs     •     No experimental uncertainty estimates</text>
+<text x="1266.00" y="862.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="end">Not for food safety assessment</text>
+<rect x="54.00" y="207.00" width="594.00" height="491.00" rx="10" fill="#19252b"/>
+<text x="82.00" y="251.00" font-family="Georgia, serif" font-weight="400" font-size="25" fill="#fcf6e8" text-anchor="start">12 × 24 shell</text>
+<text x="613.00" y="251.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="17" fill="#acbfc5" text-anchor="end">Ring 0, sector 11</text>
+<path d="M119.00 591.00L600.00 591.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="105.00" y="596.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="end">0</text>
+<path d="M119.00 524.00L600.00 524.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="105.00" y="529.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="end">2</text>
+<path d="M119.00 457.00L600.00 457.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="105.00" y="462.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="end">4</text>
+<path d="M119.00 390.00L600.00 390.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="105.00" y="395.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="end">6</text>
+<path d="M119.00 323.00L600.00 323.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="105.00" y="328.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="end">8</text>
+<text x="119.00" y="624.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="middle">269.00</text>
+<text x="239.25" y="624.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="middle">269.25</text>
+<text x="359.50" y="624.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="middle">269.50</text>
+<text x="479.75" y="624.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="middle">269.75</text>
+<text x="600.00" y="624.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="middle">270.00</text>
+<polyline fill="none" stroke="#ffb065" stroke-linejoin="round" stroke-width="2.4" points="119.00,501.55 127.02,367.24 135.03,501.50 143.05,367.36 151.07,501.55 159.08,367.31 167.10,501.52 175.12,367.36 183.13,501.54 191.15,367.37 199.17,501.55 207.18,367.32 215.20,501.53 223.22,367.45 231.23,501.58 239.25,367.28 247.27,501.51 255.28,367.53 263.30,501.61 271.32,367.27 279.33,501.51 287.35,367.57 295.37,501.63 303.38,367.33 311.40,501.53 319.42,367.54 327.43,501.62 335.45,367.34 343.47,501.54 351.48,367.55 359.50,501.62 367.52,367.37 375.53,501.55 383.55,367.58 391.57,501.63 399.58,367.37 407.60,501.55 415.62,367.59 423.63,501.64 431.65,367.40 439.67,501.56 447.68,367.60 455.70,501.64 463.72,367.43 471.73,501.57 479.75,367.59 487.77,501.64 495.78,367.48 503.80,501.59 511.82,367.57 519.83,501.63 527.85,367.54 535.87,501.61 543.88,367.55 551.90,501.62 559.92,367.60 567.93,501.64 575.95,367.53 583.97,501.61 591.98,367.66 600.00,501.66"/>
+<polyline fill="none" stroke="#59d5bc" stroke-linejoin="round" stroke-width="4" points="119.00,451.82 127.02,451.81 135.03,451.80 143.05,451.78 151.07,451.77 159.08,451.75 167.10,451.74 175.12,451.72 183.13,451.71 191.15,451.70 199.17,451.68 207.18,451.67 215.20,451.66 223.22,451.64 231.23,451.63 239.25,451.61 247.27,451.60 255.28,451.59 263.30,451.57 271.32,451.56 279.33,451.55 287.35,451.54 295.37,451.52 303.38,451.51 311.40,451.50 319.42,451.48 327.43,451.47 335.45,451.46 343.47,451.44 351.48,451.43 359.50,451.42 367.52,451.41 375.53,451.39 383.55,451.38 391.57,451.37 399.58,451.36 407.60,451.35 415.62,451.33 423.63,451.32 431.65,451.31 439.67,451.30 447.68,451.29 455.70,451.27 463.72,451.26 471.73,451.25 479.75,451.24 487.77,451.23 495.78,451.21 503.80,451.20 511.82,451.19 519.83,451.18 527.85,451.17 535.87,451.16 543.88,451.15 551.90,451.13 559.92,451.12 567.93,451.11 575.95,451.10 583.97,451.09 591.98,451.08 600.00,451.07"/>
+<text x="82.00" y="294.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="17" fill="#acbfc5" text-anchor="start">Oil depth    /    mm</text>
+<text x="359.00" y="668.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="17" fill="#acbfc5" text-anchor="middle">Simulation time    /    s</text>
+<rect x="672.00" y="207.00" width="594.00" height="491.00" rx="10" fill="#19252b"/>
+<text x="700.00" y="251.00" font-family="Georgia, serif" font-weight="400" font-size="25" fill="#fcf6e8" text-anchor="start">18 × 32 shell</text>
+<text x="1231.00" y="251.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="17" fill="#acbfc5" text-anchor="end">Ring 0, sector 7</text>
+<path d="M737.00 591.00L1218.00 591.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="723.00" y="596.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="end">0</text>
+<path d="M737.00 524.00L1218.00 524.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="723.00" y="529.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="end">3</text>
+<path d="M737.00 457.00L1218.00 457.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="723.00" y="462.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="end">6</text>
+<path d="M737.00 390.00L1218.00 390.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="723.00" y="395.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="end">9</text>
+<path d="M737.00 323.00L1218.00 323.00" stroke="#34474e" stroke-width="1" stroke-linecap="round"/>
+<text x="723.00" y="328.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="end">12</text>
+<text x="737.00" y="624.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="middle">269.00</text>
+<text x="857.25" y="624.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="middle">269.25</text>
+<text x="977.50" y="624.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="middle">269.50</text>
+<text x="1097.75" y="624.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="middle">269.75</text>
+<text x="1218.00" y="624.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="16" fill="#acbfc5" text-anchor="middle">270.00</text>
+<polyline fill="none" stroke="#ffb065" stroke-linejoin="round" stroke-width="2.4" points="737.00,494.89 745.02,350.71 753.03,494.88 761.05,350.68 769.07,494.87 777.08,350.68 785.10,494.87 793.12,350.67 801.13,494.87 809.15,350.68 817.17,494.87 825.18,350.69 833.20,494.87 841.22,350.71 849.23,494.88 857.25,350.73 865.27,494.89 873.28,350.77 881.30,494.91 889.32,350.81 897.33,494.92 905.35,350.84 913.37,494.94 921.38,350.88 929.40,494.95 937.42,350.90 945.43,494.96 953.45,350.94 961.47,494.98 969.48,350.91 977.50,494.97 985.52,350.90 993.53,494.96 1001.55,350.82 1009.57,494.93 1017.58,350.77 1025.60,494.91 1033.62,350.68 1041.63,494.87 1049.65,350.62 1057.67,494.85 1065.68,350.55 1073.70,494.82 1081.72,350.47 1089.73,494.79 1097.75,350.36 1105.77,494.74 1113.78,350.15 1121.80,494.66 1129.82,349.68 1137.83,494.47 1145.85,348.23 1153.87,493.89 1161.88,346.92 1169.90,493.37 1177.92,347.39 1185.93,493.55 1193.95,348.35 1201.97,493.94 1209.98,348.25 1218.00,493.90"/>
+<polyline fill="none" stroke="#59d5bc" stroke-linejoin="round" stroke-width="4" points="737.00,495.62 745.02,495.62 753.03,495.62 761.05,495.62 769.07,495.61 777.08,495.61 785.10,495.61 793.12,495.61 801.13,495.61 809.15,495.61 817.17,495.60 825.18,495.60 833.20,495.60 841.22,495.60 849.23,495.60 857.25,495.60 865.27,495.60 873.28,495.59 881.30,495.59 889.32,495.59 897.33,495.59 905.35,495.59 913.37,495.59 921.38,495.59 929.40,495.58 937.42,495.58 945.43,495.58 953.45,495.58 961.47,495.58 969.48,495.58 977.50,495.58 985.52,495.57 993.53,495.57 1001.55,495.57 1009.57,495.57 1017.58,495.57 1025.60,495.57 1033.62,495.57 1041.63,495.56 1049.65,495.56 1057.67,495.56 1065.68,495.56 1073.70,495.56 1081.72,495.56 1089.73,495.56 1097.75,495.55 1105.77,495.55 1113.78,495.55 1121.80,495.55 1129.82,495.55 1137.83,495.55 1145.85,495.55 1153.87,495.54 1161.88,495.54 1169.90,495.54 1177.92,495.54 1185.93,495.54 1193.95,495.54 1201.97,495.54 1209.98,495.53 1218.00,495.53"/>
+<text x="700.00" y="294.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="17" fill="#acbfc5" text-anchor="start">Oil depth    /    mm</text>
+<text x="977.00" y="668.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="17" fill="#acbfc5" text-anchor="middle">Simulation time    /    s</text>
+<path d="M72.00 741.00L98.00 741.00" stroke="#ffb065" stroke-width="4" stroke-linecap="round"/>
+<text x="112.00" y="747.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="19" fill="#ffb065" text-anchor="start">Diagnostic pilot</text>
+<path d="M315.00 741.00L341.00 741.00" stroke="#59d5bc" stroke-width="4" stroke-linecap="round"/>
+<text x="355.00" y="747.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="19" fill="#59d5bc" text-anchor="start">With head-exchange limit</text>
+<text x="54.00" y="792.00" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="17" fill="#acbfc5" text-anchor="start">Each pair tracks the same cell, selected by the strongest alternating signal in that grid’s pilot. Vertical scales differ.</text>
+</svg>
