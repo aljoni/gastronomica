@@ -1,0 +1,48 @@
+PASS  Independent snapshot and balance audit
+22 arms, 6622 traces, 27360 cell observations
+Exact repeated observations. Closed and opened states identical through 480 s.
+Mass and energy budgets include the tin and specimen. Oven forcing is external.
+Dissipation and endpoint defect are internal. Spring bounds use sampled states.
+These checks do not resolve the physics between samples or validate the model.
+Maximum absolute discrepancies
+aggregate_coagulated 7.77156e-16
+aggregate_gelatinized 4.44089e-16
+aggregate_mean_C 7.10543e-14
+aggregate_pressure_Pa 8.73115e-11
+aggregate_support 3.33067e-16
+air_kg 1.26716e-18
+area_m2 4.33681e-19
+atmosphere_J 4.79616e-14
+cell_m3 5.08220e-21
+centre_C 1.42109e-14
+constituents_m3 3.38813e-20
+dry_kg 2.16840e-18
+energy_J 1.09531e-07
+energy_meter_J 7.64050e-12
+fixed_spring_J 1.84314e-18
+fixed_stress_Pa 1.33857e-11
+height_m 0.00000e+00
+ideal_gas_Pa 7.27596e-11
+initial_C 3.55271e-15
+initial_Pa 5.82077e-11
+initial_gas_m3 4.23516e-22
+inventory_kg 2.77556e-17
+liquid_kg 2.67147e-16
+mass_kg 4.07156e-16
+mass_meter_kg 2.95678e-17
+matrix_J 5.96856e-13
+mixture_kg 2.08167e-17
+modulus_Pa 0.00000e+00
+peak_Pa 0.00000e+00
+spring_J 6.93889e-18
+storage_J 1.00044e-11
+sum_air_kg 3.38813e-21
+sum_gas_m3 6.77626e-21
+sum_liquid_kg 1.04083e-17
+sum_vapor_kg 5.08220e-21
+tin_J 7.14635e-10
+top_C 0.00000e+00
+vapor_equilibrium_Pa 2.00052e-08
+volume_m3 6.77626e-21
+water_kg 4.02456e-16
+wet_fraction 9.99201e-16

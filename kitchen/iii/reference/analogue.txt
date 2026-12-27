@@ -1,0 +1,9 @@
+Unmatched scale challenge at 600 s. No calibration or validation.
+Shiratori & Matsumoto (1979), Fig. 7. https://doi.org/10.11428/jhej1951.30.231
+Simulated depth minus starting depth, compared with observed apparent rise.
+The graph allowance covers reading uncertainty only. See Measurements.md.
+plain_150   calculated 0.619 mm   graph 10 ± 2 mm at 150 °C   difference -9.381 mm
+plain_200   calculated 0.228 mm   graph 43 ± 2 mm at 200 °C   difference -42.772 mm
+plain_240   calculated 0.734 mm   graph 59 ± 2 mm at 250 °C   difference -58.266 mm
+The hottest simulation has a 240 °C target. The comparison is at 250 °C.
+No corresponding graph reported for the milk blend. Its comparison cells are blank.
