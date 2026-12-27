@@ -1,0 +1,22 @@
+shot,experiment,in_frame,out_exclusive,in_tc_60,duration_s,first_tick,last_tick,max_camera_mm_per_frame,nearest_music_cue,in_minus_cue_frames,cue_context
+Embers,steak,0,612,00:00:00:00,10.2,0,159,0.7115,14,-14,First transient emerges from the lead-in
+The white,egg,612,1104,00:00:10:12,8.2,0,67,0.3073,612,0,Dynamic low before the entrance
+Gel,egg,1104,1550,00:00:18:24,7.4333,68,136,0.2477,1165,-61,Second accent
+Through the yolk,egg,1550,2040,00:00:25:50,8.1667,137,200,0.0921,1658,-108,Settling
+Streaks,bacon,2040,2470,00:00:34:00,7.1667,0,95,0.492,2040,0,Flowing line returns
+Left tip,bacon,2470,3040,00:00:41:10,9.5,96,136,0.0599,2557,-87,Approach to the harmonic turn
+Support,bacon,3040,3490,00:00:50:40,7.5,137,239,0.4345,2990,50,Last pulse before easing
+Rendered lipid,bacon,3490,3888,00:00:58:10,6.6333,240,359,0.2501,3415,75,First crest
+Two faces,bacon,3888,4029,00:01:04:48,2.35,360,480,0.4649,3888,0,Quiet pickup
+Butter,steak,4029,4381,00:01:07:09,5.8667,160,177,0.5017,4029,0,Largest short-window level of the phrase
+Loading,steak,4381,4777,00:01:13:01,6.6,178,437,0.3616,4305,76,Renewed accent
+Dry comparison,dry,4777,5106,00:01:19:37,5.4833,99,259,0.4499,4777,0,Marked transient
+Sear,dry,5106,5390,00:01:25:06,4.7333,260,345,0.3779,5106,0,Return to shorter spacing
+Gradient,dry,5390,5904,00:01:29:50,8.5667,346,399,0.1559,5530,-140,Approach the pause
+Rest,dry,5904,6118,00:01:38:24,3.5667,400,700,0.3887,5904,0,Quiet second resolution
+An empty hearth,bread,6118,6813,00:01:41:58,11.5833,0,59,0.2947,6118,0,Return of the sparse opening figure
+Oven spring,bread,6813,9590,00:01:53:33,46.2833,60,2160,0.2644,6813,0,Continuous upper phrase re-enters
+Scoring,bread,9590,9940,00:02:39:50,5.8333,2160,2160,0.1704,9547,43,First crest
+Crumb,bread,9940,10965,00:02:45:40,17.0833,2160,2160,0.0861,9940,0,New swell
+Cooling,bread,10965,11326,00:03:02:45,6.0167,2160,2460,0.4709,10965,0,Strongest spectral transient
+Coda,bread,11326,12288,00:03:08:46,16.0333,2460,2460,0.0855,11268,58,Late swell

@@ -1,0 +1,91 @@
+{
+  "egg": {
+    "end": 200,
+    "events": [
+      {
+        "tick": 0,
+        "command": "new egg 1845 15 12 40 184 22 250 moving"
+      }
+    ]
+  },
+  "bread": {
+    "end": 2460,
+    "events": [
+      {
+        "tick": 0,
+        "command": "oven 210.0 22.0 35.0 1200.0 12.0"
+      },
+      {
+        "tick": 60,
+        "command": "bake 2743 45.0 26.0 40 300.0 0.65 3600.0"
+      },
+      {
+        "tick": 2160,
+        "command": "rest"
+      }
+    ]
+  },
+  "bacon": {
+    "end": 480,
+    "events": [
+      {
+        "tick": 0,
+        "command": "new bacon 19383 4.0 8.0 40 170.0 22.0 310.0 coupled"
+      },
+      {
+        "tick": 120,
+        "command": "turn"
+      },
+      {
+        "tick": 240,
+        "command": "turn"
+      },
+      {
+        "tick": 360,
+        "command": "turn"
+      }
+    ]
+  },
+  "steak": {
+    "end": 980,
+    "events": [
+      {
+        "tick": 0,
+        "command": "empty steak 38452 28.0 8.0 40 232.0 22.0 410.0"
+      },
+      {
+        "tick": 160,
+        "command": "butter 15 4"
+      },
+      {
+        "tick": 178,
+        "command": "insert steak 38452 28.0 8.0 40"
+      },
+      {
+        "tick": 438,
+        "command": "turn"
+      },
+      {
+        "tick": 618,
+        "command": "rest"
+      }
+    ]
+  },
+  "dry": {
+    "end": 868,
+    "events": [
+      {
+        "tick": 0,
+        "command": "new steak 38452 28.0 8.0 40 232.0 22.0 410.0 moving"
+      },
+      {
+        "tick": 260,
+        "command": "turn"
+      },
+      {
+        "tick": 400,
+        "command": "rest"
+      }
+    ]
+  }
+}
