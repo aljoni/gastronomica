@@ -1,0 +1,61 @@
+GKI1 checks cover CRC, clock, sequence and exported meters. Final restart bytes match.
+Intermediate restart and rollback checks use the Java run log.
+closed  1501 samples  28 events  15 owner rows
+  maximum absolute balance_kg=1.1189e-15  balance_J=1.1977e-08  stock_kg=1.11022e-16  stock_J=1.39698e-09
+  sauce at 600 s  58.00836511 g  87.716087 C  20313.016516 J
+  blend at 480 s  47.51331884 g  31.264449 C  denatured fraction 0.25000000
+open  1101 samples  30 events  15 owner rows
+  maximum absolute balance_kg=1.39385e-15  balance_J=1.21198e-08  stock_kg=1.11022e-16  stock_J=1.39698e-09
+  sauce at 600 s  58.00836511 g  87.716087 C  20313.016516 J
+  blend at 480 s  47.51331884 g  31.264449 C  denatured fraction 0.25000000
+held  1101 samples  29 events  17 owner rows
+  maximum absolute balance_kg=9.97032e-16  balance_J=1.20407e-08  stock_kg=1.11022e-16  stock_J=1.39698e-09
+  sauce at 900 s  57.60191449 g  72.416435 C  16646.938274 J
+  blend at 480 s  47.51331884 g  31.264449 C  denatured fraction 0.25000000
+fine  1501 samples  28 events  15 owner rows
+  maximum absolute balance_kg=1.07862e-15  balance_J=9.00929e-09  stock_kg=1.11022e-16  stock_J=1.39698e-09
+  sauce at 600 s  58.00678549 g  87.711614 C  20311.401503 J
+  blend at 480 s  47.51203220 g  31.259844 C  denatured fraction 0.25000000
+closed  first zero ice 507 s  rest 1200 to 1500 s  centre 93.481174 to 68.843673 C  seed 92.306780 to 87.174135 C
+open  first zero ice 507 s  rest 1200 to 1500 s  centre 93.414349 to 68.888301 C  seed 92.306780 to 87.174135 C
+held  first zero ice 507 s  rest 1200 to 1500 s  centre 93.481174 to 68.843673 C  seed 89.383177 to 84.624811 C
+fine  first zero ice 507 s  rest 1200 to 1500 s  centre 93.481174 to 68.843673 C  seed 92.311347 to 87.177680 C
+Samples match Phase I oven fields through 1200 s and baseline bacon/egg fields at 720–980 s.
+The latter excludes the refined run. The 920 s sample follows lift.
+Reference lipid inventory in grams
+   720 s pan_fat=2.07399291  film=0.00000000  pore=0.00000000
+   920 s pan_fat=1.22559309  film=0.05787312  pore=0.79052670
+   980 s pan_fat=1.22559309  film=0.12079160  pore=0.72760822
+  1500 s pan_fat=1.22559309  film=0.22565828  pore=0.62274153
+Differences below use common samples only. A dash means the owner is absent.
+The 60 s column reports the maximum absolute change in the difference over a moving 60 s interval.
+Open minus closed
+  field                    signed peak    at_s        at_1200         final   largest |60 s change|   end_s
+  air_C                     -95.09461    492       +4.57283       +4.60663               99.486      553
+  centre_C                 -0.5934009    542    -0.06682406    +0.04462721            0.5934209      542
+  batter_kg             +3.898949e-05    751  +3.098424e-05   +2.81273e-05         2.976332e-05      554
+  power_J                      +93600    520         +93600         +93600               144000      659
+Held minus closed
+  field                    signed peak    at_s        at_1200         final   largest |60 s change|   end_s
+  bath_C                    -5.865461    900      -2.730491      -2.526057              6.68317      900
+  seed_C                    -4.505007    979      -2.923603      -2.549324             5.300213      962
+  seeds_kg              -5.900107e-05   1500  -3.416245e-05  -5.900107e-05          8.99373e-06      994
+  centre_X               -0.003139234   1500   -0.001780815   -0.003139234         0.0004786792     1018
+  bath_acid_kg               -0.00036    600  +2.477503e-07  +1.828242e-07         0.0003600675      900
+Refined minus baseline. Kitchen/bath 1 to 2 Hz, plate 8 to 16 Hz, oven fixed at 4 Hz.
+  field                    signed peak    at_s        at_1200         final   largest |60 s change|   end_s
+  sauce_C                -0.004471043    599              -              -         0.0009467249      277
+  heated_C                -0.01179534    479              -              -          0.008977281      390
+  blend_C                -0.004604451    480   -0.002524656   -0.001970671         0.0002270213      540
+  bath_C                  +0.02092017    309   +0.004278493   +0.003473598           0.01013507       60
+  seed_C                  -0.02922725     20   +0.004566706   +0.003545641           0.03662941       83
+  centre_X               +3.05017e-05   1272  +3.002855e-05  +2.996925e-05         3.272464e-06      368
+  seeds_kg              +6.120475e-07   1253  +6.089082e-07  +6.022251e-07         6.332414e-08      352
+  pan_C                   +0.01251374    148   -0.006433049   -0.004309644           0.01251374      208
+  strip_kg              -2.506737e-06    317  -8.032932e-07  -7.889206e-07         1.931185e-06      188
+  pan_fat_kg            +1.616643e-07    355  +7.639748e-08  +7.639748e-08         1.469428e-07      774
+  film_kg               -3.991464e-07    922  -1.355796e-07  -9.813909e-08         3.991464e-07      922
+  pore_kg               +4.607024e-07    922  +1.971356e-07  +1.596951e-07         4.071896e-07      922
+  power_J                   -8.766584    149      -7.424029      -7.424029             8.766584      149
+  out_kg                +5.019659e-06    924  +4.408314e-06   +4.33426e-06         2.233734e-06      317
+Integrated export checks passed. These comparisons do not establish convergence or physical validation.

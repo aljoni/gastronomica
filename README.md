@@ -1,3 +1,20 @@
+# The British Kitchen · Phase II
+
+**Experimental research branch.** Run a finite oven, a plate, a liquid bath and independently prepared materials on a common clock. Save the whole kitchen, change a pending intervention and compare it with the uninterrupted calculation. Use JDK 21 and Python 3.9+ from this checkout.
+
+~~~sh
+python3 -B kitchen/ii/run.py ../kitchen-run
+python3 -B kitchen/ii/compare.py ../kitchen-run
+~~~
+
+Open the generated Kitchen.html offline. [Research report and restart commands](kitchen/ii/README.md) · [Numerical evidence](kitchen/ii/reference/README.md) · [Phase I](https://github.com/aljoni/gastronomica/tree/e38eed14ae3706c0ec52f0f7c05e0523be84fe63/kitchen) · [Stable project](https://github.com/aljoni/gastronomica/tree/main)
+
+The coat model still misses independent hydration measurements. Pressure controls cannot yet predict pudding collapse. Direct ice or butter addition to a multicomponent bath is unsupported. These studies provide no assessment of food safety or suitability for consumption.
+
+The project guide below describes the stable release. Its downloadable packages predate this branch. Build this research checkout separately.
+
+---
+
 # Gastronomica
 
 **A material-based cooking simulator for Java 21, with interactive laboratories for macOS, Windows and Linux.**
