@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The British Kitchen · Kitchen clock</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101615;color:#f5efe2;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1120px;margin:auto;padding:25px 4%}header,nav,.row,.strip,.clock{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row,.clock{justify-content:space-between}header{border-bottom:1px solid #34413d;padding-bottom:15px}small,header{font-size:11px;font-weight:650;letter-spacing:1.7px;text-transform:uppercase;color:#ebbb76}a{color:#a2d9ca;text-underline-offset:4px}header a{letter-spacing:.7px}h1{font:normal clamp(31px,5vw,52px) Georgia,serif;letter-spacing:-1px;margin:24px 0 5px}p{color:#bfcdc6;margin:6px 0 14px}select,button{appearance:none;font:inherit;color:inherit;background:#202b29;border:1px solid #41534d;border-radius:6px;padding:7px 12px;cursor:pointer}select{max-width:100%;background:#35423e;color:#fff}button:hover,a:hover{color:#ffc888}button[aria-pressed=true],#go{background:#f2bf78;color:#171c19;border-color:#f2bf78}nav,.strip{gap:6px;font-size:14px}.panel{background:#18201f;border:1px solid #35423e;padding:20px;border-radius:12px;margin:15px 0}#fig{position:relative;touch-action:pan-y;cursor:crosshair}svg{width:100%;display:block;overflow:visible}svg text{fill:#bbc9c1;font:12px system-ui}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}.metric{padding-left:14px;border-left:3px solid var(--line);color:#d4ded7}.metric strong,#time{font:normal 30px Georgia,serif;display:block;color:#fff5dd}.metric em{font:13px system-ui;display:block;margin-top:4px;color:#bed0c6}#time{min-width:74px}input{width:100%;accent-color:#f7bd73;margin:14px 0;cursor:pointer}.strip button{padding:4px 9px;font-size:13px}.sub{font-size:13px;color:#bbc9c1}.clock{margin-top:10px}.clock label{margin-left:auto}#event{color:#f5c782;margin:16px 0 0}footer{border-top:1px solid #34413d;padding:15px 0;font-size:13px;color:#b4c2ba}#bars{display:flex;gap:8px;height:10px;background:#28322f;border-radius:3px;overflow:hidden;margin:9px 0}#bars i{transition:none}#fat{margin-top:20px}.charttitle{margin-top:18px}select:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #9df6ed;outline-offset:3px}
+@media(max-width:680px){main{padding:14px}.panel{padding:12px}.metrics{gap:10px;grid-template-columns:1fr 1fr}.metric{font-size:13px;padding-left:8px}.metric strong,#time{font-size:23px}.clock label{margin-left:0}.metric em{font-size:12px}header{gap:7px}button{padding:6px 9px}#meters{width:100%}}
+</style>
+<main><header><b>Gastronomica &nbsp; / &nbsp; Research &nbsp; 02</b><nav><a href="batter/Batter.html">Batter</a><a href="phase/Phase.html">Phase change</a><a href="seed/inspect.html">Haricots</a></nav></header>
+<div class="row"><div><h1>The British Kitchen</h1><p>One clock, independent preparations. Explore the recorded interventions.</p></div>
+<label><small>Compare with reference</small><br><select id="arm" aria-label="Comparison"><option value="open">Door open for 20 s ▾</option><option value="held">Sauce held for 5 min ▾</option><option value="fine">Finer time steps ▾</option></select></label></div>
+<nav id="modes" aria-label="Channels"></nav>
+<section class="panel"><div class="row"><small id="units"></small><span class="sub">━ Selected &nbsp; ┄ Reference &nbsp; · &nbsp; Δ selected minus reference</span></div>
+<div id="read" class="metrics"></div><div id="fig" class="charttitle"><svg id="chart" role="img" aria-label="Recorded time series in minutes"></svg></div>
+<div class="clock"><button id="go">Play</button><output id="time"></output><span class="sub" id="meters"></span><label class="sub">Speed <select id="rate"><option>1×</option><option selected>10×</option><option>60×</option></select></label></div>
+<input id="cursor" type="range" min="0" max="1500" step="1" value="542" aria-label="Seconds after oven admission">
+<div id="marks" class="strip"></div><p id="event"></p><div id="fat" hidden><div id="bars"></div><div class="sub" id="total"></div></div></section>
+<p id="explain"></p><p id="fork" class="sub"></p>
+<footer>Numerical research only. No food safety or suitability assessment. &nbsp; <a href="world/audit.txt">Independent checks</a> &nbsp; <a href="world/reference/closed.csv">Reference CSV</a> &nbsp; <a href="world/reference/closed-events.csv">Event ledger</a></footer>
+</main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id),colors=['#ffc780','#6cd6c2','#b9b3ff'];
+const modes={
+'Oven':['Temperature · °C',['air_C','centre_C','wall_C'],['Air','Batter centre','Wall'],[1,1,1],'The door opens at 08:00 and shuts at 08:20 in one branch. The air responds first. The centre responds later. This kitchen uses the archived thermal column. Explore the separate batter study for changing volume.'],
+'Bath':['Temperature · °C',['bath_C','seed_C','sauce_C'],['Liquid','Seed centre','Separate sauce'],[1,1,1],'The 3 h soak precedes this window. The sauce trace ends when the finite bath receives it. A five-minute hold changes entry temperature, evaporation and exposure together.'],
+'Inventory':['Mass · g',['bath_kg','seeds_kg','sauce_kg'],['Liquid','Seeds','Separate sauce'],[1000,1000,1000],'A pour retires the donor. The bath also exchanges water and solutes with the seed population. Mass uptake alone cannot establish softening.'],
+'Pan':['Lipid inventory · g',['pan_fat_kg','film_kg','pore_kg'],['On steel','Surface film','Internal'],[1000,1000,1000],'The first load releases fat. After its removal the same plate and receiver contact a second specimen. Film and internal masses depend on an assumed connected pore structure. Low-temperature fat solidification is unresolved.'],
+'Portions':['Temperature · °C',['heated_C','insulated_C','blend_C'],['Heated quarter','Resting portion','Combined'],[1,1,1],'A 48 g specimen is physically divided at 05:00. Its portions follow separate histories for three minutes, then form one homogeneous bulk specimen. The last separate reading in this trace precedes blending by one second.'],
+'Contact':['Liquid temperature · °C',['water_C'],['Water'],[1],'Finite pure water exchanges heat with ice from 04:10. The phase inspector examines the sensitivity to conductance. This model excludes ice in multi-solute liquids.'],
+'Balance':['Energy residual · nJ',['residual_J'],['Residual'],[1e9],'Cumulative energy error in nanojoules. The mass residual appears below. Roundoff-scale closure checks bookkeeping. Physical accuracy requires independent measurements.']
+};
+const marks=[[0,'Load','Loaded oven, new plate and sauce pot enter the shared clock.'],[180,'Strip','First load on the plate. Heating continues in the bath and oven.'],[250,'Ice','Pure water and ice enter finite contact.'],[300,'Split','A quarter of the new bulk specimen moves to the heater.'],[400,'Fork','Checkpoint saved with concurrent processes and pending operations.'],[480,'Blend','Portions recombine. Only the door branch opens the oven.'],[500,'Shut','All ovens now have closed doors.'],[600,'Pour','The reference transfers sauce. The delayed branch begins a bench rest.'],[660,'Unload','The strip cools separately. The plate retains heat and drippings.'],[720,'Reuse','The second load meets the retained pan contents.'],[900,'Late pour','The delayed arm transfers its surviving sauce.'],[920,'Lift','The second specimen is lifted. Redistribution continues.'],[1200,'Rest','Tin removed and bath boundary changed.'],[1500,'End','End of the recorded window.']];
+let mode='Oven',t=542,running=false,last=0,rem=0,W=800,H=219;
+const clock=s=>('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2);
+function value(k,i,arm=$('arm').value){
+ if(arm==='closed'||arm==='fine')return data[arm][k][i];
+ return i<400?data.closed[k][i]:data[arm][k][i-400];
+}
+function show(x){return x==null?'—':x.toFixed(3)}
+const X=i=>55+(W-70)*i/1500;
+function seek(i){
+ t=Math.min(1500,Math.max(0,Math.round(i)));$('cursor').value=t;$('time').textContent=clock(t);
+ $('meters').textContent='Kitchen '+(10800+t)+' s   ·   '+value('pending',t)+' pending';
+ $('line').setAttribute('x1',X(t));$('line').setAttribute('x2',X(t));
+ const [unit,keys,names,factors]=modes[mode];
+ $('read').innerHTML=keys.map((key,n)=>{
+ const a=value(key,t),b=value(key,t,'closed'),f=factors[n],d=(a-b)*f;
+ return '<div class="metric" style="--line:'+colors[n]+'">'+names[n]+'<strong>'+show(a==null?null:a*f)+'</strong><em>'+(a==null?'No active reading':b==null?'Reference inactive':'Δ '+(d>0?'+':'')+show(d))+'</em></div>';
+ }).join('');
+ let note=marks.filter(e=>e[0]<=t).pop();$('event').textContent=clock(note[0])+'   ·   '+note[2];
+ $('fat').hidden=mode!=='Pan';
+ if(mode==='Pan'){
+ const a=keys.map(k=>1000*value(k,t)),s=a.reduce((x,y)=>x+y);
+ $('bars').innerHTML=a.map((x,i)=>'<i style="background:'+colors[i]+';width:'+(s?100*x/s:0)+'%"></i>').join('');
+ $('total').textContent='Fat across these three stores   '+s.toFixed(6)+' g';
+ }
+ if(mode==='Balance')$('event').textContent='Mass residual   '+value('residual_kg',t).toExponential(3)+' kg   ·   Stored energy   '+(value('stored_J',t)/1000).toFixed(3)+' kJ';
+ if(mode==='Contact')$('event').textContent='Ice remaining   '+(value('ice_kg',t)==null?'—':show(value('ice_kg',t)*1000)+' g');
+}
+function draw(){
+ const [unit,keys,names,f,note]=modes[mode];
+ $('units').textContent=unit;$('explain').textContent=note;
+ $('fork').textContent=($('arm').value==='fine'?'The refined run starts independently at the beginning of the soak.':'Both interventions share the saved state at 06:40. Earlier samples show the common history.')+' The horizontal axis counts minutes since oven admission. Playback changes inspection speed only.';
+ document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===mode));
+ W=Math.max(270,Math.round($('fig').clientWidth));H=W<550?194:230;
+ let lo=Infinity,hi=-Infinity,paths=[];
+ for(const arm of ['closed',$('arm').value])keys.forEach((k,n)=>{
+ let pts=[];for(let i=0;i<=1500;i++){let v=value(k,i,arm);if(v!=null){v*=f[n];lo=Math.min(lo,v);hi=Math.max(hi,v)}pts.push(v)}
+ paths.push([pts,colors[n],arm==='closed'])});
+ const d=(hi-lo||1)*.065;hi+=d;lo-=d;
+ const Y=v=>10+(H-16)*(hi-v)/(hi-lo);
+ let svg='';for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4,y=Y(v);
+ svg+='<path d="M55 '+y+' H'+(W-15)+'" stroke="#34433f"/><text x="46" y="'+(y+4)+'" text-anchor="end">'+v.toFixed(hi-lo<6?2:1)+'</text>'}
+ for(let i=0;i<=1500;i+=300)svg+='<text x="'+X(i)+'" y="'+(H+16)+'" text-anchor="middle">'+i/60+'′</text>';
+ for(const [ps,c,ref] of paths){let p='',start=true;
+ ps.forEach((v,i)=>{if(v==null){start=true;return}p+=(start?'M':'L')+X(i).toFixed(2)+' '+Y(v).toFixed(2);start=false});
+ svg+='<path fill="none" stroke="'+c+'" '+(ref?'stroke-dasharray="5 4" opacity=".65"':'')+' stroke-width="2" d="'+p+'"/>'}
+ $('chart').setAttribute('viewBox','0 0 '+W+' '+(H+23));
+ $('chart').innerHTML=svg+'<line id="line" y1="4" y2="'+H+'" stroke="#fff5dc" stroke-width="1.25"/>';seek(t);
+}
+for(const k in modes){let b=document.createElement('button');b.textContent=k;b.onclick=()=>{mode=k;draw()};$('modes').append(b)}
+for(const [s,label] of marks){let b=document.createElement('button');b.textContent=label;b.title=clock(s);b.onclick=()=>seek(s);$('marks').append(b)}
+$('arm').onchange=draw;$('cursor').oninput=e=>seek(+e.target.value);
+$('fig').onclick=e=>seek((e.clientX-$('fig').getBoundingClientRect().left-55)*1500/(W-70));
+function play(now){
+ if(!running)return;rem+=(now-last)*parseInt($('rate').value)/1000;last=now;
+ if(rem>=1){seek(t+Math.floor(rem));rem%=1}
+ if(t>=1500){running=false;$('go').textContent='Play'}else requestAnimationFrame(play)
+}
+$('go').onclick=()=>{running=!running;$('go').textContent=running?'Pause':'Play';if(running){if(t===1500)seek(0);last=performance.now();rem=0;requestAnimationFrame(play)}};
+window.addEventListener('resize',draw);draw();
+</script></html>
