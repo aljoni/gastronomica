@@ -1,0 +1,44 @@
+# Where does the oil go?
+
+A specimen can leave a vessel carrying liquid on its surface, liquid already inside it and its own original lipid. During cooling some of the first inventory can become the second, while some drips away. An increase in wet-basis fat percentage can also reflect loss of water. Measure these processes separately.
+
+## External observations and reuse
+
+**Data credit.** Ujjwal Verma, KU Leuven, with Isabella Riley, data collector (2025), [Source data, Zenodo v3](https://doi.org/10.5281/zenodo.14900225), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [record metadata](https://zenodo.org/api/records/14900225) identifies the dataset licence. [observations.csv](observations.csv) contains Gastronomica's recalculated summaries from the deposited segmentation counts. We selected phases and time points, normalised each replicate, aggregated across samples, aligned cooling times and changed the format. Keep this attribution and licence link with the extract. The separate [Verma et al. article](https://doi.org/10.1038/s41467-025-57934-z) describes the experiment. Its figures and publisher material are excluded.
+
+The source used 400 g wheat flour at 14.1% moisture plus 175 mL water. The dough rested for 15 min, was kneaded for 15 min and rested another 70 min. Specimens containing 50 mg dry matter and approximately 40% water by wet mass were fried for 56 s in sunflower oil. A perforated PTFE holder with 5.5 mm inner diameter, 18 mm height and about 20% open surface surrounded the dough. This specifies the holder, not the dimensions of each deforming sample. Oil retained by the holder could provide an additional source. Post-fry tomography used 5.2 µm voxels. The authors defined an outer 0.5 mm region for crust analysis. This is a measurement mask, not a measured flow-front depth. See [methods, imaging and Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC11911452/).
+
+**How to reconstruct the extract.** Use the file actually named `Supporting data.xlsx` in the record, worksheet `Table 1 and Fig. 6`. The record description uses an earlier filename. The following calculation uses the segmented phase pixel counts, not the fraction of the entire scanner image.
+
+1. For 180, 150 and 120 °C use columns E, L and S respectively. The first rows for replicates 1–3 are 4, 23 and 42. For each replicate take six successive groups of three rows, stepping by three. Read solid, oil and air counts in that order. Exclude the two failed reconstructions at 150 °C, sample 1 at the first point and sample 3 at the second.
+2. Align the six workbook offsets (1, 12, 23, 34, 45, 56 s) with the article's post-removal clock (8, 19, 30, 41, 52, 63 s). The authors report about 7 s of retraction delay. This assignment also reproduces the reported statistics. No zero-time measurement is available.
+3. Let V be the sum of all three counts in one reconstruction. Compute oil, gas and total pore percentages as 100 times oil/V, air/V and (oil + air)/V respectively. Compute each mean and its descriptive standard deviation across available replicates, dividing the squared-deviation sum by n. The resulting six statistics at all 18 combinations match all 108 reported summaries rounded to two decimals. Store six decimals to ease verification. These extra digits carry no claim of experimental precision.
+4. `fryC` is the nominal earlier bath temperature, `coolingS` the elapsed time after removal, `n` the number of usable specimens. All three mean and SD pairs are volume percentages or percentage points. These are repeated observations on a small set of specimens. The two early 150 °C means do not even use the same pair. Do not pool all times as independent replicates.
+
+Both original files were checked in memory against the repository MD5 digests. Only the first supplies the CSV. No workbook is bundled.
+
+| Item | SHA-256 |
+|---|---|
+| Supporting data.xlsx | `e0ecd930dda0fed8fad02dc1638cc6d6c2a5186ec505068e78499afd58354df0` |
+| Temperature_profiles.xlsx | `e219dd3bb1601399438c559b49ddda84235017eaa8b4a0de720e8117cb979c5c` |
+| observations.csv · UTF-8, LF | `eab9d788137f45e23c4df0d20e62606e88316bc2b489bdf4be5f87d66769705b` |
+
+The most useful discriminator is the 180 °C series. During observation, crust and core probes remained above 100 °C while oil invaded connected outer pores. This supports testing capillary entry without requiring bulk condensation. The probes cannot rule out condensation locally. Lower-temperature samples changed volume appreciably. Their oil percentages alone cannot establish how many grams entered. Neither a CT pore volume nor its change measures the external coating. See [post-frying analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC11911452/#Tab1) and the [Gastronomica comparison](Crust.md).
+
+## Independent potato evidence
+
+* [Bouchon, Aguilera & Pyle](https://doi.org/10.1111/j.1365-2621.2003.tb05793.x) distinguished frying-stage oil, oil drawn in during subsequent cooling and remaining surface oil in cylinders fried at 155, 170 and 185 °C. This partition motivates tracking oil origin and time of entry as well as current location.
+* [Durán et al.](https://www.sciencedirect.com/science/article/pii/S0260877406006832) studied 30 mm diameter, 3 mm thick Desirée slices. At 180 °C, averaging three pretreatments, about 38% of the measured oil was internal after frying and about 65% after cooling. These percentages refer to the oil inventory at each stage. Without its absolute mass one cannot infer that 27% of the original oil moved inwards.
+* [Aguilera & Gloria-Hernández, Fig. 5](https://lib3.dss.go.th/fulltext/Journal/Journal%20of%20food%20science/2000%20v.65/no.3/jfsv65n3p0476-0479ms19990711%5B1%5D.pdf) fried commercial parfried strips (about 50 × 8 × 8 mm, 7% initial fat) in colza oil at 180 °C for 150 s. After holding at 24.3 °C and a 5 s hot coconut-fat exchange, colza oil remaining in crust rose from 6.3% at immediate transfer to 12.8% at 20 s, then changed little. These are dry-matter crust values from a tracer assay. Its exchangeability criterion differs from a tomography boundary.
+* [Internal pressure measurements](https://www.sciencedirect.com/science/article/pii/S0260877412004724) showed that gauge pressure could become negative before removal in potato discs. Blocking all entry until a prescribed cooling event would exclude a measured possibility.
+
+## Parameter evidence and uncertainty
+
+| Quantity | Observation and restriction |
+|---|---|
+| Dynamic viscosity | [Fasina & Colley](https://doi.org/10.1080/10942910701586273), also [reproduced in Table 4](https://www.mdpi.com/2071-1050/9/12/2308). Sunflower oil at 80, 120, 140 and 180 °C measured 11.99, 6.57, 4.99 and 3.52 mPa s respectively. [Extended heat treatment](https://doi.org/10.3390/foods9091273) also changes viscosity. Use the oil's local history when available. |
+| Density and surface tension | [Sahasrabudhe et al., Tables 2, 4–6, 9](https://doi.org/10.1080/10942912.2017.1360905). At 120 °C canola density was 854 kg/m³ and viscosity 5.5 ± 0.2 mPa s. Two instruments gave oil–air surface tensions of 26.5 and 25.3 mN/m. The first measured 28.6 at 80 °C and 25.6 at 140 °C. Canola is an analogue for the sunflower trial. An oil–water meniscus needs its own interfacial tension and contact angle. |
+| Pore geometry | [Potato chip porosimetry](https://doi.org/10.1016/j.ifset.2020.102508) assigned roughly 49–67% of pore volume to diameters of 10–100 µm. [Dynamic wicking vs microscopy](https://doi.org/10.1016/j.jfoodeng.2013.07.029) found smaller effective pores through wicking. Storage size alone cannot identify a hydraulic throat or its connectivity. |
+| Permeability | [Poroelastic potato discs](https://experts.illinois.edu/en/publications/water-and-oil-permeability-of-poroelastic-potato-discs/) yielded oil permeability of order 2–12 × 10⁻¹⁵ m² over 25–70 °C and 138–345 kPa applied pressure. They also exhibited an onset gradient. Using these values in hot wheat crust is a deliberately mismatched sensitivity test. They do not bound the true permeability there. |
+
+For a horizontal cylinder with a freely vented gas phase, [Washburn's solution](https://doi.org/10.1103/PhysRev.17.273) gives penetration squared proportional to time. It presumes a liquid source, no slip, viscous flow, and a constant wetting angle. Surface texture, water occupancy, hot gas counterflow, changing connectivity and the oil supply can all defeat that limit. Measure advancing and receding contact angles against the actual defending phase, the withdrawal speed, residual donor oil, runoff and independent permeability before trying to infer an absorption law from a weight change. For a new pan test, vary the drainage interval independently of contact time. Weigh separated reservoirs, retain a native-fat blank and use a distinct traceable donor. Require spatial or tracer evidence before attributing retained mass to internal uptake.

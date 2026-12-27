@@ -129,7 +129,7 @@ code{overflow-wrap:anywhere}details p{margin:10px 0}
 </aside>
 </main>
 <footer>
-<p><b>Scope</b> &nbsp; Simulated temperatures and inventories. Depth reflects water shrinkage only. This test cannot predict steam lift or collapse. It has no matched physical validation. Never use it to assess food safety or suitability for consumption.</p>
+<p><b>Scope</b> &nbsp; Simulated temperatures and inventories. Depth reflects water shrinkage only. The starting fill exceeds its assigned volume by about 0.95%. The model clips the calculated gas space at zero. This test cannot predict steam lift or collapse. It has no matched physical validation. Never use it to assess food safety or suitability for consumption.</p>
 <details><summary>Field definitions and source fingerprints</summary>
 <p>Mean temperature uses heat capacity as weight. Centre is the half-depth probe. Top is the uppermost cell. Energy totals include preheating and loading. Vent energy is cumulative net enthalpy carried out by air exchange. Electric and vent readings convert joules to kilojoules. Differences use unrounded samples. SHA-256 identifies each original CSV input. A matching digest alone does not verify a replay.</p>
 Closed · <code>@A@</code><br>Opened · <code>@B@</code></details>
