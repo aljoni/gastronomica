@@ -31,7 +31,7 @@ Run the same options to compare two folders. The full oven sweep includes all pa
 
 | Question | Protocols and limitations | Primary records |
 |---|---|---|
-| What persists? | [Architecture and roadmap](Architecture.md), [Core assessment](audit-material.md), [Lab, CLI and cinema](audit-clients.md) | Prior studies, baseline tests and retained failures |
+| What persists? | [Architecture and roadmap](Architecture.md), [material ownership](Architecture.md#independent-materials-in-core), [Core assessment](audit-material.md), [Lab, CLI and cinema](audit-clients.md) | Prior studies, baseline tests and retained failures |
 | Does opening the oven cool the centre? | [Oven experiment](Oven.md), [pudding literature](pudding-evidence.md) | Oven.html, oven/, oven-audit.txt, occupancy.csv, sweep/sensitivity.csv |
 | What left the previous load? | [Carry-over control](Carry.md), [separation assay](Pickup.md), [adhesion](adhesion-evidence.md) | carry.csv, pickup.csv |
 | Does capillarity alone explain a fried structure? | [Reference test](Crust.md), [evidence and attribution](lipid-evidence.md) | traces.csv, summary.csv, crust-audit.txt |
@@ -42,7 +42,7 @@ Run the same options to compare two folders. The full oven sweep includes all pa
 
 The native CLI also exposes the oven via --kitchen pair. The egg, pickup and hydration clients are experimental Java programs launched by [run.py](run.py). They deliberately keep material definitions and research choices outside Core. The [offline inspectors](../labs/kitchen/README.md) consume recorded evidence. They cannot advance the physics. The oven supports a resumable appliance state, including its controller and holders. The egg and bean studies replay deterministic inputs from the start. There is no combined kitchen checkpoint yet.
 
-The original release had 339 passing Java tests. All 383 now pass locally, 321 Core and 62 CLI. The numerical audits also compare heat and mass budgets, local profiles, analytical controls, discontinuities, grids, timesteps and repeated runs. The earliest failed historical recompilation revealed that direct research build scripts skipped subpackages. They now resolve the expanded Core tree. Reference comparisons and tolerances are unchanged. Re-run the software suite separately using the Gradle wrapper. A first Gradle run may need to download its pinned dependencies.
+The original release had 339 passing Java tests. All 393 now pass locally, 331 Core and 62 CLI. The numerical audits also compare heat and mass budgets, local profiles, analytical controls, discontinuities, grids, timesteps and repeated runs. The earliest failed historical recompilation revealed that direct research build scripts skipped subpackages. They now resolve the expanded Core tree. Reference comparisons and tolerances are unchanged. Re-run the software suite separately using the Gradle wrapper. A first Gradle run may need to download its pinned dependencies.
 
 ~~~sh
 (cd engine && ./gradlew clean build :cli:installDist :core:moistureVerification)
