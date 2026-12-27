@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haricot hydration · The British Kitchen</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#131615;color:#f7f4ea;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:960px;margin:auto;padding:clamp(14px,4vw,46px)}
+header,.controls,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #414742;padding-bottom:14px;font-weight:600}
+header small{margin-left:auto;color:#ffb774;text-transform:uppercase;letter-spacing:.12em}
+h1,h2{font:normal clamp(30px,6vw,48px)/1.1 Georgia,serif;margin:.7em 0 .3em}h2{font-size:24px}
+p{margin:.5em 0 1.3em;color:#cbcfc8;max-width:75ch}
+section{border:1px solid #444b44;border-radius:10px;background:#1b211e;padding:clamp(10px,2.4vw,22px)}
+.controls{align-items:end}label{font-size:13px;color:#b8bdb9;flex:auto;min-width:0}
+select{display:block;width:100%;max-width:100%;background:#262f2a;color:#fff;padding:8px;border:1px solid #637468;border-radius:5px;font:15px system-ui;margin-top:5px}select:focus-visible{outline:2px solid #ffc387}
+.legend{font-size:14px;margin-top:18px}strong{color:#ffc387}i{font-style:normal;color:#79d7c4}
+svg{display:block;width:100%;height:auto;margin:4px auto 10px}
+figcaption,footer{font-size:14px;color:#bec6bf}figcaption{padding:.2em 0 .45em}
+table{width:100%;text-align:right;font-size:clamp(12px,2vw,16px);border-collapse:collapse}
+th,td{border-bottom:1px solid #404642;padding:7px 3px}th{font-weight:500;color:#c4cfc8}
+td:first-child,th:first-child{text-align:left}h2+small{display:block;color:#bcc6c0}
+footer{margin-top:20px}a{color:#87e0ce}
+</style>
+<main>
+<header>Gastronomica <small>British Kitchen · Phase II</small></header>
+<h1>Can the coat model predict another lot?</h1>
+<p>The two fitted models used a published 16 °C curve. Compare them with independent readings at two temperatures. All four simulations use the same finite bath and initial mass at each test temperature.</p>
+<section>
+<div class="controls">
+<label>Transport model<select id="model"><option value="shell_fit">Coat + interior fit</option><option value="uniform_fit">Uniform fit</option><option value="moving">Expanding distances</option><option value="fixed">Fixed distances</option></select></label>
+<label>Bath temperature<select id="bath"><option value="24">24 °C</option><option value="55">55 °C</option></select></label>
+<label>Size sensitivity<select id="extent"><option value="3">50–200 seeds</option><option value="5">87–100 seeds</option></select></label>
+</div>
+<div class="legend"><strong>● Graph ± 2</strong> <i>━ Nominal model</i> ▧ Range over tested settings</div>
+<div style="color:#c3d2c7;font-size:14px;margin-top:16px">Net mass gain · g / 100 g initial dry mass</div>
+<svg id="plot" role="img" aria-labelledby="desc"></svg>
+<figcaption id="desc" aria-live="polite"></figcaption>
+</section>
+<h2>At the six measured times</h2>
+<small>Graph values are approximate. Error gives simulation minus graph.</small>
+<table><thead><tr><th>min</th><th>Graph</th><th>Model</th><th>Range</th><th>Error</th></tr></thead><tbody id="data"></tbody></table>
+<h2>How to read this comparison</h2>
+<p>The shaded region connects the extrema at each recorded time. The simulations vary seed count at fixed mass and test three activation energies. Those extrema can describe different runs. This is a sensitivity range, with no assigned probability. The nominal simulation uses 93 seeds and 25 kJ/mol. The approximate graph reading tolerance does not include biological variability.</p>
+<p>All six observations at 24 °C lie above the entire fitted coat range even after allowing for reading error. At 55 °C the wider range reaches the observations individually. This does not establish a single transferable parameter set. Inspect the <a href="scores.csv">individual errors</a>, <a href="similarity.csv">scale test</a> and <a href="texture.csv">independent 95 °C texture checks</a>. Hydration, swelling and softening are separate measurements.</p>
+<footer>Graph estimates from Ramaswamy (2007), Fig. 6.2. See the accompanying study for assumptions and units. Experimental models only. No food safety assessment.<br>Conceived and directed by Alex Nicholson. Developed with substantial AI assistance from OpenAI Codex and ChatGPT.</footer>
+</main>
+<script>
+'use strict';
+const curves=/*SERIES*/{};
+const el=id=>document.getElementById(id);
+function draw(){
+  const chart=el('plot'), rows=curves[el('model').value+'_'+el('bath').value];
+  const e=Number(el('extent').value), w=Math.max(280,Math.floor(chart.clientWidth)), h=w>550?345:275;
+  const x=t=>37+(w-54)*t/180, y=v=>h-38-(h-60)*v/110;
+  chart.setAttribute('viewBox','0 0 '+w+' '+h);
+  let s='';
+  for(let t=0;t<=100;t+=20)s+='<path d="M37 '+y(t)+'H'+(w-15)+'" stroke="#404a44"/><text x="29" y="'+(y(t)+4)+'" fill="#c4cbc6" text-anchor="end" font-size="12">'+t+'</text>';
+  for(let t=0;t<=180;t+=w>490?30:45)s+='<text x="'+x(t)+'" y="'+(h-19)+'" text-anchor="middle" fill="#c4cbc6" font-size="12">'+t+'</text>';
+  const coords=(list,i)=>list.map(d=>x(d[0])+','+y(d[i])).join(' ');
+  s+='<text x="'+(w/2)+'" y="'+(h-2)+'" text-anchor="middle" fill="#c4cbc6" font-size="12">Minutes immersed</text>';
+  s+='<polygon points="'+coords(rows,e)+' '+coords([...rows].reverse(),e+1)+'" fill="#72c4a9" fill-opacity=".22"/>';
+  s+='<polyline points="'+coords(rows,2)+'" stroke="#79d7c4" fill="none" stroke-width="2.5"/>';
+  let body='',sum=0, misses=0,count=0;
+  for(const r of rows){
+    if(r[1]===null)continue;
+    const [t,a,b]=r, d=b-a;
+    count++;sum+=Math.abs(d);if(a-2>r[e+1]||a+2<r[e])misses++;
+    s+='<path d="M'+x(t)+' '+y(a-2)+'V'+y(a+2)+'" stroke="#ffc387" stroke-width="2"/><circle cx="'+x(t)+'" cy="'+y(a)+'" r="3" fill="#ffc387"/>';
+    body+='<tr><td>'+t+'</td><td>'+a+'</td><td>'+b.toFixed(1)+'</td><td>'+r[e].toFixed(1)+'–'+r[e+1].toFixed(1)+'</td><td>'+(d>0?'+':'')+d.toFixed(1)+'</td></tr>';
+  }
+  chart.innerHTML=s; el('data').innerHTML=body;
+  el('desc').textContent='Mean absolute error '+(sum/count).toFixed(2)+' g per 100 g dry. '+misses+' of '+count+' reading intervals lie entirely outside the tested range.';
+}
+for(const id of ['model','bath','extent'])el(id).addEventListener('change',draw);
+window.addEventListener('resize',draw); draw();
+</script>
+</html>
