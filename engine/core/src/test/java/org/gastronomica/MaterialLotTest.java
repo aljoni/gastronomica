@@ -248,4 +248,14 @@ class MaterialLotTest {
         assertEquals(b, joint.history().parents().getFirst().snapshot());
         assertEquals(a, joint.history().parents().getLast().snapshot());
     }
+
+    @Test void acceptedImportsAtSpecificCapacityLimitRemainReadable() {
+        var p = vessel();
+        p.add(new Liquid(.04, 0, 0, 0, .001, 5, 22));
+        p.add(new Liquid(.04, 0, 0, 0, .009, 45, 22));
+        assertEquals(50, p.read().bath().fixedJK());
+        assertEquals(0, p.read().energyErrorJ(), 1e-8);
+        assertThrows(IllegalArgumentException.class, () -> new Liquid(.04, 0, 0, 0, .009, 45.01, 22));
+        assertThrows(IllegalArgumentException.class, () -> new Liquid(.04, 0, 0, 0, 0, Double.MIN_VALUE, 22));
+    }
 }

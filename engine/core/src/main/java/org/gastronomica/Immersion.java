@@ -39,7 +39,8 @@ public final class Immersion {
             range("liquid water",waterKg,1e-9,100);
             for (double x:new double[]{nativeKg,saltKg,acidKg,fixedKg}) range("component",x,0,100);
             range("dissolved salt (no crystals supported)",saltKg,0,saltLimit(waterKg));
-            range("nonmigrating capacity",fixedJK,0,5000*fixedKg);
+            double limit=5000*fixedKg;
+            range("nonmigrating capacity",fixedJK,0,limit==0?0:limit+4*ulp(limit));
             range("bath",tempC,0,100);
         }
         public double kg() { return fixedKg+waterKg+nativeKg+saltKg+acidKg; }
@@ -164,12 +165,15 @@ public final class Immersion {
     public void add(Liquid b) {
         double old=capacity(n,m);
         range("total input",input+b.kg(),0,100);
-        range("combined dissolved salt",m[2][n]+b.saltKg,0,saltLimit(m[0][n]+b.waterKg));
         double mixed=old==0?b.tempC:(old*t[n]+b.joules())/(old+b.capacity());
-        t[n]=clamp(mixed,min(t[n],b.tempC),max(t[n],b.tempC));
+        // Validate the aggregate as read() would, before changing either owner.
+        var candidate=new Liquid(m[0][n]+b.waterKg,m[1][n]+b.nativeKg,
+                m[2][n]+b.saltKg,m[3][n]+b.acidKg,fixedBath+b.fixedKg,
+                fixedBathJK+b.fixedJK,clamp(mixed,min(t[n],b.tempC),max(t[n],b.tempC)));
+        t[n]=candidate.tempC;
         double[] p={b.waterKg,b.nativeKg,b.saltKg,b.acidKg};
         for (int s=0;s<4;s++) { species[s]+=p[s]; m[s][n]+=p[s]; }
-        fixedBath+=b.fixedKg; fixedBathJK+=b.fixedJK;
+        fixedBath=candidate.fixedKg; fixedBathJK=candidate.fixedJK;
         initial+=b.joules(); input+=b.kg();
     }
     private double capacity(int i,double[][] x) {
