@@ -181,7 +181,14 @@ final class RenderCheck {
             Checks.check(app.settledTick()==2460,"Inspection changed the clock");
             Checks.check(app.scene.view.cut && app.scene.view.field==1 && app.studio.inspecting,
                          "Inspector did not show a temperature section");
-            System.out.println("PASS live window, advance, pause, replay, camera and inspection");
+            EventQueue.invokeAndWait(()->{
+                Window wok=app.studio.openWok();
+                Checks.check(wok.isShowing() && wok.getOwner()==app.frame,"Missing live wok dialog");
+                Checks.check(app.studio.openWok()==wok,"Duplicate research session");
+                wok.dispose();
+            });
+            Checks.check(app.settledTick()==2460,"Opening the research session changed the oven clock");
+            System.out.println("PASS live window, advance, pause, replay, camera, inspection and live wok launch");
         } finally {EventQueue.invokeAndWait(app::close);}
     }
 }

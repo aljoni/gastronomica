@@ -15,6 +15,10 @@ echo Opening a temporary Lab window to check playback and the inspector.
 call Lab.cmd --window-test "%CHECK%" > "%CHECK%\window.log" 2>&1
 if errorlevel 1 goto failed
 type "%CHECK%\window.log"
+echo Checking wok controls, fields and replay in a temporary research window.
+call Lab.cmd --wok-test "%CHECK%\wok" > "%CHECK%\wok.log" 2>&1
+if errorlevel 1 goto failed
+type "%CHECK%\wok.log"
 echo The captures are in Verification. Opening Lab for interactive checks.
 call Lab.cmd
 exit /b 0

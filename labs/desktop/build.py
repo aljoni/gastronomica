@@ -18,7 +18,7 @@ B = ROOT / "build"
 MAC = ROOT.parent / "macos"
 REPO = ROOT.parents[1]
 ENGINE = REPO / "engine"
-CORE = ENGINE / "core/build/libs/gastronomica-0.8.0.jar"
+CORE = ENGINE / "core/build/libs/gastronomica-0.9.0.jar"
 TEMURIN = "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/"
 MAVEN = "https://repo.maven.apache.org/maven2/"
 TARGETS = {
@@ -88,7 +88,7 @@ def compile_lab():
         cp = os.pathsep.join(str(j) for j in deps + [CORE])
         subprocess.run([tool("javac"), "--release", "21", "-encoding", "UTF-8", "-d", classes,
                         "-cp", cp, *sorted((MAC / "Engine").glob("*.java")),
-                        *sorted((ROOT.parent / "wok").glob("*.java")),
+                        *sorted((ROOT.parent / "wok").glob("*.java")), "../wok/tests/WokLabTest.java",
                         *sorted(Path("src").glob("*.java"))], check=True)
         shutil.copy("icon.png", classes)
         for shader in ("surface", "shadow", "cloud", "resolve"):
@@ -126,7 +126,7 @@ def install_runtime(flavour, dest, output):
 
 def distribute(target, output, jar):
     platform, flavour = TARGETS[target]
-    top = "Gastronomica-Lab-0.6.0-" + target
+    top = "Gastronomica-Lab-0.7.0-" + target
     windows = target.startswith("windows")
     with tempfile.TemporaryDirectory(dir=B) as tmp:
         dest = Path(tmp) / top
@@ -201,9 +201,7 @@ def main():
             subprocess.run(cmd + ["--test"], check=True)
             with tempfile.TemporaryDirectory(dir=B) as tmp:
                 subprocess.run([tool("javac"), "--release", "21", "-encoding", "UTF-8", "-cp", cp,
-                                "-d", tmp, "tests/StudioTest.java", "../wok/tests/WokLabTest.java"], check=True)
-                subprocess.run([tool("java"), "-Djava.awt.headless=true", "-cp",
-                                cp + os.pathsep + tmp, "org.gastronomica.WokLabTest"], check=True)
+                                "-d", tmp, "tests/StudioTest.java"], check=True)
                 subprocess.run([tool("java"), "-Djava.awt.headless=true", "-cp",
                                 cp + os.pathsep + tmp, "StudioTest"], check=True)
         if args.run is not None:

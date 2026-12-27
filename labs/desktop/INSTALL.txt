@@ -1,8 +1,9 @@
-Gastronomica Lab 0.6.0  /  Dynamic Food Materials
+Gastronomica Lab 0.7.0  /  Breath of the Wok
 ===================================================
 
 This is experimental software. Predictions are unvalidated. Do not use it to
-assess food safety. Current public research and release history are at
+assess food safety or suitability for consumption.
+See the public research and release history at
 https://github.com/aljoni/gastronomica
 
 Windows 11 x86-64: Extract the entire ZIP to a writable local folder. Run
@@ -26,11 +27,21 @@ a recording and checks the saved endpoint. Try Bake cool and Bacon coupled.
 Independent-pan experiments preserve the plate and any cooking medium when
 the specimen moves. The oven has prescribed temperatures.
 
+Experiment > Live wok (research) opens a separate, silent 2D workbench.
+Pause the main session if you want its clock to stand still. Add oil, insert
+the sample, choose Stir and advance three seconds. Select Toss, switch to
+Contact and step by frame to see a loss of support. Pause and use Verify
+replay to check this session. Closing or resetting the workbench clears its
+history. The pan and oven save and load commands do not cover wok sessions.
+For the controlled film trials see wok/README.md in the matching source.
+With CLI 0.9.0, run gastronomica --wok toss first-run and then
+gastronomica --wok toss second-run first-run in a fresh working directory.
+
 Experiment > Film studies (offline) opens recorded numerical studies in
 your default browser. Alternatively open Cooking.html, Fire.html, Mince.html
 or Egg.html in the studies folder. Leave Stir.html alongside those files.
 The studies use local JavaScript and do not control the live simulation.
-To recompute the three new studies use CLI 0.8.0 with --study list for help.
+Run gastronomica --study list with CLI 0.9.0 for the ice and stirring trials.
 The release source includes cinema/reproduce.py for The Science of Cooking.
 
 Experiment files are compatible with the macOS version. Default save locations
@@ -40,9 +51,10 @@ For removal, delete only the extracted installation after removing any shortcut.
 Personal experiments are separate. Do not delete them during an update.
 
 Use Lab.cmd --test or ./gastronomica-lab --test from a terminal for the
-headless scientific replay and audio tests. --window-test captures and then
-closes a test window, --gallery renders an off-screen test series. Supply an
-empty writable output directory as a second argument to either graphics test.
+headless replay, wok control and sound synthesis checks. Use --window-test
+to verify the live window, --gallery for offscreen GL views and --wok-test
+for controls, replay and wok maps. Each of these last three checks takes a
+fresh writable directory as its second argument.
 Relative paths are resolved from the installation directory.
 
 Keep runtime/legal, licenses, LICENSE, NOTICE, THIRD_PARTY.md and the matching
@@ -52,7 +64,7 @@ from OpenAI ChatGPT and Codex. The software licence is Apache 2.0.
 
 Windows manual graphics check: run Verify.cmd from a freshly extracted
 directory in the logged-in desktop. It captures only the Lab views and the
-two application windows under Verification. A desktop with an actual GPU
+wok panel under Verification. A desktop with an actual GPU
 driver is needed. Remote terminal results alone do not establish GPU support.
 
 ARM64 is an engineering build only. The Pi 5 headless hardware probe with

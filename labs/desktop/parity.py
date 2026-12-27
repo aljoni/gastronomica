@@ -37,7 +37,7 @@ def compare(package, scratch):
         worker = ROOT / "build/lab.jar"
     if not worker.is_file():
         raise SystemExit(f"Missing desktop worker {worker}. Build or extract Lab first.")
-    cp = os.pathsep.join(map(str, (worker, lib / "gastronomica-0.8.0.jar")))
+    cp = os.pathsep.join(map(str, (worker, lib / "gastronomica-0.9.0.jar")))
 
     def observe(option, scenario):
         path = scratch / (scenario.stem + ".jsonl")

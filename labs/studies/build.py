@@ -74,7 +74,7 @@ init();''')
         cmd = 'gastronomica --study fire new-folder' if name == "fire" else (
             'gastronomica --study mince new-folder · use egg for the second study')
         note = ('<p style="margin:1em auto;max-width:1200px;padding:0 4%">Lab · Recorded simulation'
-                ' &nbsp; / &nbsp; Reproduce using CLI 0.8.0 &nbsp; <code>' + cmd + '</code></p>')
+                ' &nbsp; / &nbsp; Reproduce using CLI 0.9.0 &nbsp; <code>' + cmd + '</code></p>')
         doc = doc.replace("</footer>", note+"</footer>")
     (out / (name.title()+".html")).write_bytes(doc.encode("utf-8"))
 

@@ -290,13 +290,14 @@ final class Studio extends LabWidget {
         }
     }
     private Window wok;
-    private void openWok() {
+    Window openWok() {
         if (wok == null || !wok.isDisplayable()) {
             wok = org.gastronomica.WokLab.open(SwingUtilities.getWindowAncestor(this));
         } else {
             wok.toFront();
             wok.requestFocus();
         }
+        return wok;
     }
     private void experiment(Component invoker) {
         JPopupMenu menu=new JPopupMenu();
@@ -344,9 +345,9 @@ final class Studio extends LabWidget {
             "Space    Play / pause           .    Advance one second\n"+
             "T            Turn meat               R    Move between heat and rest\n"+
             "I             Inspect                    C    Cross-section\n\n"+
-            "Core 0.8.0 uses through-depth columns and provisional mechanics.\n"+
+            "Core 0.9.0 uses through-depth columns and provisional mechanics.\n"+
             "Colour, steam and sound are illustrative. The experimental model\n"+
-            "cannot establish food safety.", "Gastronomica Lab 0.6.0",JOptionPane.PLAIN_MESSAGE)));
+            "cannot establish food safety.", Lab.TITLE,JOptionPane.PLAIN_MESSAGE)));
         menu.show(invoker,-80,invoker.getHeight());
     }
 

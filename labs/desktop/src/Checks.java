@@ -48,9 +48,11 @@ final class Checks {
         reject(()->s.send("insert steak 17 25 4 40"));
         check(before.equals(s.archive()),"Rejected input changed experiment.");
         var doc=Session.JSON.fromJson(before, JsonObject.class);
-        check(doc.get("solver").getAsString().equals("gastronomica/0.8.0"),"Current solver label");
-        doc.addProperty("solver","gastronomica/0.7.0");
-        check(Session.open(doc.toString(),true).current.equals(s.current),"Format 4 compatibility");
+        check(doc.get("solver").getAsString().equals("gastronomica/0.9.0"),"Current solver label");
+        for(String old:List.of("gastronomica/0.7.0","gastronomica/0.8.0")) {
+            doc.addProperty("solver",old);
+            check(Session.open(doc.toString(),true).current.equals(s.current),"Format 4 compatibility "+old);
+        }
         doc.getAsJsonArray("actions").get(0).getAsJsonObject().addProperty("command",Session.INITIAL.replace("1845","1846"));
         try { Session.open(doc.toString(),true); throw new AssertionError("Tampered replay accepted."); }
         catch(IllegalArgumentException expected) {check(expected.getMessage().contains("differs"),"Unexpected error");}

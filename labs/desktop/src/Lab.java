@@ -17,7 +17,7 @@ public final class Lab implements Controls {
     static final Path HOME=Path.of(System.getProperty("lab.home",".")).toAbsolutePath().normalize();
     static final Path EXAMPLES=HOME.resolve("examples");
     static final Path STUDIES=Path.of(System.getProperty("lab.studies", HOME.resolve("studies").toString()));
-    static final String TITLE="Gastronomica Lab 0.6.0";
+    static final String TITLE="Gastronomica Lab 0.7.0";
     final JFrame frame=new JFrame(TITLE);
     final Scene scene=new Scene();
     final GLCanvas canvas;
@@ -255,9 +255,20 @@ public final class Lab implements Controls {
         Locale.setDefault(Locale.Category.FORMAT,Locale.ROOT);
         String mode=args.length==0?"":args[0];
         boolean quick=mode.equals("--smoke");
+        if(mode.equals("--wok-test")){
+            if(args.length!=2) throw new IllegalArgumentException("Use --wok-test DIRECTORY");
+            System.out.println("Wok diagnostic, headless="+GraphicsEnvironment.isHeadless());
+            org.gastronomica.WokLabTest.main(new String[]{args[1]});
+            return;
+        }
         if(quick||mode.equals("--test")){
+            System.setProperty("java.awt.headless","true");
             Checks.sessions(EXAMPLES,quick);
-            if(!quick){Checks.speed();KitchenAudio.selfTest();}
+            if(!quick){
+                Checks.speed();
+                KitchenAudio.selfTest();
+                org.gastronomica.WokLabTest.main(new String[0]);
+            }
             return;
         }
         boolean testing=mode.equals("--gallery")||mode.equals("--window-test")||mode.equals("--probe");
