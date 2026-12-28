@@ -1,5 +1,15 @@
 # Gastronomica · Computational research
 
+## [Lipids VII · Can the outlet mimic the material?](research/lipids-vii/README.md)
+
+Change the valve on a deformable column, test a weak tracer connection and inspect 3D warm specimens at the same central temperature. These are computational experiments. Physical validation remains open. [Measurements](research/lipids-vii/evidence/README.md) · [Resolution limits](research/lipids-vii/Resolution.md) · [Verification](research/lipids-vii/Qualification.md)
+
+[Four offline inspectors · ZIP](https://raw.githubusercontent.com/aljoni/gastronomica/8182718c187b02aafc3b7e49e6e5df2518f8af9d/research/lipids-vii/downloads/Lipids-VII.zip) · [Branch Lab source · ZIP](https://raw.githubusercontent.com/aljoni/gastronomica/8182718c187b02aafc3b7e49e6e5df2518f8af9d/research/lipids-vii/downloads/Column-Lab-Source.zip) · [SHA-256](https://raw.githubusercontent.com/aljoni/gastronomica/8182718c187b02aafc3b7e49e6e5df2518f8af9d/research/lipids-vii/downloads/SHA256SUMS)
+
+Extract the reader ZIP and open **Start.html**. To change the outlet and compute a new history, use the separate source kit with Python 3.9+ and a JDK 21.
+
+## Previous studies and application
+
 **[Lipids I–VI · From melting to transport](research/README.md)**
 
 [Open the VI study offline](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/Lipids-VI.zip) · [Branch Lab source kit](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/Branch-Lab-Source.zip) · [SHA-256](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/SHA256SUMS)

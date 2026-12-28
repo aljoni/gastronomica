@@ -1,5 +1,9 @@
 # Lipids VII · Can the outlet mimic the material?
 
+[Four offline inspectors · ZIP](https://raw.githubusercontent.com/aljoni/gastronomica/8182718c187b02aafc3b7e49e6e5df2518f8af9d/research/lipids-vii/downloads/Lipids-VII.zip) · [Branch Lab source · ZIP](https://raw.githubusercontent.com/aljoni/gastronomica/8182718c187b02aafc3b7e49e6e5df2518f8af9d/research/lipids-vii/downloads/Column-Lab-Source.zip) · [SHA-256](https://raw.githubusercontent.com/aljoni/gastronomica/8182718c187b02aafc3b7e49e6e5df2518f8af9d/research/lipids-vii/downloads/SHA256SUMS)
+
+Extract the reader ZIP and open **Start.html**. To change the outlet and compute a new history, use the separate source kit with Python 3.9+ and a JDK 21.
+
 A gel pushes liquid into a chamber. You measure how much reaches the bath. If less arrives, did the material hold more back, did the chamber store it, or did the valve change the pressure inside the specimen? This study separates those possibilities and asks how reliably a numerical grid can tell where the liquid came from.
 
 **Research instruments, separate from Studio.** These are mechanistic controls and numerical tests. They do not establish predictive tissue physics, physical validation or food safety. [Evidence register](evidence/register.json) · [Physical test design](Validation.md) · [Prior findings and design decisions](Notebook.md) · [Resolution record](Resolution.md)

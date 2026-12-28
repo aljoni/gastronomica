@@ -1,5 +1,13 @@
 # Inspect recorded experiments offline
 
+## [Lipids VII · Can the outlet mimic the material?](lipids-vii/README.md)
+
+Change the valve on a deformable column, test a weak tracer connection and inspect 3D warm specimens at the same central temperature. These are computational experiments. Physical validation remains open. [Measurements](lipids-vii/evidence/README.md) · [Resolution limits](lipids-vii/Resolution.md) · [Verification](lipids-vii/Qualification.md)
+
+[Four offline inspectors · ZIP](https://raw.githubusercontent.com/aljoni/gastronomica/8182718c187b02aafc3b7e49e6e5df2518f8af9d/research/lipids-vii/downloads/Lipids-VII.zip) · [Branch Lab source · ZIP](https://raw.githubusercontent.com/aljoni/gastronomica/8182718c187b02aafc3b7e49e6e5df2518f8af9d/research/lipids-vii/downloads/Column-Lab-Source.zip) · [SHA-256](https://raw.githubusercontent.com/aljoni/gastronomica/8182718c187b02aafc3b7e49e6e5df2518f8af9d/research/lipids-vii/downloads/SHA256SUMS)
+
+Extract the reader ZIP and open **Start.html**. To change the outlet and compute a new history, use the separate source kit with Python 3.9+ and a JDK 21.
+
 [Change an outlet in Branch Lab](lipids-vi/desk/Workspace.md) · [Compute III or replay IV in a desktop window](desktop/README.md) · [Read the models and limits](README.md)
 
 ## Download an experiment
