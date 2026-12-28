@@ -1,3 +1,41 @@
+# Gastronomica · Drying, contraction and thermal contact
+
+**How much heat can cross a gap smaller than two micrometres?** In a three-hour calculation at 53 °C, two drying strips have identical water histories but different assumed stiffnesses. Their geometrically flat fractions are 94.41% and 44.09%. If every opening insulates, their calculated heat-transfer coefficients differ by 125.80 W/(m² K). Allowing air to conduct across the openings reduces the difference to **1.21 W/(m² K)**. Both are sensitivity tests. The intervening material and conductance remain unmeasured.
+
+This computational research branch extends [The British Kitchen, Phase IX](https://github.com/aljoni/gastronomica/commit/f4121dff31c91363b3aa2d8f9c5ac7c4e4291b1f) with three independently reproducible studies. It leaves the published software, historical models and Studio recordings unchanged. [Stable project](https://github.com/aljoni/gastronomica/tree/main) · [Core and CLI](engine/README.md) · [Licensing and attribution](THIRD_PARTY.md)
+
+| Study | What changes | What to inspect |
+|---|---|---|
+| [Drying](kitchen/drying/README.md) | A one-dimensional porous column loses water while its footprint and thickness depend on the assumed restraint. | [90 trials, 6,840 records and 12 Lab controls](kitchen/drying/reference/audit.txt) · [Model and evidence](kitchen/drying/Model.md) |
+| [Contraction](kitchen/contraction/README.md) | An elastic strip at each frozen moisture profile rests on a rigid plane. A wet sample may lack the required coherence. | [Static mechanics](kitchen/contraction/Mechanics.md) · [Measurement design](kitchen/contraction/Measurement.md) |
+| [Thermal contact](kitchen/contact/README.md) | Alternative heat paths act on frozen profiles. The 288 one-second continuations leave the parent drying histories unchanged. | [Interface model](kitchen/contact/Model.md) · [Contact measurements](kitchen/contact/Measurement.md) · [Numerical audit](kitchen/contact/reference/audit.txt) |
+
+**Interpretation limits.** The calculations do not establish physical lifting, a coupled feedback over the whole heating history or food safety. Of 1,032 contact snapshots, 621 fail at least one provisional geometric screen. Under rapid heating one model predicts implausible thickening from 15 to 22.85 mm. The [first incorrect arch benchmark](kitchen/contraction/history/initial.csv) remains separate from the [corrected results](kitchen/contraction/reference/bench.csv). See the [contraction report](kitchen/contraction/README.md) for the sign error. The [historical hashes](kitchen/contraction/history/initial.sha256) identify the superseded run. They are excluded from current verification.
+
+## Run the three studies and open the inspectors
+
+Install JDK 21 and Python 3.9 or later. Check that java, javac and python3 are on PATH. From this checkout's root use a POSIX shell. Each script creates a fresh output and the comparison checks exact bytes against the stored file inventory. The numerical runs use only this checkout and standard libraries. No graphical application or server is needed.
+
+~~~sh
+set -eu
+out=$(mktemp -d "${TMPDIR:-/tmp}/gastronomica-drying.XXXXXXXX")
+printf 'Results and inspectors in %s\n' "$out"
+for study in drying contraction contact
+do
+    python3 -IB "kitchen/$study/run.py" "$out/$study"
+    python3 -IB "kitchen/$study/compare.py" "$out/$study"
+    python3 -IB "kitchen/$study/inspect.py" "$out/$study" "$out/$study.html"
+done
+~~~
+
+Open drying.html, contraction.html and contact.html in the printed directory with JavaScript enabled. Each is an offline viewer of the generated records. The three reference manifests cover 9, 7 and 9 files respectively. The exact checks reflect the original macOS arm64, OpenJDK 21.0.13.1 and Python 3.9.6 environment. Record any differences before interpreting results from other toolchains. A separate regression run uses `(cd engine && ./gradlew :core:test :cli:test)` and may require dependency access.
+
+Conceived and directed by Alex Nicholson. Developed with substantial AI assistance from OpenAI Codex and ChatGPT. The project's [Apache 2.0 licence](LICENSE), [notice](NOTICE) and [third-party terms](THIRD_PARTY.md) remain in effect. The cited research provides context and constraints. The example observations are computational results. Blank measurement sheets describe proposed experiments.
+
+---
+
+## Earlier programme documentation
+
 # The British Kitchen · Phase VII
 
 **Global force balance and independent motion** · Computational research branch

@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gastronomica · How much thickness remains?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1450px;padding:32px clamp(14px,4vw,66px);background:#10191b;color:#f7eee1;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}small,caption{letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:650;color:#ffbb72}h1{font:normal clamp(32px,4vw,60px)/1.1 Georgia,serif;margin:14px 0}p{color:#bed0ce;max-width:98ch}header,.row,.meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}button,select{max-width:100%;font:inherit;background:#263639;color:#f8eee1;border:1px solid #476368;border-radius:6px;padding:8px 12px}select{cursor:pointer}option{color:#f8eee1}input{accent-color:#ffb86a;flex:1;min-width:140px}button{cursor:pointer;font-weight:650}button:hover{background:#384b4d}output{width:105px;text-align:right;font-size:19px}.controls{padding:16px;background:#19292b;border:1px solid #32474a;border-radius:10px;margin:22px 0}.meta{font-size:13px;justify-content:flex-start;margin-top:14px}.meta select{font-weight:600;padding:7px 12px}#summary,#plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#summary{margin-bottom:22px}.tile{padding:15px 17px;background:#152325;border-radius:9px;border:1px solid #293e42}.tile b{font-weight:510}.tile strong{font:normal 31px Georgia,serif}.tile span{white-space:nowrap;margin-right:13px}svg{display:block;width:100%;touch-action:none;cursor:crosshair}#plots svg{margin:8px auto}.values{display:flex;justify-content:space-between;gap:6px;font-size:13px}table{width:100%;border-collapse:collapse}summary{cursor:pointer;margin-top:24px;font-weight:600}td,th{text-align:right;border-bottom:1px solid #355154;padding:7px 9px;font-size:14px}th:first-child,td:first-child{text-align:left}code{color:#f7c58c}footer{border-top:1px solid #36484a;margin-top:28px;padding-top:12px;color:#a4bfbc;font-size:13px}@media(max-width:990px){#plots{grid-template-columns:repeat(2,minmax(0,1fr))}#summary{grid-template-columns:1fr}}@media(max-width:620px){#plots{grid-template-columns:1fr}.tile{padding:10px}header{display:block}footer{font-size:12px}}
+</style>
+<header><div><small>Gastronomica　 /　 Materials　 /　 Dehydration</small><h1>How much thickness remains?</h1></div><select id="view" aria-label="Comparison"></select></header>
+<p id="note"></p>
+<div class="controls"><div class="row"><button id="back" aria-label="Previous record">−</button><input id="frame" type="range" min="0" aria-label="Time"><button id="next" aria-label="Next record">+</button><output id="time"></output></div>
+<div class="meta" id="series"></div></div>
+<div id="summary"></div><div id="plots"></div>
+<details><summary>All recorded fields at this sample</summary><div style="overflow:auto"><table id="ledger"></table></div></details>
+<footer>The width of the specimen glyph tracks the square root of the relative footprint. Height and width have separate scales, each normalised to the starting state. The calculation assumes full basal contact. No peel or curl is resolved. Curves connect recorded samples. Click or drag on any plot to select the nearest time. The three menus list other trials sampled at the same times. Changing a menu leaves the numerical record untouched. All results are conditional calculations. No food safety assessment.</footer>
+<script>
+"use strict";
+const [keys,rows]=/*RECORDS*/;
+const get=id=>document.getElementById(id), el=get("frame"),view=get("view"), palette=["#ffba66","#63e0c8","#97bfff"];
+
+const timeKey="s",unit="s",initial=t=>t.length-1;
+const sets=[];
+for(let [region,title] of [["thin","Thin white"],["thick","Thick white"],["dome","Supported yolk region"],["carrot","Carrot"]]){
+ for(const c of [53,184]){
+ const key=region+"_"+c+"_";
+ sets.push([title+"　·　"+c+" °C",key+"half "+key+"free "+key+"pinned","Three laws, identical inputs. Compare the inherited half-volume response, a laterally free laminate and a fixed footprint. Read mass and area alongside depth. The glyph compares geometry only."]);
+ }
+}
+sets.push(["Limits　·　53 °C","thin_53_fixed thin_53_half thin_53_ideal","Evaluate the geometric limits on one initial thin white. The ideal law is a sensitivity limit."]);
+const axes=[
+ ["water_g","Water / g",1],["mass_g","Mass / g",1],["depth_mm","Thickness / mm",1],["volume_ml","Envelope / mL",1],["pore_ml","Inferred void / mL",1],["area_cm2","Footprint / cm²",1],
+ ["low_C","Base cell / °C",1],["middle_C","Middle cell / °C",1],["top_C","Top cell / °C",1],["low_water","Base water / %",100],["mid_water","Middle water / %",100],["high_water","Top water / %",100],
+ ["low_J","Base volume ratio",1],["mid_J","Middle volume ratio",1],["high_J","Top volume ratio",1],
+ ["evap_g","Surface evaporation / g",1],["steam_g","Steam export / g",1],["vapor_J","Net vapour energy / kJ",.001]
+];
+function card(p,start,color,name){
+ const h=35*at(p,"depth_mm")/at(start,"depth_mm"),w=174*Math.sqrt(at(p,"area_cm2")/at(start,"area_cm2"));
+ return '<div class="tile"><small style="color:'+color+'">'+name.replaceAll("_"," ")+'</small><div><strong>'+num(at(p,"depth_mm"))+' mm</strong></div><svg viewBox="0 0 260 80"><rect x="'+(130-w/2)+'" y="'+(71-h)+'" width="'+w+'" height="'+h+'" fill="'+color+'" opacity=".85"/><rect x="43" y="36" width="174" height="35" stroke="#cee5e7" fill="none" stroke-dasharray="5 4"/><path d="M16 71H244" stroke="#bcc"/></svg><span>'+num(at(p,"area_cm2"))+' cm²</span><span>'+num(at(p,"water_g"))+' g water</span></div>'
+}
+
+function num(x){return x===0?"0":Math.abs(x)<.0001||Math.abs(x)>=1e5?x.toExponential(2):String(+x.toPrecision(5))}
+const at=(p,k)=>p[keys.indexOf(k)];
+const opt=(key,label)=>'<option value="'+key+'">'+label+'</option>';
+view.innerHTML=sets.map(([title],i)=>opt(i,title)).join("");
+let names=[],series=[],times=[],domain=[];
+function preset(){
+ const [title,ids,note]=sets[view.selectedIndex];
+ names=ids.split(" ");
+ get("note").textContent=note;
+ times=rows[names[0]].map(p=>at(p,timeKey));
+ const compatible=Object.keys(rows).filter(k=>rows[k].length===times.length&&rows[k].every((p,i)=>at(p,timeKey)===times[i]));
+ if(!names.every(k=>compatible.includes(k)))throw Error(title);
+ const parent=get("series");
+ parent.innerHTML=names.map((key,i)=>'<select id="case'+i+'" aria-label="Trace '+(i+1)+'" style="color:'+palette[i]+'">'+compatible.map(k=>opt(k,k.replaceAll("_"," "))).join("")+'</select>').join("");
+ names.forEach((key,i)=>{const pick=get("case"+i);pick.value=key;pick.onchange=()=>{names[i]=pick.value;refresh()}});
+ el.max=times.length-1;
+ el.value=initial(times);
+ refresh()
+}
+function refresh(){
+ series=names.map(k=>rows[k]);
+ domain=axes.map(([k,title,m])=>{
+  const v=series.flatMap(line=>line.map(p=>at(p,k)*m));
+  let lo=Math.min(...v),hi=Math.max(...v);
+  if(hi-lo<Math.max(1e-14,1e-11*Math.abs(hi))){const d=Math.max(Math.abs(hi)*.01,1e-9);lo-=d;hi+=d}
+  return [lo,hi]
+ });
+ draw()
+}
+function seek(i){el.value=Math.max(0,Math.min(times.length-1,i));draw()}
+function draw(){
+ const i=+el.value;
+ get("time").textContent=num(times[i])+' '+unit;
+ const now=series.map(line=>line[i]);
+ get("summary").innerHTML=now.map((p,j)=>card(p,series[j][0],palette[j],names[j])).join("");
+ get("plots").innerHTML=axes.map(([k,label,m],a)=>{
+  const [lo,hi]=domain[a],x=n=>69+307*times[n]/times.at(-1),y=p=>12+104*(hi-at(p,k)*m)/(hi-lo);
+  let g='<svg viewBox="0 0 385 145" role="img" aria-label="'+label+'">';
+  for(let n=0;n<=2;n++){
+   let yy=12+n*52;
+   g+='<path d="M69 '+yy+'H376" stroke="#34494c"/><text x="62" y="'+(yy+4)+'" text-anchor="end" fill="#afc5c4" font-size="11">'+num(hi-n*(hi-lo)/2)+'</text>';
+  }
+  if(lo<0&&hi>0)g+='<path d="M69 '+(12+104*hi/(hi-lo))+'H376" stroke="#8f9696" stroke-dasharray="3 4"/>';
+  g+='<path d="M'+x(i)+' 10V118" stroke="#d3dbd9" opacity=".65"/>';
+  series.forEach((line,j)=>{
+   const pts=line.map((p,n)=>x(n).toFixed(2)+','+y(p).toFixed(2)).join(' ');
+   g+='<polyline fill="none" stroke="'+palette[j]+'" stroke-width="2" stroke-dasharray="'+["none","7 3","2 3"][j]+'" points="'+pts+'"/><circle cx="'+x(i)+'" cy="'+y(line[i])+'" r="3.3" stroke="#122022" fill="'+palette[j]+'"/>';
+  });
+  g+='<g font-size="11" fill="#afc5c4"><text x="69" y="136">0</text><text x="376" text-anchor="end" y="136">'+num(times.at(-1))+' '+unit+'</text></g></svg>';
+  return '<div class="tile"><b>'+label+'</b>'+g+'<div class="values">'+now.map((p,j)=>'<span style="color:'+palette[j]+'">'+num(at(p,k)*m)+'</span>').join("")+'</div></div>';
+ }).join("");
+ get("ledger").innerHTML='<tr><th>Source column</th>'+names.map((k,j)=>'<th style="color:'+palette[j]+'">'+k+'</th>').join("")+'</tr>'+keys.map((k,n)=>'<tr><td>'+k+'</td>'+now.map(p=>'<td>'+(p[n]??"—")+'</td>').join("")+'</tr>').join("");
+}
+const plots=get("plots");
+function scrub(e){
+ const chart=e.target.closest("svg");if(!chart)return;
+ const r=chart.getBoundingClientRect(),t=times.at(-1)*(((e.clientX-r.left)/r.width*385)-69)/307;
+ seek(times.reduce((a,x,n)=>Math.abs(x-t)<Math.abs(times[a]-t)?n:a,0))
+}
+plots.onpointerdown=scrub;plots.onpointermove=e=>{if(e.buttons===1)scrub(e)};
+el.oninput=draw;view.onchange=preset;
+get("back").onclick=()=>seek(+el.value-1);get("next").onclick=()=>seek(+el.value+1);
+preset()
+</script></html>

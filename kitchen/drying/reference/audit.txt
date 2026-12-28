@@ -1,0 +1,8 @@
+Lab terminal checkpoints exactly matched 12
+Completed trials 90
+Samples 6840
+Profiles 234 cells 9360
+Refinement comparisons 32
+Maximum absolute recomputed mass residual kg 8.35349567e-14
+Maximum absolute recomputed water residual kg 8.35385094e-14
+Maximum absolute recomputed thermal residual J 7.15121473e-09

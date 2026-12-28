@@ -1,0 +1,142 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gastronomica · Can heat cross the gap?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1450px;padding:32px clamp(14px,4vw,66px);background:#10191b;color:#f7eee1;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}small,caption{letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:650;color:#ffbb72}h1{font:normal clamp(32px,4vw,60px)/1.1 Georgia,serif;margin:14px 0}p{color:#bed0ce;max-width:98ch}header,.row,.meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}button,select{max-width:100%;font:inherit;background:#263639;color:#f8eee1;border:1px solid #476368;border-radius:6px;padding:8px 12px}select{cursor:pointer}option{color:#f8eee1}input{accent-color:#ffb86a;flex:1;min-width:140px}button{cursor:pointer;font-weight:650}button:hover{background:#384b4d}output{width:105px;text-align:right;font-size:19px}.controls{padding:16px;background:#19292b;border:1px solid #32474a;border-radius:10px;margin:22px 0}.meta{font-size:13px;justify-content:flex-start;margin-top:14px}.meta select{font-weight:600;padding:7px 12px}#summary,#plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#summary{margin-bottom:22px}.tile{padding:15px 17px;background:#152325;border-radius:9px;border:1px solid #293e42}.tile b{font-weight:510}.tile strong{font:normal 31px Georgia,serif}.tile span{white-space:nowrap;margin-right:13px}svg{display:block;width:100%;touch-action:none;cursor:crosshair}#plots svg{margin:8px auto}.values{display:flex;justify-content:space-between;gap:6px;font-size:13px}table{width:100%;border-collapse:collapse}summary{cursor:pointer;margin-top:24px;font-weight:600}td,th{text-align:right;border-bottom:1px solid #355154;padding:7px 9px;font-size:14px}th:first-child,td:first-child{text-align:left}code{color:#f7c58c}footer{border-top:1px solid #36484a;margin-top:28px;padding-top:12px;color:#a4bfbc;font-size:13px}@media(max-width:990px){#plots{grid-template-columns:repeat(2,minmax(0,1fr))}#summary{grid-template-columns:1fr}}@media(max-width:620px){#plots{grid-template-columns:1fr}.tile{padding:10px}header{display:block}footer{font-size:12px}}
+#profile{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}#profile svg{cursor:default}.flag{font-size:13px;color:#ffa590}.tip{font-size:13px;line-height:1.45;margin:6px 0 10px}.plate{height:8px;background:#344447;border-radius:4px;margin:10px 0}.plate div{height:8px;margin:auto;border-radius:4px}#series{gap:7px}#series select{max-width:100%}#peel td,#peel th{padding:3px 5px;font-size:12px}.tile{min-width:0}.tile small{word-break:break-word}#plots{margin-top:10px}.values{flex-wrap:wrap}.values span{margin-right:0}span{display:inline-block}.slope{font-size:13px;color:#9ab8b6}
+@media(max-width:840px){#profile{grid-template-columns:1fr}}@media(max-width:520px){#profile table{font-size:11px}.tile strong{font-size:24px}} </style>
+<header><div><small>Gastronomica　 /　 Materials　 /　 Thermal contact</small><h1>Can heat cross the gap?</h1></div><select id="view" aria-label="Comparison"></select></header>
+<p>Inspect the same frozen section through competing contact assumptions. A binary estimate turns off heat transfer wherever the strip lifts. Other estimates allow conduction through an intervening medium. All coefficients are conditional.</p>
+<p id="note" class="tip"></p>
+<div class="controls"><div class="row"><button id="back" aria-label="Previous record">−</button><input id="frame" type="range" min="0" aria-label="Time"><button id="next" aria-label="Next record">+</button><output id="time"></output></div><div class="meta" id="series"></div></div>
+<div id="summary"></div>
+<div class="row"><small>Inspect one section</small><select id="focus" aria-label="Inspect series"></select><select id="local" aria-label="Profile field"><option>Underside gap · µm</option><option>Air · W/(m² K)</option><option>Rough · W/(m² K)</option><option>Liquid · W/(m² K)</option></select></div>
+<div id="profile" style="margin-top:14px"><div class="tile" id="shape"></div><div class="tile" id="results" style="overflow:auto"></div></div>
+<details><summary>Path conductance and one-second probes at four sampled times</summary><div class="meta" id="events"></div>
+<div id="detail"></div></details>
+<p class="tip">The full trajectory retains the inherited 250 W/(m² K) boundary. Red intervals flag at least one trace outside the strip approximation. A passing screen cannot establish material coherence or validate a gap law.</p>
+<small>Recorded histories　 /　 Select any plot to move through time</small><div id="plots"></div>
+<details><summary>All recorded fields at this sample</summary><div style="overflow:auto"><table id="ledger"></table></div></details>
+<footer>The centre bars show flat length as a fraction of current span. The air case adds the local air resistance to a reference series resistance. Roughness and wetted microareas are hypothetical. An assumed liquid volume does not establish availability, capillary equilibrium or stability, especially in the rapid-heating control. The red screen tests thickness/span &gt; 0.1, mismatch &gt; 0.1 or slope &gt; 0.2. Lines connect samples. No food safety assessment.</footer>
+<script>
+"use strict";
+const [keys,rows,profiles,paths,pulses]=/*RECORDS*/;
+const get=id=>document.getElementById(id),el=get("frame"),view=get("view"),palette=["#ffba66","#63e0c8","#97bfff"];
+const timeKey="s",unit="s",initial=t=>view.selectedIndex===0?t.length-1:1;
+const sets=[
+ ["01　Stiffness · 53 °C","thin_53_weak thin_53_free thin_53_stiff","Same drying history, different assumed reference stiffness. Compare 2, 20 and 200 kPa at three hours. All three peak gaps end below 2 µm, after much larger openings."],
+ ["02　Restraint · 53 °C","thin_53_free thin_53_pinned thin_53_uniform","Compare frozen free release, prescribed flatness with pinned footprint, and a hypothetical section with uniform relative stiffness."],
+ ["03　Depth grid · 53 °C","thin_53_free thin_53_free_20_1 thin_53_free_80_1","Compare 40, 20 and 80 depth cells. Try 6,360 s to see a large discrepancy. The gap quadrature remains fixed."],
+ ["04　Substeps · 53 °C","thin_53_free thin_53_free_40_2 thin_53_free_80_2","Compare 40 cells at one second, then 40 and 80 at half a second per step."],
+ ["05　Rapid heating · 184 °C","thin_184_free dome_184_free","The thick yolk comparison violates the strip screen throughout. The liquid-filled path here only tests a conductivity contrast. No prediction of a stable hot liquid bridge follows."]];
+const axes=[
+ ["flat","Flat fraction / %",100],["binary_H","Binary / W m⁻² K⁻¹",1],["air_H","Air / W m⁻² K⁻¹",1],
+ ["peak_um","Maximum gap / µm",1],["mean_um","Mean gap / µm",1],["average_gap_H","Air at mean gap / W m⁻² K⁻¹",1],
+ ["rough_H","Rough / W m⁻² K⁻¹",1],["wet_H","Liquid / W m⁻² K⁻¹",1],["direct_H","Stronger spots / W m⁻² K⁻¹",1],
+ ["above2","Clearance above 2 µm / %",100],["above50","Clearance above 50 µm / %",100],["wet_required_uL","Liquid fill required / µL",1],
+ ["air_WK","Air joint / W K⁻¹",1],["binary_WK","Binary joint / W K⁻¹",1],["area_cm2","Footprint / cm²",1],
+ ["depth_mm","Thickness / mm",1],["low_water","Base water / %",100],["high_water","Surface water / %",100],
+ ["low_C","Base cell / °C",1],["mean_C","Average / °C",1],["water_loss","Water lost / %",100]];
+function card(p,start,color,name){
+ const flat=at(p,"flat")*100;
+ return '<div class="tile"><small style="color:'+color+'">'+name.replaceAll("_"," ")+'</small><div><strong>'+num(flat)+'%</strong> flat</div><div class="plate"><div style="background:'+color+';width:'+flat+'%"></div></div><div><span>Air '+num(at(p,"air_H"))+'</span><span>Binary '+num(at(p,"binary_H"))+' W/(m² K)</span></div><div class="slope">'+num(at(p,"peak_um"))+' µm peak · '+(at(p,"outside")?'<b class="flag">Outside model screen</b>':'Conditional geometry')+'</div></div>'
+}
+function table(head,body){
+ return '<div style="overflow:auto"><table><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+(typeof v==='number'?num(v):v)+'</td>').join('')+'</tr>').join('')+'</table></div>'
+}
+function showProfile(i){
+ const j=get("focus").selectedIndex,name=names[j],p=series[j][i],tone=palette[j],time=times[i];
+ const list=profiles[name]?.[time],k=get("local").selectedIndex,flag=at(p,"outside");
+ let text='<small style="color:'+tone+'">'+name.replaceAll("_"," ")+'   /   '+at(p,"regime")+'</small>';
+ if(list){
+  const y=list.map(v=>v[k]), hi=k?250:at(p,"peak_um");
+  const pts=[...y.slice(1).reverse(),...y].map((v,x)=>(24+3.5*x)+','+(109-87*v/(hi||1))).join(" ");
+  text+='<svg viewBox="0 0 496 144" role="img" aria-label="Symmetric section"><path d="M24 109H472M248 20V109" stroke="#638082" stroke-dasharray="4 4"/><polyline points="'+pts+'" fill="none" stroke="'+tone+'" stroke-width="2.4"/><g fill="#c5d6d3" font-size="12"><text x="24" y="132">Tip</text><text x="248" y="132" text-anchor="middle">'+num(at(p,"length_mm"))+' mm span</text><text x="472" y="132" text-anchor="end">Tip</text></g></svg>';
+  text+='<div class="tip">Vertical scale 0 to '+num(hi)+(k?' W/(m² K).':' µm. Scale follows peak.')+' Each half shows 65 samples. Narrow openings can lie between samples.</div>';
+ }else text+='<p>Choose a nominal section above for a spatial plot. Summary values are retained on all transport grids.</p>';
+ get("shape").innerHTML=text+(flag?'<p class="flag">Outside strip assumptions. Numerical diagnostic only.</p>':'');
+ const variants=[["binary","Flat only"],["air","Air"],["rough","Rough, air"],["wet","Rough, liquid"],["direct","Stronger spots"]];
+ get("results").innerHTML='<small>Same section　 /　 '+num(time)+' s</small>'+table(["Path","H · W/(m² K)","R · m² K/W","Joint · W/K"],
+    variants.map(([field,label])=>{const h=at(p,field+"_H");return [label,h,h?1/h:"∞",h*at(p,"area_cm2")/10000]}))+
+    '<div class="tip">The liquid case would require '+num(at(p,"wet_required_uL"))+' µL at this geometry. No inventory was supplied.</div>';
+ get('events').innerHTML=Object.keys(paths[name]).map(t=>'<button data-time="'+t+'">'+t+' s</button>').join('');
+ get('events').querySelectorAll('button').forEach(b=>b.onclick=()=>seek(times.indexOf(+b.dataset.time)));
+ let d=paths[name]?.[time],step=pulses[name]?.[time];
+ get('detail').innerHTML=(d?'<p>Conductance contributions add in parallel. The equal and air cases share the same H. Compare waterA and waterB after replacing gas with liquid.</p>'+table(['Law','H · W/(m² K)','Solid W/K','Gas W/K','Liquid W/K','Liquid µL'],d):'<p>Select a recorded instant above to inspect the thirteen boundary hypotheses.</p>')+
+ (step?'<p>Independent one-second branches, eight substeps each. The inherited state resumes separately for each hypothesis.</p>'+table(['Law','Steps','H','Base J','Low °C','Mean °C','Lost g'],step.filter(r=>r[1]===8)):d?'<p>No short continuation for this section and time.</p>':'');
+}
+get("focus").onchange=get("local").onchange=()=>showProfile(+el.value);
+
+function num(x){return x===0?"0":Math.abs(x)<.0001||Math.abs(x)>=1e5?x.toExponential(2):String(+x.toPrecision(5))}
+const at=(p,k)=>p[keys.indexOf(k)];
+const opt=(key,label)=>'<option value="'+key+'">'+label+'</option>';
+view.innerHTML=sets.map(([title],i)=>opt(i,title)).join("");
+let names=[],series=[],times=[],domain=[];
+function preset(){
+ const [title,ids,note]=sets[view.selectedIndex];
+ names=ids.split(" ");
+ get("note").textContent=note;
+ times=rows[names[0]].map(p=>at(p,timeKey));
+ const compatible=Object.keys(rows).filter(k=>rows[k].length===times.length&&rows[k].every((p,i)=>at(p,timeKey)===times[i]));
+ if(!names.every(k=>compatible.includes(k)))throw Error(title);
+ const parent=get("series");
+ parent.innerHTML=names.map((key,i)=>'<select id="case'+i+'" aria-label="Trace '+(i+1)+'" style="color:'+palette[i]+'">'+compatible.map(k=>opt(k,k.replaceAll("_"," "))).join("")+'</select>').join("");
+ names.forEach((key,i)=>{const pick=get("case"+i);pick.value=key;pick.onchange=()=>{names[i]=pick.value;get("note").textContent="Custom comparison. Select a section to inspect its local path assumptions.";refresh()}});
+ get("focus").innerHTML="";
+ el.max=times.length-1;
+ el.value=initial(times);
+ refresh()
+}
+function refresh(){
+ const focus=Math.max(0,get("focus").selectedIndex);
+ get("focus").innerHTML=names.map((n,i)=>opt(i,n.replaceAll("_"," "))).join("");
+ get("focus").selectedIndex=focus;
+ series=names.map(k=>rows[k]);
+ domain=axes.map(([k,title,m])=>{
+  const v=series.flatMap(line=>line.map(p=>at(p,k)*m));
+  let lo=Math.min(...v),hi=Math.max(...v);
+  if(hi-lo<Math.max(1e-14,1e-11*Math.abs(hi))){const d=Math.max(Math.abs(hi)*.01,1e-9);lo-=d;hi+=d}
+  return [lo,hi]
+ });
+ draw()
+}
+function seek(i){el.value=Math.max(0,Math.min(times.length-1,i));draw()}
+function draw(){
+ const i=+el.value;showProfile(i);
+ get("time").textContent=num(times[i])+' '+unit;
+ const now=series.map(line=>line[i]);
+ get("summary").innerHTML=now.map((p,j)=>card(p,series[j][0],palette[j],names[j])).join("");
+ get("plots").innerHTML=axes.map(([k,label,m],a)=>{
+  const [lo,hi]=domain[a],x=n=>69+307*times[n]/times.at(-1),y=p=>12+104*(hi-at(p,k)*m)/(hi-lo);
+  let g='<svg viewBox="0 0 385 145" role="img" aria-label="'+label+'">';
+  for(let n=0;n<times.length;n++){
+   if(series.some(line=>at(line[n],"outside"))){
+    let l=n?(x(n-1)+x(n))/2:x(n),r=n===times.length-1?x(n):(x(n)+x(n+1))/2;
+    g+='<rect x="'+l+'" width="'+(r-l)+'" y="12" height="104" fill="#ee6749" opacity=".14"/>';
+   }
+  }
+  for(let n=0;n<=2;n++){
+   let yy=12+n*52;
+   g+='<path d="M69 '+yy+'H376" stroke="#34494c"/><text x="62" y="'+(yy+4)+'" text-anchor="end" fill="#afc5c4" font-size="11">'+num(hi-n*(hi-lo)/2)+'</text>';
+  }
+  if(lo<0&&hi>0)g+='<path d="M69 '+(12+104*hi/(hi-lo))+'H376" stroke="#8f9696" stroke-dasharray="3 4"/>';
+  g+='<path d="M'+x(i)+' 10V118" stroke="#d3dbd9" opacity=".65"/>';
+  series.forEach((line,j)=>{
+   const pts=line.map((p,n)=>x(n).toFixed(2)+','+y(p).toFixed(2)).join(' ');
+   g+='<polyline fill="none" stroke="'+palette[j]+'" stroke-width="2" stroke-dasharray="'+["none","7 3","2 3"][j]+'" points="'+pts+'"/><circle cx="'+x(i)+'" cy="'+y(line[i])+'" r="3.3" stroke="#122022" fill="'+palette[j]+'"/>';
+  });
+  g+='<g font-size="11" fill="#afc5c4"><text x="69" y="136">0</text><text x="376" text-anchor="end" y="136">'+num(times.at(-1))+' '+unit+'</text></g></svg>';
+  return '<div class="tile"><b>'+label+'</b>'+g+'<div class="values">'+now.map((p,j)=>'<span style="color:'+palette[j]+'">'+num(at(p,k)*m)+'</span>').join("")+'</div></div>';
+ }).join("");
+ get("ledger").innerHTML='<tr><th>Source column</th>'+names.map((k,j)=>'<th style="color:'+palette[j]+'">'+k+'</th>').join("")+'</tr>'+keys.map((k,n)=>'<tr><td>'+k+'</td>'+now.map(p=>'<td>'+(p[n]??"—")+'</td>').join("")+'</tr>').join("");
+}
+const plots=get("plots");
+function scrub(e){
+ const chart=e.target.closest("svg");if(!chart)return;
+ const r=chart.getBoundingClientRect(),t=times.at(-1)*(((e.clientX-r.left)/r.width*385)-69)/307;
+ seek(times.reduce((a,x,n)=>Math.abs(x-t)<Math.abs(times[a]-t)?n:a,0))
+}
+plots.onpointerdown=scrub;plots.onpointermove=e=>{if(e.buttons===1)scrub(e)};
+el.oninput=draw;view.onchange=preset;
+get("back").onclick=()=>seek(+el.value-1);get("next").onclick=()=>seek(+el.value+1);
+preset()
+</script></html>

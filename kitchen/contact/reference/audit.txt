@@ -1,0 +1,8 @@
+Inherited contraction endpoints matched 12
+Recorded snapshots 1032 outside provisional screen 621
+Recomputed half-profile points 37505
+Interface law probes 624 grid probes 240
+One-second probes 288
+Maximum absolute heat residual J 1.01608e-11
+Maximum absolute mass residual kg 5.75895e-18
+PASS computational audit. No independent physical validation.

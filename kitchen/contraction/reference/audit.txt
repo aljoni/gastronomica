@@ -1,0 +1,13 @@
+Cases 102 samples 7752 outside the geometric screen 6442
+Overlapping parent endpoints 46 all shared fields identical
+Half profiles 608 samples 20064
+Positive-curvature release comparisons 1440
+Discrete beam comparisons 42
+Maximum absolute discrepancies
+mass 8.353496e-14 kg
+water 8.353851e-14 kg
+heat 7.147577e-09 J
+axial 4.490068e-12 N/m
+load 3.552714e-15 N/m
+work 2.775558e-17 J/m
+Static probes do not feed back into transport. No experimental validation.

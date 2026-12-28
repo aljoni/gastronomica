@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gastronomica · Where does the strip lift?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1450px;padding:32px clamp(14px,4vw,66px);background:#10191b;color:#f7eee1;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}small,caption{letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:650;color:#ffbb72}h1{font:normal clamp(32px,4vw,60px)/1.1 Georgia,serif;margin:14px 0}p{color:#bed0ce;max-width:98ch}header,.row,.meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}button,select{max-width:100%;font:inherit;background:#263639;color:#f8eee1;border:1px solid #476368;border-radius:6px;padding:8px 12px}select{cursor:pointer}option{color:#f8eee1}input{accent-color:#ffb86a;flex:1;min-width:140px}button{cursor:pointer;font-weight:650}button:hover{background:#384b4d}output{width:105px;text-align:right;font-size:19px}.controls{padding:16px;background:#19292b;border:1px solid #32474a;border-radius:10px;margin:22px 0}.meta{font-size:13px;justify-content:flex-start;margin-top:14px}.meta select{font-weight:600;padding:7px 12px}#summary,#plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#summary{margin-bottom:22px}.tile{padding:15px 17px;background:#152325;border-radius:9px;border:1px solid #293e42}.tile b{font-weight:510}.tile strong{font:normal 31px Georgia,serif}.tile span{white-space:nowrap;margin-right:13px}svg{display:block;width:100%;touch-action:none;cursor:crosshair}#plots svg{margin:8px auto}.values{display:flex;justify-content:space-between;gap:6px;font-size:13px}table{width:100%;border-collapse:collapse}summary{cursor:pointer;margin-top:24px;font-weight:600}td,th{text-align:right;border-bottom:1px solid #355154;padding:7px 9px;font-size:14px}th:first-child,td:first-child{text-align:left}code{color:#f7c58c}footer{border-top:1px solid #36484a;margin-top:28px;padding-top:12px;color:#a4bfbc;font-size:13px}@media(max-width:990px){#plots{grid-template-columns:repeat(2,minmax(0,1fr))}#summary{grid-template-columns:1fr}}@media(max-width:620px){#plots{grid-template-columns:1fr}.tile{padding:10px}header{display:block}footer{font-size:12px}}
+#profile{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}#profile svg{cursor:default}.flag{font-size:13px;color:#ffa590}.tip{font-size:13px;line-height:1.45;margin:6px 0 10px}.plate{height:8px;background:#344447;border-radius:4px;margin:10px 0}.plate div{height:8px;margin:auto;border-radius:4px}#series{gap:7px}#series select{max-width:100%}#peel td,#peel th{padding:3px 5px;font-size:12px}.tile{min-width:0}.tile small{word-break:break-word}#plots{margin-top:10px}.values{flex-wrap:wrap}.values span{margin-right:0}span{display:inline-block}.slope{font-size:13px;color:#9ab8b6}
+@media(max-width:840px){#profile{grid-template-columns:1fr}}@media(max-width:520px){#profile table{font-size:11px}.tile strong{font-size:24px}} </style>
+<header><div><small>Gastronomica　 /　 Materials　 /　 Contraction</small><h1>Where does the strip lift?</h1></div><select id="view" aria-label="Comparison"></select></header>
+<p>These are independent release calculations on frozen drying profiles. The thermal model retains full basal contact. Red intervals mark samples outside the strip approximation for at least one selected trace.</p><p id="note" class="tip"></p>
+<div class="controls"><div class="row"><button id="back" aria-label="Previous record">−</button><input id="frame" type="range" min="0" aria-label="Time"><button id="next" aria-label="Next record">+</button><output id="time"></output></div>
+<div class="meta" id="series"></div></div>
+<div id="summary"></div><div id="profile"><div class="tile" id="shape"></div><div style="overflow:auto" class="tile" id="peel"></div></div><small>Time histories　 /　 Select any plot to move through time</small><div id="plots"></div>
+<details><summary>All recorded fields at this sample</summary><div style="overflow:auto"><table id="ledger"></table></div></details>
+<footer>Bars show central flat length as a fraction of the strip. A line can support weight with no flat area. Flat length cannot establish thermal contact. The chart joins saved snapshots. Each trace is a frozen-state mechanical probe under a hypothetical stiffness. The geometric screen flags thickness/span above 0.1, peak mismatch above 0.1 or slope above 0.2. It cannot establish a load-bearing matrix, particularly in wet material. No food safety assessment. “Pinned” applies external restraint. “Weak” and “stiff” change the elastic scale alone. “Soft” and “resistant” vary the volume law.</footer>
+<script>
+"use strict";
+const [keys,rows,profiles,release]=/*RECORDS*/;
+const get=id=>document.getElementById(id), el=get("frame"),view=get("view"), palette=["#ffba66","#63e0c8","#97bfff"];
+
+const timeKey="s",unit="s",initial=t=>view.selectedIndex===0?1:t.length-1;
+const sets=[];
+function add(label,key,variants,hint){
+ sets.push([label,variants.split(" ").map(v=>key+"_"+v).join(" "),hint])
+}
+add("Release　·　53 °C","thin_53","free soft resistant","Start with a thin white. Compare matrix resistance ratios 0.1, 0.01 and 1. Follow the same trials to three hours.");
+add("Stiffness　·　53 °C","thin_53","free weak stiff","Same drying history at 20, 2 and 200 kPa trial stiffness. Inspect peak lift before interpreting changes in flat fraction.");
+add("Span　·　53 °C","thin_53","free short long","Reference spans of 100, 50 and 150 mm. This beam calculation assumes a narrow strip.");
+add("Mesh　·　184 °C","thin_184","free free_20_1 free_80_1","Compare 40, 20 and 80 depth cells at one second per update.");
+for(const [region,title] of [["thin","Thin white"],["thick","Thick white"],["dome","Yolk over white"],["carrot","Carrot"]]){
+ for(const c of [53,184]){
+  add(title+"　·　"+c+" °C",region+"_"+c,"free pinned uniform","Free contraction, external restraint, and uniform reference stiffness on the free history. Wet strips may lack mechanical coherence.")
+ }
+}
+const axes=[
+ ["depth_mm","Thickness / mm",1],["area_cm2","Footprint / cm²",1],["water_loss","Water lost / %",100],
+ ["contact_fraction","Flat fraction / %",100],["peak_mm","Peak lift / mm",1],["natural_inv_m","Preferred curvature / m⁻¹",1],
+ ["axial_Nm","Axial resultant / N m⁻¹",1],["root_Nm","Half-strip root load / N m⁻¹",1],["tip_Nm","Tip load / N m⁻¹",1],
+ ["mass_g","Mass / g",1],["volume_ml","Envelope / mL",1],["pore_ml","Inferred void / mL",1],
+ ["low_water","Base water / %",100],["high_water","Surface water / %",100],["mean_C","Mean temperature / °C",1],
+ ["max_slope","Maximum slope",1],["max_mismatch","Peak flat strain mismatch",1],["h_over_L","Thickness / span",1]
+];
+function card(p,start,color,name){
+ const flat=at(p,"contact_fraction")*100;
+ return '<div class="tile"><small style="color:'+color+'">'+name.replaceAll("_"," ")+'</small><div><strong>'+num(flat)+'%</strong> flat</div><div class="plate"><div style="background:'+color+';width:'+flat+'%"></div></div><div><span>'+num(at(p,"peak_mm")*1000)+' µm peak</span><span>'+num(at(p,"depth_mm"))+' mm thick</span></div><div class="slope">'+at(p,"regime").toLowerCase().replaceAll("_"," ")+' · '+(at(p,"outside")?'<b class="flag">Outside model screen</b>':'Conditional estimate')+'</div></div>'
+}
+function showProfile(i){
+ const id=names.findIndex(k=>profiles[k]);
+ const target=get("shape"),costs=get("peel");
+ if(id<0){target.textContent="Select a nominal free case to inspect its profile.";costs.textContent="No separation probe for this selection.";return}
+ const name=names[id], p=series[id][i], half=profiles[name][times[i]], peak=at(p,"peak_mm");
+ const color=palette[id], outside=at(p,"outside");
+ let text='<small style="color:'+color+'">'+name.replaceAll("_"," ")+'　 /　 Underside</small>';
+ const pts=[...half.slice(1).reverse(),...half].map((v,x)=>(24+7*x)+','+(97-75*v/(peak||1))).join(" ");
+ text+='<p class="tip">'+(outside?'<span class="flag">Outside strip assumptions. Numerical diagnostic only.</span>':'Mirrored half-profile. Vertical scale follows each peak.')+'</p>';
+ text+='<svg viewBox="0 0 496 135" role="img" aria-label="Strip underside"><path d="M24 97H472M248 16V97" stroke="#638082" stroke-dasharray="4 4"/><polyline points="'+pts+'" fill="none" stroke="'+(outside?'#f59f89':color)+'" stroke-width="2.4"/><g fill="#c5d6d3" font-size="12"><text x="24" y="121">Tip</text><text x="248" y="121" text-anchor="middle">'+num(at(p,"length_mm"))+' mm span</text><text x="472" y="121" text-anchor="end">Tip</text></g></svg>';
+ target.innerHTML=text+'<div class="tip">Peak '+num(peak*1000)+' µm. Each half has 33 samples. Axes are independently scaled and a narrow opening can fall between samples.</div>';
+ let table='<small>Edge separation　 /　 Trial cost</small>';
+ const list=release[name]?.[times[i]];
+ table+=list?'<p class="tip">Upward edge drive '+num(at(p,"edge_G_Jm2"))+' J/m². Trial release from flat at this instant.</p><table><tr><th>Cost J/m²</th><th>Arm mm</th><th>Lift µm</th><th>Flat %</th></tr>'+list.map(([c,a,y,f])=>'<tr><td>'+num(c)+'</td><td>'+num(a)+'</td><td>'+num(y*1000)+'</td><td>'+num(100*f)+'</td></tr>').join("")+'</table>':'<p>No opening-edge trial at this sample. The separation law only applies to positive preferred curvature.</p>';
+ costs.innerHTML=table+(outside?'<div class="flag">Reference strip outside the geometric screen.</div>':'');
+}
+
+function num(x){return x===0?"0":Math.abs(x)<.0001||Math.abs(x)>=1e5?x.toExponential(2):String(+x.toPrecision(5))}
+const at=(p,k)=>p[keys.indexOf(k)];
+const opt=(key,label)=>'<option value="'+key+'">'+label+'</option>';
+view.innerHTML=sets.map(([title],i)=>opt(i,title)).join("");
+let names=[],series=[],times=[],domain=[];
+function preset(){
+ const [title,ids,note]=sets[view.selectedIndex];
+ names=ids.split(" ");
+ get("note").textContent=note;
+ times=rows[names[0]].map(p=>at(p,timeKey));
+ const compatible=Object.keys(rows).filter(k=>rows[k].length===times.length&&rows[k].every((p,i)=>at(p,timeKey)===times[i]));
+ if(!names.every(k=>compatible.includes(k)))throw Error(title);
+ const parent=get("series");
+ parent.innerHTML=names.map((key,i)=>'<select id="case'+i+'" aria-label="Trace '+(i+1)+'" style="color:'+palette[i]+'">'+compatible.map(k=>opt(k,k.replaceAll("_"," "))).join("")+'</select>').join("");
+ names.forEach((key,i)=>{const pick=get("case"+i);pick.value=key;pick.onchange=()=>{names[i]=pick.value;get("note").textContent="Custom comparison. The profile follows the first nominal free trace in your selection.";refresh()}});
+ el.max=times.length-1;
+ el.value=initial(times);
+ refresh()
+}
+function refresh(){
+ series=names.map(k=>rows[k]);
+ domain=axes.map(([k,title,m])=>{
+  const v=series.flatMap(line=>line.map(p=>at(p,k)*m));
+  let lo=Math.min(...v),hi=Math.max(...v);
+  if(hi-lo<Math.max(1e-14,1e-11*Math.abs(hi))){const d=Math.max(Math.abs(hi)*.01,1e-9);lo-=d;hi+=d}
+  return [lo,hi]
+ });
+ draw()
+}
+function seek(i){el.value=Math.max(0,Math.min(times.length-1,i));draw()}
+function draw(){
+ const i=+el.value;showProfile(i);
+ get("time").textContent=num(times[i])+' '+unit;
+ const now=series.map(line=>line[i]);
+ get("summary").innerHTML=now.map((p,j)=>card(p,series[j][0],palette[j],names[j])).join("");
+ get("plots").innerHTML=axes.map(([k,label,m],a)=>{
+  const [lo,hi]=domain[a],x=n=>69+307*times[n]/times.at(-1),y=p=>12+104*(hi-at(p,k)*m)/(hi-lo);
+  let g='<svg viewBox="0 0 385 145" role="img" aria-label="'+label+'">';
+  for(let n=0;n<times.length;n++){
+   if(series.some(line=>at(line[n],"outside"))){
+    let l=n?(x(n-1)+x(n))/2:x(n),r=n===times.length-1?x(n):(x(n)+x(n+1))/2;
+    g+='<rect x="'+l+'" width="'+(r-l)+'" y="12" height="104" fill="#ee6749" opacity=".14"/>';
+   }
+  }
+  for(let n=0;n<=2;n++){
+   let yy=12+n*52;
+   g+='<path d="M69 '+yy+'H376" stroke="#34494c"/><text x="62" y="'+(yy+4)+'" text-anchor="end" fill="#afc5c4" font-size="11">'+num(hi-n*(hi-lo)/2)+'</text>';
+  }
+  if(lo<0&&hi>0)g+='<path d="M69 '+(12+104*hi/(hi-lo))+'H376" stroke="#8f9696" stroke-dasharray="3 4"/>';
+  g+='<path d="M'+x(i)+' 10V118" stroke="#d3dbd9" opacity=".65"/>';
+  series.forEach((line,j)=>{
+   const pts=line.map((p,n)=>x(n).toFixed(2)+','+y(p).toFixed(2)).join(' ');
+   g+='<polyline fill="none" stroke="'+palette[j]+'" stroke-width="2" stroke-dasharray="'+["none","7 3","2 3"][j]+'" points="'+pts+'"/><circle cx="'+x(i)+'" cy="'+y(line[i])+'" r="3.3" stroke="#122022" fill="'+palette[j]+'"/>';
+  });
+  g+='<g font-size="11" fill="#afc5c4"><text x="69" y="136">0</text><text x="376" text-anchor="end" y="136">'+num(times.at(-1))+' '+unit+'</text></g></svg>';
+  return '<div class="tile"><b>'+label+'</b>'+g+'<div class="values">'+now.map((p,j)=>'<span style="color:'+palette[j]+'">'+num(at(p,k)*m)+'</span>').join("")+'</div></div>';
+ }).join("");
+ get("ledger").innerHTML='<tr><th>Source column</th>'+names.map((k,j)=>'<th style="color:'+palette[j]+'">'+k+'</th>').join("")+'</tr>'+keys.map((k,n)=>'<tr><td>'+k+'</td>'+now.map(p=>'<td>'+(p[n]??"—")+'</td>').join("")+'</tr>').join("");
+}
+const plots=get("plots");
+function scrub(e){
+ const chart=e.target.closest("svg");if(!chart)return;
+ const r=chart.getBoundingClientRect(),t=times.at(-1)*(((e.clientX-r.left)/r.width*385)-69)/307;
+ seek(times.reduce((a,x,n)=>Math.abs(x-t)<Math.abs(times[a]-t)?n:a,0))
+}
+plots.onpointerdown=scrub;plots.onpointermove=e=>{if(e.buttons===1)scrub(e)};
+el.oninput=draw;view.onchange=preset;
+get("back").onclick=()=>seek(+el.value-1);get("next").onclick=()=>seek(+el.value+1);
+preset()
+</script></html>
