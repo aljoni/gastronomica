@@ -1,12 +1,14 @@
 # Lipids III · From a source cell to the collecting plate
 
+> For exact historical comparisons use the [pinned study runner](../README.md#reproduce-a-study). Run the chapter commands below in a full checkout of its corresponding public snapshot.
+
 Computational checkpoint, supported-joint/2. Read the [predeclared questions](Continuity.md) and [measurement programme](Validation.md). This is research on a controlled apparatus. The collection values below are conditional predictions. No physical batch has been validated and none of these runs assesses food safety.
 
 ## What to try first
 
 1. In the offline **Inspector**, select marbled and closed, seek to 180 min, then select the crystalline, mobile and delivered fields. Both cases have zero crystals left in the model. One still retains the **entire** 122.189 g lipid charge. Click cells in different cuts to see how much each contributed. The cut block and the flat section use the same computed values. There is no sub-cell anatomy.
 2. In the **Outlet** comparison, step from 50 to 60 min. At quarter area the bottom-layer advantage changes sign. Compare the endpoints and the refinement cases. The unfiltered case would require overlapping paths if interpreted literally. The filter changes the resistance in series, leaving that problem inside the donor unresolved.
-4. The two butter tabs are independent. Compare the two indistinguishable receiver histories against pore pressure. In the heating tab compare uniform with patchy contact. Do not splice those histories into a single process.
+3. The two butter tabs are independent. Compare the two indistinguishable receiver histories against pore pressure. In the heating tab compare uniform with patchy contact. Do not splice those histories into a single process.
 
 ## Scientific map
 

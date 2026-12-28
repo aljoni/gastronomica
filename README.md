@@ -1,3 +1,13 @@
+# Gastronomica · Computational research
+
+**[Lipids I–VI · From melting to transport](research/README.md)**
+
+How much of the fat that melts can reach a collector? Can a pressure gauge explain what moved it? Start with the [six experiments and reproduction commands](research/README.md), [Lipids VI results](research/lipids-vi/README.md) or [verification record](research/Qualification.md).
+
+This branch adds computational studies to the published Studio source base. The research does not change the Studio application or its saved projects. Numerical verification leaves physical validation open. [Stable project](https://github.com/aljoni/gastronomica/tree/main) · [Related drying and contact studies](https://github.com/aljoni/gastronomica/tree/research/dehydration-contact)
+
+---
+
 # Gastronomica Studio · Digital Culinary Workstation
 
 **0.2.0 experimental alpha** · [Download Studio](https://github.com/aljoni/gastronomica/releases/tag/studio-v0.2.0-alpha) · [Installation and platform checks](studio/release/dcw/INSTALL.md) · [User guide](studio/README.md) · [Stable Core, CLI and Lab](https://github.com/aljoni/gastronomica/tree/main)

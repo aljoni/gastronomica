@@ -1,5 +1,7 @@
 # Lipids V · Do matching centre temperatures mean matching histories?
 
+> For exact historical comparisons use the [pinned study runner](../README.md#reproduce-a-study). Run the chapter commands below in a full checkout of its corresponding public snapshot.
+
 **They did not in this controlled calculation.** The two three-dimensional specimens had the same initial inventories and outlet settings. One saw a step to 90 °C air, the other a 75-minute ramp. At their first centre readings near 70 °C they differed in collected liquid and its distribution inside the fixed specimen. The effect survived three grids. In separate three-hour runs, the amounts collected depended on assumed liquid accessibility, pathway and apparatus properties.
 
 This is a computational benchmark of an externally driven, porous test material. There is no clinical, food safety or independently validated roasting prediction. The [physical evidence](Evidence.md) distinguishes actual measurements from these calculations. In particular [King et al.](https://doi.org/10.2527/2003.8161473x) measured different losses at a common centre endpoint in much thinner steaks under different conditions. Their gravimetric loss includes processes absent here. No tissue parameter was fitted to those outcomes.

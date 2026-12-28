@@ -1,5 +1,7 @@
 # Lipids IV · What got out, and where did it come from?
 
+> For exact historical comparisons use the [pinned study runner](../README.md#reproduce-a-study). Run the chapter commands below in a full checkout of its corresponding public snapshot.
+
 **Computational benchmark.** A temporary obstruction redirects oil into the other collector, delays discharge and changes the inferred source map. Even a perfectly weighed catch need not measure how much liquid first became available to move. The strongest next experiment is to vary collection resistance using a *known* liquid input before trying to infer a tissue law from drippings.
 
 Start with the [evidence register](Evidence.md). The [network equations](Network.md), [receiving film](Pan.md), [butter and cheese studies](Dairy.md), [physical discrimination plan](Validation.md) and [architecture audit](Boundaries.md) describe the scope and experimental assumptions. The parent is [Lipids III](../lipids-iii/README.md) at 5b3edc4ca79daa7e5f648310a05761e13d6ffeff. New Core components have no graphics dependency. All existing numerical components, projects and Kitchen safeguards retain their previous semantics.

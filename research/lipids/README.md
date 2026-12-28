@@ -1,5 +1,7 @@
 # Lipids I · What warms, what melts, what escapes?
 
+> For exact historical comparisons use the [pinned study runner](../README.md#reproduce-a-study). Run the chapter commands below in a full checkout of its corresponding public snapshot.
+
 Computational research checkpoint based on Studio 0.2.0-alpha. **Scope** A prescribed heating curve and a closed one-dimensional layer, 10–35 °C only. No kitchen action changes. No measured Gastronomica material data, validation or safety inference. The numerical precision below helps compare implementations.
 
 ## Reproduce
@@ -8,7 +10,7 @@ From the repository root with JDK 21 (java and javac), Python 3.9+ and a POSIX s
 
 ```sh
 sh research/lipids/run.sh ../Lipids-run
-(cd ../Lipids-run && shasum -a 256 -c ../Source/research/lipids/reference.sha256)
+(cd ../Lipids-run && shasum -a 256 -c -) < research/lipids/reference.sha256
 (cd engine && sh gradlew test :core:javadoc --offline --no-daemon --max-workers=3)
 ```
 

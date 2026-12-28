@@ -1,4 +1,6 @@
 # Gastronomica · Lipids II
+
+> For exact historical comparisons use the [pinned study runner](../README.md#reproduce-a-study). Run the chapter commands below in a full checkout of its corresponding public snapshot.
 ## From melting to mechanical release
 
 **Computational research. No new physical measurements.** The question is what has to happen between a fat crystal disappearing and oil moving across a surface. This checkpoint separates the experiments required to answer it. Neither its thermal scenario nor its extraction rig predicts a free pat melting in a kitchen.
