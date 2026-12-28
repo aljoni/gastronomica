@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gastronomica · A film, a mist, or both?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1450px;padding:32px clamp(14px,4vw,66px);background:#10191b;color:#f7eee1;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}small,caption{letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:650;color:#ffbb72}h1{font:normal clamp(32px,4vw,60px)/1.1 Georgia,serif;margin:14px 0}p{color:#bed0ce;max-width:98ch}header,.row,.meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}button,select{max-width:100%;font:inherit;background:#263639;color:#f8eee1;border:1px solid #476368;border-radius:6px;padding:8px 12px}select{cursor:pointer}option{color:#f8eee1}input{accent-color:#ffb86a;flex:1;min-width:140px}button{cursor:pointer;font-weight:650}button:hover{background:#384b4d}output{width:105px;text-align:right;font-size:19px}.controls{padding:16px;background:#19292b;border:1px solid #32474a;border-radius:10px;margin:22px 0}.meta{font-size:13px;justify-content:flex-start;margin-top:14px}.meta select{font-weight:600;padding:7px 12px}#summary,#plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#summary{margin-bottom:22px}.tile{padding:15px 17px;background:#152325;border-radius:9px;border:1px solid #293e42}.tile b{font-weight:510}.tile strong{font:normal 31px Georgia,serif}.tile span{white-space:nowrap;margin-right:13px}svg{display:block;width:100%;touch-action:none;cursor:crosshair}#plots svg{margin:8px auto}.values{display:flex;justify-content:space-between;gap:6px;font-size:13px}table{width:100%;border-collapse:collapse}summary{cursor:pointer;margin-top:24px;font-weight:600}td,th{text-align:right;border-bottom:1px solid #355154;padding:7px 9px;font-size:14px}th:first-child,td:first-child{text-align:left}code{color:#f7c58c}footer{border-top:1px solid #36484a;margin-top:28px;padding-top:12px;color:#a4bfbc;font-size:13px}@media(max-width:990px){#plots{grid-template-columns:repeat(2,minmax(0,1fr))}#summary{grid-template-columns:1fr}}@media(max-width:620px){#plots{grid-template-columns:1fr}.tile{padding:10px}header{display:block}footer{font-size:12px}}
+</style>
+<header><div><small>Gastronomica　 /　 The British Kitchen　 /　 XI</small><h1>A film, a mist, or both?</h1></div><select id="view" aria-label="Comparison"></select></header>
+<p id="note"></p>
+<div class="controls"><div class="row"><button id="back" aria-label="Previous record">−</button><input id="frame" type="range" min="0" aria-label="Time"><button id="next" aria-label="Next record">+</button><output id="time"></output></div>
+<div class="meta" id="series"></div></div>
+<div id="summary"></div><div id="plots"></div>
+<details><summary>All recorded fields at this sample</summary><div style="overflow:auto"><table id="ledger"></table></div></details>
+<footer>One guided cavity. Mist denotes a hypothetical suspended water inventory at gas temperature. Both active areas are assumed separately from pressure area. Negative latent exchange indicates net condensation. No feedback into the bake. Initial loads and ports are placeholders. Rates at a sample refer to its last solver step. Curves connect recorded samples. Click or drag on any plot to select the nearest time. The three menus list other trials sampled at the same times. Changing a menu leaves the numerical record untouched. All results are conditional calculations. No food safety assessment.</footer>
+<script>
+"use strict";
+const [keys,rows]=/*RECORDS*/;
+const get=id=>document.getElementById(id), el=get("frame"),view=get("view"), palette=["#ffba66","#63e0c8","#97bfff"];
+
+const timeKey="ms",unit="ms",initial=t=>t.at(-1)>50?100:20;
+const sets=[
+ ["01　Opposite loads","probe_frozen probe_surface probe_mist","A clamped supersaturated pocket with no conductive heat transfer. Compare frozen species with two alternative destinations for the released heat. At 1 ms even the sign of the pressure load changes."],
+ ["02　Two competing paths","probe_surface probe_both probe_mist","The film deposits liquid at interface temperature. The hypothetical mist shares heat with the gas. Each active path has the same assumed area as the reference surface. Droplet size and activation remain unresolved."],
+ ["03　Area allocation","probe_surface probe_equal probe_both","The first two trials use the same total exchange area, all on the film or split equally. The third assigns that full area to each path. Neither partition is measured."],
+ ["04　Surface temperature","probe_cool probe_both probe_hot","The initial interface temperature changes, with both phase pathways available and no external heat supply. Check whether each path actually transfers water."],
+ ["05　Suspended exchange","probe_slow probe_both probe_fast","Suspended exchange speeds of 0.01, 1 and 8 m/s bracket the assumed reference. The surface exchange law stays fixed."],
+ ["06　Indistinguishable inputs","probe_patch probe_rates probe_both","One eighth of the suspended area gives the same trajectory as one eighth of the exchange speed. Both appear only as their product. Overlapping traces are deliberate."],
+ ["07　Moving boundaries","nominal both retained","A separate hot snapshot. Compare film only with dual exchange. In the third trial the vent cannot carry liquid droplets. Keep basal translation separate from internal opening."],
+ ["08　Cool interface","cold_surface cold_both cold_mist","A cooler initial interface can collect liquid even as the bulk gas initially remains undersaturated. The third case disables phase change at the surface while retaining heat conduction."],
+ ["09　Venting","sealed both open","Three slit assumptions. Port area uses the final gap and the ties already broken at the start of the step. Neither the leak path nor the fraction of liquid entrained has been measured."],
+ ["10　Supports and pressure","held both partial","Compare a restrained base, unilateral floor contact and reduced pressure area. The reduced area changes swept volume but leaves the assumed exchange areas intact."],
+ ["11　Structural constraints","strong both clearance","Compare stronger ties, the reference ties and a launch with initial clearance. Ties are conditional structural elements. The trial does not resolve bulk deformation."],
+ ["12　Thermal cycle","cycle_surface cycle_both cycle_mist","At fixed volume, cool for 0.5 s then supply heat for 0.7 s. Gross condensation and evaporation need not track the amount of liquid currently present."]
+];
+const axes=[
+ ["gauge_Pa","Gauge pressure / kPa",.001],["gas_C","Gas and mist / °C",1],["interface_C","Film interface / °C",1],
+ ["vapor_kg","Vapour / mg",1e6],["liquid_kg","Film / mg",1e6],["mist_kg","Suspended water / mg",1e6],
+ ["saturation","Gas saturation ratio",1],["surface_ratio","Surface saturation ratio",1],["wall_C","Backing / °C",1],
+ ["heat_J","Gas conduction / mJ",1e3],["latent_J","Film latent exchange / mJ",1e3],["mist_latent_J","Mist latent exchange / mJ",1e3],
+ ["base_lift_m","Basal movement / mm",1e3],["gap_gain_m","Internal opening change / mm",1e3],["lid_rise_m","Upper displacement / mm",1e3],
+ ["thrust_N","Gauge load / N",1],["floor_Ns","Floor impulse / mN s",1e3],["tie_N","Tie force / N",1],
+ ["vapor_out_kg","Vapour discharged / mg",1e6],["condensed_kg","Film condensed / mg",1e6],["evaporated_kg","Film evaporated / mg",1e6],
+ ["mist_out_kg","Mist discharged / mg",1e6],["mist_condensed_kg","Mist condensed / mg",1e6],["mist_evaporated_kg","Mist evaporated / mg",1e6],
+ ["gauge_work_J","Gauge work / mJ",1e3],["fracture_J","Fracture loss / mJ",1e3],["implicit_J","Implicit damping / mJ",1e3]
+];
+function card(p,start,color,name){
+ const v=at(p,"gauge_Pa")*.001;
+ return '<div class="tile"><small style="color:'+color+'">'+name.replaceAll("_"," ")+'</small><div><strong>'+(v>0?'+':'')+num(v)+' kPa</strong></div><span>Film '+num(at(p,"liquid_kg")*1e6)+' mg</span><span>Mist '+num(at(p,"mist_kg")*1e6)+' mg</span></div>'
+}
+
+function num(x){return x===0?"0":Math.abs(x)<.0001||Math.abs(x)>=1e5?x.toExponential(2):String(+x.toPrecision(5))}
+const at=(p,k)=>p[keys.indexOf(k)];
+const opt=(key,label)=>'<option value="'+key+'">'+label+'</option>';
+view.innerHTML=sets.map(([title],i)=>opt(i,title)).join("");
+let names=[],series=[],times=[],domain=[];
+function preset(){
+ const [title,ids,note]=sets[view.selectedIndex];
+ names=ids.split(" ");
+ get("note").textContent=note;
+ times=rows[names[0]].map(p=>at(p,timeKey));
+ const compatible=Object.keys(rows).filter(k=>rows[k].length===times.length&&rows[k].every((p,i)=>at(p,timeKey)===times[i]));
+ if(!names.every(k=>compatible.includes(k)))throw Error(title);
+ const parent=get("series");
+ parent.innerHTML=names.map((key,i)=>'<select id="case'+i+'" aria-label="Trace '+(i+1)+'" style="color:'+palette[i]+'">'+compatible.map(k=>opt(k,k.replaceAll("_"," "))).join("")+'</select>').join("");
+ names.forEach((key,i)=>{const pick=get("case"+i);pick.value=key;pick.onchange=()=>{names[i]=pick.value;get("note").textContent="Custom traces on the same time grid. Check each launch state and boundary condition in the report.";refresh()}});
+ el.max=times.length-1;
+ el.value=initial(times);
+ refresh()
+}
+function refresh(){
+ series=names.map(k=>rows[k]);
+ domain=axes.map(([k,title,m])=>{
+  const v=series.flatMap(line=>line.map(p=>at(p,k)*m));
+  let lo=Math.min(...v),hi=Math.max(...v);
+  if(hi-lo<Math.max(1e-14,1e-11*Math.abs(hi))){const d=Math.max(Math.abs(hi)*.01,1e-9);lo-=d;hi+=d}
+  return [lo,hi]
+ });
+ draw()
+}
+function seek(i){el.value=Math.max(0,Math.min(times.length-1,i));draw()}
+function draw(){
+ const i=+el.value;
+ get("time").textContent=num(times[i])+' '+unit;
+ const now=series.map(line=>line[i]);
+ get("summary").innerHTML=now.map((p,j)=>card(p,series[j][0],palette[j],names[j])).join("");
+ get("plots").innerHTML=axes.map(([k,label,m],a)=>{
+  const [lo,hi]=domain[a],x=n=>69+307*times[n]/times.at(-1),y=p=>12+104*(hi-at(p,k)*m)/(hi-lo);
+  let g='<svg viewBox="0 0 385 145" role="img" aria-label="'+label+'">';
+  for(let n=0;n<=2;n++){
+   let yy=12+n*52;
+   g+='<path d="M69 '+yy+'H376" stroke="#34494c"/><text x="62" y="'+(yy+4)+'" text-anchor="end" fill="#afc5c4" font-size="11">'+num(hi-n*(hi-lo)/2)+'</text>';
+  }
+  if(lo<0&&hi>0)g+='<path d="M69 '+(12+104*hi/(hi-lo))+'H376" stroke="#8f9696" stroke-dasharray="3 4"/>';
+  g+='<path d="M'+x(i)+' 10V118" stroke="#d3dbd9" opacity=".65"/>';
+  series.forEach((line,j)=>{
+   const pts=line.map((p,n)=>x(n).toFixed(2)+','+y(p).toFixed(2)).join(' ');
+   g+='<polyline fill="none" stroke="'+palette[j]+'" stroke-width="2" stroke-dasharray="'+["none","7 3","2 3"][j]+'" points="'+pts+'"/><circle cx="'+x(i)+'" cy="'+y(line[i])+'" r="3.3" stroke="#122022" fill="'+palette[j]+'"/>';
+  });
+  g+='<g font-size="11" fill="#afc5c4"><text x="69" y="136">0</text><text x="376" text-anchor="end" y="136">'+num(times.at(-1))+' '+unit+'</text></g></svg>';
+  return '<div class="tile"><b>'+label+'</b>'+g+'<div class="values">'+now.map((p,j)=>'<span style="color:'+palette[j]+'">'+num(at(p,k)*m)+'</span>').join("")+'</div></div>';
+ }).join("");
+ get("ledger").innerHTML='<tr><th>Source column</th>'+names.map((k,j)=>'<th style="color:'+palette[j]+'">'+k+'</th>').join("")+'</tr>'+keys.map((k,n)=>'<tr><td>'+k+'</td>'+now.map(p=>'<td>'+(p[n]??"—")+'</td>').join("")+'</tr>').join("");
+}
+const plots=get("plots");
+function scrub(e){
+ const chart=e.target.closest("svg");if(!chart)return;
+ const r=chart.getBoundingClientRect(),t=times.at(-1)*(((e.clientX-r.left)/r.width*385)-69)/307;
+ seek(times.reduce((a,x,n)=>Math.abs(x-t)<Math.abs(times[a]-t)?n:a,0))
+}
+plots.onpointerdown=scrub;plots.onpointermove=e=>{if(e.buttons===1)scrub(e)};
+el.oninput=draw;view.onchange=preset;
+get("back").onclick=()=>seek(+el.value-1);get("next").onclick=()=>seek(+el.value+1);
+preset()
+</script></html>

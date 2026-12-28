@@ -1,3 +1,21 @@
+# The British Kitchen · Phase XI
+
+**Where does condensation heat go?** A single moving gas chamber now tracks water on a finite surface separately from suspended condensate. These are sensitivity experiments with hypothetical active sites. The force direction can change sign under different assumptions.
+
+[Study and reproduction](kitchen/xi/README.md) · [Model equations](kitchen/xi/Model.md) · [Physical measurements needed](kitchen/xi/measurement/README.md) · [Phase X](kitchen/x/README.md) · [Stable release line](https://github.com/aljoni/gastronomica/tree/main)
+
+Use JDK 21 and Python 3.9 or later. From a fresh checkout, choose unused output paths.
+
+~~~sh
+python3 -IB kitchen/xi/run.py ../xi-results
+python3 -IB kitchen/xi/compare.py ../xi-results
+python3 -IB kitchen/xi/inspect.py ../xi-results ../xi.html
+~~~
+
+The offline inspector contains the recorded fields. The older branch introductions follow in their original form. This research does not establish physical validation, continuous baking or food safety.
+
+---
+
 # The British Kitchen · Phase VII
 
 **Global force balance and independent motion** · Computational research branch

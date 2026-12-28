@@ -1,0 +1,1 @@
+protocol_id,commit,batch,replicate,allocation,launch_state,trigger,channel,location,t_s,value,unit,standard_uncertainty,coverage_factor,detection_limit,censoring,calibration_id,response_file,raw_file,raw_sha256,exclusion_reason
