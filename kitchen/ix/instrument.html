@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside one chamber · Gastronomica IX</title>
+<style>
+*{box-sizing:border-box}body{background:#10191d;color:#f1f2e9;font:15px/1.5 system-ui;margin:auto;max-width:1260px;padding:2.6vw}h1,h2{font:normal clamp(28px,4vw,52px) Georgia;margin:5px 0}h2{font-size:25px}
+small,caption{color:#ffbd77;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:650;text-align:left}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+p{max-width:880px;color:#bbcaca;margin:.4em 0 1.1em}
+select,button{padding:9px 12px;border-radius:6px;color:inherit;background:#26393d;border:1px solid #486064;font:inherit;max-width:100%}
+button{cursor:pointer}button:hover{background:#3a4c51}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}input{flex:1;min-width:110px;accent-color:#f3bc80}
+output{min-width:110px;font-weight:bold;text-align:right}
+.controls{background:#19272c;padding:16px;border:1px solid #314247;border-radius:9px;margin:12px 0 22px}
+#legend{font-weight:600;margin:10px 0}.plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-bottom:20px}
+article{background:#162328;padding:16px;border-radius:7px;border:1px solid #2d4147}
+svg{display:block;width:100%;cursor:crosshair;touch-action:none}svg text{font:12px system-ui;fill:#b9cace}
+h3{margin:0 0 6px;font-weight:500;font-size:16px}.metric{display:flex;justify-content:space-between}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:6px 10px;border-bottom:1px solid #2d4147}td:first-child,th:first-child{text-align:left}td:first-child{color:#c3d0d0}
+td{white-space:nowrap}summary{cursor:pointer;font-size:19px}details{margin:16px 0}details div{overflow:auto}footer{margin-top:22px;color:#9db3b4;font-size:13px}
+</style>
+<header><div><small>Gastronomica · The British Kitchen / IX</small><h1>Inside one chamber</h1></div>
+<select id="view" aria-label="Comparison">
+<option>Moving faces · phase law</option><option>Isolated pocket · phase law</option><option>Cooling and reheating</option>
+<option>Moving faces · transfer speed</option><option>Failed edge · leakage</option><option>Heat from finite walls</option>
+<option>Pressure area and support</option><option>Porous flow</option></select></header>
+<p id="note"></p>
+<div class="controls"><div class="row"><button id="back" aria-label="Previous sample">−</button><input type="range" min="0" max="200" step="1" value="20" aria-label="Trace sample" id="frame"><button id="next" aria-label="Next sample">+</button><output id="time"></output></div>
+<div class="row" id="legend"></div><div id="reading"></div></div>
+<div id="plots" class="plots"></div>
+<p>Choose a comparison or scrub any chart. Dots show recorded samples. Lines guide the eye. A change in tie count between samples brackets an event. The full failure log resolves individual integration steps.</p>
+<details open><summary>Inventories, loads and energy at this sample</summary><div><table id="ledger"></table></div></details>
+<p>Internal pressure acts on an assumed effective area. A port is a separate flow area. The two material pieces have prescribed thickness and radial bounds. A positive gap change and bodily lift contribute separately to the motion. An imposed fixture holds the isolated cases. No chamber displacement feeds back into the parent bake.</p>
+<footer>Offline study · trace.csv · SI inputs · no measured specimens or safety conclusions. Conceived and directed by Alex Nicholson. Developed with substantial AI assistance from OpenAI Codex and ChatGPT.</footer>
+<script>
+"use strict";
+const [keys,rows]=/*RECORDS*/;
+const get=id=>document.getElementById(id), v=get("view"), f=get("frame");
+const traces=Object.fromEntries(Object.entries(rows).map(([name,a])=>[name,a.map(xs=>Object.fromEntries(keys.map((k,j)=>[k,xs[j]])))]));
+const sets=[["frozen","finite","equilibrium"],["unchanged","isolated","flash"],["cold_hot"],["sluggish","finite","rapid"],["sealed","finite","fast"],["insulated","finite","high_heat"],["partial","finite","strong"],["finite","porous","open_matrix"]];
+const titles={frozen:"Frozen species",finite:"Finite rate",equilibrium:"Equilibrium",unchanged:"Frozen species",isolated:"Finite rate",flash:"Equilibrium",cold_hot:"Thermal cycle",sluggish:"0.01 m/s",rapid:"100 m/s",sealed:"Sealed",fast:"Wide opening",insulated:"Insulated",high_heat:"Higher conductance",partial:"Reduced area",strong:"Stronger ties",porous:"Low permeability",open_matrix:"High permeability"};
+const colors=["#ffbb75","#6dddc4","#b4adff"],num=x=>(x!==0&&(Math.abs(x)<.001||Math.abs(x)>=1e5))?x.toExponential(2):Number(x.toFixed(4)).toString();
+const ledger=[["Pressure above ambient","gauge_Pa",1,"Pa"],["Vapour","vapor_kg",1e6,"mg"],["Liquid","liquid_kg",1e6,"mg"],["Air","air_kg",1e6,"mg"],["Cumulative condensation","condensed_kg",1e6,"mg"],["Cumulative evaporation","evaporated_kg",1e6,"mg"],["Vapour out","vapor_out_kg",1e6,"mg"],["Air out","air_out_kg",1e6,"mg"],["Air in","air_in_kg",1e6,"mg"],["Fluid temperature","gas_C",1,"°C"],["Wall temperature","wall_C",1,"°C"],["Saturation ratio","saturation",1,""],["Chamber volume","volume_m3",1e6,"mL"],["Pressure area","area_m2",1e6,"mm²"],["Edge port","port_m2",1e6,"mm²"],["Axial gauge load","thrust",1,"N"],["Base displacement","base_m",1000,"mm"],["Gap width","gap_m",1000,"mm"],["Gap change","growth",1000,"mm"],["Lid displacement","lid",1000,"mm"],["Floor impulse","floor_Ns",1,"N·s"],["Failed ties","failed",1,""],["Tie load","tie_N",1,"N"],["Heat into fluid","heat_J",1,"J"],["External heat","external_J",1,"J"],["Gauge work","gauge_work_J",1,"J"],["Ambient work","ambient_J",1,"J"],["Net enthalpy in","enthalpy_J",1,"J"],["Kinetic energy","kinetic_J",1,"J"],["Break losses","fracture_J",1,"J"],["Implicit loss","implicit_J",1,"J"],["Energy residual","energy_error_J",1,"J"],["Solid impulse residual","momentum_error_Ns",1,"N·s"]];
+for(const a of Object.values(traces)) for(const row of a){
+ row.growth=row.gap_m-a[0].gap_m;row.lid=row.base_m+row.growth;row.thrust=row.gauge_Pa*row.area_m2;
+}
+function chart(key,fields,n){
+ const [label,k,m,unit]=ledger[key],series=fields.map(t=>traces[t].map(d=>d[k]*m)),values=series.flat();
+ let lo=Math.min(...values),hi=Math.max(...values);
+ if(lo===hi){lo-=.5;hi+=.5}
+ const x=i=>67+406*i/200,y=q=>14+(hi-q)/(hi-lo)*134;
+ let content="";
+ for(let j=0;j<3;j++){
+  const q=lo+(hi-lo)*j/2;
+  content+='<path stroke="#36484d" d="M67 '+y(q)+' H473"/><text x="62" text-anchor="end" y="'+(y(q)+4)+'">'+Number(q.toPrecision(4))+'</text>';
+ }
+ if(lo<0&&hi>0) content+='<path stroke="#91a6a3" stroke-dasharray="3 4" d="M67 '+y(0)+' H473"/>';
+ content+='<path d="M'+x(n)+' 10 V153" stroke="#d7ded4"/><text x="67" y="169">0</text><text text-anchor="end" x="473" y="169">'+traces[fields[0]][200].ms+' ms</text>';
+ series.forEach((ys,j)=>{
+   content+='<polyline fill="none" stroke="'+colors[j]+'" stroke-width="1.8" points="'+ys.map((q,i)=>x(i)+','+y(q)).join(" ")+'"/><circle r="3.6" stroke="#172025" fill="'+colors[j]+'" cx="'+x(n)+'" cy="'+y(ys[n])+'"/>';
+ });
+ return '<article><h3>'+label+' · '+unit+'</h3><svg viewBox="0 0 490 180" preserveAspectRatio="none" style="aspect-ratio:49/18" role="img" aria-label="'+label+'">'+content+'</svg><div class="row">'+series.map((a,i)=>'<b style="color:'+colors[i]+'">'+num(a[n])+'</b>').join("")+'</div></article>';
+}
+function draw(){
+ const i=v.selectedIndex,fields=sets[i],n=Number(f.value),current=fields.map(k=>traces[k][n]);
+ get("note").textContent=i===2?"A fixed chamber with an externally cooled and reheated finite wall. Liquid can return to vapour. This clock covers 1.2 s.":i===1?"The supersaturated Phase VIII pocket at 1 ms is isolated at fixed volume. Time starts again at isolation. Compare the sign of gauge pressure.":"Two opposed pieces at removal. The same Phase VIII launch inventory supplies each ten-millisecond release. Pressure, phase transfer and motion evolve together.";
+ get("legend").innerHTML=fields.map((t,j)=>'<span style="color:'+colors[j]+'">● '+titles[t]+'</span>').join("");
+ get("time").textContent=current[0].ms.toFixed(2)+" ms";
+ get("reading").textContent=i>0&&i<3?"Fixed volume · no moving-boundary work":"Tie failures out of two, in legend order   "+current.map(a=>a.failed).join("   /   ");
+ get("plots").innerHTML=(i===2?[2,1,4,5,9,10,23,24]:i===1?[0,2,9,11]:[0,2,16,18,23,25,14,28]).map(k=>chart(k,fields,n)).join("");
+ get("ledger").innerHTML="<tr><th>Quantity</th>"+fields.map(k=>"<th>"+titles[k]+"</th>").join("")+"</tr>"+ledger.map(([l,k,m,u])=>"<tr><td>"+l+" "+u+"</td>"+current.map(row=>"<td>"+num(row[k]*m)+"</td>").join("")+"</tr>").join("");
+}
+f.oninput=draw;v.onchange=draw;
+function seek(n){f.value=Math.max(0,Math.min(200,n));draw()}
+get("back").onclick=()=>seek(+f.value-1);get("next").onclick=()=>seek(+f.value+1);
+const plots=get("plots");
+function scrub(e){
+ const el=e.target.closest("svg");if(!el)return;
+ const r=el.getBoundingClientRect();seek(Math.round((((e.clientX-r.left)/r.width)*490-67)*200/406));
+}
+plots.onpointerdown=scrub;plots.onpointermove=e=>{if(e.buttons===1)scrub(e)};
+draw();
+</script></html>

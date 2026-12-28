@@ -1,0 +1,32 @@
+PASS 69 experiments, 3417 frames, 42 grid launches, 6 fresh-process continuations.
+Maximum independent absolute discrepancies over recorded frames
+VIII_depth_mm 4.916956e-11
+VIII_flash_K 5.684342e-14
+VIII_flash_Pa 2.410161e-10
+VIII_flash_kg 2.710505e-20
+air_kg 6.935082e-21
+ambient_J 4.440892e-15
+clock_ms 1.136868e-13
+contact_J 0
+elastic_J 6.505213e-19
+end_pressure_Pa 0
+floor_J 0
+gas_exchange_J 5.808687e-12
+gravity_J 1.734723e-18
+impact_J 1.068069e-14
+impulse_Ns 1.06859e-14
+internal_J 0
+kinetic_J 2.775558e-17
+mechanical_J 9.089951e-15
+phase_kg 6.776264e-21
+pressure_Pa 0
+saturated 4.440892e-16
+saturation 1.065814e-14
+volume_m3 6.776264e-21
+wall_J 1.600853e-11
+water_kg 1.694066e-20
+Internal check on every step max_error_J 4.297994e-11
+Internal check on every step max_air_kg 6.336865e-20
+Internal check on every step max_water_kg 1.998998e-19
+Internal check on every step max_error_Ns 1.06859e-14
+Internal check on every step peak_split_Pa 9.998621e-08

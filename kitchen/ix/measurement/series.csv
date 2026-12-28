@@ -1,0 +1,1 @@
+series,batch,replicate,allocation,protocol,order,oven_position,fill_kg,fill_m3,density_kg_m3,geometry_ref,wall_ref,calibration_refs,settings_ref,prediction_sha256,raw_sha256,notes

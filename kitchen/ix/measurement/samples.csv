@@ -1,0 +1,1 @@
+series,sensor,t_s,ambient_Pa,gauge_Pa,vapour_Pa,gas_K,wall_K,interface_K,liquid_kg,air_flow_kg_s,vapour_flow_kg_s,heat_W,load_N,base_m,top_m,gap_m,breach_m2,event,uncertainties_ref,missing_reason
