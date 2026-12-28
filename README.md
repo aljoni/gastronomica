@@ -1,3 +1,27 @@
+# Gastronomica · Scientific inspectors
+
+**Can a lower catch mean a higher pressure?** Try [Lipids VI](offline/Lipids-VI.zip) first. Choose **Moving · step heat** and **Moving · West restriction** at 90 min and compare the West well gauge and West catch. Watch what happens when release into the cup becomes harder. Inspect a cell, turn the grid and change the cut plane. These readings are predictions from computational experiments.
+
+Select an archive below, choose **Download raw file**, extract it, then open the HTML file in a modern browser. The pages work offline. Use a browser with JavaScript, Canvas, DecompressionStream and Web Crypto. No account, Java, Studio installation, web server or Python is required for recorded playback.
+
+| Offline download | What to try |
+|---|---|
+| [Lipids I](offline/Lipids-I.zip) | Follow heat through a confined butter layer |
+| [Lipids II](offline/Lipids-II.zip) | Separate softening, collection and flow in a trough |
+| [Lipids III](offline/Lipids-III.zip) | Inspect a section, then vary the collection apparatus |
+| [Lipids IV](offline/Lipids-IV.zip) | Trace contributions to competing outlets and inspect the receiver |
+| [Lipids V](offline/Lipids-V.zip) | Compare the two liquids under different heating histories |
+| [Lipids VI](offline/Lipids-VI.zip) | Compare fixed and moving grids and inspect recorded cells |
+| [Drying and thermal contact](offline/Drying-and-contact.zip) | Explore drying, contraction and alternative heat paths |
+
+**To calculate a new intervention** use [Branch Lab source](offline/Branch-Lab-Source.zip) and [the local instructions](research/lipids-vi/desk/Workspace.md). Requires Python 3.9+ and JDK 21. The calculator can change the West outlet from a recorded Moving state. The downloadable viewer alone cannot calculate new histories.
+
+[SHA-256 checksums](offline/SHA256SUMS) · [Reproduction and packaging](research/Inspectors.md) · [Scientific assumptions](research/README.md) · [Drying source](https://github.com/aljoni/gastronomica/tree/728ff865438eda9a57c26a0b36d748230aa5fe12) · [Research source](https://github.com/aljoni/gastronomica/tree/b39cc95ba8d41d151a5f72f6670d3e695c8984a2)
+
+The twelve pages in this edition contain recorded model outputs. The VI horizontal strain has one degree of freedom. Fractional origin estimates can be affected by numerical mixing. These are computational checks, with no independent physical validation or food-safety qualification. No Studio release is included in the downloads. Retain the notices and check each extracted manifest. Developed with AI assistance.
+
+---
+
 # Gastronomica · Computational research
 
 **[Lipids I–VI · From melting to transport](research/README.md)**
