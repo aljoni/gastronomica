@@ -1,0 +1,57 @@
+# Local incorporation in a shallow pan
+
+**Studio 0.1.7 · computational experiment.** Core FlowLayer accepts independently prepared material packets. Neither the ingredient id nor the renderer enters a physical law. Studio chooses the inputs, records the controls and combines the pan ledger with the other stations. No new libraries, borrowed food images or recorded movie frames are used.
+
+## Definitions and uncertainty
+
+The first feed in these tests is the existing catalogue egg, treated as a mobile beaten liquid. Its 100 g include 75.3 g water, 12.5 g protein and 10 g lipid. Model density 1030 kg/m³. Admission prescribes loss of whole-egg spatial organisation. There is no calculation of shell cracking, yolk rupture or whisking.
+
+For the new feed we use the per-100-g Jersey double cream composition in the [Dairy UK nutrient tables](https://milk.co.uk/wp-content/uploads/2025/08/Nutritional-Composition-of-Dairy.pdf#page=44) and [serving information](https://milk.co.uk/nutritional-composition-of-dairy/). Nominal mass fractions are 53.7% lipid, 1.6% protein and 1.7% sugar assigned to lactose. We assume 0.4% minerals and 42.6% water by closure and use 940 kg/m³ as a working density. Do not interchange volume and mass columns. The 20 g dose adds 10.74 g fat, 8.52 g water, 0.32 g protein, 0.34 g lactose and 0.08 g minerals. This is a specific proxy. Varying commercial cream formulations and a measured batch may differ. See [milk fat globule interfaces](https://pmc.ncbi.nlm.nih.gov/articles/PMC4641158/) for why we begin with an existing dispersion. The nominal 3 µm size, pH 6.7, 20% susceptible protein fraction and reference 75 °C in Pour are provisional inputs. Only applicable properties enter this solver.
+
+The feed retains its own dry constituent ratios, water, enthalpy and thermal history. The fat is passively entrained with a fixed sensible heat model. **There is no lipid fusion or release law here.** The liquid assumption neglects possible solid fat even in cold cream. The phase-distribution estimate in a generic aggregate Observation is inapplicable. The flow inspector uses total lipid. No independent lipid, tissue or butter block is admitted by this route in Studio. There is no creation of an emulsion, molecular diffusion, solute dissolution, coalescence, fat release, independent phase slip or resolved stratification. A pre-existing wet dispersion changes the mobility closure. Its numerical effect is explicitly tested against a neutral viscosity ratio. Mixing here means co-transport and finite grid-scale redistribution.
+
+## Governing approximation
+
+* One horizontal layer. The 106 mm radius working disk contains complete square cells of pitch 212/n mm. No flux across the stair-stepped rim. The edge footprint consequently varies with n. Initial radius 77 mm, uniform deposition. The second, instantaneous dose uses a weight proportional to max(0,1−r²/R²), R=43 mm, normalised after 4×4 subcell integration and clipping to eligible cells. The operator specifies a location. No stream or airborne trajectory is inferred.
+* For each source and cell we advect dry mass, water, sensible energy, denatured and coagulated protein mass. Dry specific volume follows from input volume less initial water volume. V = dry mass × dry specific volume + water mass / 1000 in SI. The local height h = ΣV / cell area. No gas, shrinkage stress or pore law. T = E / C with C from the Core dry capacities and 4180 J/(kg K) for liquid water. This is a capacity-weighted state estimate. Heat capacity and density do not include temperature-dependent phase changes.
+* Gravity uses a horizontal viscous film approximation, ∂h/∂t = ∇·[ρg M ∇h⁴/(12μ)] for locally frozen coefficients. See the [long-wave derivation](https://harp.njit.edu/~kondic/thin_films/SIAM_lub2003.pdf#page=4). A deeper donor sends a fraction Δt ρg M h³ [1−(h_neighbour/h)⁴]/(12μ Δx²) of every extensive field. ρ is local mass / volume. The base viscosity 2 Pa s is a coarse effective resistance. Multiply by **1 + (ratio−1) f**, with ratio 2 and secondary mass fraction f, then by exp[−0.009(min(100,T)−20)]. Mobility M = min(1,water fraction/0.35)² / (1+(coagulated mass fraction/0.035)³). Thin-film assumptions weaken near steep piles, contact lines, tool edges and highly set material. The closure, initial footprint, viscosity, moisture and setting scales are working hypotheses. See [liquid egg properties](https://www.mdpi.com/2304-8158/12/7/1474) for context only.
+* The trajectory describes the centre of a 38 × 64 mm rectangle moving linearly for 0.9 s within one recorded second. A one-cell transition band weights the projected coverage. Donor-cell transport at blade velocity × 0.74 × coverage × √M redistributes both feeds conservatively. Adaptive explicit steps enforce a 0.78 safety factor on the sum of 16 times the largest gravity coefficient and √2 times the maximum drag speed divided by pitch. Tool steps also cap at 10 ms. The plate blocks vertical penetration by construction. A tool is a kinematic transport input with slip. There is no rigid blade exclusion, momentum solve, mechanical work budget, elastic support, fracture, yield-stress measurement, folding or curd prediction. Numerical diffusion affects concentration gradients. A thickness pile can come from grid transport.
+* The plate and air act on an effective patch A min(1,h/0.7 mm), divided in proportion to each local feed volume. Plate conductance per area is 1/(1/300 + h/(2×0.5)) in W/(m² K), with h in metres. Air at 20 °C uses 8 W/(m² K). Each source relaxes exponentially towards the conductance-weighted boundary. For contact fractions u and v, local exchange G = 300 × active area × 4uv W/K. The matrix receives (T₂−T₁) C* [1−exp(−GΔt/C*)], with C* = C₁C₂/(C₁+C₂), taken equally from the second feed. These are assumed subgrid areas and conductances. Cooling is in place at a new prescribed boundary.
+* Each thermal step follows transport. Evaporation uses 2×10⁻⁸ kg/(m² s Pa) times positive vapour pressure excess against 50% RH air. Activity proxy w/(w+0.1d) uses water mass w and dry mass d. Vapour carries sensible water enthalpy plus Core latent heat. Available water and energy above 1 °C bound evaporation. Superheat above 100 °C debits the water pool at 2.2564 MJ/kg latent heat while water remains. Heating and interphase exchange are split. The two first-order protein steps follow Core Structure with source-specific reference temperatures and access to source water. Coagulation rate uses susceptible protein concentration in the shared cell. Matrix setting divides coagulated matrix protein by susceptible matrix protein. No enthalpy of denaturation or independent droplet geometry is included.
+* The thermal ledger uses joules relative to 0 °C. Input plus boundary heat equals stored plus exported vapour energy. It excludes gravity and utensil work. The solver rejects depth over 32 mm, plate outside 1–180 °C, material outside the numerical range, substep exhaustion or ledger failure. Traces ≤10⁻¹⁴ kg are immobile. Thermal calculations skip total depth below 10⁻¹² m or source volume ≤10⁻²⁴ m³. No trace is discarded. The accepted inputs are fine wet protein suspensions, with ≤100 µm characteristic particles a necessary screen. This screen cannot establish flowability on its own. Intact tissue is outside the model.
+
+## Matched experiments
+
+At 145 °C the app starts with 100 g at 20 °C, then sweeps at 50, 51 and 72 s. The control gets no dose. Early receives 20 g at 6 °C before heating. During receives the same dose centred 28 mm left at 51 s between strokes. Captures end at 100 s. FlowStudy takes the same prescribed paths and continues to 130 s with the boundary set to 20 °C. Exact endpoints in mm are in the action TSV and study source.
+
+| 33 × 33 at 25 Hz, 100 s | Remaining g | Mean °C | Water g | Matrix setting | Peak local depth mm |
+|---|---:|---:|---:|---:|---:|
+| Control | 97.033 | 98.66 | 72.33 | 0.7783 | 3.86 |
+| Early | 118.013 | 92.43 | 81.83 | 0.5960 | 4.40 |
+| During | 117.767 | 92.13 | 81.59 | 0.6865 | 4.51 |
+| During without sweeps | 117.723 | 91.59 | 81.54 | 0.6613 | 3.88 |
+
+The During case loses 2.080 g from the original feed and 0.153 g from the incoming feed by 100 s. Net contact exchange takes about 1919 J from matrix to emulsion. The spatial standard deviation of secondary mass fraction, weighted by local mass, drops from 0.236 without sweeps to 0.200 with them. This combines redistribution and grid diffusion. The concentration is still uneven. The no-exchange trial sets G to zero, yet both materials still receive boundary heat and move together. Its setting rises to 0.723. A 60 °C dose gives 0.717. Matching the incoming temperature to the pre-pour mean gives 0.724. The higher-water proxy exchanges 40 mass percentage points of fat for water, tested at equal mass and separately at equal heat capacity. Matching heat capacity changes the admitted mass and geometry. These controls cannot isolate all material effects.
+
+At 21, 33 and 49 cells across, During gives 88.88, 92.13 and 93.07 °C and setting 0.622, 0.687 and 0.702. The Early/During mean-temperature ordering changes with the grid. Rotating the dose and path 45° changes the nominal endpoint by 0.11 °C. At 33 cells, 10–100 Hz changes setting by about 0.0005. Tripling base viscosity gives 0.602. Parameter and grid uncertainty limit interpretation. The dryAirOff control disables the ambient mass-transfer coefficient only. Boiling remains active. Numeric reproduction supplies no independent physical validation.
+
+## Records and checks
+
+Full saves contain input actions and state with replay and TSV verification. Extended keeps bounded current state, initial packets and control metadata, with no guaranteed replay from admission, rewind or TSV. FlowLayer FLY1 preserves both fields, parameters, counters and budgets. GPS4 extends the older pan endpoint with the complete separate liquid film. The original GPS2 contract remains intact. The combined ledger cancels each internal handoff against a matching kitchen export. Removing a paired preparation exports both materials. There is no transfer of an active flow field to a new vessel. Existing 37 × 4 sheet and film operations remain available separately. Full retains 900 spatial seconds total. Extended retains the 24 h kitchen, 512-control and separate 900 s tin ceilings, together with numerical limits. The accumulated porous residual at 13,897 s and the tighter local tolerance trial remain documented in [the preceding drift investigation](Extended.md). No tolerance change was adopted.
+
+Build from the source root on the tested Mac with JDK 21 and Apple development tools. Choose a new absolute output path. Each of the following programs runs in a fresh process. Use trusted files only.
+
+~~~sh
+out="$PWD/preview-build"
+bash studio/build.sh "$out"
+cp="$out/input/*:$out/test"
+app=org.gastronomica.studio
+java -Xmx512m -Dapple.awt.UIElement=true -cp "$cp" "$app.IncorporationCheck" create "$out/comparison"
+java -Xmx512m -Dapple.awt.UIElement=true -cp "$cp" "$app.IncorporationCheck" resume "$out/comparison"
+java -Xmx512m -cp "$cp" "$app.FlowStudy" > "$out/flow.csv"
+java -Xmx512m -cp "$cp" "$app.FlowSurfaceCheck" > "$out/geometry.csv"
+java -Xmx512m -cp "$cp" "$app.ContinueCheck" create "$out/continuation"
+java -Xmx512m -cp "$cp" "$app.ContinueCheck" resume "$out/continuation"
+java -Xmx512m -cp "$cp" "$app.LipidCheck" "$out/guards"
+(cd engine && ./gradlew clean build :core:moistureVerification)
+~~~

@@ -1,0 +1,39 @@
+# Gastronomica Studio	0.1.7-preview	GSR2
+# Core	0.10.0	20778f7fdb3a1473f0d018ef170d8ac7d6520215
+# Clock_Hz	1
+# STIR_intensity	0.75
+# Tin	CellularSlab	12 layers	4 Hz	32.0 mm radius	30.0 mm rim
+# Spatial_extension	PanSheet-v1	37 parcels	4 layers	10 Hz thermal	100 Hz blade	106 mm radius	stroke endpoints in mm	0.9 s sweep	0.1 s clear
+# FlowLayer-v1	grid per action	25 Hz thermal	adaptive transport	mm, g, C	double_cream-v1
+# initial_zone	name	ambient_C	conductance_W_K	evaporation_kg_s	RH
+# zone	Worktop	20.0	0.5	2.0E-5	0.5
+# zone	Board	20.0	0.5	2.0E-5	0.5
+# zone	Bowl	20.0	0.5	2.0E-5	0.5
+# zone	Pan	20.0	5.0	1.2E-4	0.05
+# zone	Oven	20.0	1.8	1.8E-4	0.05
+# seconds	action	arguments
+0	add	Pan	egg	100.0	20.0
+0	flow	33	8cb554709b6398b467611ae55e2baadd6532d56fdbfaf4bfa563d8222ba18373
+0	heat	Pan	145
+0	advance	50
+50	stroke	-83.25936666150365	9.972622161168719	83.0292002820328	-5.7726898093477
+51	pour	20.0	6.0	-28.0	0.0	1e7dd319e196404c10e5592c21dd968c5380352b4a402f15b74660d9c5fdc7ea
+51	stroke	70.13082873885811	-30.033457803150437	-74.84190829089526	11.76793906970586
+52	advance	20
+72	stroke	-61.989277971838696	27.14557252977507	61.11765127724184	-18.73845861858037
+73	advance	27
+# elapsed_s	100
+# final_zone	name	target_C	stir	owner	ingredients	kg	bulk_C
+# state	Worktop	20	false
+# state	Board	20	false
+# state	Bowl	20	false
+# state	Pan	145	false	in0	egg+double_cream	0.11776634522766333	92.12665232514198
+# state	Oven	20	false
+# flow_law	Law[n=33, hz=25, viscosityPaS=2.0, emulsionRatio=2.0, exchangeWm2K=300.0, panWm2K=300.0, vaporConductance=2.0E-8, drag=0.74]
+# flow_balance	Account[inputKg=0.12, inputJ=7617.149600000001, storedKg=0.11776634522766344, storedJ=37998.36767572793, electricJ=0.0, boundaryJ=36284.68628735873, conversionJ=0.0, exportedKg=0.0022336547723366784, exportedJ=5903.46821163709]
+# flow_emulsion_kg_matrix_set	0.019847033076582577	0.6864677951511762
+# flow_transfers	Budget[matrixWaterLossKg=0.0020806878489192386, dispersedWaterLossKg=1.5296692341743972E-4, toMatrixJ=-1920.0731035756335, boundaryJ=36284.68628735873, vaporJ=5903.46821163709, travelKgM=0.010758696099818239, steps=3321, peakDepthM=0.013049172759803601]
+# flow_sha256	c3c2055bce8010520d038b27857f05b5c68eac09bf34bc334a0a272f0f6a33a1
+# account	Account[inputKg=0.12, inputJ=7617.149600000001, storedKg=0.11776634522766344, storedJ=37998.36767572793, electricJ=0.0, boundaryJ=36284.68628735873, conversionJ=0.0, exportedKg=0.0022336547723366823, exportedJ=5903.46821163709]
+# kitchen_sha256	7031baf76a24b146ca6204beddfcc5386cbff06c94fd71d422a114b864fe6f62
+# record_sha256	c5fb5819b723063239ad88a831d6d6edc5a5c5faee2025f126a26e7a324589f2

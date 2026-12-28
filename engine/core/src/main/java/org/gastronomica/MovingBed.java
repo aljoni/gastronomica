@@ -154,6 +154,42 @@ final class MovingBed {
         interfaces(0);
     }
 
+    // Branch at a completed thermal boundary. Pair powers, perimeter weights,
+    // patches and reversal flags are scratch and rebuilt before use by heat().
+    MovingBed(MovingBed source, Law law) {
+        this.law = law;
+        n = source.n;
+        levels = source.levels;
+        p = new Parcel[n];
+        bond = new byte[n][];
+        links = new double[n][levels];
+        patches = new PanPool.Patch[n];
+        zero = new double[levels];
+        reverse = new boolean[n];
+        parent = new int[n];
+        sizes = new int[n];
+        ia = new int[n*(n-1)/2];
+        ib = new int[ia.length];
+        for (int i = 0; i < n; i++) {
+            Parcel a = source.p[i];
+            Parcel b = p[i] = new Parcel(i, a.x0, a.z0, a.food.copy());
+            b.x = a.x; b.z = a.z; b.angle = a.angle; b.gap = a.gap;
+            b.travel = a.travel; b.speed = a.speed; b.ride = a.ride; b.slip = a.slip;
+            b.exposed = a.exposed; b.blocked = a.blocked;
+            b.turns = a.turns; b.flipped = a.flipped; b.carried = a.carried;
+            bond[i] = source.bond[i].clone();
+        }
+        pool = source.pool;
+        broken = source.broken;
+        formed = source.formed;
+        contact = source.contact;
+        exposed = source.exposed;
+        exchangedJ = source.exchangedJ;
+        maxCourant = source.maxCourant;
+        nearby();
+        groups();
+    }
+
     // Cache short-range edges once per thermal step. Include every live bond.
     void nearby() {
         count = 0;

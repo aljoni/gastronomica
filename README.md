@@ -1,3 +1,17 @@
+# Gastronomica Studio 0.1.7 · Material Incorporation Preview
+
+**Experimental alpha** · [Downloads](https://github.com/aljoni/gastronomica/releases/tag/studio-v0.1.7) · [Installation and limitations](studio/INSTALL.md) · [Kitchen controls](studio/README.md) · [Physics and assumptions](studio/Incorporation.md) · [Stable Core, CLI and Lab](https://github.com/aljoni/gastronomica/tree/main)
+
+Investigate how a change to a preparation affects a simulated kitchen. Open the [51-second checkpoint record](studio/examples/Fork.tsv) and compare [egg alone](studio/examples/Control.tsv) with [egg and cream](studio/examples/Cream.tsv). Each file is a Full action record. Studio reproduces and checks the state on opening. Use **Save As** to preserve your own branch.
+
+The grid resolves a single horizontal layer. It cannot predict individual curds or determine food safety. Metal rendering and the software view can look different while using the same model. The release notes identify which checks ran on each system.
+
+This release branch builds on the preserved Phase VII research tree. Its history and the inherited documentation below describe the underlying library and earlier experiments. The Studio alpha has its own tag and does not replace the stable products.
+
+Conceived and directed by Alex Nicholson. Developed with substantial AI assistance from OpenAI Codex and ChatGPT.
+
+---
+
 # The British Kitchen · Phase VII
 
 **Global force balance and independent motion** · Computational research branch

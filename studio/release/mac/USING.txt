@@ -1,0 +1,33 @@
+Gastronomica Studio 0.1.7 • Apple Silicon
+
+An experimental kitchen for macOS on Apple Silicon. This build includes a
+Java runtime and uses Apple's Metal framework. It has an ad hoc local
+signature and no Developer ID signature or notarisation. macOS may block
+launch. Keep system protections enabled. The project source and build
+instructions are available at the link below.
+
+Extract the ZIP into a local folder. Keep earlier versions and records.
+Open Gastronomica Studio Incorporation Preview.app. Choose Open in the
+application and select Examples/Fork.tsv from the extracted folder.
+The pan is paused at 51 simulated seconds, just after the first stroke.
+
+1. Choose Pan and Prepare. Leave the left-hand 20 g dose at 6 °C.
+2. Pour cream into the pan. The clock stays at 51 seconds.
+3. Choose Spatula and sweep from right to left. On release the kitchen
+   advances by one simulated second.
+4. Inspect the temperature and emulsion fields. Click a cell to read it.
+5. Use Save As with a new filename and Verify to check your replay.
+
+Open Examples/Cream.tsv and Examples/Control.tsv separately to compare the
+two recorded kitchens at 100 seconds. Both use the same 145 °C pan boundary
+and three strokes. Only the cream branch has the additional ingredient.
+
+Use trusted inputs. These simulations cannot determine food safety.
+The surface appearance is illustrative. The simulated quantities depend
+on the model, its assumptions and the selected grid.
+
+Project source, controls and model notes
+https://github.com/aljoni/gastronomica/tree/studio-v0.1.7/studio
+
+Project licence and attribution appear in LICENSE, NOTICE and THIRD_PARTY.md.
+The Java runtime has separate terms and sources. See RUNTIME.txt.

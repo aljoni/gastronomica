@@ -1,0 +1,33 @@
+Gastronomica Studio 0.1.7 • Apple Silicon
+
+The native launcher and linked runtime come from Eclipse Temurin
+OpenJDK 21.0.13.1+2 for macOS arm64. The runtime is bundled for offline
+use. Apple development tools and the macOS SDK are build inputs only.
+
+Java modules
+java.base, java.datatransfer, java.desktop, java.logging, java.prefs,
+java.xml, jdk.crypto.ec and jdk.unsupported
+
+The complete module licences, exceptions and third-party notices are in
+Gastronomica Studio Incorporation Preview.app/Contents/runtime/Contents/Home/legal.
+Keep that directory and its links intact. The OpenJDK materials retain
+their own licences, including GPLv2 with the applicable Classpath Exception.
+The project licence and notices cover the Studio distribution as described
+in LICENSE, NOTICE and THIRD_PARTY.md.
+
+Pinned JDK archive
+OpenJDK21U-jdk_aarch64_mac_hotspot_21.0.13.1_2.tar.gz
+SHA-256 48067f2b7c958ed104a9d8a5749be7d25220b0a356b4d2d1bcfaab3e16ad0b14
+https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_mac_hotspot_21.0.13.1_2.tar.gz
+
+Corresponding OpenJDK source from this release
+OpenJDK21U-jdk-sources_21.0.13.1_2.tar.gz
+SHA-256 427e3eaec042f61c93258b5a42c86f3ddbad45a2ba95132dd4a3e3c07414bc8c
+https://github.com/aljoni/gastronomica/releases/download/studio-v0.1.7/OpenJDK21U-jdk-sources_21.0.13.1_2.tar.gz
+
+Upstream source and build infrastructure
+https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk-sources_21.0.13.1_2.tar.gz
+https://github.com/adoptium/temurin-build
+
+Studio source and packaging recipe
+https://github.com/aljoni/gastronomica/tree/studio-v0.1.7/studio/release/mac
