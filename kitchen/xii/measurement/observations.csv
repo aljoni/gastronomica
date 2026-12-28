@@ -1,0 +1,1 @@
+study_id,arm,role,replicate,run_id,trigger,elapsed_s,time_uncertainty_s,site,channel,value,unit,standard_uncertainty,bandwidth_Hz,calibration_id,raw_file_sha256,covariance_id,quality_flag,missing_reason,notes

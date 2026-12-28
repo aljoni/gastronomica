@@ -1,0 +1,25 @@
+COMPUTATIONAL CHECKS ONLY
+Completed 167 limits 10 trace cases 49 frames 9687 failure events 46
+21 constant-volume exchanges, 3 invariances, 16 fresh-process restores, 2 single-sample inversions
+Maximum absolute discrepancies from saved data
+air_mg 1.77636e-14
+ambient_J 8.88178e-15
+area_mm2 9.09495e-13
+body_Ns 2.28637e-15
+displacement_mm 8.88178e-15
+eos_Pa 5.82077e-11
+exchange_J 1.72085e-15
+exchange_K 1.47793e-12
+exchange_kg 6.39411e-22
+guided_J 4.03844e-15
+inventory_J 1.42109e-14
+node_J 4.31444e-12
+one_match_Pa 1.93104e-08
+phase_mg 1.19349e-14
+sample_Pa 0
+spacing_ms 1.77636e-15
+spheres_mg 1.55431e-15
+thrust_N 7.10543e-15
+tie_ms 1.11022e-16
+volume_ml 1.42109e-14
+water_mg 1.66422e-13

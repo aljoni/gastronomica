@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Condensation in one chamber · Gastronomica XII</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.47 system-ui,sans-serif;color:#222d30;background:#f7f5f0;font-variant-numeric:tabular-nums}
+main{max-width:1310px;margin:auto;padding:22px 3vw 60px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #bcc7c5;padding-bottom:12px}
+header b{font:600 19px Georgia,serif}header span,small{font-size:11px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:#576362}small{text-transform:none}
+h1{font:normal clamp(26px,4vw,50px)/1.06 Georgia,serif;margin:20px 0 10px}p{margin:.6rem 0;color:#45565b;max-width:96ch}
+.controls,.scale,#legend,.cards{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.controls{margin:22px 0 12px;align-items:end}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600}select,button{font:inherit;color:inherit;border:1px solid #bec8c5;background:white;padding:.4rem .62rem;border-radius:5px;max-width:100%}
+button,select,input{cursor:pointer}button:hover{background:#e2e9e5}input{accent-color:#19635b;flex:1;min-width:180px}.scale{margin:14px 0}
+output{width:105px;color:#892e16;font-size:20px;font-weight:600}#plots{display:grid;grid-template-columns:1fr 1fr;gap:13px}article{background:#fffefa;border:1px solid #d8ded9;border-radius:8px;padding:13px 16px 3px;min-width:0}
+h2{margin:20px 0 6px;font:normal 25px Georgia,serif}h3{margin:0 0 2px;font-size:15px;font-weight:650}
+svg{display:block;width:100%;overflow:visible}text{fill:#5a6464;font-size:11px}.legend{font-size:14px;font-weight:600}
+.table{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}th,td{padding:7px 10px;text-align:right;border-bottom:1px solid #d5dbd8}th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:#4e5b5f}td:first-child{font-weight:620}summary{cursor:pointer;font-weight:600;font-size:17px;padding:10px 0}
+details{border-top:1px solid #b6c3bf;margin-top:16px;padding:4px 0}#legend{margin:14px 0}.curves{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+#meaning{min-height:42px}footer{margin-top:30px;font-size:13px;color:#526260}#notice{font-size:14px;color:#883711}
+@media(max-width:780px){#plots{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.controls label{width:100%}}
+</style></head>
+<body><main>
+<header><b>Gastronomica</b><span>The British Kitchen &nbsp; / &nbsp; XII &nbsp; / &nbsp; Single chamber</span></header>
+<h1>Where does the heat go?</h1>
+<p>Follow a film and a suspended population of liquid water as they exchange mass with the same gas. All traces are calculations with assumed inputs. The study has no measured droplet population for batter.</p>
+<div class="controls">
+<label>Comparison<select id="view"></select></label>
+<label>Channels<select id="fields"></select></label>
+<label>Time window<select id="window"><option value="200">0 – 10 ms</option><option value="40">0 – 2 ms</option><option value="20">0 – 1 ms</option></select></label>
+</div>
+<p id="meaning"></p>
+<div class="curves"><div id="legend"></div><small>2.5 µs step &nbsp; / &nbsp; 50 µs samples</small></div>
+<div class="scale"><output id="time" for="step" aria-live="polite"></output><input type="range" min="0" max="200" step="1" id="step" aria-label="Sample">
+<button onclick="seek(0)">Start</button><button onclick="seek(20)">1 ms</button><button onclick="seek(200)">Last</button></div>
+<div id="plots"></div>
+<h2>State at the cursor</h2>
+<div class="table" id="ledger"></div>
+<p id="notice"></p><p id="note"></p>
+<details open><summary>When one pressure reading agrees</summary>
+<p>The second calculation allows the seeds to exchange heat but only the film to exchange mass. Its film speed was selected using the first calculation’s 1 ms gauge pressure alone. Check the temperatures and the unused 2 ms pressure. Both calculations use a 3 mm² port and 0.625 µs steps.</p>
+<div id="inverse" class="table"></div></details>
+<details><summary>Which measurements could separate the mechanisms?</summary>
+<p>Local sensitivity near the clamped 3 mm² leak trial, 0.15625 µs steps. Eight assumed parameters change on a 10% scale. Each gain is relative to prospective measurement scales, including 250 Pa, 1 K and 0.05 mg. A gain just above or below one is inconclusive. These are design calculations with no empirical error model.</p>
+<div class="table" id="design"></div>
+<p>Even ideal time histories cannot separate area from speed in this transfer law. The final two rows assume independent measurements of initial radius, then both active fractions as well. Visible area does not establish active area.</p></details>
+<footer>Ten of 177 integrations stopped at the pressure solver limit, all in the frozen-species leak series. The interrupted traces stop at the last saved sample. These calculations describe one chamber with rigid faces, prescribed seeds and no internal solid strain. They do not establish baking behaviour or safety.</footer>
+</main>
+<script>
+const [data,design,aliases]=/*RECORDS*/;
+const q=id=>document.getElementById(id);
+const groups=[
+ ['Heat destination','closed common frozen',0,'Conduction into the gas takes finite time in “Finite exchange”. “Common T” forces a shared temperature in the droplet substep. “Frozen species” prevents mass exchange. All three start with 0.20 mg of liquid seeds.'],
+ ['Changing area','closed fixed common fixed_common',0,'Compare the growing sphere surfaces with fixed initial heat and mass exchange geometry. The common-temperature limit still permits the film to have its own temperature.'],
+ ['Condensation routes','closed film_only drop_only no_seed',1,'Each single-route control disables mass transfer at the other surface. Heat can still cross. Removing all seeds also removes their initial energy and liquid mass.'],
+ ['Initial rate partition','share45 closed share45_common common',0,'45% or 50% of initial area × speed assigned to droplets. The rates change as the water moves. This partition is hypothetical.'],
+ ['Exchanging identical histories','closed twin',2,'Double the radius and mass exchange speed, then quadruple the thermal conductivity. Calculated pressure and masses coincide exactly. The number of seeds falls eightfold. Overlapping traces are intentional.'],
+ ['Area or exchange speed','surface_area surface_speed cloud_area cloud_speed',2,'Each named factor is divided by eight. Within each route both interventions give the same pressure, temperature and mass histories.'],
+ ['Initial inventory','small_seed closed large_seed cool_seed',1,'Change the added mass by a factor of eight or cool the initial population by 20 K. These initial conditions change both heat capacity and available surface.'],
+ ['Seed size','more_sites closed fewer_sites',2,'At constant initial mass, halving or doubling the radius also changes the count, heat conductance and exchange area.'],
+ ['Mass exchange','slow closed fast fast_common',1,'Vary only the droplet mass exchange speed over a 64-fold span in the finite-temperature runs. The final control forces thermal equilibrium in the cloud stage.'],
+ ['Thermal exchange','insulated slow_heat closed fast_heat',3,'Droplet conduction ranges from zero to eight times the nominal value. Condensation enthalpy still reaches the suspended water in the insulated limit.'],
+ ['Leakage','closed leak_small leak leak_large',4,'The dry exterior admits air through apertures of 0, 0.75, 3 or 12 mm². The two rigid faces remain fixed throughout.'],
+ ['Leak and competing routes','leak leak_cloud leak_film leak_common',0,'Match the port and change where phase exchange or thermal equilibration is permitted.'],
+ ['Pressure limit','leak_frozen leak_frozen_CLOUD_LAST_4000 frozen',4,'Both leaky calculations stop near zero gauge pressure. The last recorded point is at 5.95 ms. No failed trajectory has been extended.'],
+ ['Motion and restraint','release held strong threshold',5,'The base can leave the floor except in the held case. Strong and threshold ties remain intact in these trajectories. Elevation combines base motion with gap growth.'],
+ ['Aperture after failure','no_slit release wide',5,'The assumed effective slit width is 0, 20 or 120 mm. Actual exit geometry and entrainment are unresolved.'],
+ ['Heat and motion','release hot moving_common',5,'The initially colder film has 1 J less energy than the hot control. “Moving common” keeps the colder film and forces droplet thermal equilibrium in the exchange stage.'],
+ ['Order of substeps','release release_CLOUD_LAST_4000',6,'When droplet transfer occurs after the force solve, the recorded end pressure differs from the pressure applied to the moving faces.']
+];
+const sets=[
+ ['Thermal history','gauge_Pa gas_C film_C drop_C','Gauge pressure · kPa|Gas · °C|Film interface · °C|Suspended water · °C'],
+ ['Inventories','gauge_Pa vapor_mg film_mg drop_mg','Gauge pressure · kPa|Vapour · mg|Film · mg|Suspended water · mg'],
+ ['Geometry','gauge_Pa radius_um geometric_mm2 active_mm2','Gauge pressure · kPa|Droplet radius · µm|Geometric area · mm²|Active droplet area · mm²'],
+ ['Heat and phase','drop_C drop_heat_J drop_latent_J film_latent_J','Suspended water · °C|Droplets to gas, conduction · mJ|Droplet latent component · mJ|Film latent component · mJ'],
+ ['Boundary','gauge_Pa port_mm2 air_in_mg vapor_out_mg','Gauge pressure · kPa|Applied port area · mm²|Air admitted · mg|Vapour escaped · mg'],
+ ['Displacement','gauge_Pa base_mm gap_gain_mm upper_mm','Gauge pressure · kPa|Basal translation · mm|Internal gap change · mm|Upper displacement · mm'],
+ ['Mechanical exchange','split thrust_N work_J kinetic_J','End minus applied pressure · Pa|Applied thrust · N|Gauge work · mJ|Kinetic energy · mJ']
+];
+const colors=['#00645e','#b44715','#604b9b','#44669a'];
+const names={closed:'Finite exchange',common:'Common T',release:'Moving · finite',frozen:'Frozen species',twin:'Doubled radius',fixed_common:'Fixed · common T',share45:'45% finite',share45_common:'45% common T'};
+const name=k=>names[k]||k.replace('_CLOUD_LAST_4000',' · reversed').replaceAll('_',' ');
+for(const [id,rows] of [['view',groups],['fields',sets]])rows.forEach((a,i)=>q(id).add(new Option(a[0],i)));
+const table=(labels,rows)=>'<table><thead><tr>'+labels.map(l=>'<th>'+l+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const pretty=(x,places=3)=>Number(x).toFixed(places).replace(/^-0\.000$/,'0.000');
+const line=(x,y,u,v,c,w,dash='')=>'<line x1="'+x+'" x2="'+u+'" y1="'+y+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+const label=(x,y,t,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+t+'</text>';
+function chart(key,title,cases,step,max){
+ let series=cases.map(c=>{
+  const d=data[c];return d.ms.slice(0,max+1).map((_,i)=>{
+    if(key==='drop_C'&&!d.drop_mg[i])return null;
+    return key==='split'?d.gauge_Pa[i]-d.force_gauge_Pa[i]:d[key][i]*(key==='gauge_Pa'? .001 :key.endsWith('_J')?1000:1)
+  })
+ });
+ let flat=series.flat().filter(x=>x!==null),lo=Math.min(...flat),hi=Math.max(...flat);
+ if(hi-lo<.0001){hi+=.5;lo-=.5}
+ const X=i=>65+462*i/max,Y=v=>15+117*(hi-v)/(hi-lo);
+ let s='<article><h3>'+title+'</h3><svg viewBox="0 0 548 163" role="img" aria-label="'+title+'">';
+ for(let j=0;j<3;j++){
+   let v=lo+(hi-lo)*j/2;
+   s+=line(65,Y(v),527,Y(v),'#dbe2df',1)+label(57,Y(v)+4,pretty(v,hi-lo<2?3:hi-lo<30?2:1),'end')
+ }
+ if(lo<0&&hi>0)s+=line(65,Y(0),527,Y(0),'#6b797c',1,'4 4');
+ for(let j=0;j<=4;j++)s+=label(X(j*max/4),153,(j*max/80)+(j===4?' ms':''));
+ s+=line(X(step),7,X(step),136,'#232f34',1);
+ series.forEach((a,j)=>{
+   let points=a.map((v,i)=>v===null?'':X(i).toFixed(2)+','+Y(v).toFixed(2)).join(' ');
+   s+='<polyline points="'+points+'" stroke="'+colors[j]+'" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="'+['','7 3','2 2','10 3 2 3'][j]+'"/>';
+   if(a[step]!=null)s+='<circle cx="'+X(step)+'" cy="'+Y(a[step])+'" r="3.5" fill="'+colors[j]+'"/>'
+ });
+ return s+'</svg></article>'
+}
+function seek(n){
+ const max=+q('window').value,i=Math.max(0,Math.min(n,max));
+ q('step').max=max;q('step').value=i;q('time').textContent=pretty(i/20,2)+' ms';
+ const [,items,,text]=groups[q('view').value],cases=items.split(' ');
+ q('meaning').textContent=text;
+ q('legend').innerHTML=cases.map((c,j)=>'<span class="legend" style="color:'+colors[j]+'">'+['━','┅','···','┅·'][j]+' '+name(c)+'</span>').join('');
+ const [,keys,titles]=sets[q('fields').value];
+ q('plots').innerHTML=keys.split(' ').map((k,j)=>chart(k,titles.split('|')[j],cases,i,max)).join('');
+ let moving=cases.some(c=>data[c].base_mm.some(x=>x)||data[c].upper_mm.some(x=>x));
+ let labels=['Trial','Gauge · kPa','Gas °C','Film °C','Drop °C','Film mg','Drop mg',...(moving?['Base mm','Gap Δ mm','Broken ties']:['Active mm²','Heat to gas mJ'])];
+ q('ledger').innerHTML=table(labels,cases.map((c,j)=>{
+   let a=data[c],v=k=>a[k][i];
+   let label='<span style="color:'+colors[j]+'">'+name(c)+'</span>';
+   if(i>=a.ms.length)return [label,'Stopped',...new Array(labels.length-2).fill('—')];
+   return [label,pretty(v('gauge_Pa')/1000),pretty(v('gas_C'),2),pretty(v('film_C'),2),v('drop_mg')?pretty(v('drop_C'),2):'—',pretty(v('film_mg')),pretty(v('drop_mg')),...(moving?[pretty(v('base_mm')),pretty(v('gap_gain_mm')),[0,1,1,2][v('damage_mask')]]:[pretty(v('active_mm2'),1),pretty(v('drop_heat_J')*1000,2)])]
+ }));
+ q('notice').textContent=cases.some(c=>data[c].ms.length<201)?'Incomplete runs · the pressure solver stopped close to ambient.':'';
+ q('note').textContent=moving?'Motion is axial. Gap change plus basal translation gives upper displacement. Two assumed tensile ties can fail. No deformation inside either solid.':'Active area refers to suspended water. Heat to gas is cumulative conduction from droplets, inferred in the common limit. Latent components already enter the transported enthalpies. A negative latent component means condensation.'
+}
+q('view').onchange=()=>{q('fields').value=groups[q('view').value][2];seek(20)};
+q('step').oninput=e=>seek(+e.target.value);
+for(const k of ['fields','window'])q(k).onchange=()=>seek(+q('step').value);
+q('inverse').innerHTML=table(['Path','Film multiplier','Gauge at 1 ms · Pa','Gas °C','Film °C','Drop °C','Gauge at 2 ms · Pa'],['leak','leak_film'].map((k,i)=>{
+ let at=t=>aliases.find(r=>r.model===k&&Math.abs(r.ms-t)<1e-6);
+ return [i?'Film only':'Dual',pretty(at(1).film_multiplier,6),pretty(at(1).gauge_Pa),...['gas_C','film_C','drop_C'].map(key=>pretty(at(1)[key],2)),pretty(at(2).gauge_Pa)]
+}));
+q('design').innerHTML=table(['Measurements','Readings','Local rank','Gains > 1',...Array.from({length:8},(_,j)=>'s'+(j+1))],design.map(r=>[r.schedule.replaceAll('_',' '),r.samples,r.local_rank,r.above_scale,...Array.from({length:8},(_,j)=>pretty(r['gain_'+(j+1)]))]));
+seek(20)
+</script></body></html>

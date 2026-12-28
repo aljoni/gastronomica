@@ -1,3 +1,21 @@
+# The British Kitchen · Phase XII
+
+**Can a pressure trace locate condensation?** Two calculations match pressure after one millisecond yet differ by 24 K in suspended water temperature. A single chamber now tracks the thermal histories of gas, droplets and a wetted surface separately. The study tests what independent observations could distinguish these hypotheses.
+
+[Study and reproduction](kitchen/xii/README.md) · [Equations](kitchen/xii/Model.md) · [Measurement design](kitchen/xii/measurement/README.md) · [Phase XI](kitchen/xi/README.md) · [Stable releases](https://github.com/aljoni/gastronomica/releases)
+
+Use JDK 21 and Python 3.9 or later with new output paths.
+
+~~~sh
+python3 -IB kitchen/xii/run.py ../xii-results
+python3 -IB kitchen/xii/compare.py ../xii-results
+python3 -IB kitchen/xii/inspect.py ../xii-results ../xii.html
+~~~
+
+Open the local HTML to inspect the computations, including interrupted trajectories. Physical validation, an integrated bake and food safety assessment remain outside this study. Earlier introductions follow below.
+
+---
+
 # The British Kitchen · Phase XI
 
 **Where does condensation heat go?** A single moving gas chamber now tracks water on a finite surface separately from suspended condensate. These are sensitivity experiments with hypothetical active sites. The force direction can change sign under different assumptions.
