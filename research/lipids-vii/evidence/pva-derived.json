@@ -1,0 +1,168 @@
+{
+  "classification": "Retrospective within-specimen transfer. No hydraulic parameter inference.",
+  "derived_from": "Schelkow, Peyrow Hedayati, Do\u00df & B\u00f6hm, v1, DOI 10.5281/zenodo.21333840",
+  "fit_window_s": [
+    6.1,
+    21
+  ],
+  "source_license": "https://creativecommons.org/licenses/by/4.0/",
+  "source_sha256": "70cfe35e93ee1421fc5ae4c752f61d11fe83972ae36d2d4321d8e511feeb470f",
+  "specimens": [
+    {
+      "cycle_1_late_test": {
+        "first_s": 21.073277,
+        "last_s": 36.024096,
+        "max_sampling_interval_s": 0.098360656,
+        "n": 153,
+        "one_mode_end_prediction_minus_observed_N": 0.095937323,
+        "one_mode_rmse_N": 0.057815473,
+        "plateau_rmse_N": 0.18843949
+      },
+      "cycle_1_train": {
+        "first_s": 6.122457,
+        "last_s": 20.974916,
+        "max_sampling_interval_s": 0.098360656,
+        "n": 152,
+        "one_mode_end_prediction_minus_observed_N": 0.011025159,
+        "one_mode_rmse_N": 0.0081713941,
+        "plateau_rmse_N": 0.097424755
+      },
+      "cycle_2_test": {
+        "first_reading_scale": 1.0741845,
+        "first_s": 6.1973684,
+        "last_s": 36.0,
+        "max_sampling_interval_s": 0.098684211,
+        "n": 303,
+        "one_mode_end_prediction_minus_observed_N": -0.1536381,
+        "one_mode_rmse_N": 0.21859639,
+        "plateau_rmse_N": 0.18773223,
+        "rescaled_one_mode_rmse_N": 0.040434996
+      },
+      "cycle_3_test": {
+        "first_reading_scale": 1.0844708,
+        "first_s": 6.1967213,
+        "last_s": 36.0,
+        "max_sampling_interval_s": 0.098360656,
+        "n": 304,
+        "one_mode_end_prediction_minus_observed_N": -0.22774718,
+        "one_mode_rmse_N": 0.28280018,
+        "plateau_rmse_N": 0.2383121,
+        "rescaled_one_mode_rmse_N": 0.022202385
+      },
+      "fit": {
+        "amplitude_N": 0.38772235,
+        "one_mode_asymptote_N": 3.2418915,
+        "plateau_N": 3.3879017,
+        "tau_s": 6.1688433
+      },
+      "initial_area_mm2": 101.53384,
+      "max_hold_deviation_from_setpoint_mm": 9.8466873e-05,
+      "nominal_crosshead_displacement_over_length": 0.2014775,
+      "specimen": 1
+    },
+    {
+      "cycle_1_late_test": {
+        "first_s": 21.098039,
+        "last_s": 36.0,
+        "max_sampling_interval_s": 0.098039216,
+        "n": 153,
+        "one_mode_end_prediction_minus_observed_N": 0.057021422,
+        "one_mode_rmse_N": 0.033480116,
+        "plateau_rmse_N": 0.16454944
+      },
+      "cycle_1_train": {
+        "first_s": 6.1960784,
+        "last_s": 21.0,
+        "max_sampling_interval_s": 0.098039216,
+        "n": 152,
+        "one_mode_end_prediction_minus_observed_N": 0.0047366982,
+        "one_mode_rmse_N": 0.0048679944,
+        "plateau_rmse_N": 0.08638888
+      },
+      "cycle_2_test": {
+        "first_reading_scale": 1.0603514,
+        "first_s": 6.1967213,
+        "last_s": 36.0,
+        "max_sampling_interval_s": 0.098360656,
+        "n": 304,
+        "one_mode_end_prediction_minus_observed_N": -0.14151426,
+        "one_mode_rmse_N": 0.18288904,
+        "plateau_rmse_N": 0.14795019,
+        "rescaled_one_mode_rmse_N": 0.017523734
+      },
+      "cycle_3_test": {
+        "first_reading_scale": 1.0988825,
+        "first_s": 6.1967213,
+        "last_s": 36.0,
+        "max_sampling_interval_s": 0.098360656,
+        "n": 304,
+        "one_mode_end_prediction_minus_observed_N": -0.27391835,
+        "one_mode_rmse_N": 0.30706783,
+        "plateau_rmse_N": 0.25661596,
+        "rescaled_one_mode_rmse_N": 0.023657313
+      },
+      "fit": {
+        "amplitude_N": 0.36043784,
+        "one_mode_asymptote_N": 2.8531934,
+        "plateau_N": 3.0060522,
+        "tau_s": 7.3360323
+      },
+      "initial_area_mm2": 98.520346,
+      "max_hold_deviation_from_setpoint_mm": 9.8466873e-05,
+      "nominal_crosshead_displacement_over_length": 0.20920502,
+      "specimen": 2
+    },
+    {
+      "cycle_1_late_test": {
+        "first_s": 21.049505,
+        "last_s": 36.0,
+        "max_sampling_interval_s": 0.099009901,
+        "n": 152,
+        "one_mode_end_prediction_minus_observed_N": 0.057801317,
+        "one_mode_rmse_N": 0.034562376,
+        "plateau_rmse_N": 0.1147936
+      },
+      "cycle_1_train": {
+        "first_s": 6.1980198,
+        "last_s": 20.950495,
+        "max_sampling_interval_s": 0.099009901,
+        "n": 150,
+        "one_mode_end_prediction_minus_observed_N": 0.0033046408,
+        "one_mode_rmse_N": 0.0038428946,
+        "plateau_rmse_N": 0.053001091
+      },
+      "cycle_2_test": {
+        "first_reading_scale": 1.0455307,
+        "first_s": 6.1,
+        "last_s": 36.0,
+        "max_sampling_interval_s": 0.1,
+        "n": 300,
+        "one_mode_end_prediction_minus_observed_N": -0.13359707,
+        "one_mode_rmse_N": 0.16183694,
+        "plateau_rmse_N": 0.13443384,
+        "rescaled_one_mode_rmse_N": 0.018555224
+      },
+      "cycle_3_test": {
+        "first_reading_scale": 1.0655201,
+        "first_s": 6.1973684,
+        "last_s": 36.0,
+        "max_sampling_interval_s": 0.098684211,
+        "n": 303,
+        "one_mode_end_prediction_minus_observed_N": -0.18790667,
+        "one_mode_rmse_N": 0.21569377,
+        "plateau_rmse_N": 0.18351631,
+        "rescaled_one_mode_rmse_N": 0.011225404
+      },
+      "fit": {
+        "amplitude_N": 0.22115439,
+        "one_mode_asymptote_N": 3.1996264,
+        "plateau_N": 3.2936168,
+        "tau_s": 7.3360323
+      },
+      "initial_area_mm2": 100.28749,
+      "max_hold_deviation_from_setpoint_mm": 5.364418e-05,
+      "nominal_crosshead_displacement_over_length": 0.18137848,
+      "specimen": 3
+    }
+  ]
+}

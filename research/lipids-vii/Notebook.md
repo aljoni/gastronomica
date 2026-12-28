@@ -1,0 +1,17 @@
+# Lipids VII · Can the material be distinguished from the instrument?
+
+## Prior evidence and prospective tests
+
+The [VI study](../lipids-vi/README.md) conserved global stocks but did not establish a weak tracer connection. Its face transfers admitted both a mixed-cell arrival and a zero-dispersion reconstruction without resolvable arrival. A two-store pressure model concealed 119 Pa differences upstream. One **global** horizontal strain changed predicted collection. The warm comparisons did not separate time from heating rate. Evaporation was external to the 3D study, selective caloric transport was underdetermined and the original dairy limit stood. The next experiment proposed an instrumented coupon and an independently calibrated boundary. The private parent and 136 records were checked before extending the library. [Published reproduction](https://github.com/aljoni/gastronomica/tree/b39cc95ba8d41d151a5f72f6670d3e695c8984a2) separates the original viewer from 135 numerical references.
+
+1. Solve confined compression along one material direction with local strains, a compliant receiver and independently changed resistance. Check the uniform drained linear limit against the odd-mode consolidation series. Reject incompatible geometry and retain mechanical work, hydraulic dissipation and integration losses separately.
+2. Can a pressure sensor, a second absolute resistance, the force record or a displacement gauge distinguish changes hidden by collection alone? Evaluate synthetic recovery on a withheld intervention. Investigate uncertainty before assigning a physical interpretation.
+3. Compare predictions with independently constrained measurements where possible. A shared fitted law or a derived quantity using the same inputs cannot validate the fit.
+4. Challenge local provenance with moving coordinates, known tracer inputs and recovery. Compare the established warm problem with carefully accounted surface removal. Preserve controls with no new mechanism active.
+5. Verify the research instruments by rebuilding the same records and recomputing an alternate boundary from a saved state. The clock and view never choose a numerical step.
+
+## Model decision
+
+[MacMinn, Dufresne & Wettlaufer (2016)](https://doi.org/10.1103/PhysRevApplied.5.044020) isolate the influence of moving kinematics and permeability in uniaxial poroelasticity. [Silk consolidation, Eqs 8–12 and Tables](https://pmc.ncbi.nlm.nih.gov/articles/PMC2953276/) provides a nonlinear load law and a separate head test. [Gu et al. (2003)](https://pubmed.ncbi.nlm.nih.gov/12600349/) obtained agarose permeabilities by fitting creep. These are distinct materials and inference routes. [An instrumented collagen gel](https://pmc.ncbi.nlm.nih.gov/articles/PMC10396291/) shows why a downstream storage element and non-identical responses to compression and tension deserve explicit treatment. [Unjacketed modulus experiments](https://pmc.ncbi.nlm.nih.gov/articles/PMC6283901/) also motivate plumbing corrections. No rock or collagen parameters enter the fixture.
+
+A linear small-load reference and a finite, saturated one-axis comparison are defensible. An arbitrary 3D shrinkage map is not. Keep the isothermal, entirely mobile single-liquid benchmark independent of the warm two-liquid network. Use distinct mechanism parameters rather than product labels. No changes to old solver semantics or user projects.

@@ -1,0 +1,51 @@
+{
+  "version": "lipids-vii-evidence-1",
+  "silk": {
+    "source": "https://doi.org/10.1016/j.jmbbm.2009.12.001",
+    "specimen": "8% w/v sonicated silk fibroin hydrogel",
+    "creep": {
+      "basis": "Methods sections 2.3-6 and Tables 1-2, lateral confinement, filter and stone at each end, 0.1 M PBS, tare 12 h, then 24 h per load",
+      "environment_C": 22,
+      "environment_plus_minus_K": 1,
+      "bore_mm": 35.5,
+      "loads_N": [2.915, 7.5, 15, 25],
+      "effective_stress_kPa": [2.9, 7.6, 15.1, 25.2],
+      "E_fit_kPa": [95.56, 159.33, 249.30],
+      "cv_fit_mm2_min": [9.40, 5.15, 3.38],
+      "cv_sd_mm2_min": [3.54, 1.95, 0.08],
+      "mobility_reported_m4_Ns": [1.6388e-12, 5.383e-13, 2.262e-13],
+      "uncertainty": "cv is fitted from displacement, SD over n=3. E follows an equilibrium fit. Mobility is inferred, not a third observation. No fitted covariance used."
+    },
+    "equilibrium_fit": {
+      "basis": "Eqs 9-11, Results 3.2, Table 3. Confined pressure-volume law and hydraulic mobility fit, same study and material as creep. No external calibration.",
+      "alpha_Pa": 40000,
+      "beta": 7,
+      "initial_water_volume_fraction": 0.941,
+      "unloaded_mobility_m4_Ns": 9.78e-12,
+      "mobility_exponent": 18.72,
+      "uncertainty": "Water volume inferred from concentration and silk density. Unloaded intercept extrapolates the step fits. No confidence bands assumed."
+    },
+    "head": {
+      "basis": "Methods 2.8, Eq 12 and Table 4. Separate gravimetric constant-head test, virgin gel plugs. Height recorded under preload. Mobility inferred via Darcy relation.",
+      "head_m": 2,
+      "specific_weight_N_m3": 9800,
+      "punch_area_mm2": 111.22,
+      "height_preload_N": 1,
+      "collection_s": 3600,
+      "mobility_m4_Ns": 1.84e-12,
+      "uncertainty": "n=3 mean. No SD in Table 4. In-flow strain, operating preload and apparatus resistance not established by this summary."
+    }
+  },
+  "polyacrylamide": {
+    "source": "https://doi.org/10.1039/D3SM01472J",
+    "basis": "Flow cell and indentation results, Eq 4. PAAm in water, nominal 1 mol% MBA per results. Conflicting methods statement of 2 mol% and recipe target of 1 mol%.",
+    "intrinsic_permeability_m2": 5.2e-18,
+    "intrinsic_plus_minus_m2": 0.5e-18,
+    "bulk_modulus_Pa": 15100,
+    "bulk_plus_minus_Pa": 1600,
+    "assumed_Poisson": "1/3",
+    "reported_derived_diffusivity_m2_s": 8.4e-11,
+    "derived_plus_minus_m2_s": 1.2e-11,
+    "uncertainty": "Reported plus/minus values, no distribution or covariance assigned. Diffusivity is calculated using the other properties."
+  }
+}

@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Same centre, different histories · Lipids VII</title>
+<style>
+:root{background:#0c191f;color:#f4f4ed;font:15px/1.45 system-ui,sans-serif;color-scheme:dark;
+--dim:#b6ccd7;--line:#354f5a;--a:#65e4c7;--b:#ffca80}
+*{box-sizing:border-box}body{max-width:1400px;padding:1.4rem 3vw;margin:auto;font-variant-numeric:tabular-nums}
+header,.wide,.row,nav{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
+header,.wide{justify-content:space-between}
+h1{font:normal clamp(28px,3vw,45px)/1.16 Georgia,serif;margin:5px 0}
+h2{font-size:1.08rem;font-weight:550;margin:0}
+p{margin:.3rem 0;color:var(--dim)}small,.minor{font-size:.88rem;color:var(--dim)}
+header b,.tag{font-size:.78rem;letter-spacing:.14em;font-weight:630;text-transform:uppercase;color:var(--a)}
+article,section,details{background:#152932;border:1px solid var(--line);border-radius:15px;padding:1rem 1.1rem;min-width:0}
+main,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+section,main,aside,details,footer{margin-top:1rem}
+button,input,select{font:inherit;color:inherit;cursor:pointer;max-width:100%;min-width:0}
+button,select,input[type=number]{background:#203d49;border:1px solid #496573;border-radius:7px;padding:.35rem .5rem}
+button:hover,select:hover{background:#335667}button.active,#play{background:var(--a);color:#0c2427;font-weight:640}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+input[type=range]{accent-color:var(--a);flex:auto;min-width:90px}summary{cursor:pointer}
+nav{margin:.7rem 0}.minor{margin-top:.55rem}
+#status{font-weight:600}#position{font-size:1rem}#field{max-width:100%}
+#tone{display:flex;align-items:center;gap:.6rem;font-size:.88rem;color:var(--dim)}
+#ramp{height:10px;min-width:110px;flex:1;border-radius:6px}
+#slice{width:9rem;flex:0 0 auto}
+.a{color:var(--a)}.b{color:var(--b)}
+article .stats{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px}
+.stats span{font-size:.88rem;color:var(--dim)}.stats b{color:#f4f4ed;display:block;font-size:1.08rem;font-weight:550}
+canvas{display:block;cursor:grab;width:100%;height:clamp(280px,27vw,385px);touch-action:none}
+canvas:active{cursor:grabbing}#trace{height:183px;cursor:crosshair;touch-action:auto}
+#cells input{width:4.2rem}
+table{border-collapse:collapse;width:100%;font-size:.925rem}
+td,th{padding:.3rem 0;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--dim)}td:first-child,th:first-child{text-align:left}
+td:nth-child(2),th:nth-child(2){color:var(--a)}td:nth-child(3),th:nth-child(3){color:var(--b)}
+td button{background:transparent;padding:2px;border-color:transparent;text-align:left}
+tr.active{background:#254451}.scroll{overflow-x:auto}
+#tip{min-height:2.5rem}
+details p{max-width:100ch}
+@media(max-width:950px){aside.pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){body{padding:1rem .72rem}
+main{grid-template-columns:minmax(0,1fr)}
+section,article,details{padding:.76rem}
+table{font-size:.83rem}button,select{font-size:.92rem}
+td,th{padding:.33rem .15rem}td:first-child,th:first-child{white-space:normal}
+#cells input{width:3.4rem}canvas{height:255px}}
+</style>
+<header><div><b>Gastronomica · Lipids VII / Warm specimen</b>
+<h1>Same centre, different histories</h1>
+<p>Explore 768 simulated cells under two heating schedules. Experimental model, no physical validation.</p></div>
+<button id="export">Export both snapshots · CSV</button></header>
+<section>
+<div class="wide"><div class="row"><button id="play">Play</button><button id="start">Rewind</button>
+<select id="rate" aria-label="Recorded playback speed"><option value="12">12×</option>
+<option value="120">120×</option><option value="300">300×</option><option value="600" selected>600×</option><option value="1200">1200×</option></select>
+<button id="match">Compare at first 70 °C</button></div><span id="status"></span></div>
+<nav><button id="prev">−10 min</button><input type="range" id="time" min="0" max="18" value="10" aria-label="Common time in ten-minute steps">
+<button id="next">+10 min</button></nav>
+<small id="timing"></small>
+</section>
+<section>
+<div class="wide"><div class="row">
+<select id="field" aria-label="Cell field"></select>
+<select id="basis" aria-label="Coordinate system"><option value="x">Current geometry</option><option value="X">Reference geometry</option></select>
+<label><input type="checkbox" id="mesh" checked> Grid</label>
+</div><button id="reset">Reset view</button></div>
+<nav>
+<select id="mode" aria-label="Section mode"><option value="cut">Cut block</option><option value="slice">Single layer</option><option value="all">Whole grid</option></select>
+<select id="axis" aria-label="Section normal"><option value="0">X</option><option value="1">Y</option><option value="2" selected>Z</option></select>
+<input type="range" min="0" max="7" id="slice" value="4" aria-label="Section index"><span id="level"></span>
+<button id="face">Face section</button>
+</nav>
+<div id="tone"><span id="lo"></span><span id="ramp"></span><span id="hi"></span></div>
+<p class="minor" id="tip"></p>
+</section>
+<main>
+<article><div class="wide"><h2 class="a">A · Air step</h2><strong id="time0"></strong></div>
+<p class="minor">90 °C from the start. Rest begins at 150 min.</p>
+<canvas id="map0" aria-label="Air step. Drag to rotate, tap to select a cell."></canvas>
+<div class="stats" id="stats0"></div></article>
+<article><div class="wide"><h2 class="b">B · Air ramp</h2><strong id="time1"></strong></div>
+<p class="minor">55 to 90 °C over 75 min. Same rest protocol.</p>
+<canvas id="map1" aria-label="Air ramp. Drag to rotate, tap to select a cell."></canvas>
+<div class="stats" id="stats1"></div></article>
+</main>
+<p class="minor">Drag either block to rotate both. Tap a visible cell to probe it. The colour scale spans both histories. Section changes recentre the display. Within each view, geometry follows the recorded horizontal stretch only.</p>
+<aside class="pair">
+<article>
+<div class="wide"><h2>Material cell</h2><div class="row" id="cells">
+<label>X <input id="x" type="number" min="0" max="11" value="6"></label>
+<label>Y <input id="y" type="number" min="0" max="7" value="4"></label>
+<label>Z <input id="z" type="number" min="0" max="7" value="4"></label>
+</div></div>
+<p id="cellName"></p><p class="minor" id="position"></p>
+<div class="scroll"><table id="probe"></table></div>
+</article>
+<article>
+<div class="wide"><h2>Cell history</h2><span class="minor" id="traceLabel"></span></div>
+<canvas id="trace" aria-label="A and B recorded values at the probe"></canvas>
+<div class="wide"><span class="a">● A · air step</span><span class="b">○ B · air ramp</span></div>
+<p class="minor">Dots are ten-minute records plus the two first crossings, each on its own curve. Vertical lines mark the displayed times. Select any cell row to change the field.</p>
+<h2>Whole experiment</h2>
+<div class="scroll"><table id="stocks"></table></div>
+</article>
+</aside>
+<details><summary>Model, limits and source attribution</summary>
+<p>Isothermal initial state at 55 °C. Reference dimensions 120 × 80 × 80 mm with 10 mm cells. Heat, pressure and transport have three spatial axes. The entire grid shares one geometric degree of freedom. Horizontal dimensions are multiplied by √J. Vertical coordinates stay fixed. Positions here use the lower corner as the coordinate origin. Geometry has no exaggerated movement.</p>
+<p>Pressure is the one-sided gauge pressure calculated after mechanical relaxation. Exposure α is a hypothetical irreversible local clock. It controls access to existing liquid. It does not measure denaturation or a crystalline phase. The two liquids are retained or mobile. There is no resolved two-phase interface.</p>
+<p>The initial enriched mask labels every eighth cell according to (X + 3Y + 5Z) mod 8 = 0 using zero-based material indices. Origin percentages are the fraction of the selected local constituent from that whole mask, including retained and mobile inventory. Fractional transport uses mixed donors. Numerical mixing can create weak apparent connections. Individual molecular paths, marbling and subcell detail are unresolved.</p>
+<p>The open top exchanges water with the air under an assumed exposure law. Liquid can enter two receiving wells and drain to cups. Rest uses 55 °C air and switches off top removal and transfer from the specimen to the wells. Accumulated vapour and cup mass remain accounted. The centre is the mean of the central eight cells. Its first 70 °C crossing is a comparison criterion only. The two crossings occur at different simulated times.</p>
+<p>These are synthetic warm comparisons. The 4 s numerical step, geometry, transport assumptions and boundary choices affect the estimates. No calibration uncertainty, food safety assessment or validation of a cooking process is provided. Refer to the thermal study for refinement and sensitivity evidence.</p>
+</details>
+<footer><small>Research inspector · Calculated and derived fields · 3D transport with one global area strain</small></footer>
+<script>
+(()=>{
+'use strict';
+const bytes=Uint8Array.from(atob('__DATA__'),s=>s.charCodeAt(0)),raw=new DataView(bytes.buffer);
+let off=0;
+function take(n){
+ const a=Array.from({length:n},(_,i)=>raw.getFloat64(off+i*8,false));
+ off+=8*n;return a
+}
+const runs=[0,1].map(()=>Array.from({length:20},()=>({h:take(15),c:Array.from({length:768},()=>take(9))})));
+if(off!==bytes.length)throw Error('Invalid frame count');
+const regular=runs.map(r=>r.filter(f=>f.h[0]%600===0)),hits=runs.map(r=>r.find(f=>f.h[0]%600!==0));
+const fields=[
+ ['Temperature','°C',r=>r[0],'Calculated cell temperature. Both panels use 55–90 °C. The starting material is already warm.'],
+ ['Gauge pressure','Pa',r=>r[1],'Common pore pressure after relaxation. Zero indicates no positive excess pressure under the assumed law.'],
+ ['Exposure α','%',r=>100*r[2],'Hypothetical structural history, from zero to one expressed as a percentage.'],
+ ['Water inventory','mg',r=>r[3]+r[4],'Retained plus mobile water in each cell.'],
+ ['Retained water','mg',r=>r[3],'Water remaining in the retained stock.'],
+ ['Mobile water','mg',r=>r[4],'Accessible aqueous inventory. This is a stock, independent of flow direction.'],
+ ['Water origin','%',r=>100*r[5]/(r[3]+r[4]),'Fraction of all local water originating in the initial enriched mask. Small tails can be numerical.'],
+ ['Lipid inventory','mg',r=>r[6]+r[7],'Retained plus mobile lipid. All lipid is assumed liquid in this warm benchmark.'],
+ ['Retained lipid','mg',r=>r[6],'Liquid lipid still structurally retained.'],
+ ['Mobile lipid','mg',r=>r[7],'Accessible lipid inside the specimen, excluding collected liquid.'],
+ ['Lipid origin','%',r=>100*r[8]/(r[6]+r[7]),'Fraction of all local lipid originating in the initial enriched mask. Small tails can be numerical.']
+];
+const totals=['Time · s','Air · °C','Plate · °C','Centre · °C','Volume ratio J','Vapour · g','Marked vapour · g',
+ 'Cup water · g','Marked cup water · g','Well water · g','Marked well water · g',
+ 'Cup lipid · g','Marked cup lipid · g','Well lipid · g','Marked well lipid · g'];
+const $=id=>document.getElementById(id),ink=['#65e4c7','#ffca80'],dims=[12,8,8];
+const colors=[[33,73,113],[48,152,158],[137,214,177],[249,198,104],[248,108,79]];
+const ranges=fields.map((f,j)=>{
+ let max=0;
+ for(const run of runs)for(const frame of run)for(const row of frame.c)max=Math.max(max,f[2](row));
+ return j===0?[55,90]:[0,f[1]==='%'?100:max]
+});
+function fmt(v){return v===0?'0':Math.abs(v)<.001?v.toExponential(2):String(+v.toPrecision(5))}
+function tone(v){
+ const [lo,hi]=ranges[field()],u=4*Math.min(1,Math.max(0,(v-lo)/(hi-lo))),i=Math.min(3,Math.floor(u));
+ return 'rgb('+colors[i].map((x,k)=>Math.round(x+(colors[i+1][k]-x)*(u-i))).join(',')+')';
+}
+$('ramp').style.background='linear-gradient(to right,'+colors.map(rgb=>'rgb('+rgb.join(',')+')').join(',')+')';
+for(const [name,unit] of fields)$('field').add(new Option(name+' · '+unit));
+let theta=-1.01,phi=.63,probe=[6,4,4],matched=true,timer=null,picks=[[],[]];
+const field=()=>$('field').selectedIndex,axis=()=>+$('axis').value,
+ idx=([x,y,z])=>x+12*(y+8*z),xyz=i=>[i%12,Math.floor(i/12)%8,Math.floor(i/96)],
+ query=()=>matched?hits:regular.map(r=>r[+$('time').value]),
+ quantity=(r,i)=>fields[field()][2](r.c[i]);
+function prepare(id){
+ const cvs=$(id),{width:w,height:h}=cvs.getBoundingClientRect(),d=window.devicePixelRatio||1;
+ cvs.width=Math.ceil(w*d);cvs.height=Math.ceil(h*d);
+ const c=cvs.getContext('2d');c.scale(d,d);c.font='12px system-ui';
+ return [c,w,h]
+}
+function text(c,s,x,y,align='left',color='#bbd0db'){
+ c.fillStyle=color;c.textAlign=align;c.fillText(s,x,y)
+}
+function rotation(){
+ const a=Math.cos(theta),b=Math.sin(theta),e=Math.cos(phi),f=Math.sin(phi);
+ return [[-b,a,0],[a*f,b*f,-e],[a*e,b*e,f]]
+}
+function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
+function draw(r,p){
+ const [c,w,h]=prepare('map'+p),rot=rotation(),n=axis(),s=+$('slice').value,mode=$('mode').value;
+ const ext=v=>dims.reduce((a,d,k)=>a+d*Math.abs(v[k]),0);
+ const zoom=Math.min((w-18)/ext(rot[0]),(h-64)/ext(rot[1]));
+ const stretch=$('basis').value==='x'?Math.sqrt(r.h[4]):1;
+ const point=a=>{
+  const b=a.map((x,k)=>x*(k===2?1:stretch)-(lo[k]+hi[k]+1)/2);
+  return [w/2+zoom*dot(rot[0],b),h/2-22+zoom*dot(rot[1],b)]
+ };
+ const lo=[0,0,0],hi=[11,7,7];
+ if(mode!=='all')hi[n]=s;
+ if(mode==='slice')lo[n]=s;
+ const patches=[];
+ for(let z=lo[2];z<=hi[2];z++)for(let y=lo[1];y<=hi[1];y++)for(let x=lo[0];x<=hi[0];x++){
+  const at=[x,y,z],i=idx(at);
+  for(let ax=0;ax<3;ax++){
+   const sign=rot[2][ax];
+   if(Math.abs(sign)<1e-8||at[ax]!== (sign>0?hi[ax]:lo[ax]))continue;
+   const pts=[[0,0],[0,1],[1,1],[1,0]].map(([u,v])=>{
+    const a=at.slice();a[ax]+=sign>0?1:0;a[(ax+1)%3]+=u;a[(ax+2)%3]+=v;return point(a)
+   });
+   const path=new Path2D();path.moveTo(...pts[0]);for(const pt of pts.slice(1))path.lineTo(...pt);path.closePath();
+   c.fillStyle=tone(quantity(r,i));c.fill(path);
+   c.strokeStyle=$('mesh').checked?'rgba(6,20,25,.45)':c.fillStyle;c.lineWidth=.75;c.stroke(path);
+   patches.push({pts,path,i});
+  }
+ }
+ picks[p]=patches;
+ let visible=false;
+ for(const v of patches)if(v.i===idx(probe)){
+  visible=true;c.strokeStyle='#11212a';c.lineWidth=4;c.stroke(v.path);c.strokeStyle='white';c.lineWidth=2;c.stroke(v.path)
+ }
+ text(c,visible?'Cell '+idx(probe):'Probe hidden',w-4,h-6,'right');
+ const anchor=[27,h-26];
+ for(let i=0;i<3;i++){
+  const x=rot[0][i],y=rot[1][i];if(Math.hypot(x,y)<.12)continue;
+  c.strokeStyle='#f6f6ec';c.lineWidth=1.3;c.beginPath();c.moveTo(...anchor);c.lineTo(anchor[0]+x*15,anchor[1]+y*15);c.stroke();
+  text(c,'XYZ'[i],anchor[0]+x*21,anchor[1]+y*21+4,'center','#fff')
+ }
+}
+function inside([x,y],points){
+ let hit=false;
+ for(let i=0,j=3;i<4;j=i++){
+  const [a,b]=points[i],[c,d]=points[j];
+  if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)hit=!hit
+ }
+ return hit;
+}
+for(const p of [0,1]){
+ const c=$('map'+p);let drag;
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,theta,phi]};
+ c.onpointermove=e=>{
+  if(!drag)return;
+  const dx=e.clientX-drag[0],dy=e.clientY-drag[1];
+  if(Math.abs(dx)+Math.abs(dy)<5)return;
+  drag[4]=1;theta=drag[2]-dx*.009;
+  phi=Math.min(Math.PI/2,Math.max(-Math.PI/2,drag[3]+dy*.009));query().forEach(draw)
+ };
+ c.onpointerup=e=>{
+  if(drag&&!drag[4]){
+   const b=c.getBoundingClientRect(),v=picks[p].find(k=>inside([e.clientX-b.left,e.clientY-b.top],k.pts));
+   if(v){probe=xyz(v.i);render()}
+  }drag=null
+ };
+ c.onpointercancel=()=>{drag=null}
+}
+function trace(pair){
+ const [c,w,h]=prepare('trace'),i=idx(probe),f=fields[field()];
+ const vals=runs.flat().map(r=>quantity(r,i));
+ const a=Math.min(...vals),b=Math.max(...vals),pad=(b-a)*.08||Math.abs(a)*.03||.01;
+ const lo=a-pad,hi=b+pad,x=t=>81+(w-96)*t/10800,y=v=>12+(hi-v)/(hi-lo)*(h-40);
+ for(let j=0;j<=4;j++){
+  const v=lo+(hi-lo)*j/4;
+  c.fillStyle='#36505c';c.fillRect(x(0),y(v),x(10800)-x(0),1);text(c,fmt(v),74,y(v)+4,'right');
+  if(w>=415||j%2===0)text(c,j*45+' min',x(2700*j),h-5,j===4?'right':'center')
+ }
+ for(const p of [1,0]){
+  c.fillStyle=ink[p];c.strokeStyle=ink[p];
+  c.fillRect(x(pair[p].h[0])-.5,7,1,h-29);
+  for(const r of runs[p]){
+   c.beginPath();c.arc(x(r.h[0]),y(quantity(r,i)),(p===0?2:3.8)+(r===pair[p]?1.5:0),0,2*Math.PI);
+   c.lineWidth=1.4;p===0?c.fill():c.stroke()
+  }
+ }
+ $('traceLabel').textContent=f[0]+' · '+f[1]
+}
+function table(id,labels,vals){
+ const t=$(id);t.replaceChildren();
+ const head=t.createTHead().insertRow();
+ for(const col of ['Quantity','A','B','B − A']){const th=document.createElement('th');th.textContent=col;head.append(th)}
+ const rows=t.createTBody();
+ labels.forEach((label,j)=>{
+  const row=rows.insertRow();const host=row.insertCell();
+  if(id==='probe'){
+   const control=document.createElement('button');control.textContent=label;
+   control.onclick=()=>{$('field').selectedIndex=j;render()};host.append(control);
+   if(j===field())row.className='active'
+  }else host.textContent=label;
+  const [a,b]=vals[j];for(const v of [a,b,b-a]){const d=row.insertCell();d.textContent=fmt(v);d.title=String(v)}
+ })
+}
+function render(){
+ const pair=query(),n=axis(),s=+$('slice').value,m=$('mode').value,j=field(),i=idx(probe);
+ $('status').textContent=matched?'Matched criterion · different times':pair[0].h[0]/60+' min · common time';
+ $('match').classList.toggle('active',matched);
+ $('timing').textContent=matched?'First sampled central mean ≥ 70 °C. Resume common-time playback from the slider position.':'Recorded states every 10 min · 4 s numerical steps · '+600/+$('rate').value+' s per displayed step · No interpolation';
+ $('level').textContent=m==='all'?'All cells':'XYZ'[n]+(m==='cut'?' = 0…':' = ')+s;
+ $('slice').disabled=m==='all';
+ $('lo').textContent=fmt(ranges[j][0]);$('hi').textContent=fmt(ranges[j][1])+' '+fields[j][1];
+ $('tip').textContent=fields[j][3];
+ pair.forEach((r,p)=>{
+  $('time'+p).textContent=r.h[0]+' s';
+  draw(r,p);const data=$('stats'+p);data.replaceChildren();
+  for(const [name,value] of [['Centre',fmt(r.h[3])+' °C'],['Plate',fmt(r.h[2])+' °C'],['Vapour',fmt(r.h[5])+' g'],['Area ratio',fmt(r.h[4])]]){
+   const item=document.createElement('span'),v=document.createElement('b');item.textContent=name;v.textContent=value;item.append(v);data.append(item)
+  }
+ });
+ for(let j=0;j<3;j++)$('xyz'[j]).value=probe[j];
+ $('cellName').textContent='Cell '+i+' · '+(runs[0][0].c[i][5]>0?'Initially enriched':'Initially unmarked');
+ const interval=stretch=>probe.map((a,i)=>fmt((10*a+5)*(i===2?1:stretch))).join(', ');
+ $('position').textContent='Cell centre in mm · X ('+interval(1)+') · '+pair.map((r,p)=>'AB'[p]+' x ('+interval(Math.sqrt(r.h[4]))+')').join(' · ');
+ table('probe',fields.map(f=>f[0]+' · '+f[1]),fields.map(f=>pair.map(r=>f[2](r.c[i]))));
+ table('stocks',totals,totals.map((_,q)=>pair.map(r=>r.h[q])));
+ trace(pair)
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function seek(v){stop();matched=false;$('time').value=v;render()}
+function play(){
+ if(timer){stop();return}
+ if(+$('time').value===18)seek(0);
+ matched=false;render();$('play').textContent='Pause';
+ timer=setInterval(()=>{$('time').value=+$('time').value+1;render();if(+$('time').value===18)stop()},600000/+$('rate').value)
+}
+$('play').onclick=play;$('time').oninput=()=>seek(+$('time').value);
+$('prev').onclick=()=>seek(+$('time').value-1);$('next').onclick=()=>seek(+$('time').value+1);
+$('start').onclick=()=>seek(0);$('match').onclick=()=>{stop();matched=!matched;render()};
+$('rate').onchange=()=>{if(timer){stop();play()}else render()};
+$('slice').oninput=render;
+for(const id of ['mode','mesh','basis','field'])$(id).onchange=render;
+function face(){
+ theta=[0,Math.PI/2,-Math.PI/2][axis()];phi=axis()===2?Math.PI/2:0;render()
+}
+$('axis').onchange=()=>{$('slice').max=dims[axis()]-1;$('slice').value=probe[axis()];face()};
+$('face').onclick=face;$('reset').onclick=()=>{theta=-1.01;phi=.63;render()};
+for(let j=0;j<3;j++)$('xyz'[j]).onchange=e=>{
+ if(e.target.value&&e.target.checkValidity())probe[j]=+e.target.value;
+ render()
+};
+$('export').onclick=()=>{
+ const lines=['case,time_s,J,i,X_mm,Y_mm,Z_mm,x_mm,y_mm,z_mm,T_C,pressure_Pa,alpha,retained_water_mg,mobile_water_mg,marked_water_mg,retained_lipid_mg,mobile_lipid_mg,marked_lipid_mg'];
+ query().forEach((r,p)=>r.c.forEach((row,i)=>{
+  const point=xyz(i).map(x=>x*10+5),current=point.map((x,j)=>j===2?x:x*Math.sqrt(r.h[4]));
+  lines.push([p?'ramp_1_4.0_open':'moving_1_4.0_open',r.h[0],r.h[4],i,...point,...current,...row].join(','))
+ }));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/csv'}));
+ a.download='spatial-cells.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+};
+window.addEventListener('resize',render);render()
+})();
+</script></html>
