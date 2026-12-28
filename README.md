@@ -1,3 +1,13 @@
+# Gastronomica · Beneath the Surface
+
+**Scientific Visualisation Studies · Volume I** &nbsp; / &nbsp; [Open the gallery](visualisation/volume-i/README.md) · [Reproduce the calculations](visualisation/volume-i/REPRODUCE.md) · [Download the full collection](https://github.com/aljoni/gastronomica/archive/refs/tags/beneath-i-plates.zip)
+
+[![Eleven cut isotherms around a simulated warm specimen](visualisation/volume-i/previews/heat.jpg)](visualisation/volume-i/README.md)
+
+Eight scientific studies, two controls and a [silent 4K camera study](https://raw.githubusercontent.com/aljoni/gastronomica/eabf78a459996e6f41de27b303b25ec3b527e849/Beneath-the-Surface.mp4). Compare two thermal histories, follow a numerical tracer to 20,480 layers or inspect a strip’s tiny loss of contact at both true and magnified scales. These are offline model visualisations without independent physical validation. Studio is unchanged.
+
+---
+
 # Gastronomica · Computational research
 
 ## [Lipids VII · Can the outlet mimic the material?](research/lipids-vii/README.md)
