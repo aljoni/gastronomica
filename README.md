@@ -4,6 +4,31 @@
 
 > **AI-assisted development.** Alex Nicholson conceived and directs Gastronomica. OpenAI Codex and ChatGPT contributed substantially to research, implementation, testing and documentation. [How the project is developed and verified](docs/AI-DEVELOPMENT.md)
 
+## Gastronomica Studio · Digital Culinary Workstation
+
+**0.2.0 experimental alpha** · [Download Studio](https://github.com/aljoni/gastronomica/releases/tag/studio-v0.2.0-alpha) · [Installation and checks](https://github.com/aljoni/gastronomica/blob/studio-v0.2.0-alpha/studio/release/dcw/INSTALL.md) · [Editable premiere projects](https://github.com/aljoni/gastronomica/releases/download/studio-v0.2.0-alpha/Composing-a-Kitchen-Projects.zip) · [Studio guide and source](https://github.com/aljoni/gastronomica/tree/studio-v0.2.0-alpha/studio)
+
+**What changes if you add the cream eleven seconds later?** Open **Arrangement → Demo**, then choose **A / B** and **Measurements**. Compare the pans at 51, 62 and 100 simulated seconds. Drag the gold cream event to try another time. Core recalculates the edited experiment while the reference keeps its original timing.
+
+![Studio comparing two simulated pans at 51 seconds. Only the reference has received the 20 g of cream. The timeline shows the interventions and the predicted temperature and mass traces.](docs/dcw/cream-timing.png)
+
+Record your own experiment in **Kitchen** using Full recording. Replay it without the pauses you took to think, edit the inputs in **Arrangement**, or [direct the camera](https://github.com/aljoni/gastronomica/blob/studio-v0.2.0-alpha/studio/Camera-and-render.md) with keyframes. Hold the experiment still while the camera moves. Export a PNG sequence offline, or use a separate local FFmpeg with libx264 for silent MP4.
+
+<details>
+<summary>Inspect the pan and the tin in Studio</summary>
+
+![An editable ingredient event and a temperature probe in the simulated pan. Each cell represents a depth-averaged layer.](docs/dcw/pan-temperature.png)
+
+![The tin cutaway shows a calculated vertical profile repeated across the width.](docs/dcw/tin-section.png)
+
+[Explore the scientific views and timeline controls](https://github.com/aljoni/gastronomica/blob/studio-v0.2.0-alpha/studio/DCW.md)
+
+</details>
+
+The pan resolves a horizontal layer with depth-averaged values. The tin resolves depth and assumes lateral uniformity. The cream comparison changes the timing of a whole emulsion. It cannot isolate a fat effect. These are experimental predictions. Reproducing them does not establish physical accuracy or food safety.
+
+Each download includes Java 21. The **Apple Silicon Mac** app uses Metal and is ad hoc signed and unnotarised. **Windows x86-64** (unsigned) and **Linux x86-64** (X11 or XWayland) use software graphics. Their desktop tests ran on hosted Windows Server and Ubuntu runners. Check the [platform notes](https://github.com/aljoni/gastronomica/blob/studio-v0.2.0-alpha/studio/release/dcw/INSTALL.md) before installing.
+
 ## The Art of Lasagne
 
 **Core and CLI 0.10.0 · Lab 0.8.0** · [Download the release](https://github.com/aljoni/gastronomica/releases/tag/lab-v0.8.0) · [Run the study](lasagne/README.md) · [Inspect the data offline](https://github.com/aljoni/gastronomica/releases/download/lab-v0.8.0/Gastronomica-Lasagne-evidence.zip) · [Installation and limits](docs/LASAGNE.md)
