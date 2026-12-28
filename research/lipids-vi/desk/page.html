@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@SCRIPT@@'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Pressure &amp; deformation · Gastronomica / Lipids VI</title>
+<style>
+:root {
+  --ink:#102f2b; --muted:#526963; --teal:#00695c; --rust:#ac461b;
+  --paper:#f4f2e9; --panel:#fffef8; --line:#d1d9ce; --mint:#e3eee5; --gold:#f9d28b;
+}
+* { box-sizing:border-box }
+body {
+  margin:0; color:var(--ink); background:var(--paper);
+  font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+main,header,#loading,noscript { width:min(1376px,96%); margin:auto }
+header { padding:19px 0 13px }
+main { padding-bottom:44px }
+h1,h2,p,figure { margin:0 }
+h1 { font:bold clamp(30px,3.05vw,44px)/1.1 Georgia,serif; letter-spacing:-.04em; margin-top:5px }
+h2 { font:normal 24px/1.2 Georgia,serif; letter-spacing:-.02em }
+aside { max-width:350px; padding:5px 0 }
+.kicker { letter-spacing:.16em; text-transform:uppercase; color:var(--teal); font-size:11px; font-weight:750 }
+aside .kicker { color:var(--rust); margin-bottom:3px }
+small,aside,.note,figcaption,label { font-size:13px; color:var(--muted) }
+.row,.spread,.controls,label { display:flex; align-items:center; gap:9px; flex-wrap:wrap }
+.spread { justify-content:space-between }
+.controls { gap:6px }
+button,select,input { cursor:pointer; max-width:100%; min-width:0; font:inherit; accent-color:var(--teal) }
+button,select {
+  border-radius:6px; border:1px solid #afc0b6; color:var(--ink); padding:6px 10px;
+  background:var(--panel); min-height:34px; font-size:13px; font-weight:590;
+}
+button:hover,select:hover { border-color:var(--teal); background:var(--mint) }
+button:disabled { cursor:default; opacity:.52 }
+:focus-visible { outline:3px solid #d17738; outline-offset:2px }
+label { gap:6px; flex-wrap:nowrap }
+input[type=range] { margin:0; width:85px; flex:auto }
+input[type=checkbox] { margin:0; width:15px; height:15px }
+.transport {
+  border-radius:10px; padding:11px 14px; background:#103932; color:white; gap:14px;
+  display:grid; grid-template-columns:auto auto 1fr auto; align-items:center;
+}
+.transport button,.transport select { background:#19473f; color:white; border-color:#63857b; padding:6px 9px }
+.transport button { display:grid; place-items:center }
+.transport button:hover,.transport select:hover { background:#22645a }
+.transport svg { width:15px; height:15px; fill:currentColor }
+#play { color:var(--ink); background:var(--gold); border-color:var(--gold); width:66px }
+#clock { font:600 20px ui-monospace,monospace; display:block; color:var(--gold) }
+#time { width:100%; accent-color:var(--gold) }
+.transport small { color:#d4e2da; font-size:12px; display:block }
+.scale { display:flex; justify-content:space-between; color:#d4e2da; font-size:11.5px; position:relative }
+.scale span { position:absolute; left:83.333%; transform:translateX(-50%) }
+#sample { min-width:126px }
+#sample b { font-weight:600 }
+.options { padding:12px 0 9px; gap:10px 18px }
+#field { font-size:14px }
+#ramp { width:96px; height:10px; border-radius:2px; display:inline-block }
+#legend { font-size:12px }
+#legend span { font-weight:600 }
+.axes { gap:16px; margin-bottom:10px }
+.axes label { flex:1; min-width:104px }
+.axes label b { width:18px; color:var(--ink); font-size:14px }
+.axes label.active { color:var(--teal); font-weight:750 }
+#coord { font:12.5px ui-monospace,monospace; color:var(--muted) }
+.two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
+article,section,details { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; min-width:0 }
+article { border-top:3px solid var(--hue) }
+#A { --hue:var(--teal) }
+#B { --hue:var(--rust) }
+section,details { margin-top:14px }
+.case { flex-wrap:nowrap }
+.badge { flex:none; width:29px; height:29px; background:var(--hue); color:white; font-weight:720; border-radius:50%; display:grid; place-items:center }
+.case select { flex:auto; min-width:0; font-size:14px }
+.caseNote { display:block; margin:7px 0 0 }
+.stats { display:grid; grid-template-columns:repeat(3,1fr); margin-top:10px; gap:12px }
+.stats div { border-top:1px solid var(--line); padding-top:7px }
+.stats small { display:block }
+.stats strong,.reading strong { font:normal clamp(19px,1.8vw,26px)/1.24 Georgia,serif; letter-spacing:-.02em }
+.stats span,.reading span { font-size:13px }
+.views { display:grid; grid-template-columns:1.12fr 1fr; gap:9px; margin:6px 0 10px }
+figure { min-width:0 }
+canvas { display:block; width:100% }
+.view { cursor:grab; touch-action:none }
+.view.drag { cursor:grabbing }
+.slice,.trace { cursor:crosshair }
+figcaption { text-align:center; font-size:12px }
+.reading { border-top:1px solid var(--line); padding-top:7px; color:var(--hue); gap:4px }
+.reading b { font-size:14px }
+.info { line-height:1.6; font-size:13px; margin-top:3px }
+.info span { white-space:nowrap }
+#meaning { margin:9px 4px 0; font-size:13px; color:var(--muted) }
+.charts { margin:12px 0 8px }
+.charts>div { min-width:0 }
+.charts .row { column-gap:16px; row-gap:4px; font-size:13px }
+.trace { margin:6px 0 }
+.a { color:var(--teal) }
+.b { color:var(--rust) }
+.scroll { overflow:auto }
+table { border-collapse:collapse; width:100%; font-size:13px; margin:10px 0 8px; white-space:nowrap }
+td,th { text-align:right; padding:6px 8px; border-bottom:1px solid var(--line) }
+td:first-child,th:first-child { text-align:left }
+th { color:var(--muted); font-weight:600 }
+td:first-child { font-weight:600 }
+.subtotal { background:#edf2e9 }
+summary { cursor:pointer; color:var(--teal); font-weight:650 }
+details p { margin:10px 0; max-width:95ch }
+#hash { overflow-wrap:anywhere; font-size:12px }
+[hidden] { display:none!important }
+@media(max-width:1050px){
+  .transport { gap:10px; padding:10px }
+  .transport button { padding:6px }
+  article,section,details { padding:12px }
+  .two,.stats { gap:9px }
+  .views { grid-template-columns:1fr 1fr; gap:4px }
+  #coord { font-size:12px }
+  .stats small,.info { font-size:12px }
+}
+@media(max-width:860px){
+  .transport { grid-template-columns:auto 1fr auto }
+  .scrub { grid-column:1/-1; grid-row:2 }
+  #clock { text-align:center }
+  .two { grid-template-columns:1fr }
+  header { padding-top:16px }
+  aside { max-width:none; padding:0 }
+  aside .kicker { display:inline; margin-right:7px }
+  .views { grid-template-columns:1.12fr 1fr }
+  .axes { gap:9px }
+  .stats small,.info { font-size:13px }
+}
+@media(max-width:590px){
+  main,header { width:94% }
+  .transport { grid-template-columns:auto auto; justify-content:space-between }
+  .transport .controls { grid-column:1/-1; justify-content:space-between }
+  #sample { text-align:right }
+  #sample small,#sample b { display:inline }
+  .scale span { left:auto; right:17%; transform:none }
+  .axes label { min-width:76px }
+  .views { grid-template-columns:1fr 1fr }
+  .stats small,figcaption { font-size:11.5px }
+  .stats strong,.reading strong { font-size:18px }
+  .stats span,.reading span { font-size:12px }
+  .info { font-size:12px }
+  .options { gap:8px }
+  label { max-width:100% }
+  #ramp { width:74px }
+  .controls { gap:4px }
+  .case select { font-size:13px }
+}
+
+#geometry { min-width:90px }
+.stats { grid-template-columns:1fr 1fr 1fr 1fr }
+.stats strong { font-size:clamp(18px,1.66vw,24px) }
+#branch { margin-top:10px; padding:9px 12px; border-radius:8px; border:1px solid #c7d5c7; background:#e7eee5 }
+#branch .row { gap:7px }
+#branch .kicker { margin-right:6px; letter-spacing:.1em }
+#branch p { margin:4px 0 0; font-size:13px }
+#branch button { min-height:29px; padding:4px 10px }
+#branch select { min-height:29px; padding:4px }
+#branch .data { color:#144940 }
+#branch #compute { background:var(--teal); color:white; border-color:var(--teal) }
+#branch #compute:hover { background:#115247 }
+#branchStatus { color:var(--teal) }
+#branchStatus.error { color:#903010 }
+#branchHash { word-break:break-all }
+.geometry { margin:5px 0 4px; padding:4px 6px; border-radius:5px; font-size:12px; color:#33514c; background:#eff3eb }
+.geometry b { color:var(--ink) }
+.caseNote { min-height:19px }
+.overview { border-left:3px solid var(--rust); padding-left:10px }
+.warning { color:#963614 }
+#meaning b { color:var(--ink) }
+@media(max-width:1200px){
+  .options { column-gap:8px }
+  .stats { gap:4px }
+  .stats small { font-size:12px }
+}
+@media(max-width:1040px){
+  #branch { padding:8px }
+  .stats { grid-template-columns:1fr 1fr 1fr 1fr }
+  .stats strong { font-size:18px }
+  .stats span { font-size:11px }
+  .stats small { font-size:11.5px }
+}
+@media(max-width:590px){
+  #branch .row { gap:7px }
+  .stats { grid-template-columns:1fr 1fr }
+  .geometry { font-size:11.5px }
+  .overview { margin-top:4px }
+}
+</style>
+</head>
+<body>
+<header class="spread">
+  <div>
+    <div class="kicker row"><svg width="25" height="22" viewBox="0 0 26 22" aria-hidden="true"><path fill="#00695c" d="M0 6l13-5 13 5-13 5z"/><path stroke="#ac461b" stroke-width="2" fill="none" d="M1 10l12 5 12-5M1 15l12 5 12-5"/></svg> Gastronomica　/　Lipids VI</div>
+    <h1>How does <i>contraction</i> affect drainage?</h1>
+  </div>
+  <aside><div class="kicker">Computational study</div>Follow material coordinates through a constrained change of shape. Predictions lack physical validation.</aside>
+</header>
+<noscript>This offline workspace needs JavaScript.</noscript>
+<p id="loading" role="status">Reading the embedded study…</p>
+<main hidden id="app">
+  <div class="transport">
+    <div class="controls">
+      <button id="rewind" title="Rewind to start" aria-label="Rewind to start"><svg viewBox="0 0 16 16"><path d="M1 2h2v12H1zM15 2L5 8l10 6z"/></svg></button>
+      <button id="prev" title="Previous sample" aria-label="Previous sample"><svg viewBox="0 0 16 16"><path d="M0 8l7-6v12zm8 0l7-6v12z"/></svg></button>
+      <button id="play">Play</button>
+      <button id="next" title="Next sample" aria-label="Next sample"><svg viewBox="0 0 16 16"><path d="M16 8L9 2v12zM8 8L1 2v12z"/></svg></button>
+      <button id="end" title="Last sample" aria-label="Last sample"><svg viewBox="0 0 16 16"><path d="M13 2h2v12h-2zM1 2l10 6-10 6z"/></svg></button>
+      <select id="speed" aria-label="Playback speed">
+        <option value="1">1×</option><option value="12">12×</option><option value="60">60×</option>
+        <option value="300" selected>300×</option><option value="600">600×</option><option value="1200">1200×</option>
+      </select>
+    </div>
+    <output id="clock" aria-label="Playback clock"></output>
+    <div class="scrub">
+      <input id="time" type="range" min="0" step="1" max="36" aria-label="Displayed sample">
+      <div class="scale">0 min<span>150 · hold</span><div>180 min</div></div>
+    </div>
+    <div id="sample"><small>Displayed sample</small> <b id="stamp"></b></div>
+  </div>
+  <div id="branch">
+    <div class="spread">
+      <div class="row">
+        <span class="kicker">Branch lab</span>
+        <label for="importBranch" hidden>Import a saved calculation</label>
+        <input type="file" id="importBranch" accept=".json,application/json" hidden>
+        <span id="offline" class="note">Use the local <b>Branch Lab</b> calculator to change the West outlet.</span>
+        <div id="live" class="row" hidden>
+          <span class="data">From <b>Moving</b> at <b id="branchTime"></b></span>
+          <label>West outlet <select id="percent">
+            <option value="0">0% · closed</option><option value="10" selected>10%</option>
+            <option value="50">50%</option><option value="100">100% · control</option>
+          </select></label>
+          <button id="compute">Calculate branch</button>
+        </div>
+      </div>
+      <div class="row">
+        <button id="importBtn">Open branch</button>
+        <button id="saveA" hidden>Save A</button>
+        <button id="saveBranch" hidden>Save B</button>
+      </div>
+    </div>
+    <p role="status" id="branchStatus" hidden></p>
+  </div>
+  <div class="spread options">
+    <label>Field <select id="field"></select></label>
+    <div class="row" id="legend"><span id="lo"></span><i id="ramp"></i><span id="hi"></span>
+      <select aria-label="Shared colour scale" id="limits"><option value="pair">All times</option><option value="now">This sample</option></select>
+    </div>
+    <div class="row">
+      <label>Plane <select id="axis"><option value="0">X · YZ</option><option value="1" selected>Y · XZ</option><option value="2">Z · XY</option></select></label>
+      <label>Shape <select id="geometry"><option value="current">Current</option><option value="reference">Reference</option></select></label>
+      <label><input type="checkbox" checked id="outline">Outline</label>
+      <label><input type="checkbox" checked id="cut">Cut</label>
+      <label><input type="checkbox" checked id="mesh">Grid</label>
+      <button id="reset">Reset view</button>
+      <button id="swap">Swap A/B</button>
+    </div>
+  </div>
+  <div class="row axes" id="probe">
+    <label>X <input id="x" type="range" min="0" max="11" aria-label="Cell X"><b></b></label>
+    <label>Y <input id="y" type="range" min="0" max="7" aria-label="Cell Y"><b></b></label>
+    <label>Z <input id="z" type="range" min="0" max="7" aria-label="Cell Z"><b></b></label>
+    <span id="coord"></span>
+  </div>
+  <div class="two" id="cards"></div>
+  <p id="meaning"></p>
+  <p id="provenance" class="note warning overview" hidden>Local origin estimates vary strongly with grid size. These pooled masses do not establish individual transport paths.</p>
+  <section>
+    <div class="spread"><h2>Linked histories</h2>
+      <div class="row"><b class="a">━ A</b><b class="b">┄ B</b><button id="point">Cell CSV</button><button id="totals">System CSV</button></div>
+    </div>
+    <div class="two charts">
+      <div><label>Cell <select id="local"></select></label><canvas id="cellPlot" class="trace" aria-label="Selected cell histories"></canvas><div class="row" id="cellNow"></div></div>
+      <div><label>System <select id="system"></select></label><canvas id="systemPlot" class="trace" aria-label="System histories"></canvas><div class="row" id="systemNow"></div></div>
+    </div>
+    <p class="note">Click a history to seek. Steps hold the latest five-minute sample. Dotted lines in the trace colours mark branch times. At 150 min plate contact and basal discharge cease. Air returns to 55 °C and the wells can still drain.</p>
+  </section>
+  <section>
+    <div class="spread"><h2>What reached the cups?</h2><small id="cupTime"></small></div>
+    <div class="scroll" id="cups"></div>
+    <p class="note">Each share uses the cumulative mass of that liquid in the indicated cup. A dash means zero collection. Wells hold both liquids upstream of the cups. All pressures are gauge. Enriched shares use pooled origin labels and may depend on resolution.</p>
+  </section>
+  <details id="values">
+    <summary>All cell and system readings at this sample</summary>
+    <div id="tables" class="two"></div>
+  </details>
+  <details>
+    <summary>Reading the model and exporting the record</summary>
+    <p><b>Coordinate map.</b> The mechanical solver has one global deformation variable, J = current volume / reference volume. Each material coordinate moves horizontally about (60, 40) mm by a stretch factor √J. Z is unchanged. Current displays this calculated shape at true scale, while Reference uses the undeformed grid and the same numerical predictions. Outline draws the dashed reference box. A footprint measures the projected area even after the specimen leaves the plate. Its magnitude alone cannot give contact conductance.</p>
+    <p>Each grid spans 120 × 80 × 80 mm in reference coordinates. Indices start at zero. Z increases upwards. Drag a block to rotate both views, or focus it and use the arrow keys. Pick any exposed face or square on a section to move both probes. Signed axis labels identify the visible sides of each block. The highlighted slider moves the section along its normal. A cut hides cells between the viewer and the selected layer. The retained side flips as the camera passes the layer. With Cut off, an interior probe can be hidden in the block. The section always shows it.</p>
+    <p>Both runs share a colour scale for the chosen field. All times uses every grid in the pair. This sample rescales both grids together at each step. Signed displacement and net flow use symmetric limits. A constant field uses the middle colour. The centre reading averages the eight central reference cells. Their current positions move with the material. Current probe gives the position of the selected cell centre. The change variable α describes a hypothetical irreversible transformation on a scale from 0 to 1.</p>
+    <p>Enriched origin identifies the initial material class. Within the specimen it sums retained and mobile mass at the current site. In the cups it counts cumulative delivery from that class. These pooled labels cannot identify the original cell or a path. Flows are net outward transfers over the final solver step, summed across all faces. Negative values mean net inflow. The initial zeros have no preceding step.</p>
+    <p>These histories start at 55 °C with liquid lipid and a hypothetical structural drive. No evaporation, resolved tissue mechanics, interface geometry or particle paths are represented. At the start of the hold the plate can still supply heat to stored liquid. Speeds describe simulated seconds per real second during replay. The displayed sample changes only on a recorded boundary. Seeking pauses playback.</p>
+    <p><b>Branches.</b> Launch the optional local calculator with <code>python3 -IB lab.py --open</code> (Windows <code>py -3 -IB lab.py --open</code>) to change the West outlet from a recorded sample of Moving before minute 150. A new calculation keeps the original history up to that sample, then applies the selected fraction of nominal outlet conductance through minute 180. At 100% the calculation should reproduce Moving. The selected time is the displayed record, regardless of playback speed. Branches remain in this tab until it closes. Save a branch for later inspection here. Reopened files receive consistency checks only. Their origin cannot be authenticated. Each tab can hold up to six additional histories.</p>
+    <p>Cell CSV contains the selected coordinate at all samples. System CSV contains the corresponding whole-system records. Grid CSV contains both complete volumes at the displayed sample, with X varying fastest. Exports use unrounded numeric values from the decoded record. Times are seconds, indices are dimensionless and cell centres are in mm. Each grid and cell export carries reference and current coordinates. The displacement fields are derived from J.</p>
+    <div class="row"><button id="volume">Grid CSV</button><button id="source">Original view.json</button></div>
+    <p class="note" id="branchHash"></p>
+    <p class="note">@@STATUS@@ SHA-256 of view.json　<code id="hash">@@SHA256@@</code></p>
+  </details>
+  <p class="note">Gastronomica · Copyright 2026 Alex Nicholson. Original software licensed under Apache 2.0. See LICENSE and NOTICE in the repository. Generated observations are provided for inspection and reproducibility. No independent physical validation.</p>
+</main>
+<script id="record" type="application/octet-stream">@@RECORD@@</script>
+<script>@@LOGIC@@</script>
+</body>
+</html>

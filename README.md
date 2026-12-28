@@ -2,6 +2,8 @@
 
 **[Lipids I–VI · From melting to transport](research/README.md)**
 
+[Interactive inspectors](research/Inspectors.md) · [Branch Lab](research/lipids-vi/desk/Workspace.md) · [Standalone desktop viewers](research/desktop/README.md)
+
 How much of the fat that melts can reach a collector? Can a pressure gauge explain what moved it? Start with the [six experiments and reproduction commands](research/README.md), [Lipids VI results](research/lipids-vi/README.md) or [verification record](research/Qualification.md).
 
 This branch adds computational studies to the published Studio source base. The research does not change the Studio application or its saved projects. Numerical verification leaves physical validation open. [Stable project](https://github.com/aljoni/gastronomica/tree/main) · [Related drying and contact studies](https://github.com/aljoni/gastronomica/tree/research/dehydration-contact)

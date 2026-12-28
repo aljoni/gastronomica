@@ -4,7 +4,7 @@ This is an independent research line based on [the public 0.2.0-alpha source](ht
 
 ## Verification design
 
-* Compare the complete Core source tree, including tests, with the corresponding research checkpoint at each phase. Preserve the original references. Exclude the VI viewer HTML from the public reference list and retain its grid validator independently. Generating the HTML is unnecessary for testing the solver.
+* Compare the complete Core source tree, including tests, with the corresponding research checkpoint at each phase. Preserve the original references. Keep the VI viewer HTML outside the numerical reference list and retain its grid validator independently. Generating the HTML is unnecessary for testing the solver.
 * Start each study in an unused directory at its designated revision. Recompute the results, compare every listed SHA-256 digest and retain deliberately rejected calculations. Historical records hash their own source inputs. There is no floating-point tolerance in a byte comparison.
 * Use the original local toolchain as a control. The qualification host is an Apple M2 Max running macOS arm64 with Homebrew OpenJDK 21.0.13.1 and Python 3.9.6. The measured runs on this host are distinct from CI or cross-platform validation.
 * Run the library and command-line tests separately. With the required Gradle cache populated, run `cd engine` then `sh gradlew --offline --no-daemon test javadoc`. A first Gradle setup can require network access. The scientific runners themselves use the JDK and Python standard library.

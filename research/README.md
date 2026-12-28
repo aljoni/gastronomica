@@ -4,6 +4,8 @@
 
 [Start with the findings](lipids-vi/README.md) · [Material-coordinate mechanics](lipids-vi/Mechanics.md) · [Apparatus and measurement design](lipids-vi/pressure/Evidence.md) · [Validation plan for tissue](lipids-iii/Validation.md) · [Related work on drying and contact](https://github.com/aljoni/gastronomica/tree/research/dehydration-contact)
 
+**Explore the records** · [Nine standalone browser inspectors](Inspectors.md) · [Lipids VI Branch Lab](lipids-vi/desk/Workspace.md) · [III and IV desktop instruments](desktop/README.md)
+
 ## Six questions and their numerical checks
 
 | Study | What can be tested? | Public source snapshot | Files |
@@ -29,7 +31,7 @@ sh research/replay.sh VI "$work/sixth"
 
 Use one of I, II, III, IV, V, VI and a **new absolute path** for each run. [The driver](replay.sh) extracts the pinned scientific sources to Source, calculates into Study, and checks all hashes. It leaves the snapshot ID, temporary source archive, results and comparison log in place. Check the exit status before using results. The III run includes the full independent replay. For VI alone the [direct recipe](lipids-vi/README.md#run-and-inspect) works from the branch tip without Git history. For a small starting point, inspect I before running the finer grids. No graphics, personal files, private storage supervisor or network access are required during computation.
 
-**Why pin versions?** The provenance records in II–IV hash every Core source at the time. Adding later classes changes those hashes. Keep the snapshot when following an older chapter's local instructions. Original parent IDs in study records identify historical inputs to the project. Use the linked public snapshots for checkout. Presentation-only wording about a private study in the V viewer survives because that HTML is a reference file. VI retains the full validation of the six recorded histories, including the field and inventory tests. Its public manifest omits just the private inspector HTML. Interactive Studio integrations and local launchers are outside this branch's research additions.
+**Why pin versions?** The provenance records in II–IV hash every Core source at the time. Adding later classes changes those hashes. Keep the snapshot when following an older chapter's local instructions. Original parent IDs in study records identify historical inputs to the project. Use the linked public snapshots for checkout. Presentation-only wording about a private study in the V viewer survives because that HTML is a reference file. VI retains the full validation of the six recorded histories, including the field and inventory tests. Its numerical manifest omits only the earlier local viewer HTML. The separately reproducible public viewer preserves the same field record. Research tools are independent of Studio.
 
 ### What counts as evidence?
 

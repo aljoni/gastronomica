@@ -32,6 +32,12 @@ At 20,736 cells and 0.5 s, the moving step case delivered 15.57737 g water and 2
 * For an apparatus with two linear stores, volume-only observations at a single setting leave two degrees of parameter ambiguity. Even the downstream gauge leaves one. An independently calibrated series element gives a second informative experiment. A change of unknown loading can masquerade as a change in storage. The [evidence register](pressure/Evidence.md) distinguishes pressure measurement, model identifiability and calibration.
 * The isolated film test can increase internal water and total evaporation together. Neither phenomenon was added to the bulk 3D experiment. A bulk lipid enthalpy and a phase fraction cannot uniquely assign energy to selectively extracted oil. The 35 °C dairy boundary and the historical refusal at about 83 ms are unchanged. No cold-to-hot claim is supported.
 
+## Explore and branch
+
+[Inspect the six histories and calculate an intervention](desk/Workspace.md) · [All research inspectors](../Inspectors.md)
+
+The HTML viewer uses the recorded grid. The optional local Branch Lab restores a Moving checkpoint and changes the West outlet conductance. A 100% control must reproduce the parent. At 90 minutes choose 10%, calculate, then step forward to 95 minutes. The predicted West well pressure rises from 132.376 Pa in the control to 177.050 Pa in the alternative. A higher well pressure can accompany **less** material in the cup. Compare those two readings before inferring how much moved through the material. Imported histories stay labelled unverified.
+
 ## Run and inspect
 
 Use a POSIX shell, Java 21 with javac, Python 3.9+ standard library and shasum. Run at the repository root with fresh absolute paths. Keep room for the checkout, class directories, 37 checkpoint generations and raw recordings. The full recipe creates a new directory and refuses reuse.
@@ -51,7 +57,7 @@ java -cp /absolute/new-study/Classes SeriesVI moving 1 4 /absolute/new-history.c
 java -cp /absolute/new-study/Classes ForkVI fork /absolute/new-study/Parent/5400 5400 10 10800 /absolute/new-terminal
 ~~~
 
-The second command writes the post-fork frame array to stdout and saves a new state. Choose new destinations. Only complete paired generations are valid. Main/view.json contains the six recorded histories. The complete field validation runs without the private viewer. No scripts change a Studio project.
+The second command writes the post-fork frame array to stdout and saves a new state. Choose new destinations. Only complete paired generations are valid. Main/view.json contains the six recorded histories. The complete field validation runs independently of presentation. No scripts change a Studio project.
 
 ## Verification and next experiment
 
