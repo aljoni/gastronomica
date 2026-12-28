@@ -1,0 +1,1 @@
+record_id,run_id,lot_id,pair_id,replicate,role,setup,run_sheet_path,time_s,u_time_s,x_mm,y_mm,z_mm,u_x_mm,u_y_mm,u_z_mm,sensor_id,quantity,classification,value,unit,u_value,uncertainty_group,method_version,calibration_path,source_path,source_sha256,source_locator,parent_record_ids,quality_flag,reason
