@@ -1,5 +1,9 @@
 # Gastronomica · Drying, contraction and thermal contact
 
+[Download the three offline inspectors](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/Drying-and-contact.zip) · [Checksums](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/SHA256SUMS) · [Explore Lipids I–VI](https://github.com/aljoni/gastronomica/blob/research/lipids-vi/research/Inspectors.md)
+
+Extract the ZIP and open drying.html, contraction.html or contact.html in a modern browser. Each works offline. The generation commands below rebuild the three pages.
+
 **How much heat can cross a gap smaller than two micrometres?** In a three-hour calculation at 53 °C, two drying strips have identical water histories but different assumed stiffnesses. Their geometrically flat fractions are 94.41% and 44.09%. If every opening insulates, their calculated heat-transfer coefficients differ by 125.80 W/(m² K). Allowing air to conduct across the openings reduces the difference to **1.21 W/(m² K)**. Both are sensitivity tests. The intervening material and conductance remain unmeasured.
 
 This computational research branch extends [The British Kitchen, Phase IX](https://github.com/aljoni/gastronomica/commit/f4121dff31c91363b3aa2d8f9c5ac7c4e4291b1f) with three independently reproducible studies. It leaves the published software, historical models and Studio recordings unchanged. [Stable project](https://github.com/aljoni/gastronomica/tree/main) · [Core and CLI](engine/README.md) · [Licensing and attribution](THIRD_PARTY.md)
