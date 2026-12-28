@@ -27,6 +27,7 @@ final class DirectPan {
     DirectPan(Workspace w){workspace=w;app=w.host;room=w.room;}
     void toggle(){
         if(active){leave();app.status("Spatula put down. Drag to orbit or select Reset for the kitchen.",false);return;}
+        if(app.replaying())return;
         if(app.lens.mode!=3||workspace.tin||app.selected!=3||app.session.panStation()!=3)
             throw new IllegalStateException("The spatula needs a spatial sheet in the pan.");
         app.pause();room.framePan();active=true;
@@ -69,7 +70,7 @@ final class DirectPan {
     }
     void press(MouseEvent e){
         cancel();
-        if(!plain(e)||!SwingUtilities.isLeftMouseButton(e)||app.running)return;
+        if(app.replaying()||!plain(e)||!SwingUtilities.isLeftMouseButton(e)||app.running)return;
         var p=ray(e.getPoint());
         if(!(hypot(p.x,p.y)<=100)){app.status("Begin inside the dashed ring.",true);return;}
         revision=app.revision;width=room.getWidth();height=room.getHeight();
@@ -87,7 +88,7 @@ final class DirectPan {
     void release(MouseEvent e){
         if(start==null)return;
         var a=start;var b=ray(e.getPoint());cancel();
-        if(!SwingUtilities.isLeftMouseButton(e)||!plain(e)||!active||!room.isShowing()||!room.contains(e.getPoint())||
+        if(app.replaying()||!SwingUtilities.isLeftMouseButton(e)||!plain(e)||!active||!room.isShowing()||!room.contains(e.getPoint())||
             app.lens.mode!=3||app.selected!=3||workspace.tin||app.running||
             app.revision!=revision||width!=room.getWidth()||height!=room.getHeight()||
             app.session.panStation()!=3||!valid(a,b)){
@@ -118,6 +119,9 @@ final class DirectPan {
         vertex(p,end.x+u*hi+half*v,end.y+v*hi-half*u);
         vertex(p,end.x+u*lo+half*v,end.y+v*lo-half*u);
         p.closePath();return p;
+    }
+    void drawReplay(Graphics2D g,boolean flow){
+        ReplayBlade.draw(g,app.replayStroke(),flow,room::panProjection);
     }
     void draw(Graphics2D g){
         var ring=new Path2D.Double();

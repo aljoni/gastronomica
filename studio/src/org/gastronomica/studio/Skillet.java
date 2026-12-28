@@ -46,7 +46,7 @@ final class Skillet extends JComponent {
         var mouse=new MouseAdapter(){
             @Override public void mousePressed(MouseEvent e){
                 cancel(); if(!SwingUtilities.isLeftMouseButton(e)||reading==null)return;
-                if(!armed){pick(e.getPoint());return;}
+                if(host.replaying()||!armed){pick(e.getPoint());return;}
                 if(!inPan||host.running){host.status("Pause the clock before drawing a stroke.",true);return;}
                 if(!valid(e.getPoint())){host.status("Begin within the dashed circle.",true);return;}
                 host.status("Preview only. Release to apply the straight sweep and advance 1 s.",false);pressRevision=host.revision;pressW=getWidth();pressH=getHeight();start=end=e.getPoint();repaint();
@@ -55,7 +55,7 @@ final class Skillet extends JComponent {
             @Override public void mouseReleased(MouseEvent e){
                 Point from=start,to=e.getPoint();cancel();
                 if(from==null||!SwingUtilities.isLeftMouseButton(e))return;
-                if(!armed||host.running||!isShowing()||host.selected!=3||pressRevision!=host.revision||
+                if(host.replaying()||!armed||host.running||!isShowing()||host.selected!=3||pressRevision!=host.revision||
                         getWidth()!=pressW||getHeight()!=pressH||!valid(to)||from.distance(to)<5*scale()){
                     host.status("Stroke cancelled. Drag at least 5 mm inside the circle while paused.",true);return;
                 }
@@ -72,14 +72,15 @@ final class Skillet extends JComponent {
     void cancel(){start=end=null;repaint();}
     void leave(){cancel();armed=false;last="";}
     void mode(boolean use){
-        cancel();if(use)host.pause();armed=use&&inPan;
+        cancel();if(use&&host.replaying())return;
+        if(use)host.pause();armed=use&&inPan;
         update(reading,inPan);host.status(help.getText(),false);
     }
     void update(Reading state,boolean onPan){
         reading=state;inPan=onPan;
         if(state==null)return;
         if(state.seconds()!=lastAt)last="";
-        if(!onPan||host.running){armed=false;cancel();}
+        if(!onPan||host.running||host.replaying()){armed=false;cancel();}
         if(chosen<0||chosen>=state.parcels().size()){
             double best=Double.MAX_VALUE;
             for(int i=0;i<state.parcels().size();i++){
@@ -87,10 +88,10 @@ final class Skillet extends JComponent {
                 if(hypot(p.x(),p.z())<best){chosen=i;best=hypot(p.x(),p.z());}
             }
         }
-        host.lens.mark(tool,armed);host.lens.mark(probe,!armed);tool.setEnabled(onPan);
+        host.lens.mark(tool,armed);host.lens.mark(probe,!armed);tool.setEnabled(onPan&&!host.replaying());
         move.setText(onPan?"To board":"To pan");
         int to=onPan?1:3;
-        move.setEnabled(host.session.film()==null&&host.session.at(to)==null&&!host.session.stirring(to));
+        move.setEnabled(!host.replaying()&&host.session.film()==null&&host.session.at(to)==null&&!host.session.stirring(to));
         move.setToolTipText(host.session.film()!=null?"Layered sheets stay in Pan. Remove exports both.":"Requires an empty destination with stirring switched off.");
         help.setText(armed?"Drag inside the ring. Release applies one straight 1 s stroke. Esc returns to Kitchen.":
             "Click a parcel to probe it. Hexagons are numerical elements. Depth shown below.");
@@ -164,6 +165,7 @@ final class Skillet extends JComponent {
             var v=p.cells().getLast();var q=polygon(p);int color=SheetDisplay.color(v,f);
             g.setColor(c(color));g.setStroke(new BasicStroke(.85f));g.draw(q);g.fill(q);
         }
+        if(inPan)ReplayBlade.plan(g,host.replayStroke(),false,cx(),cy(),scale(),h-145);
         var p=reading.parcels().get(chosen);
         if(!armed){
             g.setStroke(new BasicStroke(3));g.setColor(BG);g.draw(polygon(p));

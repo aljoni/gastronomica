@@ -354,6 +354,7 @@ final class Room extends JComponent {
         g.setRenderingHint(RenderingHints.KEY_INTERPOLATION,RenderingHints.VALUE_INTERPOLATION_BILINEAR);
         g.drawImage(image,0,0,w,h,null);
         if(armed()){direct.draw(g);g.dispose();return;}
+        if(direct!=null&&sheetAt==3)direct.drawReplay(g,flow!=null);
         if(!annotated){
             if(hover>=0)label(g,hover);
             g.dispose();return;

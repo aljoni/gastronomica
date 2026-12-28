@@ -97,7 +97,7 @@ public final class Session {
     }
 
     // Logical actions only. Coalesce consecutive advances to remove display cadence.
-    private record Entry(long tick, String command, String description) {}
+    record Entry(long tick, String command, String description) {}
     private final ArrayList<Entry> entries = new ArrayList<>();
     private final Item[] items = new Item[SLOTS.size()];
     private final boolean[] stirring = new boolean[SLOTS.size()];
@@ -626,6 +626,56 @@ public final class Session {
     }
 
     private static int station(String value) { return checked(SLOTS.indexOf(value)); }
+
+    // In-memory replay uses the exact record commands and canonical snapshots.
+    // No presentation state or new fields are written to the 0.1.7 formats.
+    List<Entry> recording() {
+        if (extended()) throw new IllegalStateException("Extended stores the current state only. No full replay.");
+        return List.copyOf(entries);
+    }
+
+    void replayEntry(Entry entry, boolean fine) {
+        execute(entry.tick + "\t" + entry.command, fine);
+        if (!entries.getLast().command.equals(entry.command))
+            throw new IllegalStateException("Replay command mismatch at " + entry.tick + " s");
+    }
+
+    Session replayCopy() {
+        if (extended()) throw new IllegalStateException("Full recording required");
+        var s = new Session();
+        s.kitchen = kitchen.branch();
+        s.entries.addAll(entries);
+        System.arraycopy(items,0,s.items,0,items.length);
+        System.arraycopy(targets,0,s.targets,0,targets.length);
+        System.arraycopy(stirring,0,s.stirring,0,stirring.length);
+        s.actions=actions;
+        s.sheet=sheet==null ? null : sheet.branch();
+        s.flow=flow==null ? null : flow.branch();
+        s.location=location; s.spatialSeconds=spatialSeconds; s.age=age; s.removed=removed;
+        s.exposure=exposure; s.tinStart=tinStart; s.tinLayers=tinLayers; s.tinHz=tinHz;
+        s.importedAlpha=importedAlpha; s.importedPreview=importedPreview;
+        return s;
+    }
+
+    record Reference(byte[] kitchen, byte[] spatial, byte[] record) {
+        void check(Session s) {
+            var frame=s.kitchen.save();
+            if (!Arrays.equals(kitchen,frame) || !Arrays.equals(spatial,s.extension())
+                    || !Arrays.equals(record,s.recordBytes(frame)))
+                throw new IllegalStateException("Playback differs from the original kitchen");
+        }
+    }
+    Reference reference() {
+        var frame=kitchen.save();
+        return new Reference(frame, extension(), recordBytes(frame));
+    }
+
+    // DCW passes validated prescriptions rather than copied result hashes.
+    // The original command implementation must generate fresh fingerprints.
+    void prescribe(String command, boolean fine) {
+        if (extended()) throw new IllegalStateException("Full recording required");
+        execute(kitchen.tick() + "\t" + command, fine);
+    }
 
     private void execute(String line, boolean fine) {
         String[] f = line.split("\t", -1);

@@ -1,4 +1,54 @@
-# Gastronomica Studio 0.1.7 · Material Incorporation Preview
+# Gastronomica Studio · Digital Culinary Workstation
+
+**0.2.0 experimental alpha** · [Downloads](https://github.com/aljoni/gastronomica/releases/tag/studio-v0.2.0-alpha) · [Install and verify](release/dcw/INSTALL.md) · [Arrangement guide](DCW.md) · [Track controls](ScoreTracks.md) · [Camera and rendering](Camera-and-render.md)
+
+**Kitchen** lets you perform an experiment. **Replay** lets you watch it again. **Arrangement** lets you change the conditions, compare the results and decide how to present them. Each workspace uses Gastronomica Core.
+
+Choose the package for your desktop and check its checksum before extraction. The macOS Apple Silicon, Windows x86-64 and Linux x86-64 packages include a Java runtime. Keep previous versions and personal projects outside the installation folder. Open trusted files only. Review the [platform notes](release/dcw/INSTALL.md) for installation steps, system requirements and the checks performed on each target.
+
+## Start with one decision
+
+Choose **Arrangement → Demo** or open [Cream-timing.dcw](examples/Cream-timing.dcw) in Arrangement. Both runs start with 100 g of egg at 20 °C and a prescribed pan boundary of 145 °C. Both use three spatula strokes. The reference B receives 20 g of double cream at 6 °C after 51 s. The editable run A receives the same addition after 62 s.
+
+1. Choose **A / B** and **Measurements**. Seek to 51 s on the lower ruler. Compare the local probe with the mean temperature. Which reading changes most near the added cream?
+2. Seek to 100 s. The supplied model predicts mean temperatures of 91.30 °C in A and 92.13 °C in B. Look at the mass and water traces to see how their histories differ.
+3. Select the gold cream event in **Ingredients**. Drag it from 62 s to 60 s, or edit **Simulated second** and choose **Apply**. B stays pinned. If an edit creates a conflict, fix the indicated event or choose **Undo**. Use **Save As** to preserve your version.
+
+![Editable cream event at 62 seconds beside the calculated temperature field in the pan at 51 seconds. The probe and mean temperatures show different readings.](../docs/dcw/pan-temperature.png)
+
+*The inspector describes the selected event. The camera, field and playhead show the current state. Each of the 33 × 33 cells in this example represents a depth average where material is present.*
+
+## Record and replay your own experiment
+
+Start with the [51-second kitchen](examples/Fork.tsv) or perform the [pan experiment below](#at-the-hob). Leave recording set to **Full**. Choose **Replay** to watch the recorded actions on the simulation clock. Pause, seek, inspect or start an independent kitchen from a whole tick. **Arrangement** also accepts a working copy of the current Full recording, including unsaved actions. Pin A as B before editing if you want to retain a comparison.
+
+| File | What you can recover |
+|---|---|
+| Full `.gstudio` or exported `.tsv` | Experimental actions and timing for verification, Replay and Arrangement |
+| Extended `.gstudio` | The current computational state for continuation. Earlier actions are unavailable for Replay and Arrangement. |
+| `.dcw` | Experimental inputs, optional pinned comparison, measurement configuration, presentation tracks and verification data. Save before closing. Undo history and unkeyed camera moves are temporary. |
+
+## Direct a shot while time stands still
+
+Open [Tin-section.dcw](examples/Tin-section.dcw). Play through seconds 5–11 on the upper **Show** strip. The camera and section plane move while the lower physical clock stays at 100 s. The changing width is the chord of a circular layer stack. The model calculates variation through depth only.
+
+![Studio on macOS showing a moving cut through the tin at a fixed 100 simulated seconds, alongside a 12-layer thermal section and base and top temperature traces.](../docs/dcw/tin-section.png)
+
+Drag to orbit, Shift-drag to move the target and scroll to dolly. **Key pose** stores a view. Move a green key on the **Views** rail to retime a scientific overlay. **Render** exports A's programmed camera over a chosen presentation interval. PNG needs no external encoder. Silent H.264 video requires a local FFmpeg with libx264.
+
+## Interpret the results
+
+The screenshots show the running application on macOS with Metal. The software renderer uses simpler shading. Graphics settings leave the physical experiment unchanged. The solver's recorded grid and the choice of model can change numerical results. The [calculation notes](ScoreRun.md) explain what is sampled and how changes invalidate earlier work.
+
+The cream comparison changes the timing of an emulsion containing several constituents. It cannot isolate a fat effect. Colour, texture and blade graphics are illustrative. No independent physical measurements are supplied and these predictions cannot determine food safety.
+
+Alex Nicholson conceived and directs Gastronomica. OpenAI Codex and ChatGPT assisted with research and generated substantial parts of the implementation, tests and documentation. See [how the project is developed](../docs/AI-DEVELOPMENT.md).
+
+---
+
+## Kitchen reference inherited from Studio 0.1.7
+
+The following material preserves the original controls and protocols. For current DCW installation and package checks use the [0.2.0 instructions](release/dcw/INSTALL.md). The [previous release](https://github.com/aljoni/gastronomica/releases/tag/studio-v0.1.7) remains separate.
 
 **Experimental alpha.** See the [installation guide](INSTALL.md) before use. Save to a new location outside the application. Preserve previous versions and use copies of older experiments. This application cannot assess food safety.
 
@@ -91,7 +141,7 @@ The bulk stations hold five simultaneous homogeneous batches alongside the optio
 * Fat melting and dispersion are outside this bulk kitchen model. Oil and butter remain separate single batches. Heating or cooling some mixtures across a lipid phase change is rejected. For a thermal test use an already warm boundary and, for example, milk at 40 °C or beef at 50 °C. These are computational initial states only. A cool room may take a specimen back across an unsupported transition. The run then pauses, retaining the last complete step. A failed multi-second step rolls back the entire request. Select another boundary or remove the unsupported load before continuing.
 * Ignore apparent colour or icon size as a material measurement. No cavity or pressure state is active at these five stations. Scientific results cannot establish sensory quality or safety. See [original alpha protocol](Protocol.md) and the engine documentation in the repository.
 
-## Source and verification
+## Earlier 0.1.7 source and verification
 
 Build from the repository root with an arm64 JDK 21 including jpackage, Apple command line tools and iconutil. Use a new absolute target on a volume with space. No third-party UI libraries, assets or downloaded content are required.
 
@@ -120,3 +170,5 @@ For a reproducible issue, keep an unchanged copy of the last good .gstudio, its 
 Studio includes a Java runtime with its own notices. The Mac application is ad hoc signed and unnotarised. Follow the [platform instructions](INSTALL.md) and keep system protections enabled. Save experiments outside the installation directory.
 
 Conceived and directed by Alex Nicholson. Developed with substantial AI assistance from OpenAI Codex and ChatGPT. Project source under Apache 2.0. See LICENSE, NOTICE and THIRD_PARTY.md.
+
+[Download the editable Composing a Kitchen projects](https://github.com/aljoni/gastronomica/releases/download/studio-v0.2.0-alpha/Composing-a-Kitchen-Projects.zip) · [Rebuild and qualify](release/dcw/README.md)

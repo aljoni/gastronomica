@@ -1,0 +1,87 @@
+name: DCW 0.2.0 qualification
+on:
+  push:
+    branches: [release/studio-dcw-0.2.0]
+    tags: [studio-v0.2.0-alpha]
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    if: github.ref == 'refs/heads/release/studio-dcw-0.2.0'
+    name: Native ${{ matrix.system }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2025
+            system: windows
+          - os: ubuntu-24.04
+            system: linux
+          - os: macos-15
+            system: macos
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          overwrite-settings: false
+      - name: Package and reconstruct with the Apple Silicon launcher
+        if: runner.os == 'macOS'
+        run: bash studio/release/dcw/mac.sh packages
+      - name: Build the Windows distribution with the pinned JDK
+        if: runner.os == 'Windows'
+        run: python -IB studio/release/dcw/build.py packages
+      - name: Check the extracted Windows runtime and graphical desktop
+        if: runner.os == 'Windows'
+        run: python -IB studio/release/dcw/ci/qualify.py packages
+      - name: Build the Linux distribution with the pinned JDK
+        if: runner.os == 'Linux'
+        run: python3 -IB studio/release/dcw/build.py packages
+      - name: Check the extracted Linux runtime and graphical desktop
+        if: runner.os == 'Linux'
+        run: xvfb-run -a -s '-screen 0 1600x1000x24 -nolisten tcp' python3 -IB studio/release/dcw/ci/qualify.py packages
+      - name: Keep desktop evidence
+        if: always() && runner.os != 'macOS'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dcw-checks-${{ matrix.system }}
+          path: dcw-ci-evidence/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Keep qualified bytes
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dcw-pack-${{ matrix.system }}
+          path: packages/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  prerelease:
+    if: github.repository == 'aljoni/gastronomica' && github.ref == 'refs/tags/studio-v0.2.0-alpha'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify the tagged qualification run and publish the same bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash studio/release/dcw/prerelease.sh

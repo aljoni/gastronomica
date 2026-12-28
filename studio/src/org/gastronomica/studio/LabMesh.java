@@ -22,6 +22,7 @@ final class LabMesh {
     private BufferedImage buffer;
     private int w,h;
     private double sy,cy,sp,cp,unit,ox,oy;
+    private SoftwareCamera lens;
 
     // Optional scene coordinates and object IDs for the kitchen. Default origin is the vessel.
     private double tx,ty,tz;
@@ -134,7 +135,16 @@ final class LabMesh {
 
     double u(double x,double z){return ox+unit*(x*cy-z*sy);}
     double v(double x,double y,double z){return oy-unit*(y*cp-(x*sy+z*cy)*sp);}
-    private record Vertex(double u,double v,double d,double r,double g,double b,int rgb,int style,double ao){}
+    record Vertex(double u,double v,double d,double r,double g,double b,int rgb,int style,double ao){}
+
+    // Dedicated CPU camera for Arrangement. Other LabMesh users remain orthographic.
+    BufferedImage perspective(SoftwareCamera lens,int width,int height,Shot shot){
+        this.lens=lens;
+        var frame=begin(width,height,toRadians(shot.yaw()),toRadians(shot.pitch()),1,0,0);
+        Arrays.fill(pixels,0xffdce4e6);
+        Arrays.fill(depth,1f/16000f);
+        return frame;
+    }
 
     // Broad studio softboxes and Fresnel-like edge highlights. The field plane bypasses lighting.
     private Vertex vertex(double x,double y,double z,double nx,double ny,double nz,int rgb,int style,double ao){
@@ -165,6 +175,9 @@ final class LabMesh {
             light*=ao;shine*=ao;
         }
         x+=tx;y+=ty;z+=tz;
+        if(lens!=null)return lens.vertex(x,y,z,
+                min(255,(rgb>>16&255)*light+shine),min(255,(rgb>>8&255)*light+shine),
+                min(255,(rgb&255)*light+shine));
         return new Vertex(u(x,z),v(x,y,z),y*sp+(x*sy+z*cy)*cp,
                 min(255,(rgb>>16&255)*light+shine),min(255,(rgb>>8&255)*light+shine),
                 min(255,(rgb&255)*light+shine),rgb,style,ao);
@@ -185,14 +198,19 @@ final class LabMesh {
     }
     private void triangle(Vertex a,Vertex b,Vertex c){
         if(triangles!=null){emit(a);emit(b);emit(c);return;}
-        double x1=b.u-a.u,x2=c.u-a.u,y1=b.v-a.v,y2=c.v-a.v;
+        if(lens!=null){lens.triangle(a,b,c);return;}
+        raster(a,b,c,a.u,a.v,a.d,b.u,b.v,b.d,c.u,c.v,c.d);
+    }
+    void raster(Vertex a,Vertex b,Vertex c,
+                double ax,double ay,double ad,double bx,double by,double bd,double cx,double cy,double cd){
+        double x1=bx-ax,x2=cx-ax,y1=by-ay,y2=cy-ay;
         double area=x1*y2-y1*x2;
         if(area>=-1e-9)return; // projected back face or degenerate pole
-        int x0=max(0,(int)ceil(min(a.u,min(b.u,c.u))-.5)),xEnd=min(w-1,(int)floor(max(a.u,max(b.u,c.u))-.5));
-        int y0=max(0,(int)ceil(min(a.v,min(b.v,c.v))-.5)),yEnd=min(h-1,(int)floor(max(a.v,max(b.v,c.v))-.5));
+        int x0=max(0,(int)ceil(min(ax,min(bx,cx))-.5)),xEnd=min(w-1,(int)floor(max(ax,max(bx,cx))-.5));
+        int y0=max(0,(int)ceil(min(ay,min(by,cy))-.5)),yEnd=min(h-1,(int)floor(max(ay,max(by,cy))-.5));
         if(x0>xEnd||y0>yEnd)return;
         double db=y2/area,dc=-y1/area;
-        double dx=x0+.5-a.u,dy=y0+.5-a.v;
+        double dx=x0+.5-ax,dy=y0+.5-ay;
         double lb=dx*db-dy*x2/area,lc=dx*dc+dy*x1/area;
         // Clip each scanline to the triangle, especially important for long narrow radial fans.
         for(int y=y0;y<=yEnd;y++,lb-=x2/area,lc+=x1/area){
@@ -207,12 +225,18 @@ final class LabMesh {
             int at=y*w+x0+start;
             for(int j=start;j<=end;j++,wb+=db,wc+=dc,at++){
                 double wa=1-wb-wc;
-                float d=(float)(a.d*wa+b.d*wb+c.d*wc);
+                float d=(float)(ad*wa+bd*wb+cd*wc);
                 if(d<=depth[at])continue;
                 depth[at]=d;
                 if(ids!=null)ids[at]=owner;
-                pixels[at]=0xff000000|((int)(a.r*wa+b.r*wb+c.r*wc+.5)<<16)|
-                    ((int)(a.g*wa+b.g*wb+c.g*wc+.5)<<8)|(int)(a.b*wa+b.b*wb+c.b*wc+.5);
+                double tb=wb,tc=wc;
+                if(lens!=null){
+                    // Perspective-correct weights. Depth stores reciprocal camera distance.
+                    double k=1/(ad*wa+bd*wb+cd*wc);
+                    wa*=ad*k;tb*=bd*k;tc*=cd*k;
+                }
+                pixels[at]=0xff000000|((int)(a.r*wa+b.r*tb+c.r*tc+.5)<<16)|
+                    ((int)(a.g*wa+b.g*tb+c.g*tc+.5)<<8)|(int)(a.b*wa+b.b*tb+c.b*tc+.5);
             }
         }
     }
@@ -239,6 +263,12 @@ final class LabMesh {
 
     /** As in Lab's lathe, sample adjacent profile points for smooth normals. The section retains z <= 0. */
     void lathe(int rgb,int style,boolean cut,double... profile){
+        if(lens!=null){
+            double radius2=0;
+            for(int i=0;i<profile.length;i+=2)
+                radius2=max(radius2,profile[i]*profile[i]+profile[i+1]*profile[i+1]);
+            if(lens.outside(tx,ty,tz,sqrt(radius2)))return;
+        }
         int start=cut?N/2:0;
         for(int j=0;j<profile.length;j+=2){
             int a=max(j-2,0),b=min(j+2,profile.length-2);
@@ -253,6 +283,7 @@ final class LabMesh {
     }
 
     void disc(double radius,double y,int rgb,int style,boolean cut,double shadeAtEdge){
+        if(lens!=null&&lens.outside(tx,ty+y,tz,radius))return;
         int start=cut?N/2:0;
         for(int j=0;j<=5;j++){
             double r=radius*j/5,shade=1-(1-shadeAtEdge)*pow(j/5.,4);
@@ -288,6 +319,42 @@ final class LabMesh {
         lathe(rgb,style,cut,r,hi,r,lo);
     }
 
+    /** Retain the exact local z <= cut part of each circular row. A row
+     * starts and ends at the two analytic chord ends. Sampling the retained
+     * arc itself avoids a seam between a coarse tessellation and the cap. */
+    private void arc(double r,double y,double cut,double radial,double up,int rgb,int style,double ao){
+        double half=acos(clamp(-cut/r,-1.,1.)),xEnd=sqrt(max(0,r*r-cut*cut));
+        for(int i=0;i<=N;i++){
+            double theta=half*(2.*i/N-1.);
+            double x=i==0?-xEnd:i==N?xEnd:r*sin(theta);
+            double z=i==0||i==N?cut:-r*cos(theta);
+            row[i]=vertex(x,y,z,radial*x/r,up,radial*z/r,rgb,style,ao);
+        }
+    }
+    /** Each radius must intersect the cutting plane. Close discs separately. */
+    void sectionLathe(double cut,int rgb,int style,double... profile){
+        for(int j=0;j<profile.length;j+=2){
+            int a=max(j-2,0),b=min(j+2,profile.length-2);
+            double dr=profile[b]-profile[a],dy=profile[b+1]-profile[a+1],length=hypot(dr,dy);
+            arc(profile[j],profile[j+1],cut,-dy/length,dr/length,rgb,style,1);
+            if(j>0)for(int i=1;i<=N;i++)strip(i,0);
+            flip();
+        }
+    }
+    void sectionDisc(double r,double y,double cut,int rgb,int style,boolean top,double edge){
+        double up=top?1:-1;
+        arc(r,y,cut,0,up,rgb,style,edge);
+        // Chord midpoint lies inside every retained circular segment.
+        var centre=vertex(0,y,cut,0,up,0,rgb,style,1);
+        for(int i=1;i<=N;i++)if(top)triangle(centre,row[i],row[i-1]);else triangle(centre,row[i-1],row[i]);
+    }
+    void front(double ax,double ay,double bx,double by,double cx,double cy,double z,int rgb,int style){
+        var a=vertex(ax,ay,z,0,0,1,rgb,style,1);
+        var b=vertex(bx,by,z,0,0,1,rgb,style,1);
+        var c=vertex(cx,cy,z,0,0,1,rgb,style,1);
+        if((bx-ax)*(cy-ay)>(by-ay)*(cx-ax))triangle(a,b,c);else triangle(a,c,b);
+    }
+
     /** Literal vertical face of a diametral cut. No thickness inflation. */
     void plane(double a,double b,double lo,double hi,int rgb){
         var p=vertex(a,lo,0,0,0,1,rgb,FLAT,1);
@@ -316,6 +383,7 @@ final class LabMesh {
 
     // Lab rounded-box parameterisation. Use a bevel band at each side and one flat span.
     void box(double x,double y,double z,double sx,double sy,double sz,double bevel,double angle,int rgb,int style){
+        if(lens!=null&&lens.outside(tx+x,ty+y,tz+z,.5*sqrt(sx*sx+sy*sy+sz*sz)))return;
         double[] size={sx,sy,sz},p=new double[3],n=new double[3];
         double c=cos(angle),s=sin(angle);
         double r=min(bevel,.49*min(sx,min(sy,sz)));

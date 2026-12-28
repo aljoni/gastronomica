@@ -18,13 +18,17 @@ final class FlowView extends JPanel {
     private Reading state;
     int chosen=-1;
 
-    FlowView(){
+    private final Studio host;
+    private final JLabel help=label("",12,SUB,false);
+    FlowView(){this(null);}
+    FlowView(Studio app){
+        host=app;
         field.setPreferredSize(new Dimension(155,30));
         field.addActionListener(e->repaint());
         var bar=panel(new BorderLayout(10,0),PANEL,0,0);
         bar.add(field,BorderLayout.WEST);bar.add(info);
         stage.add(bar,BorderLayout.NORTH);stage.add(this);
-        stage.add(label("Click or drag to probe one cell. Use Kitchen → Spatula to move material.",12,SUB,false),BorderLayout.SOUTH);
+        stage.add(help,BorderLayout.SOUTH);
         setOpaque(true);setCursor(Cursor.getPredefinedCursor(Cursor.CROSSHAIR_CURSOR));
         getAccessibleContext().setAccessibleName("Probe the horizontal field of the active pan");
         var mouse=new MouseAdapter(){
@@ -40,6 +44,9 @@ final class FlowView extends JPanel {
     void update(Reading r){
         if(state==null||r.n()!=state.n()||state.seconds()>r.seconds())chosen=r.n()*r.n()/2;
         state=r;
+        help.setText(host!=null&&host.replaying()?
+            "Probe a cell. Spatula shows recorded input. Food updates at whole seconds.":
+            "Click or drag to probe one cell. Use Kitchen → Spatula to move material.");
         info.setText(fmt("%d × %d    ·    %.2f mm pitch    ·    %d s",r.n(),r.n(),r.dx()*1000,r.seconds()));
         repaint();
     }
@@ -102,6 +109,7 @@ final class FlowView extends JPanel {
             g.setColor(c(tint(p,f)));g.fill(r);
             g.setColor(new Color(16,23,26,120));g.setStroke(new BasicStroke(.6f));g.draw(r);
         }
+        if(host!=null)ReplayBlade.plan(g,host.replayStroke(),true,cx(),cy(),scale(),h-LOWER);
         var p=state.cells().get(chosen);
         double x=cx()+1000*p.x()*scale(),y=cy()+1000*p.z()*scale(),s=max(6.,d);
         var border=new Rectangle2D.Double(x-s/2,y-s/2,s,s);

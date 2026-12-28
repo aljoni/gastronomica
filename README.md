@@ -1,4 +1,33 @@
-# Gastronomica Studio 0.1.7 · Material Incorporation Preview
+# Gastronomica Studio · Digital Culinary Workstation
+
+**0.2.0 experimental alpha** · [Download Studio](https://github.com/aljoni/gastronomica/releases/tag/studio-v0.2.0-alpha) · [Installation and platform checks](studio/release/dcw/INSTALL.md) · [User guide](studio/README.md) · [Stable Core, CLI and Lab](https://github.com/aljoni/gastronomica/tree/main)
+
+[Editable Composing a Kitchen projects](https://github.com/aljoni/gastronomica/releases/download/studio-v0.2.0-alpha/Composing-a-Kitchen-Projects.zip) · [Scientific views and camera controls](studio/DCW.md)
+
+**What changes if you add the cream eleven seconds later?** In Gastronomica Studio you can cook in an interactive kitchen, replay the experiment in simulated time and move a single intervention on a timeline. Gastronomica Core recalculates the affected history so you can compare both runs at the same instant.
+
+![Studio on macOS at 51 simulated seconds. The editable pan on the left has yet to receive cream. The reference pan on the right has just received it. Temperature and mass traces run below both views.](docs/dcw/cream-timing.png)
+
+*At 51 s, the two pans differ by 20 g. By 62 s both have received the same addition. What happens to their temperatures after that?*
+
+## Try the comparison
+
+1. Open **Arrangement → Demo**, then choose **A / B** and **Measurements**.
+2. Click 51, 62 and 100 seconds on the lower ruler. The gold ingredient key sets the time of the addition in A. B keeps the original 51-second timing.
+3. Drag the key in A to a new time. Follow the recalculated traces, undo the edit or use **Save As** to keep a separate project.
+
+You can also start in an empty **Kitchen**. Record in Full mode to replay additions, heat changes and spatula strokes without the pauses you took to think. In **Arrangement**, edit the inputs, inspect predicted values and [direct the camera](studio/Camera-and-render.md). The presentation clock can hold a solved state while the camera moves. A silent export can include scientific overlays or just the kitchen.
+
+The packages target **macOS on Apple Silicon, Windows x86-64 and Linux x86-64** and include a Java runtime. Read the [platform requirements and verification instructions](studio/release/dcw/INSTALL.md) before installing. PNG export is built in. MP4 requires a local FFmpeg with libx264.
+
+**Scientific scope.** The [pan model](studio/Incorporation.md) calculates a depth-averaged layer. The tin resolves depth and assumes lateral uniformity. The appearance is illustrative. The comparison changes the timing of a whole emulsion and cannot isolate the effect of fat. Reproducible predictions do not establish physical accuracy or food safety.
+
+Alex Nicholson conceived and directs Gastronomica. OpenAI Codex and ChatGPT assisted with research and generated substantial parts of the implementation, tests and documentation. [Development and evidence](docs/AI-DEVELOPMENT.md) · [Apache 2.0](LICENSE) · [Third-party notices](THIRD_PARTY.md)
+
+<details>
+<summary>Previous Studio release and its original examples</summary>
+
+## Gastronomica Studio 0.1.7 · Material Incorporation Preview
 
 **Experimental alpha** · [Downloads](https://github.com/aljoni/gastronomica/releases/tag/studio-v0.1.7) · [Installation and limitations](studio/INSTALL.md) · [Kitchen controls](studio/README.md) · [Physics and assumptions](studio/Incorporation.md) · [Stable Core, CLI and Lab](https://github.com/aljoni/gastronomica/tree/main)
 
@@ -9,6 +38,8 @@ The grid resolves a single horizontal layer. It cannot predict individual curds 
 This release branch builds on the preserved Phase VII research tree. Its history and the inherited documentation below describe the underlying library and earlier experiments. The Studio alpha has its own tag and does not replace the stable products.
 
 Conceived and directed by Alex Nicholson. Developed with substantial AI assistance from OpenAI Codex and ChatGPT.
+
+</details>
 
 ---
 

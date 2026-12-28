@@ -12,7 +12,7 @@ final class Lens {
     final Studio host;
     final Workspace house;
     final Skillet skillet;
-    final FlowView flow=new FlowView();
+    final FlowView flow;
     final JPanel left=deck(),right=deck(),middle=deck();
     final Viewport mesh=new Viewport();
     final Btn grid,local,tin,cut,admit,apply,room;
@@ -33,7 +33,7 @@ final class Lens {
     private static JPanel deck(){return panel(new CardLayout(),BG,0,0);}
     private static void face(JPanel d,boolean alt){((CardLayout)d.getLayout()).show(d,alt?"detail":"main");}
     Lens(Studio app){
-        host=app;house=new Workspace(app,this);skillet=new Skillet(app);
+        host=app;flow=new FlowView(app);house=new Workspace(app,this);skillet=new Skillet(app);
         grid=app.btn("Stations","Manage five bulk stations and see all events",()->switchTo(0));
         local=app.btn("3D","View the selected bulk station",()->switchTo(1));
         tin=app.btn("3D   /   Tin","Inspect the depth-resolved station",()->switchTo(2));
@@ -65,7 +65,7 @@ final class Lens {
     void switchTo(int value){
         skillet.leave();mode=value;
         house.enter(value);
-        face(left,house.tin);face(right,house.tin);
+        face(left,house.tin&&!host.replaying());face(right,house.tin);
         ((CardLayout)middle.getLayout()).show(middle,value==3?"room":value==0?"main":"detail");
         mark(grid,value==0);mark(local,value==1);mark(tin,value==2);
         cut.setVisible(value==2);fields.setVisible(value==2);bulkFields.setVisible(value==1);

@@ -28,3 +28,8 @@ engine/tools/pooling/plan.md whitespace=-blank-at-eof
 labs/desktop/licenses/** -whitespace
 labs/desktop/launcher/*.cmd text eol=lf
 *.json.gz binary
+
+# Byte-exact Studio saves and scripted command file. The builder writes CRLF for Windows.
+*.dcw binary
+*.gstudio binary
+studio/release/dcw/Studio.cmd text eol=lf

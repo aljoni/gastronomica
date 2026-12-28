@@ -19,6 +19,7 @@ final class NaturalRoom {
     private static final int OAK=0xbb8053, WALNUT=0x885234, DEEP=0x273e40, BRASS=0xc99458,
         IVORY=0xe9dfc7, GRAPHITE=0x29373d, STEEL=0xb4bebe, SAND=0xe0d5bd, IVY=0x355a56;
     private LabMesh mesh;
+    double tinCutZ=Double.NaN; // local mm. A finite value enables a diagnostic section.
 
     private void block(int color,double x,double y,double z,double w,double h,double d){
         mesh.box(x,y,z,w,h,d,2,0,color,MATTE);
@@ -281,11 +282,57 @@ final class NaturalRoom {
         mesh.disc(82,23.25,0x738181,METAL,false,.8);
         mesh.lathe(0x415050,MATTE,false,73,23.5,75,23.5);
         for(int sign:new int[]{-1,1})trim(0xb2b9b7,sign*85,10,100,17,10,11);
+        if(Double.isFinite(tinCutZ))return; // draw only the sectioned vessel in live()
         mesh.object(5,X[5],Y[5],Z[5]);
-        double r=Session.TIN_RADIUS_MM,rim=Session.TIN_RIM_MM;
-        mesh.disc(r,0,STEEL,METAL,false,.73);
-        mesh.lathe(STEEL,METAL,false,r,0,r,rim-.1,r+.08,rim+.32,r+.38,rim+.49,r+.91,rim+.48,
-            r+1.25,rim+.22,r+1.25,rim-.23,r+.88,rim-.47,r+.88,.12,r+.75,-.49,r+.19,-.88,0,-.88);
+        mesh.disc(Session.TIN_RADIUS_MM,0,STEEL,METAL,false,.73);
+        var profile=java.util.Arrays.copyOf(TIN_WALL,TIN_WALL.length+2);
+        profile[profile.length-1]=TIN_WALL[TIN_WALL.length-1];
+        mesh.lathe(STEEL,METAL,false,profile);
+    }
+
+    // Existing illustrative metal profile from the inner floor to the underside.
+    private static final double[] TIN_WALL=tinWall();
+    private static double[] tinWall(){
+        double r=Session.TIN_RADIUS_MM,h=Session.TIN_RIM_MM;
+        return new double[]{r,0,r,h-.1,r+.08,h+.32,r+.38,h+.49,r+.91,h+.48,
+            r+1.25,h+.22,r+1.25,h-.23,r+.88,h-.47,r+.88,.12,r+.75,-.49,r+.19,-.88};
+    }
+    /** Display-only chord through the actual 1D model revolved about the tin axis. */
+    static void sectionTin(LabMesh mesh,CellularSlab.Reading tin,double z){
+        double r=Session.TIN_RADIUS_MM;
+        if(!(abs(z)<=r))throw new IllegalArgumentException("Section outside tin");
+        final int end=TIN_WALL.length-2;
+        mesh.sectionLathe(z,STEEL,METAL,TIN_WALL);
+        mesh.sectionDisc(TIN_WALL[end],TIN_WALL[end+1],z,STEEL,METAL,false,1);
+        // Fill the metal cross-section without covering the food. The lip
+        // (profile points 1–7) and lower wall (0, 7–10) have separate fans.
+        double[] xs=new double[TIN_WALL.length/2],ys=new double[xs.length];
+        for(int i=0;i<xs.length;i++){
+            double rad=TIN_WALL[i*2];
+            xs[i]=sqrt(max(0,rad*rad-z*z));ys[i]=TIN_WALL[i*2+1];
+        }
+        for(int side:new int[]{-1,1}){
+            for(int i=3;i<xs.length;i++){
+                int anchor=i<=7?1:0;
+                mesh.front(side*xs[anchor],ys[anchor],side*xs[i-1],ys[i-1],side*xs[i],ys[i],z,STEEL,METAL);
+            }
+            mesh.front(side*xs[0],ys[0],side*xs[1],ys[1],side*xs[7],ys[7],z,STEEL,METAL);
+        }
+        double baseX=xs[xs.length-1],baseY=ys[ys.length-1],x=xs[0];
+        mesh.front(-x,0,x,0,baseX,baseY,z,STEEL,METAL);
+        mesh.front(-x,0,-baseX,baseY,baseX,baseY,z,STEEL,METAL);
+        if(z<=-r)return;
+        if(tin==null){mesh.sectionDisc(r,0,z,STEEL,METAL,true,.73);return;}
+        for(var layer:tin.layers()){
+            double lo=layer.lowM()*1000,hi=layer.highM()*1000;
+            mesh.sectionLathe(z,0xe8c896,SOLID,r,hi,r,lo);
+            int color=SciencePanel.temperatureRgb(layer.c());
+            if(x>0){
+                mesh.front(-x,lo,x,lo,x,hi,z,color,FLAT);
+                mesh.front(-x,lo,x,hi,-x,hi,z,color,FLAT);
+            }
+        }
+        mesh.sectionDisc(r,1000*tin.layers().getLast().highM(),z,0xe8c896,SOLID,true,.96);
     }
 
     void fixed(LabMesh m){
@@ -313,7 +360,10 @@ final class NaturalRoom {
                 SheetDisplay.draw(mesh,sheet,parcels);
             }else if(readings[slot]!=null)IngredientSurface.draw(mesh,slot,readings[slot],true);
         }
-        if(tin!=null){
+        if(Double.isFinite(tinCutZ)){
+            mesh.object(5,X[5],Y[5],Z[5]);
+            sectionTin(mesh,tin,tinCutZ);
+        }else if(tin!=null){
             mesh.object(5,X[5],Y[5],Z[5]);
             double radius=Session.TIN_RADIUS_MM;
             for(var layer:tin.layers())

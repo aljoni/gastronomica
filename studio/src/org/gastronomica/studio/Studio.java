@@ -20,6 +20,45 @@ public final class Studio {
     final JFrame frame=new JFrame();
     final Object gate=new Object();
     Session session=new Session();
+    // An editor is parked, never overwritten, while its read-only viewer is open.
+    private static final java.util.Set<Studio> editors=new java.util.LinkedHashSet<>();
+    ReplayPlayer viewer;
+    Studio watching;
+    boolean replaying(){return viewer!=null;}
+    ReplayBlade.Stroke replayStroke(){return viewer==null?null:viewer.blade();}
+    final Btn arrange=btn("Arrangement","Compose this Full recording on a timeline · ⌘J",()->Arrangement.fromKitchen(this));
+    final Btn replay=btn("Replay","Watch the Full journal from the beginning (⌘R)",this::watch);
+    void watch(){
+        if(replaying()||watching!=null)return;
+        pause();
+        if(session.extended())throw new IllegalStateException("Extended keeps only a current checkpoint.");
+        if(session.log().isEmpty())throw new IllegalStateException("Record a kitchen action first.");
+        lens.house.room.direct.leave();lens.skillet.leave();
+        var film=new ReplayTimeline(session);
+        var child=new Studio();
+        child.viewer=new ReplayPlayer(this,child,film);
+        try{
+            child.show();
+            child.frame.setBounds(frame.getBounds());
+            child.lens.house.graphics.setSelectedIndex(lens.house.graphics.getSelectedIndex());
+            child.lens.house.room.parcels(lens.house.room.parcels());
+            watching=child;redraw.stop();frame.setVisible(false);
+            child.viewer.begin();
+        }catch(RuntimeException ex){
+            child.shutdown();throw ex;
+        }
+    }
+    static boolean quitAll(){
+        if(RenderDialog.busy())return false;
+        var arrangements=List.copyOf(Arrangement.windows);
+        for(var v:arrangements)if(!v.mayClose())return false;
+        var all=List.copyOf(editors);
+        for(var editor:all)if(editor.watching!=null)editor.watching.shutdown();
+        for(var editor:all)if(!editor.allowReplace())return false;
+        for(var v:arrangements)v.shutdown();
+        for(var editor:all)editor.shutdown();
+        return true;
+    }
     final ScheduledExecutorService scheduler=Executors.newSingleThreadScheduledExecutor(r->{
         var t=new Thread(r,"Gastronomica kitchen clock");t.setDaemon(true);return t;});
     boolean running,dirty;
@@ -27,7 +66,13 @@ public final class Studio {
     long last;
     double accrued;
     long revision,shown=-1;
-    Path saved;
+    Path saved,protectedPath;
+    Path sourcePath(){return saved!=null?saved:protectedPath;}
+    private void guardDestination(Path file)throws IOException{
+        if(protectedPath!=null&&(file.toAbsolutePath().normalize().equals(protectedPath.toAbsolutePath().normalize())
+                ||(Files.exists(file)&&Files.exists(protectedPath)&&Files.isSameFile(file,protectedPath))))
+            throw new IOException("This is the original kitchen. Save the branch under a different name.");
+    }
     int selected=0;
     final Station[] stations=IntStream.range(0,5).mapToObj(Station::new).toArray(Station[]::new);
     final JLabel clockFace=label("00:00:00",24,INK,true),state=label("PAUSED",11,WARM,true),
@@ -88,10 +133,11 @@ public final class Studio {
         frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         frame.addWindowListener(new WindowAdapter(){public void windowClosing(WindowEvent e){close();}});
         var root=panel(new BorderLayout(14,12),BG,14,17);
-        root.add(header(),BorderLayout.NORTH);
+        root.add(replaying()?viewer.header():header(),BorderLayout.NORTH);
         var body=lens.house.bench;
         var supply=lens.left;
-        supply.add(supplies(),"main");supply.add(lens.controls(),"detail");
+        if(replaying())supply.add(viewer.sidebar(),"main");
+        else {supply.add(supplies(),"main");supply.add(lens.controls(),"detail");}
         supply.setPreferredSize(new Dimension(244,600));body.add(supply,BorderLayout.WEST);
         body.add(bench());var analysis=lens.right;
         analysis.add(readings(),"main");analysis.add(lens.readings(),"detail");
@@ -107,8 +153,14 @@ public final class Studio {
             frame.setContentPane(new JScrollPane(root));
         } else frame.setMinimumSize(new Dimension(1100,780));
         frame.setSize(width,height);frame.setLocationRelativeTo(null);
-        bind("meta S",()->saveDialog(false));bind("meta shift S",()->saveDialog(true));bind("meta O",this::openDialog);
-        bind("meta N",this::newSession);bind("meta ENTER",this::toggle);
+        if(!replaying()){
+            bind("meta S",()->saveDialog(false));bind("meta shift S",()->saveDialog(true));bind("meta O",this::openDialog);
+            bind("meta J",()->Arrangement.fromKitchen(this));bind("meta N",this::newSession);bind("meta R",this::watch);
+        }else{
+            bind("SPACE",viewer::toggle);bind("meta R",viewer::restart);
+            bind("meta W",this::close);
+        }
+        bind("meta ENTER",this::toggle);
         bind("ESCAPE",()->{if(lens.house.room.direct.active)lens.house.room.direct.toggle();else lens.switchTo(3);});
         for(int i=0;i<6;i++){
             int slot=i;
@@ -117,10 +169,12 @@ public final class Studio {
         ingredients.setSelectedIndex(Session.INGREDIENTS.indexOf("egg"));describe();
         lens.switchTo(3);select(0);status("Pick a station, weigh an ingredient and choose Add. Use Move & inspect to transfer or stir.",false);
         frame.setVisible(true);redraw.start();
+        if(replaying())return;
+        editors.add(this);
         scheduler.scheduleWithFixedDelay(this::tick,20,20,TimeUnit.MILLISECONDS);
         if(Desktop.isDesktopSupported()&&Desktop.getDesktop().isSupported(Desktop.Action.APP_QUIT_HANDLER))
             Desktop.getDesktop().setQuitHandler((e,reply)->{
-                if(allowReplace()){shutdown();reply.performQuit();}else reply.cancelQuit();
+                if(quitAll())reply.performQuit();else reply.cancelQuit();
             });
     }
     private void bind(String key,Runnable fn){
@@ -130,6 +184,7 @@ public final class Studio {
     final Btn extendBtn=btn("Extend…","Branch to current-state recording for longer pan experiments",this::extendedBranch);
     final Btn exportBtn=btn("Export","Write a reproducible action record in Full mode",this::exportDialog);
     void extendedBranch(){
+        if(replaying())return;
         pause();
         if(session.extended())return;
         if(JOptionPane.showConfirmDialog(frame,"Start an extended branch from this state?\n\n"+
@@ -138,17 +193,17 @@ public final class Studio {
             "The 24 h clock, 512 controls and 900 s tin limit still apply.\n"+
             "Your previous file stays separate.","Extended recording",JOptionPane.OK_CANCEL_OPTION,
             JOptionPane.QUESTION_MESSAGE)!=JOptionPane.OK_OPTION)return;
-        change(()->{session.extend();saved=null;},"Extended branch. Save to a separate file. Verify checks the current state only.");
+        change(()->{session.extend();protectedPath=sourcePath();saved=null;},"Extended branch. Save to a separate file. Verify checks the current state only.");
     }
     JPanel header(){
         var p=panel(new BorderLayout(10,0),BG,0,0);
         var title=panel(new FlowLayout(FlowLayout.LEFT,8,0),BG,0,0);
         var brand=label("Gastronomica",23,INK,true);brand.setFont(display(27));title.add(brand);
-        title.add(label("STUDIO    /    INCORPORATION",12,WARM,true));p.add(title,BorderLayout.WEST);
+        title.add(label("DCW    /    KITCHEN",12,WARM,true));p.add(title,BorderLayout.WEST);
         var tools=panel(new FlowLayout(FlowLayout.RIGHT,6,0),BG,0,0);
         for(var a:List.of(btn("New","New empty kitchen",this::newSession),btn("Open","Restore a kitchen or replay a TSV",this::openDialog),
           btn("Save","Save the complete experiment",()->saveDialog(false)),btn("Save As…","Save an independent branch",()->saveDialog(true)),
-          extendBtn,exportBtn,btn("Verify","Full replay or Extended checkpoint round-trip",this::verify),
+          extendBtn,exportBtn,arrange,replay,btn("Verify","Full replay or Extended checkpoint round-trip",this::verify),
           btn("Guide","Operations, limits and keyboard controls",this::guide)))tools.add(a);
         p.add(tools,BorderLayout.EAST);return p;
     }
@@ -188,7 +243,7 @@ public final class Studio {
         play.setPreferredSize(new Dimension(74,32));speedPicker.setPreferredSize(new Dimension(77,32));
         speedPicker.addActionListener(e->{synchronized(gate){speed=new int[]{1,4,12,32}[speedPicker.getSelectedIndex()];}});
         controls.add(play);controls.add(step);controls.add(step10);controls.add(speedPicker);
-        strip.add(controls);p.add(strip,BorderLayout.NORTH);
+        strip.add(controls);p.add(replaying()?viewer.transport():strip,BorderLayout.NORTH);
         var mid=panel(new GridLayout(2,1,0,9),BG,0,0);
         for(int row=0;row<2;row++){
             var q=panel(new GridLayout(1,row==0?3:2,8,0),BG,0,0);
@@ -212,7 +267,13 @@ public final class Studio {
         var col=new Column();col.put(to,16,4);col.put(who,25,2);col.put(sub,18,5);
         col.put(pair(amount,temp),24,8);col.rule();
         for(var g:List.of(water,protein,fat,starch,setting,gel,mixed))col.put(g,25,3);
-        col.put(recipe,19,4);col.put(pair(stir,inspect),32,6);col.rule();
+        col.put(recipe,19,4);
+        if(replaying()){
+            col.put(inspect,32,12);col.add(Box.createVerticalGlue());col.rule();
+            col.put(tag("KITCHEN BALANCE"),16,5);col.put(massBook,17,2);col.put(energyBook,17,0);
+            return col;
+        }
+        col.put(pair(stir,inspect),32,6);col.rule();
         col.put(tag("TRANSFER TO"),16,6);col.put(destination,34,7);col.put(move,33,7);
         col.put(pair(line(percent,tag("%")),split),33,6);
         col.add(Box.createVerticalGlue());col.put(remove,29,0);
@@ -250,10 +311,15 @@ public final class Studio {
     void refresh(){
         synchronized(gate){
             if(shown==revision)return;shown=revision;
+            arrange.setEnabled(!session.extended());
+            replay.setEnabled(!session.extended()&&!session.log().isEmpty());
+            replay.setToolTipText(session.extended()?"Extended stores the current state only. Full recording is required for playback.":
+                replay.isEnabled()?"Watch this experiment in simulated time (⌘R)":"Record an action to enable replay.");
             extendBtn.setEnabled(session.allowsExtended());
             extendBtn.setText(session.extended()?"Extended":"Extend…");
             exportBtn.setEnabled(!session.extended());
-            frame.setTitle((session.extended()?"Extended · ":"Full · ")+(dirty?"• ":"")+(saved==null?"Untitled kitchen":saved.getFileName().toString())+" — Gastronomica Studio Incorporation Preview 0.1.7");
+            frame.setTitle((replaying()?viewer.title():(session.extended()?"Extended · ":"Full · ")+(dirty?"• ":"")+
+                (saved==null?"Untitled kitchen":saved.getFileName().toString()))+" — Gastronomica Studio DCW Alpha");
             for(int i=0;i<5;i++)stations[i].update(session.at(i),session.at(i)==null?"":session.name(i),
                 session.stirring(i),i==selected,i>=3?session.target(i):20);
             String slot=Session.SLOTS.get(selected);
@@ -306,7 +372,7 @@ public final class Studio {
             recipe.setText(mobile?"Flow pan · local inventory under Inspect":bed?(session.film()!=null?"Matrix only · see Details for film":"37 parcels · 4 cells each"):ok?"Structure values are model indices.":"No spatial field in bulk mode.");
             var a=session.account();massBook.setText(fmt("Mass residual      %+.2e kg",a.massErrorKg()));
             energyBook.setText(fmt("Energy residual   %+.2e J",a.energyErrorJ()));
-            lens.update(selected,o,session.slab());
+            lens.update(selected,o,session.slab());if(replaying())viewer.selection();
             List<String> events=session.log();
             String log=events.isEmpty()?"No actions yet. Start at any station.":String.join("\n",events.subList(Math.max(0,events.size()-200),events.size()));
             if(!log.equals(history.getText())){
@@ -321,6 +387,7 @@ public final class Studio {
         throw new IllegalArgumentException(name+" must be between "+lo+" and "+hi);
     }
     void change(Runnable op,String msg){
+        if(replaying()||watching!=null)throw new IllegalStateException("Playback is read-only. Branch to edit.");
         synchronized(gate){op.run();dirty=true;revision++;}refresh();status(msg,false);
     }
     void mobile(){
@@ -365,10 +432,12 @@ public final class Studio {
     }
     void step(int n){pause();change(()->session.advance(n),"Advanced every occupied station by "+n+" s.");}
     void toggle(){
+        if(replaying()){viewer.toggle();return;}
+        if(watching!=null)return;
         synchronized(gate){running=!running;startNanos=last=System.nanoTime();startSeconds=session.seconds();accrued=0;revision++;}
         refresh();status(running?"All occupied stations are advancing.":"Paused at a complete kitchen tick.",false);
     }
-    void pause(){synchronized(gate){running=false;revision++;}refresh();}
+    void pause(){if(replaying())viewer.pause();synchronized(gate){running=false;revision++;}refresh();}
     void tick(){
         synchronized(gate){
             if(!running)return;
@@ -384,10 +453,14 @@ public final class Studio {
     }
 
     void shutdown(){
+        if(watching!=null)watching.shutdown();
         redraw.stop();synchronized(gate){running=false;}scheduler.shutdownNow();frame.dispose();
+        editors.remove(this);
+        if(replaying())viewer.restore();
     }
-    void close(){if(allowReplace())shutdown();}
+    void close(){if(replaying()||allowReplace())shutdown();}
     boolean allowReplace(){
+        if(replaying()||watching!=null)return false;
         pause();
         if(!dirty)return true;
         int answer=JOptionPane.showOptionDialog(frame,"Save your changes to this kitchen first?",
@@ -397,7 +470,7 @@ public final class Studio {
     }
     void setSession(Session s,Path file){
         synchronized(gate){
-            running=false;session=s;saved=file;revision++;dirty=file==null&&!s.log().isEmpty();
+            running=false;session=s;saved=file;protectedPath=null;revision++;dirty=file==null&&!s.log().isEmpty();
             pan.setText(""+s.target(3));oven.setText(""+s.target(4));
         }
         lens.skillet.leave();int first=0;for(int i=0;i<5;i++)if(s.at(i)!=null){first=i;break;}
@@ -426,17 +499,19 @@ public final class Studio {
         return file;
     }
     boolean saveDialog(boolean as){
+        if(replaying()||watching!=null)return false;
         pause();Path file=saved==null||as?choose("Save complete kitchen",".gstudio"):saved;
         if(file==null)return false;
         try{save(file);return true;}catch(IOException|RuntimeException e){failed(e);return false;}
     }
     void save(Path file)throws IOException{
-        pause();session.save(file);saved=file;dirty=false;revision++;refresh();
+        if(replaying()||watching!=null)throw new IOException("Use Branch here to save an editable copy.");
+        guardDestination(file);pause();session.save(file);saved=file;dirty=false;revision++;refresh();
         status("Saved "+file.getFileName()+". Use Save As to preserve this point before branching.",false);
     }
     void exportDialog(){
         pause();Path f=choose("Export reproducible record",".tsv");
-        if(f!=null)try{session.export(f);status("Exported "+f.getFileName()+". Use Open to replay.",false);}
+        if(f!=null)try{guardDestination(f);session.export(f);status("Exported "+f.getFileName()+". Use Open to replay.",false);}
         catch(IOException e){failed(e);}
     }
     void openDialog(){
@@ -445,9 +520,11 @@ public final class Studio {
         if(file!=null)try{open(file);}catch(IOException e){failed(e);}
     }
     void open(Path file)throws IOException{
+        if(replaying()||watching!=null)throw new IOException("Return to the editor before opening another kitchen.");
         pause();boolean record=file.getFileName().toString().toLowerCase(java.util.Locale.ROOT).endsWith(".tsv");
         var restored=record?Session.replay(file):Session.load(file);
         setSession(restored,record||restored.importedEarlier()?null:file);
+        if(saved==null)protectedPath=file;
         status((record?"Replayed ":"Verified and restored ")+file.getFileName()+". Paused.",false);
     }
     void verify(){pause();session.verify();status(session.extended()?"Current checkpoint round-trip passed. No full replay.":"Replay matched the kitchen checkpoint byte for byte.",false);}
@@ -484,7 +561,14 @@ public final class Studio {
         s.append(String.join("\n",session.log()));card("Inspection  /  "+Session.SLOTS.get(selected),s.toString());
     }
     void guide(){
-        pause();card("Studio 0.1.7 preview   /   Experimental kitchen","""
+        pause();card("Studio DCW Alpha   /   Experimental kitchen","""
+            Arrangement or ⌘J opens a separate editable timeline of this Full kitchen. Choose Demo for a camera and timing comparison. In Arrangement, Kitchen opens an independent editable state at the playhead.
+
+            Replay a Full experiment
+            Replay or ⌘R opens a separate viewer from the beginning. Time advances in simulated seconds. Use Play, Pause, Restart or the timeline. Click an event to pause immediately before it. After shows the result of just that event. Branch here creates a separate unsaved editor. Return restores the original, paused, including unsaved edits. The original stays available when you branch.
+
+            The blade follows the recorded straight path over 0.9 s, then clears for 0.1 s. Only its position is animated. The food and measurements update at whole seconds. Stir is a recorded bulk treatment with no tool path. Camera motion, deliberation and pointer previews were never recorded. Full files retain the 0.1.7 numerical format.
+
             Recording policy
             Full supports verified replay and TSV export, with 900 s total spatial pan time. Save first. Extend creates a separate current-state branch with the same solver. No full replay or TSV. Verify checks checkpoint reconstruction. Both modes keep the kitchen and tin limits. Save As for a branch. Extended retains the oil film or the flow field.
 
@@ -542,13 +626,31 @@ public final class Studio {
             });
             return;
         }
+        if(args.length==2&&args[0].equals("--verify-dcw")){
+            var file=DcwFile.open(Path.of(args[1]));
+            var a=ScoreRun.compute(file.project().a(),null);
+            if(!a.digest().equals(file.digestA()))throw new IOException("A result mismatch");
+            System.out.println("Verified A · "+a.duration()+" s · "+a.digest());
+            if(file.project().b()!=null){
+                var b=ScoreRun.compute(file.project().comparison(),null);
+                if(!b.digest().equals(file.digestB()))throw new IOException("B result mismatch");
+                System.out.println("Verified B · "+b.duration()+" s · "+b.digest());
+            }
+            return;
+        }
         if(args.length>0&&args[0].equals("--verify")){
             Path f=Path.of(args[1]);var x=f.toString().toLowerCase(java.util.Locale.ROOT).endsWith(".tsv")?Session.replay(f):Session.load(f);
             x.verify();System.out.println("Verified "+x.seconds()+" s "+x.account());return;
         }
-        System.setProperty("apple.awt.application.name","Gastronomica Studio Metal Preview");
+        System.setProperty("apple.awt.application.name","Gastronomica Studio DCW Alpha");
         UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
         UIManager.put("ToolTip.background",LIFT);UIManager.put("ToolTip.foreground",INK);
-        SwingUtilities.invokeLater(()->new Studio().show());
+        SwingUtilities.invokeLater(()->{
+            try{
+                if(args.length==1&&args[0].equals("--demo"))Arrangement.demo();
+                else if(args.length==2&&args[0].equals("--arrange"))Arrangement.open(Path.of(args[1]));
+                else new Studio().show();
+            }catch(Exception ex){JOptionPane.showMessageDialog(null,ex.getMessage(),"Unable to open arrangement",JOptionPane.ERROR_MESSAGE);new Studio().show();}
+        });
     }
 }

@@ -106,6 +106,7 @@ final class Workspace {
         if(!tin)host.select(i);
         lens.switchTo(3);
         drawer(keep);
+        if(host.replaying()){host.status("Inspect the recorded state or select an event to pause before it.",false);return;}
         if(host.alert.getForeground().equals(Look.WARN))return;
         host.status(tin?"Fill the tin once. Use Probe to read the layers or Inspect to see a section.":
             host.session.panStation()==i?"Inspect opens probes. In Pan use Spatula for direct sweeps.":
@@ -136,6 +137,11 @@ final class Workspace {
             prepare.setText(tin?"Fill & heat":"Prepare");
             inspect.setText(tin?"Probe":"Move & inspect");
             inspect.setToolTipText(tin?"Read individual depth cells":"Inspect, stir, divide and move");
+            if(host.replaying()){
+                prepare.setText("Events");inspect.setText(tin?"Probe":"Readings");
+                prepare.setToolTipText("Inspect recorded actions in order");
+                inspect.setToolTipText("Current state of the selected station");
+            }
             drawer(false);
         }
         lens.mark(home,mode==3);
@@ -169,6 +175,10 @@ final class Workspace {
         layer.setEnabled(true);
         layer.setToolTipText("Project 40–150 g of wet Bowl over 5–25 g of liquid oil. Remove exports both.");
         spread.setEnabled(host.spread.isEnabled());
+        if(host.replaying()){
+            for(var button:new Btn[]{stir,spatula,spread,layer})button.setVisible(false);
+            if(!tin && host.session.stirring(selected))what+="   ·   Stirring";
+        }
         if(host.running||!spatula.isVisible())room.direct.leave();
         if(o!=null&&!tin&&o.massKg()==0)what="Depleted batch";
         focus.setText(where+"    /    "+what);focus.setToolTipText(focus.getText());tools();
