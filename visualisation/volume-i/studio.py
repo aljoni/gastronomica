@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# This standalone Blender driver is distributed without warranty. See COPYING-Blender.txt.
 """Headless Cycles. All measurements come from solver files. No GUI state read."""
 import sys
 import os
