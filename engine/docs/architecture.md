@@ -90,3 +90,19 @@ Each extension receives an observation including the memory of all extensions. T
 4. **Extend the state contract.** A future format could support arbitrary conservative species, multi-variable extension state and explicit provenance. Require versioned migrations and backward fixtures before changing the pool order.
 
 Deferred domains include local tissue breakdown, collagen kinetics, sensory-panel calibrated flavour, organism growth, pH titration, oxidation and detailed reaction products. The engine does not predict safety, storage life or dietary suitability.
+
+## Educational interfaces
+
+[Junior](../../docs/ROADMAP.md) and other future workspaces should interpret the same versioned material models, numerical settings, ordered interventions and experimental histories as Studio. Guidance and presentation belong to each interface. Labels, rewards or a lesson's intended answer must never choose an outcome. Preserve unsupported history and explain compatibility limits when a view cannot operate on an experiment. Keep identifying learner data out of scientific state and support offline reconstruction. Assess safeguarding, accessibility and privacy before sharing projects across contexts. This direction needs no new runtime abstraction today.
+
+## Optional speech
+
+[Speech accessibility](../../docs/ROADMAP.md#offline-speech-accessibility--future-investigation) belongs in the presentation layer. A future speech provider could read the same accessible labels, quantities, units, evidence classes and limitations as the visual workspace. Voice selection, voice availability, utterance timing, interruption and model files must stay independent of solver state, clocks, replay, checkpoint compatibility and numerical hashes. Preserve keyboard navigation, native accessibility semantics and independent screen readers even without any synthesiser.
+
+## Resolution is an experimental input
+
+Persist reference mesh and coordinates, time integration method, actual step sizes or tolerances, solver and parameter versions, event alignment, recording cadence and checkpoint schema. A preset must resolve to inspectable physical and numerical settings. Changing computational resolution creates a new history with linked provenance. Rendering and presentation sampling do not alter the solve. Do not silently coarsen to meet wall-clock speed or available disk.
+
+Size a run before allocation. Count constituent and provenance fields, solver workspace, peak refinement and coarsening overlap, checkpoints and retained frames. Check free storage and the ability to complete an atomic checkpoint periodically. On changing resources preserve the last complete state and stop explicitly. Use short local benchmarks for conditional cost forecasts. Partitioned, multicore or accelerator implementations may be evaluated later if reproducible reductions, interface flux conservation and reference comparisons can be maintained across execution orders.
+
+Local adaptation requires an error indicator, conservative transfer of all extensive quantities and lineage, compatible mapping of intensive states and irreversible history, checks on new interface fluxes, and a replayable refinement log. A fixed fine band is a useful control before moving a mesh. Compare at equal numerical cost as well as equal spacing. Refine time and space independently. A converged global integral does not imply converged local attribution or correct physics.
