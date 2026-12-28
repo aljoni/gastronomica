@@ -21,12 +21,14 @@ def check(movie):
                  profile="HQ", r_frame_rate="24/1", avg_frame_rate="24/1",
                  color_primaries="bt709", color_space="bt709", color_transfer="bt709",
                  nb_frames="456")
+    if movie.suffix.lower()=='.mp4':
+        attrs.update(codec_name="hevc", pix_fmt="yuv420p10le",profile="Main 10")
     for key, value in attrs.items():
         if source[key] != value:
             raise ValueError((key, source[key], value))
     if float(source["duration"]) != 19 or len(metadata["packets"]) != 456:
         raise ValueError("Duration or packet count")
-    for index, packet in enumerate(metadata["packets"]):
+    for index, packet in enumerate(sorted(metadata["packets"],key=lambda p:float(p["pts_time"]))):
         if (abs(float(packet["pts_time"]) - index/24) > 1e-6 or
                 abs(float(packet["duration_time"]) - 1/24) > 1e-6):
             raise ValueError(("Frame timing", index))
