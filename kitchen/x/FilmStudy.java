@@ -60,7 +60,7 @@ public final class FilmStudy implements AutoCloseable {
         double strength=name.equals("strong")?30000:name.startsWith("threshold_")?Double.parseDouble(name.substring(10)):1000;
         var captured=ChamberStudy.spec(launch,"finite",strength);
         var d=captured.law();var s=captured.state();
-        Support mode=probe||cycle||name.equals("clamped")?CLAMPED:(name.equals("base_held")||name.equals("wet_held"))?BASE_HELD:FLOOR;
+        FilmChamber.Support mode=probe||cycle||name.equals("clamped")?CLAMPED:(name.equals("base_held")||name.equals("wet_held"))?BASE_HELD:FLOOR;
         double width=switch(name){case "sealed","wet_sealed"->0;case "fast","wet_fast"->.12;default->mode==CLAMPED?0:.02;};
         double permeability=switch(name){case "porous"->1e-15;case "open_matrix","wet_matrix"->1e-12;default->0;};
         double area=(name.equals("partial")||name.equals("wet_partial"))?.25*d.areaM2():d.areaM2();

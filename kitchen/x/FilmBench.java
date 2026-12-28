@@ -21,7 +21,7 @@ public final class FilmBench {
                         c/(1006-RA),0,0,360,360,0,start.state().gapM(),0,0,0),330);
                 var b=FilmStudy.spec("nominal").body();
                 var none=new WetChamber.Tie(0,0);
-                var piston=new FilmChamber(new Guides(b.areaM2(),b.deadM3(),b.restM(),.01,.01,Support.FLOOR,
+                var piston=new FilmChamber(new Guides(b.areaM2(),b.deadM3(),b.restM(),.01,.01,FilmChamber.Support.FLOOR,
                         none,none,new WetChamber.Port(0,0,0,0,.001),300),new Film(c,c,0,0,0,0,0),
                         new WetChamber.State(150000*(b.deadM3()+b.areaM2()*b.restM())/(RA*370),
                                 0,0,370,320,0,b.restM(),0,0,0),330);
