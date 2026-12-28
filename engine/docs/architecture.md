@@ -1,5 +1,17 @@
 # Architecture and numerical choices
 
+## Standing material principle
+
+**Ingredients are descriptions of matter. Recipes are descriptions of interventions. Outcomes are calculated.**
+
+Resolve a catalogue entry into versioned constituents, geometry, microstructure, phase and hydration states, processing history, physical properties and applicable constitutive laws. Keep identity, species, culinary use, attribution, lot and evidence available to people and experimental records. Changing those descriptive labels alone must leave physical predictions invariant. Geometry and history matter even at identical composition. For example, water accessibility in an intact potato and in a hydrated flour dispersion can differ at equal total water. No such behaviour can be inferred from the name.
+
+Select a shared numerical mechanism by its physical inputs and domain. Preserve specialised laws where the evidence demands them. A recipe can schedule additions, transfers, loads and thermal boundaries. A recipe name or desired outcome must never select a response. A newly characterised formulation within an existing domain should require a definition and parameter provenance, with no solver change. Missing structure or a law outside its domain calls for an explicit limitation or a new versioned model. Preserve the resolved definition and its uncertainty for historical replay.
+
+For review, trace every lookup from a name or case ID to its resolved parameters, distinguish passive origin tags from material properties and identify what a projection discards. When extending a mechanism, check relabelling independently of perturbing a physical input. Preserve old replay semantics. See [material definitions](materials.md), [general materials](general-materials.md) and the [Lipids IV boundary review](../../research/lipids-iv/Boundaries.md).
+
+## Existing representations
+
 The optional [strip assembly](strip.md) owns multiple porous slabs and an optional receiver. Composition and thermochemical state enter the constitutive law. Mechanical equilibrium modifies the next transport boundary. The engine supplies physical coordinates and no rendering dependencies. See also [conservation and plate coupling](pool.md).
 
 Gastronomica projects input definitions into a fixed set of material amounts and process traits. No transformation code looks up “bread”, “stew” or any other recipe. Mixtures carry the state needed by future operations instead of retaining an event log. This makes splitting, pausing and concurrently evaluating many independent systems practical. Ingredient identity and separate piece locations are lost in this projection.
