@@ -2,6 +2,15 @@
 
 This is an independent research line based on [the public 0.2.0-alpha source](https://github.com/aljoni/gastronomica/commit/ec0b7f3e5cd21e1d8cf892547ebad82f621f2bb4). The [reproduction guide](README.md) identifies each scientific snapshot, the expected counts and the distinction between original and publication commits.
 
+## Public reconstruction and inspection
+
+A fresh anonymous checkout reproduced all 280 listed files with the six pinned commands. The subsequent [viewer source](https://github.com/aljoni/gastronomica/commit/b39cc95ba8d41d151a5f72f6670d3e695c8984a2) was also cloned anonymously. It generated the same nine Lipids browser pages and eight archives as the reviewed copies, including the separate three-page drying collection. Independent downloads matched the ZIP digests and every internal manifest. The [inspector guide](Inspectors.md) links the exact files.
+
+* Offline Chromium 159 exercised recorded clocks, fields, probes, comparison controls and exports where available. The V and VI embedded study records match the numerical originals. Browser testing included narrow viewports. This is a single browser engine on one host.
+* The Branch Lab rebuild matched the VI grid record and all 37 checkpoint pairs. The 100% control reproduced 37 samples. A 10% West outlet intervention at 90 min altered the later pressures. The offline viewer reopened the saved result and rejected a changed prefix and a damaged checksum. A saved file is still an unverified input to the viewer. A checksum is no proof of origin.
+* Headless Swing checks compared the III desktop calculation with 1,810 reference samples and read 556,032 IV voxel records. IV also checks totals and tray reconciliation. Native interactive desktop behaviour on other platforms remains unqualified.
+* No Studio project, installer, published tag, cinematic asset or numerical solver changed in the inspector pass.
+
 ## Verification design
 
 * Compare the complete Core source tree, including tests, with the corresponding research checkpoint at each phase. Preserve the original references. Keep the VI viewer HTML outside the numerical reference list and retain its grid validator independently. Generating the HTML is unnecessary for testing the solver.

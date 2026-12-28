@@ -2,6 +2,23 @@
 
 [Change an outlet in Branch Lab](lipids-vi/desk/Workspace.md) · [Compute III or replay IV in a desktop window](desktop/README.md) · [Read the models and limits](README.md)
 
+## Download an experiment
+
+Choose an archive below and extract it before opening its HTML files. The offline editions include the scientific record. No installation is needed to replay it. Use Branch Lab if you want to change the outlet and calculate a new history.
+
+| Study | Download | Inside |
+|---|---|---|
+| I | [Download ZIP](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/Lipids-I.zip) · 0.71 MiB | Butter in section |
+| II | [Download ZIP](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/Lipids-II.zip) · 0.86 MiB | Heating, release and creep plus a film viewer |
+| III | [Download ZIP](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/Lipids-III.zip) · 6.20 MiB | Individual cells and the outlet comparison |
+| IV | [Download ZIP](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/Lipids-IV.zip) · 3.20 MiB | Shared pathways and the receiving tray |
+| V | [Download ZIP](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/Lipids-V.zip) · 13.88 MiB | Two liquids on a fixed grid |
+| VI | [Download ZIP](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/Lipids-VI.zip) · 13.42 MiB | Material coordinates, West restriction and saved branches |
+| VI calculator | [Download ZIP](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/Branch-Lab-Source.zip) · 0.07 MiB | Source only. Requires Python and JDK 21 |
+| Related studies | [Download ZIP](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/Drying-and-contact.zip) · 5.68 MiB | Drying, contraction and thermal contact |
+
+[Check the SHA-256 digest before extraction](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/SHA256SUMS) · [Versioned download archive](https://github.com/aljoni/gastronomica/tree/df6cd3037ce7d7c6854741d7458065743da5317b/offline)
+
 Open an extracted HTML page in a recent browser with JavaScript, Canvas and `DecompressionStream` enabled. The pages contain their own data and work without a network connection, server, solver or Studio installation. Some pages expand several tens of megabytes in memory. Open one at a time on smaller devices. If an embedded preview blocks scripts or downloads, save and open the file in a regular browser.
 
 **Start with V-Inspector.html.** Compare step heating and a 75-minute ramp at 90 minutes. Pick a square on a section and change the field from temperature to pressure. The two probes address the same reference cell. The centre reading averages eight cells. The difference between readings is a prediction under the chosen assumptions.

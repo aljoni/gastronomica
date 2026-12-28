@@ -2,6 +2,8 @@
 
 **[Lipids I–VI · From melting to transport](research/README.md)**
 
+[Open the VI study offline](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/Lipids-VI.zip) · [Branch Lab source kit](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/Branch-Lab-Source.zip) · [SHA-256](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/SHA256SUMS)
+
 [Interactive inspectors](research/Inspectors.md) · [Branch Lab](research/lipids-vi/desk/Workspace.md) · [Standalone desktop viewers](research/desktop/README.md)
 
 How much of the fat that melts can reach a collector? Can a pressure gauge explain what moved it? Start with the [six experiments and reproduction commands](research/README.md), [Lipids VI results](research/lipids-vi/README.md) or [verification record](research/Qualification.md).

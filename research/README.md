@@ -4,6 +4,8 @@
 
 [Start with the findings](lipids-vi/README.md) · [Material-coordinate mechanics](lipids-vi/Mechanics.md) · [Apparatus and measurement design](lipids-vi/pressure/Evidence.md) · [Validation plan for tissue](lipids-iii/Validation.md) · [Related work on drying and contact](https://github.com/aljoni/gastronomica/tree/research/dehydration-contact)
 
+[Open the VI study offline](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/Lipids-VI.zip) · [Branch Lab source kit](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/Branch-Lab-Source.zip) · [SHA-256](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/SHA256SUMS)
+
 **Explore the records** · [Nine standalone browser inspectors](Inspectors.md) · [Lipids VI Branch Lab](lipids-vi/desk/Workspace.md) · [III and IV desktop instruments](desktop/README.md)
 
 ## Six questions and their numerical checks

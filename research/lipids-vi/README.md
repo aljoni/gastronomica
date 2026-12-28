@@ -34,6 +34,8 @@ At 20,736 cells and 0.5 s, the moving step case delivered 15.57737 g water and 2
 
 ## Explore and branch
 
+[Open the VI study offline](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/Lipids-VI.zip) · [Branch Lab source kit](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/Branch-Lab-Source.zip) · [SHA-256](https://raw.githubusercontent.com/aljoni/gastronomica/df6cd3037ce7d7c6854741d7458065743da5317b/offline/SHA256SUMS)
+
 [Inspect the six histories and calculate an intervention](desk/Workspace.md) · [All research inspectors](../Inspectors.md)
 
 The HTML viewer uses the recorded grid. The optional local Branch Lab restores a Moving checkpoint and changes the West outlet conductance. A 100% control must reproduce the parent. At 90 minutes choose 10%, calculate, then step forward to 95 minutes. The predicted West well pressure rises from 132.376 Pa in the control to 177.050 Pa in the alternative. A higher well pressure can accompany **less** material in the cup. Compare those two readings before inferring how much moved through the material. Imported histories stay labelled unverified.
