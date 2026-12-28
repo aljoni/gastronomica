@@ -1,0 +1,14 @@
+id,path,mass_g,depth_mm,n,dt_s,initial_C,plate_C,h_plate,k_W_mK
+reference,tail40,20,10,32,0.01,30,90,200,0.23
+thin,tail40,20,5,32,0.01,30,90,200,0.23
+thick,tail40,20,15,32,0.01,30,90,200,0.23
+cool-start,tail40,20,10,32,0.01,10,90,200,0.23
+warm-plate,tail40,20,10,32,0.01,30,60,200,0.23
+weak-contact,tail40,20,10,32,0.01,30,90,50,0.23
+strong-contact,tail40,20,10,32,0.01,30,90,800,0.23
+late-tail,tail43,20,10,32,0.01,30,90,200,0.23
+alternate-scan,scan43,20,10,32,0.01,30,90,200,0.23
+composition,transfer40,20,10,32,0.01,30,90,200,0.23
+low-k,tail40,20,10,32,0.01,30,90,200,0.18
+high-k,tail40,20,10,32,0.01,30,90,200,0.30
+slow-plate,tail40,20,10,32,0.01,10,34,200,0.23
