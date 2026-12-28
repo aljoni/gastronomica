@@ -1,0 +1,6 @@
+152 trajectories, 50 detailed, 10050 frames.
+132 failed ties logged. Seven independent process restorations.
+Air, water, internal and external impulse, geometry, pressure, surface and gas ratios,
+three thermal balances, latent partition, solid work and contact checked from CSV.
+Independent fixed-volume scalar solution, inherited IX cases and limiting tests passed.
+These checks establish computational consistency only.
