@@ -1,0 +1,77 @@
+id,material,temperature_C,work_kJ_kg,evidence,quantity,value,unit,lower95,upper95,locator,source
+M20,full-fat model Mozzarella,20,,ASSAY,stress,25,Pa,,,Table 1 note,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,,ASSAY,creep,1001,s,,,Table 1 note,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,,ASSAY,unloaded,3000,s,,,Table 1 note,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,3.3,MEASURED,peak_strain,0.0097,1,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,3.3,MEASURED,recovery,56.9,%,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,3.3,FITTED,J0,3.29,1e-5/Pa,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,3.3,FITTED,J1,9.91,1e-5/Pa,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,3.3,FITTED,eta1,1.32,1e6 Pa s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,3.3,FITTED,tau1,129.71,s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,3.3,FITTED,J2,2.47,1e-5/Pa,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,3.3,FITTED,eta2,1.01,1e5 Pa s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,3.3,FITTED,tau2,3.32,s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,3.3,FITTED,eta0,4.49,1e6 Pa s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,4.3,MEASURED,peak_strain,0.0079,1,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,4.3,MEASURED,recovery,59.9,%,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,4.3,FITTED,J0,2.67,1e-5/Pa,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,4.3,FITTED,J1,8.88,1e-5/Pa,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,4.3,FITTED,eta1,2.17,1e6 Pa s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,4.3,FITTED,tau1,191.17,s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,4.3,FITTED,J2,2.93,1e-5/Pa,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,4.3,FITTED,eta2,1.39,1e5 Pa s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,4.3,FITTED,tau2,4.11,s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,4.3,FITTED,eta0,5.95,1e6 Pa s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,8.8,MEASURED,peak_strain,0.0089,1,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,8.8,MEASURED,recovery,64.9,%,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,8.8,FITTED,J0,4.18,1e-5/Pa,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,8.8,FITTED,J1,10.1,1e-5/Pa,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,8.8,FITTED,eta1,1.57,1e6 Pa s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,8.8,FITTED,tau1,158.89,s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,8.8,FITTED,J2,4.25,1e-5/Pa,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,8.8,FITTED,eta2,0.93,1e5 Pa s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,8.8,FITTED,tau2,4.00,s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,8.8,FITTED,eta0,5.57,1e6 Pa s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,26.3,MEASURED,peak_strain,0.0076,1,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,26.3,MEASURED,recovery,64.7,%,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,26.3,FITTED,J0,3.09,1e-5/Pa,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,26.3,FITTED,J1,8.45,1e-5/Pa,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,26.3,FITTED,eta1,1.81,1e6 Pa s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,26.3,FITTED,tau1,153.08,s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,26.3,FITTED,J2,4.16,1e-5/Pa,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,26.3,FITTED,eta2,1.21,1e5 Pa s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,26.3,FITTED,tau2,5.05,s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,26.3,FITTED,eta0,5.98,1e6 Pa s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,58.2,MEASURED,peak_strain,0.0066,1,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,58.2,MEASURED,recovery,60.1,%,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,58.2,FITTED,J0,3.14,1e-5/Pa,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,58.2,FITTED,J1,7.73,1e-5/Pa,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,58.2,FITTED,eta1,2.11,1e6 Pa s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,58.2,FITTED,tau1,160.27,s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,58.2,FITTED,J2,4.31,1e-5/Pa,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,58.2,FITTED,eta2,1.17,1e5 Pa s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,58.2,FITTED,tau2,5.01,s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,58.2,FITTED,eta0,7.99,1e6 Pa s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,73.7,MEASURED,peak_strain,0.0051,1,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,73.7,MEASURED,recovery,84.9,%,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,73.7,FITTED,J0,2.96,1e-5/Pa,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,73.7,FITTED,J1,5.64,1e-5/Pa,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,73.7,FITTED,eta1,2.74,1e6 Pa s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,73.7,FITTED,tau1,153.66,s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,73.7,FITTED,J2,2.95,1e-5/Pa,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,73.7,FITTED,eta2,1.36,1e5 Pa s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,73.7,FITTED,tau2,3.95,s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M20,full-fat model Mozzarella,20,73.7,FITTED,eta0,12.10,1e6 Pa s,,,Table 1,https://doi.org/10.1016/j.lwt.2017.05.003
+M70,full-fat model Mozzarella,70,8.8,ASSAY,stress,0.05,Pa,,,Fig. 8,https://doi.org/10.1016/j.lwt.2017.05.003
+M70,full-fat model Mozzarella,70,8.8,FITTED,J0,0.00013,1/Pa,,,Fig. 8,https://doi.org/10.1016/j.lwt.2017.05.003
+M70,full-fat model Mozzarella,70,8.8,FITTED,J1,0.03713,1/Pa,,,Fig. 8,https://doi.org/10.1016/j.lwt.2017.05.003
+M70,full-fat model Mozzarella,70,8.8,FITTED,tau1,10.46,s,,,Fig. 8,https://doi.org/10.1016/j.lwt.2017.05.003
+M70,full-fat model Mozzarella,70,8.8,FITTED,eta0,491.35,Pa s,,,Fig. 8,https://doi.org/10.1016/j.lwt.2017.05.003
+M70,full-fat model Mozzarella,70,8.8,MEASURED,recovery,48,%,,,Text accompanying Fig. 8,https://doi.org/10.1016/j.lwt.2017.05.003
+B,salted butter,28,,FITTED,k,3.43e-4,1/(um h),2.23e-4,4.63e-4,Table 1,https://doi.org/10.1111/j.1750-3841.2008.00978.x
+B,salted butter,30,,FITTED,k,3.39e-3,1/(um h),2.21e-3,4.56e-3,Table 1,https://doi.org/10.1111/j.1750-3841.2008.00978.x
+B,salted butter,32,,FITTED,k,5.30e-3,1/(um h),3.82e-3,6.78e-3,Table 1,https://doi.org/10.1111/j.1750-3841.2008.00978.x
+B,salted butter,32.5,,FITTED,k,1.07e-3,1/(um h),9.09e-4,1.22e-3,Table 1,https://doi.org/10.1111/j.1750-3841.2008.00978.x
+B,salted butter,34,,FITTED,k,9.69e-3,1/(um h),7.73e-3,1.17e-2,Table 1,https://doi.org/10.1111/j.1750-3841.2008.00978.x
+B,salted butter,28,,FITTED,d00,5.10,um,,,Fig. 1 and results,https://doi.org/10.1111/j.1750-3841.2008.00978.x
+B,salted butter,28,,FITTED,d33,6.69,um,,,Fig. 1 and results,https://doi.org/10.1111/j.1750-3841.2008.00978.x
