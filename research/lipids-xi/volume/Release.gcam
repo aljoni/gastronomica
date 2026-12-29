@@ -1,0 +1,6 @@
+GCAM-1
+0 0 -35 25 1.2 0 6 1 0.5 1 One-way supply
+7 28 -12 19 1.26 0 6 1 0.5 1 Out of the press
+8 32 8 25 1.23 1 6 1 0.5 1 Oil in the pores
+11 32 21 20 1.22 1 7 1 0.5 2 Closing the inlet
+14 32 4 28 1.16 1 7 1 0.5 2 Local heat exchange

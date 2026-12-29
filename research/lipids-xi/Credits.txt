@@ -1,0 +1,21 @@
+Gastronomica • Lipids XI • Volume Lab
+
+Original software distributed under the repository LICENSE and NOTICE.
+AI assistance was used for research, development, visualisation and testing.
+No sponsor endorsement, physical validation or food safety qualification.
+
+Under load and the accompanying butter data adapt Table 4, Comparison of
+the Spreadability of Butter and Butter Substitutes, Applied Sciences 13
+(2023) 2600, https://doi.org/10.3390/app13042600
+© 2023 Małgorzata Ziarno, Dorota Derewiaka, Anna Florowska and Iwona
+Szymańska. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Butter-only means and reported spreads were rearranged. Significance groups,
+other responses and other products omitted. Attribution and CC BY 4.0 apply
+to the adapted data. Predictions, errors and displays added here.
+
+Sunflower oil parameter anchors after Garcia Rojas, Coimbra & Telis-Romero
+https://doi.org/10.1080/10942912.2011.604889 (Tables 1–5).
+The scaffold and the entire heated source are hypothetical.
+No third-party paper, chart, image, JDK, encoder or application binary is bundled.
+More sources, equations, assumptions and limitations in the research branch
+https://github.com/aljoni/gastronomica/tree/research/lipids-xi/research/lipids-xi

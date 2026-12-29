@@ -1,0 +1,11 @@
+GCAM-1
+# screen_s record_s yaw elevation zoom mode field axis section side title
+0 0 -31 22 1.24 3 0 2 0.56 1 Two origins
+2 0 -18 28 1.23 0 2 2 0.56 1 One liquid
+6 16 4 29 1.26 1 0 2 0.56 1 Into the pores
+8 16 14 53 1.17 1 0 2 0.12 1 A turn at 16 s
+9 16 19 40 1.19 0 0 2 0.12 2 Reverse the tilt
+13 32 36 26 1.25 0 0 2 0.12 2 Two histories of the same oil
+14.5 32 38 29 1.12 1 2 2 0.22 2 Where did the oil come from?
+16 32 32 56 1.13 1 7 2 0 2 Heat enters through the base
+18 32 18 73 1.02 1 7 2 0 2 Heat enters through the base

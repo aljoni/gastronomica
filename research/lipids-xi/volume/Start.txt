@@ -1,0 +1,52 @@
+GASTRONOMICA    /    VOLUME LAB    ·    LIPIDS XI
+
+Unpack the folder before opening anything. Everything works offline.
+
+No Java? Open Under-load.html directly in a browser. Explore how softening
+changes contact under a tool. These are recorded synthetic comparisons.
+The separate butter tab contains published measurements and forecasts.
+
+For the interactive 3D lab use a full desktop JDK 21 with javac and java
+on PATH. From this directory on macOS or Linux run sh Explore.command
+Windows users can run Explore.cmd. These are source launchers, not installers.
+Tested on Apple Silicon. Windows and Linux desktops remain unqualified.
+
+Start with Tilt & reverse. Play to 16 s and pause. Look down toward the
+base. After 16 s only the second branch reverses. Slide to 32 s, select Cut,
+Z and layer 1, then Local detail for the temperature field at the base.
+Zoom or drag to orbit. For a precise temperature choose Slice and click a cell.
+Alt + arrow keys step time and depth. Arrow keys on Slice move the probe.
+Amber shows an artistic shading of the calculated oil distribution.
+Use the Guide for the other controls. The right-hand settings are a draft.
+Save as preserves the calculated pair. Use Calculate pair to replace it.
+
+Try Heat & release next. The left source remains closed while the right
+admits only liquid against pressure. Both receive heat. The cells are in
+the receiving cube. The source is reported as inventories, never drawn as a
+deforming solid. Trace fill uses 0–8% and Local detail uses 32–36 °C.
+Endpoint colours saturate. The probe retains the numerical reading.
+
+Open Return-verified.gvol then Shot → Turning.gcam. Valve-verified.gvol
+pairs with Release.gcam. Click Inspect to return to the controls. Preview
+plays the shot at presentation speed. 4K writes a native PNG. The file
+formats are readable text. Edit copies of the unsigned projects. Update
+editorial titles when changing inputs. See Experiments.md and Viewport.md.
+
+These are controlled porous-flow and confined contact tests. There is no
+free-pan oil, moving crystal skeleton or validated melting butter here.
+A change in pore filling is a distribution of liquid in an existing cube.
+An origin colour is a fraction, never the path of a molecule.
+
+To verify locally on a POSIX system use shasum -a 256 -c SHA256SUMS
+The following commands use a new folder for compiled research code.
+
+mkdir classes
+javac --release 21 -encoding UTF-8 -d classes source/*.java
+java -Xmx1g -cp classes org.gastronomica.research.VolumeCheck results
+java -Xmx1g -cp classes org.gastronomica.research.VolumeRun Return-verified.gvol check 16
+java -Xmx1g -cp classes org.gastronomica.research.VolumePlate Return.gvol Turning.gcam 13 Plate.png
+bash movie.sh classes Return.gvol Turning.gcam 60 Turning.mp4
+
+Only the last command needs Bash, FFmpeg with libx264 and FFprobe.
+Do not reuse output names. Scientific sources, other studies and tests
+https://github.com/aljoni/gastronomica/tree/research/lipids-xi/research/lipids-xi

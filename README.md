@@ -1,5 +1,13 @@
 # Gastronomica · Computational research
 
+## [Lipids XI · Where does the liquid go?](research/lipids-xi/README.md)
+
+[![Three-dimensional oil redistribution in a stationary porous cube](research/lipids-xi/plates/Turn.jpg)](research/lipids-xi/plates/Turn.png)
+
+Tilt a porous cube. Reverse gravity’s horizontal component in one history. Trace two deposits of the same liquid, then explore how a heated source can hold or release liquid under pressure. These are controlled computational experiments. Free-pan butter melting remains unresolved.
+
+**[Download the offline instruments](https://raw.githubusercontent.com/aljoni/gastronomica/research/lipids-xi/research/lipids-xi/downloads/Lipids-XI.zip)** · [Checksums](research/lipids-xi/downloads/SHA256SUMS) · [Gallery and instructions](research/lipids-xi/README.md) · [Evidence and verification](research/lipids-xi/Verification.md) · [Reproduce](research/lipids-xi/README.md#reproduce)
+
 ## [Lipids X · What moves, what remains?](research/lipids-x/README.md)
 
 [![Matched heating in two fixed arrays](research/lipids-x/plates/Heating.jpg)](research/lipids-x/plates/Heating.png)

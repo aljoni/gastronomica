@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Under load · Gastronomica Lipids XI</title>
+<style>
+* { box-sizing:border-box }
+html { color-scheme:dark; background:#07171e; color:#f2f6ef; font:16px/1.47 system-ui,sans-serif }
+body { max-width:1120px; margin:auto; padding:2rem 3vw }
+p { max-width:80ch; color:#bccece; margin:.65rem 0 1.2rem }
+a { color:#99e8d4 }
+h1,h2 { margin:.25rem 0; font:normal clamp(2rem,4vw,3.2rem)/1.08 Georgia,serif }
+h2 { font-size:1.9rem }
+h3 { margin:0; line-height:1.2 }
+label,.label { display:block; font-size:.9rem; color:#bdcecf }
+label select { margin-top:.35rem; display:block; max-width:100% }
+.kicker { font-size:.8rem; font-weight:650; letter-spacing:.18em; color:#96e3d3; text-transform:uppercase; padding-bottom:.7rem }
+button,select { max-width:100%; min-height:44px; border:1px solid #4d7479; background:#15343d; color:inherit; padding:.5em .75em; border-radius:.38rem; font:inherit; cursor:pointer }
+button:hover,select:hover { background:#1c474f }
+button#play,button[aria-pressed=true] { background:#a6edda; color:#082731; font-weight:600 }
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible { outline:3px solid #fce294; outline-offset:3px }
+input[type=range] { accent-color:#86dfc8; height:26px; cursor:pointer; width:100%; margin:0 }
+.row { display:flex; gap:.68rem; flex-wrap:wrap; align-items:center }
+nav { margin:.8rem 0 1.4rem }
+.separate { justify-content:space-between }
+nav button { padding:.5em 1em }
+.well { background:#0c232c; border:1px solid #29444a; padding:clamp(.7rem,1.7vw,1.2rem); border-radius:10px }
+.card { color:var(--ink); display:block }
+.controls { background:#0c2229; border-top:1px solid #2e4c50; border-bottom:1px solid #2e4c50; padding:.8rem; margin-bottom:.9rem }
+.dual { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:.8rem 0 }
+.dual>* { min-width:0 }
+strong,td,output,dd { font-variant-numeric:tabular-nums }
+#clock { font:600 1.1rem ui-monospace,monospace; color:#fff1c1 }
+svg { display:block; width:100%; height:auto; margin:.6rem auto }
+svg text { font:16px ui-monospace,monospace; fill:#bed8da }
+dl { display:grid; grid-template-columns:1fr 1fr; gap:.7rem }
+dl,dd { margin:0 }
+dt { color:#b5cacc; font-size:.84rem }
+dd { font-size:clamp(.95rem,1.7vw,1.2rem); color:#f6f8f5 }
+.bare label { display:flex; align-items:center; gap:.6rem; flex-wrap:wrap }
+.bare select { margin:0 }
+#plot { margin-bottom:0 }
+#read { margin:0; color:#f0e7bc }
+.note,footer { font-size:.9rem; color:#b4cacc }
+footer { margin-top:1.5rem; border-top:1px solid #35555c; padding:1.1rem 0; line-height:1.7 }
+table { margin-top:1rem; border-collapse:collapse; width:100%; text-align:right }
+td,th { border-bottom:1px solid #304f57; padding:.56rem .35rem }
+th:first-child,td:first-child { text-align:left }
+th { font-weight:500; font-size:.88rem; color:#b6cfd1 }
+#observed td:nth-child(3) { color:#9ae6d3 }
+#observed td:nth-child(4) { color:#ffcd83 }
+output { font-weight:600 }
+.probe { margin:.6rem 0; color:#bdcecf; font-size:.9rem }
+.card svg text { font-size:19px }
+#plot { min-height:145px }
+.bar { display:inline-block; height:.72rem; vertical-align:middle; width:1.2rem; background:#98e5d0 }
+.dash { background:transparent; border-block:3px solid #ffca84; margin-inline-start:.7rem }
+details { display:block; padding:.6rem 0; border-bottom:1px solid #38535a }
+summary { cursor:pointer }
+.panel { margin-top:1rem }
+[hidden] { display:none!important }
+@media (max-width:730px) {
+ body { padding:1.1rem 3.5vw }
+ .dual { grid-template-columns:minmax(0,1fr) }
+ .card { padding:1rem }
+ .card h3 { font-size:1.05rem }
+ .card svg text { font-size:22px }
+ table { font-size:.84rem }
+ td,th { padding:.45rem .1rem; word-break:normal }
+ th { font-size:.76rem }
+}
+</style>
+<body>
+<header>
+<div class="kicker">Gastronomica &nbsp; / &nbsp; Lipids XI</div>
+<h1>Under load</h1>
+<p>Does a larger contact patch transfer more heat? Test four hypotheses on a synthetic specimen. Then see what measured butter softening can tell us.</p>
+<nav class="row" aria-label="Investigation">
+<button id="showModel" aria-pressed="true" aria-controls="model">Calculated contact</button>
+<button id="showData" aria-pressed="false" aria-controls="measured">Measured texture</button>
+</nav>
+</header>
+
+<main>
+<section id="model" aria-label="Synthetic pressure laws">
+<div class="row separate">
+<label>Recorded experiment
+<select id="event">
+<option value="0">Constant load</option>
+<option value="1">Unload, reload and cool</option>
+</select></label>
+<div><strong>Synthetic spring bed</strong><br><span class="note">Finite tool · reversible equilibrium · sealed</span></div>
+</div>
+<p class="note" id="schedule"></p>
+<div class="controls">
+<div class="row separate">
+<div class="row">
+<button type="button" id="begin">Rewind</button><button type="button" id="play">Play</button>
+<select aria-label="Recorded playback speed" id="rate"><option>12×</option><option selected>60×</option><option>120×</option><option>240×</option></select>
+</div>
+<output id="clock" for="seek"></output>
+</div>
+<input aria-label="Recorded state" type="range" id="seek" min="0" max="180" value="102">
+<div class="row separate note"><span>0 s</span><span>10 s samples + interventions</span><span>1,800 s</span></div>
+</div>
+<strong>Axial sections · vertical scale ×5</strong>
+<div class="dual">
+<section class="well card" style="--ink:#98e5d0">
+<div class="row separate"><h3>A &nbsp; Solid line</h3><select aria-label="Pressure law A" id="A"></select></div>
+<svg id="sA" role="img" aria-label="Axial cross-section for law A" viewBox="0 0 520 254"></svg>
+<dl id="dA"></dl><div class="probe" id="pA"></div>
+</section>
+<section class="well card" style="--ink:#ffca84">
+<div class="row separate"><h3>B &nbsp; Dashed line</h3><select aria-label="Pressure law B" id="B"></select></div>
+<svg id="sB" role="img" aria-label="Axial cross-section for law B" viewBox="0 0 520 254"></svg>
+<dl id="dB"></dl><div class="probe" id="pB"></div>
+</section>
+</div>
+<label for="probe">Section marker &nbsp; <output id="offset" for="probe"></output></label>
+<input type="range" id="probe" min="-8" max="8" value="2" step="0.05">
+<p class="note">Centre section, cropped to ±8 mm. Vertical distances magnified 5×. The pale arc is the rigid tool. The highlighted part touches the bed. Line colour identifies the experiment. No thermal gradient or material motion is inferred from colour.</p>
+<div class="well bare">
+<div class="row separate">
+<label>History<select id="field"></select></label>
+<div><i class="bar"></i> A <i class="bar dash"></i> B</div>
+</div>
+<svg id="plot" role="img" aria-label="Synchronous field histories"></svg>
+<div class="note" id="read"></div>
+</div>
+<div class="row panel separate"><button id="save">Save both traces as CSV</button><span class="note">SI units · projected area · temperatures in K</span></div>
+<details open><summary>Why a wider patch might transfer less</summary>
+<p>As the trapped inclusion melts, the bed softens. Under constant load the tool sinks deeper and the average pressure falls. Double the contact area and the pressure halves. With conductance proportional to area times mean pressure raised to m, the conductance ratio is 2<sup>1−m</sup>. Set m to 1 to hide contact growth in the heat signal. Set m to 2 to reverse its effect.</p>
+</details>
+<details><summary>How to read these records</summary>
+<p>A 94.25 mN load presses a paraboloid onto independent compressible springs. A finite tool at 310 K warms the uniform bed from 286 K. A reversible transition affects only the sealed inclusion, 10% of total bed mass. Stiffness drops to one quarter if it all melts. No free liquid, dissipation, roughness, slip or prediction of food response. Heat, work and intervention energy retain their signs.</p>
+<p>The Python calculation advances every second. The chart joins samples with straight segments. The marker, cross-section and readouts use discrete recorded states. The duplicate times in the second protocol distinguish initial and final states of each intervention. Playback shows the later state at equal times. Use the arrow keys on the timeline to see both. The probe evaluates the analytic pressure profile from the recorded indentation and stiffness. SI columns are defined in the contact guide.</p>
+</details>
+</section>
+
+<section id="measured" hidden aria-label="Measured butter texture and conditional forecasts">
+<h2>Does a common softening factor travel?</h2>
+<p>Eight retail butters, each labelled 82% fat. Use the first five products to calculate a geometric mean destination-to-cold ratio. Predict each reserved product from its own cold reading. A second baseline uses only the training mean at the destination.</p>
+<div class="well">
+<div class="row separate">
+<label>Response<select id="assay"><option value="H">Cylinder force · N</option><option value="S">Cone cost · N s</option></select></label>
+<label>Destination<select id="condition"><option value="30m">30 min out</option><option value="20">20 °C</option></select></label>
+</div>
+<p id="context"></p>
+<table id="observed" aria-label="Held product means and forecasts"><thead><tr><th>Code</th><th>4 °C</th><th>Actual ±<br>quoted</th><th>Ratio<br>forecast</th><th>Error</th></tr></thead><tbody></tbody></table>
+<table id="scores" aria-label="Prediction scores"><thead><tr><th>Method</th><th>RMSE</th><th>Worst |ln ratio|</th></tr></thead><tbody></tbody></table>
+<p id="verdict"></p>
+</div>
+<p>The three products were held out by code before reading the numerical table for this test. The paper and its overall direction were known. This retrospective comparison cannot establish a constitutive law. The 30 min condition has no measured core temperature here. The cone value is a force–time quantity. Neither instrument supplies a thermal conductance or a stiffness for the synthetic model.</p>
+<p class="note">Table 4 subset adapted from <a href="https://doi.org/10.3390/app13042600">Comparison of the Spreadability of Butter and Butter Substitutes</a>, © 2023 Małgorzata Ziarno, Dorota Derewiaka, Anna Florowska and Iwona Szymańska. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Selected and reorganised means and quoted spreads, omitted significance groups. Gastronomica added all forecasts and scores. No endorsement implied.</p>
+</section>
+</main>
+<footer>Gastronomica · Research instrument · AI-assisted development and analysis.<br>Analytical and numerical verification only for the contact model. No physical validation or food-safety claim.</footer>
+<script>
+'use strict';
+const D=@@PAYLOAD@@;
+const el=id=>document.getElementById(id), laws=['Area only · m = 0','Quarter power · m = ¼','Proportional · m = 1','Quadratic · m = 2'];
+const fields=[
+ ['T','Bed temperature','K',1,3],['plate_K','Tool temperature','K',1,3],['area','Contact area','mm²',1e6,2],
+ ['pressure_mean','Mean pressure','kPa',.001,3],['conductance','Conductance','mW/K',1000,3],
+ ['melt','Liquid inclusion','%',100,2],['retained_kg','Trapped liquid','mg',1e6,3],['crystal_kg','Crystalline inclusion','mg',1e6,3],
+ ['d','Indentation','mm',1000,4],['force','Load','mN',1e3,3],['Q_J','Net contact heat to bed','J',1,4],
+ ['work_J','Work on bed','µJ',1e6,4],['ext_J','External heat to tool','J',1,4]];
+const state=(a,b)=>Object.fromEntries(D.keys.map((k,i)=>[k,D.curves[+el('event').value][+el(a).value][b][i]]));
+const curves=()=>D.curves[+el('event').value];
+const traces=()=>['A','B'].map(a=>curves()[+el(a).value]);
+const line=(x,y,r,s,color='#42606a',extra='')=>'<path d="M'+x+','+y+'L'+r+','+s+'" stroke="'+color+'" '+extra+'/>';
+const text=(x,y,s,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+const inks=['#98e5d0','#ffca84'];
+const sides=index=>{
+ const c=curves()[0],t=c[index][0];
+ return index+1<c.length&&c[index+1][0]===t?' · before':index&&c[index-1][0]===t?' · after':'';
+};
+function section(side,z,c) {
+ const d=z.d*1000,r=Math.sqrt(2*D.radius_mm*d),tip=170+140*d,edge=tip-140*64/(2*D.radius_mm);
+ const x=+el('probe').value,y=d-x*x/(2*D.radius_mm),w=Math.max(0,y),left=260-28*r,right=260+28*r;
+ const arc='M'+left+',170 Q260,'+(170+280*d)+' '+right+',170';
+ let v='<path d="M36,8 H484 V'+edge+' Q260,'+(2*tip-edge)+' 36,'+edge+' Z" fill="#213941"/>'+
+ '<path d="M36,'+edge+' Q260,'+(2*tip-edge)+' 484,'+edge+'" stroke="#dce4df" fill="none" stroke-width="2"/>'+
+ '<path d="M36,170 H'+left+' Q260,'+(170+280*d)+' '+right+',170 H484 V222 H36Z" fill="'+c+'" fill-opacity=".20"/>'+
+ line(36,170,484,170,'#679197','stroke-dasharray="5 6"')+
+ '<path d="'+arc+'" stroke="'+c+'" stroke-width="5" fill="none"/>'+text(260,37,'TOOL   '+z.plate_K.toFixed(2)+' K');
+ v+=line(260+28*x,65,260+28*x,222,'#f8efe7','stroke-dasharray="3 4" stroke-width="1.5"')+
+ '<circle cx="'+(260+28*x)+'" cy="'+(170+140*w)+'" r="5" fill="#fff" stroke="#142539" stroke-width="2"/>';
+ for(let i=-8;i<=8;i+=4) v+=line(260+i*28,222,260+i*28,228)+text(260+i*28,248,i===0?'0 mm':i);
+ el('s'+side).innerHTML=v;
+ el('d'+side).innerHTML=[0,5,2,4,3,8].map(i=>{
+  const [name,label,unit,f,digits]=fields[i];
+  return '<div><dt>'+label+'</dt><dd>'+(z[name]*f).toFixed(digits)+' '+unit+'</dd></div>';
+ }).join('');
+ el('p'+side).textContent='At marker · '+(w>0?(z.K*w/1e6).toFixed(3)+' kPa':'zero pressure');
+}
+function plot(index) {
+ const [k,label,unit,f,digits]=fields[+el('field').value],col=D.keys.indexOf(k);
+ const [a,b]=traces(),all=a.concat(b).map(r=>r[col]*f);
+ const low=unit==='K'?284:Math.min(0,...all),high=unit==='K'?312:Math.max(0,...all)||(low===0?1:0);
+ const w=Math.max(345,el('plot').clientWidth),h=196,x=t=>76+t/1800*(w-106),y=u=>20+(high-u)/(high-low)*(h-55);
+ const ticks=w>510?6:3;
+ let v='';
+ for(let i=0;i<=3;i++){
+   const val=low+i*(high-low)/3;
+   v+=line(76,y(val),w-30,y(val))+text(68,y(val)+5,val.toFixed(high-low<1?2:1),'end');
+ }
+ for(let i=0;i<=ticks;i++){
+   const s=i*1800/ticks;
+   v+=text(x(s),h-7,s+' s');
+ }
+ [a,b].forEach((data,j)=>{
+   const d=data.map((r,i)=>(i?'L':'M')+x(r[0])+','+y(r[col]*f)).join('');
+   v+='<path d="'+d+'" fill="none" stroke="'+inks[j]+'" stroke-width="'+(j?2.4:4)+'" stroke-dasharray="'+(j?'8 5':'none')+'"/>';
+ });
+ const now=x(a[index][0]);
+ v+=line(now,12,now,h-29,'#bdd4cd');
+ [a,b].forEach((d,j)=>{v+='<circle cx="'+now+'" cy="'+y(d[index][col]*f)+'" r="'+(j?4:7)+'" fill="'+inks[j]+'" stroke="#123" stroke-width="1"/>';});
+ el('plot').setAttribute('viewBox','0 0 '+w+' '+h);
+ el('plot').innerHTML=v;
+ const pair=[a,b].map(z=>z[index][col]*f);
+ el('read').textContent=label+' in '+unit+' · A '+pair[0].toFixed(digits)+' · B '+pair[1].toFixed(digits)+' · A − B '+(pair[0]-pair[1]).toFixed(digits);
+}
+let currentTime=1020;
+function draw(){
+ const i=+el('seek').value;
+ currentTime=curves()[0][i][0];
+ el('offset').textContent=(+el('probe').value).toFixed(2)+' mm';
+ el('clock').textContent=curves()[0][i][0]+' s'+sides(i);
+ el('seek').setAttribute('aria-valuetext',el('clock').textContent);
+ ['A','B'].forEach((key,j)=>section(key,state(key,i),inks[j]));
+ plot(i);
+}
+let timer;
+function pause(){
+ clearInterval(timer);timer=null;el('play').textContent='Play';
+}
+function schedule(){
+ pause();
+ const i=+el('event').value;
+ el('schedule').textContent=i?'Unload at 450 s. Reload to 2.25× at 570 s. Reset the tool to 285 K at 1,020 s.':'Start at 286 K. Hold the same 94.25 mN load as the 310 K tool gives up heat.';
+ el('seek').max=curves()[0].length-1;
+ el('seek').value=curves()[0].findIndex(r=>r[0]===currentTime);
+ draw();
+}
+function exportData(){
+ const rows=[['protocol','arm','exponent',...D.keys].join(',')];
+ traces().forEach((curve,j)=>curve.forEach(r=>rows.push([+el('event').value?'cycle':'steady','AB'[j],D.laws[+el('AB'[j]).value],...r].join(','))));
+ const a=document.createElement('a');
+ const url=URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'text/csv'}));
+ a.href=url; a.download='synthetic-contact.csv'; a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+function product(){
+ const mode=el('assay').value,protocol=el('condition').value,u=mode==='H'?'N':'Ns',unit=mode==='H'?'N':'N s';
+ const obs=mode+protocol+'_'+u,x=mode+'4_'+u,score=D.forecast[obs];
+ el('context').textContent='Trained ratio '+score.factor.toFixed(4)+' · destination mean '+score.training_mean.toFixed(3)+' '+unit+'. Errors are forecast minus observation.';
+ el('observed').tBodies[0].innerHTML=D.products.map((r,i)=>{
+  const e=score.scale.pred_minus_obs[i];
+  return '<tr><td>'+r.code+'</td><td>'+r[x].toFixed(2)+'</td><td>'+r[obs].toFixed(2)+' ± '+r['u'+obs].toFixed(2)+'</td><td>'+(r[obs]+e).toFixed(2)+'</td><td>'+e.toFixed(2)+'</td></tr>';
+ }).join('');
+ el('scores').tBodies[0].innerHTML=[['identity','Unchanged cold'],['mean','Training mean'],['scale','Assay ratio'],['force_scale','Force ratio']].filter(([k])=>score[k]).map(([k,name])=>'<tr><td>'+name+'</td><td>'+score[k].RMSE.toFixed(3)+' '+unit+'</td><td>'+score[k].max_abs_ln.toFixed(3)+'</td></tr>').join('');
+ el('verdict').textContent=protocol==='30m'?'All three ratio forecasts are low. '+(mode==='H'?'RMSE improves over the training mean while the worst absolute log error grows.':'The common force ratio also misses on the low side.'):(mode==='H'?'The ratio beats the mean on both metrics, yet misses PME by more than 1.5 N.':'Transferring the force ratio increases RMSE but reduces the worst absolute log error.');
+}
+function show(model){
+ pause();el('measured').hidden=model;el('model').hidden=!model;
+ el('showData').setAttribute('aria-pressed',!model);el('showModel').setAttribute('aria-pressed',model);
+ if(model) draw(); else product();
+}
+['A','B'].forEach((key,j)=>{
+ laws.forEach((s,i)=>el(key).add(new Option(s,i)));el(key).value=j?3:0;el(key).onchange=draw;
+});
+fields.forEach(([,s,u],i)=>el('field').add(new Option(s+' · '+u,i)));
+el('field').value=4;
+el('field').onchange=draw;
+el('event').onchange=schedule;
+el('probe').oninput=draw;el('seek').oninput=()=>{pause();draw();};
+el('begin').onclick=()=>{pause();el('seek').value=0;draw();};
+el('play').onclick=()=>{
+ if(timer){pause();return;}
+ const rows=curves()[0],s=el('seek');
+ if(+s.value===rows.length-1){s.value=0;draw();}
+ let previous=performance.now(),target=rows[+s.value][0];
+ el('play').textContent='Pause';
+ timer=setInterval(()=>{
+   const now=performance.now();target+=(now-previous)*parseInt(el('rate').value,10)/1000;previous=now;
+   let i=+s.value;
+   while(i<rows.length-1&&rows[i+1][0]<=target)i++;
+   if(i!==+s.value){s.value=i;draw();}
+   if(i===rows.length-1)pause();
+ },40);
+};
+el('save').onclick=exportData;
+el('assay').onchange=el('condition').onchange=product;
+el('showModel').onclick=()=>show(true);el('showData').onclick=()=>show(false);
+window.addEventListener('resize',()=>{if(!el('model').hidden)draw();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+schedule();
+</script>
+</body>
+</html>
