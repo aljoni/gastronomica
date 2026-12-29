@@ -2,6 +2,9 @@
 
 **An open-source computational food science library and research platform.** Describe the materials, equipment and interventions. Follow heat, moisture and motion through the calculation. Rewind to change one decision and compare the resulting histories.
 
+> [!NOTE]
+> **AI-assisted development.** Alex Nicholson conceived and directs Gastronomica. OpenAI Codex and ChatGPT have provided substantial assistance across research, implementation, numerical testing, documentation and cinematic production. [Read the full AI disclosure](docs/AI-DEVELOPMENT.md).
+
 [Download Studio](https://github.com/aljoni/gastronomica/releases/tag/studio-v0.3.0-alpha) · [Scientific research index](docs/RESEARCH.md) · [Offline experiments](docs/REPRODUCE.md) · [Java library](engine/README.md) · [Contribute](CONTRIBUTING.md)
 
 ## What happens when you turn off the heat?
