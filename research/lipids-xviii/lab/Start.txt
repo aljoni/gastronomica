@@ -1,0 +1,5 @@
+Gastronomica    /    XVIII    /    Breaking Contact
+Extract all files. Use a desktop JDK 21 with javac.
+On Mac or Linux run sh Explore.command from this directory. On Windows use Explore.cmd.
+Try Cool at 3 s, then Play. Compare the gaps and remaining charges at 7 s. See Guide.md for evidence and units.
+Pressure is stored before the start. Only a prefilled gap can open. No butter melting or spontaneous lift is predicted.

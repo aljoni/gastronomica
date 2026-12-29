@@ -1,0 +1,18 @@
+id,unit,value,status,source,composition_and_protocol,temperature_C,uncertainty,limits,rights
+Thrust,geometry,central and sector,primary abstract,https://www.sciencedirect.com/science/article/pii/0301679X9500078I,capillary compensated thrust bearing measures gap pressure and oil flow,unknown,unavailable in abstract,location precedent only,reference only
+2PAD,mm|N|L/min,0.01|3|0.2,instrument specifications from indexed methods,https://doi.org/10.1007/s10010-025-00836-9,ISO VG46 throttled pad system inductive gap and per rod load and flow,industrial rig,quoted absolute scales not statistical intervals,insufficient resolution for these microlitre experiments,reference only
+Supply,m3/Pa|Pa|m/(Pa s),1e-10|100|1.28e-7,synthetic,../lipids-xvii/source/README.md,matched wall at beta 3 for mu 30 mPa s,constant test and variable wall opening,no experimental distribution,spring energy only,original
+Disk,mm|um,10|80,synthetic,lab/Through.rig,flat rigid radius and measured-design stop specification,38 start,50 to 140 sensitivity,full prefill fixed vent,original
+Load,N|N|N/m,0.1|0.095|300,assumed,lab/Through.rig,downward resultant less counterbalance and spring,all,1 to 15 mN and spring 0 to 3000,actively maintain total load independently of released weight,original
+Base,degC|m2 K/W|W/K,60 or 36|0|0.15,assumed,lab/Return.rig,ideal bath plus auxiliary stop conductance,36 to 60,compare zero bypass,switch can chatter,original
+Insert,J/K|J|degC,1.2|3|40 to 55,assumed,lab/Through.rig,lumped lid plus trapped reversible phase insert,36 to 60,no calibration,constant sensible capacity linear transition and hypothetical coupling,original
+Film,kg/m3|J/(kg K)|W/(m K),900|2000|0.15,synthetic,../lipids-xvii/Evidence.csv,single incompressible surrogate,36 to 60,unknown,matched controls only,original
+FC-O,mPa s,46.29|27.18|18.07,reported slopes,https://doi.org/10.1080/10942910701586273,olive oil Table 1 concentric cylinder 1-100 per s duplicate,35|50|65,no point intervals used,only viscosity interpolated in log space,reference and selected facts
+FC-C,mPa s,42.49|25.79|17.21,reported slopes,https://doi.org/10.1080/10942910701586273,canola oil same protocol,35|50|65,no point intervals used,no co-transfer of other properties,reference and selected facts
+FC-S,mPa s,35.27|22.32|14.87,reported slopes,https://doi.org/10.1080/10942910701586273,safflower oil same protocol,35|50|65,no point intervals used,Newtonian extension below measured shear hypothetical,reference and selected facts
+fixed,mPa s,30,synthetic,lab/Release.rig,constant across depth and time,38 to 60,reference operator,analytical control,original
+location,m/(Pa s),C|4C|4C/3,synthetic,lab/LiftChecks.java,whole or inner quarter area or outer three quarters,38 to 60,fixed integrated wall coefficient,throughput depends on pressure,original
+corners,um|Pa|fraction|mN,80+/-2|100+/-5|1+/-0.2|8+/-0.5,assumed brackets,lab/LiftChecks.java,clearance supply wall multiplier net load varied together,38 to 60,16 Cartesian corners,designed contrasts no probability or guaranteed extrema,original
+threshold,um|Pa|m3/Pa|m/(Pa s)|mN,200|400|1e-11|1e-6|32,synthetic,lab/LiftChecks.java,50 mPa s and zero spring open all ports,45,refine 0.1 s pulse,check for lost departure,original
+servo,um/s,1,assumed,lab/Servo.rig,3 seconds then hold,38 to 60,no uncertainty assigned,forced opening only,original
+closure,um/s,-10,assumed,Response.java,120 to 90 um sealed first 3 s,38 to 60,no uncertainty assigned,forced closing only,original

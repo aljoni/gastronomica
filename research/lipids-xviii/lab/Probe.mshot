@@ -1,0 +1,3 @@
+0 0 SECTION PRESSURE -24 25 1 6 A precharged source feeds a primed gap
+120 60 BELOW PRESSURE -8 45 1 6 Pressure in the wetted disk
+240 140 BELOW PRESSURE 28 36 1 6 End

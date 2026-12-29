@@ -1,0 +1,21 @@
+{
+  "status": "synthetic",
+  "label": "Equal-volume duct families",
+  "length_m": 0.020,
+  "receiver_equivalent_m": 0.010,
+  "surface_N_per_m": 0.030,
+  "cos_receding": 0.5,
+  "rho_kg_per_m3": 900,
+  "families": [
+    {"radius_um": 25, "count": 16, "connected": true},
+    {"radius_um": 50, "count": 4,  "connected": true},
+    {"radius_um": 100,"count": 1,  "connected": true},
+    {"radius_um": 100,"count": 1,  "connected": false}
+  ],
+  "prepare_Pa": [450, 1500],
+  "prepare_target_fraction": 0.20,
+  "probe_Pa": 450,
+  "probe_s": 80,
+  "mu_Pa_s": 0.10,
+  "alternative_mu_Pa_s": 0.05
+}

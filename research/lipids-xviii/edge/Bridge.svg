@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" font-family="sans-serif">
+<rect x="0" y="0" width="1200" height="620" fill="#101e2b"/>
+<text x="44" y="46" text-anchor="start" font-size="16" fill="#64dfc3">GASTRONOMICA   /   XVIII      •      SYNTHETIC CONTROLS      /      ZERO GRAVITY</text>
+<text x="44" y="106" text-anchor="start" font-size="43" fill="#edf1ef">Can a pressurised bridge pull the lid down?</text>
+<text x="45" y="145" text-anchor="start" font-size="22" fill="#b5cbdb">39 µL   ·   200 µm gap   ·   30 mN/m   ·   force on upper plate in mN   ·   positive upward</text>
+<text x="45" y="206" text-anchor="start" font-size="19" fill="#b5cbdb">Contact angle</text>
+<text x="265" y="206" text-anchor="start" font-size="19" fill="#b5cbdb">Pressure</text>
+<text x="490" y="206" text-anchor="start" font-size="19" fill="#b5cbdb">Contact line</text>
+<text x="712" y="206" text-anchor="start" font-size="19" fill="#b5cbdb">Total</text>
+<rect x="45" y="223" width="1110" height="1" fill="#365063"/>
+<text x="45" y="258" text-anchor="start" font-size="28" fill="#edf1ef">85°</text>
+<text x="265" y="258" text-anchor="start" font-size="26" fill="#ffb978">-4.360</text>
+<text x="490" y="258" text-anchor="start" font-size="26" fill="#ffb978">-1.480</text>
+<text x="712" y="258" text-anchor="start" font-size="26" fill="#ffb978">-5.840</text>
+<rect x="855.67543856134" y="240" width="134.32456143866" height="18" fill="#ffb978"/>
+<rect x="45" y="281" width="1110" height="1" fill="#365063"/>
+<text x="45" y="316" text-anchor="start" font-size="28" fill="#edf1ef">90°</text>
+<text x="265" y="316" text-anchor="start" font-size="26" fill="#64dfc3">+0.743</text>
+<text x="490" y="316" text-anchor="start" font-size="26" fill="#ffb978">-1.485</text>
+<text x="712" y="316" text-anchor="start" font-size="26" fill="#ffb978">-0.743</text>
+<rect x="972.921829982032" y="298" width="17.078170017968" height="18" fill="#ffb978"/>
+<rect x="45" y="339" width="1110" height="1" fill="#365063"/>
+<text x="45" y="374" text-anchor="start" font-size="28" fill="#edf1ef">95°</text>
+<text x="265" y="374" text-anchor="start" font-size="26" fill="#64dfc3">+5.836</text>
+<text x="490" y="374" text-anchor="start" font-size="26" fill="#ffb978">-1.479</text>
+<text x="712" y="374" text-anchor="start" font-size="26" fill="#64dfc3">+4.357</text>
+<rect x="990" y="356" width="100.21151669776" height="18" fill="#64dfc3"/>
+<rect x="989" y="228" width="2" height="158" fill="#b5cbdb"/>
+<rect x="45" y="404" width="1110" height="1" fill="#365063"/>
+<text x="45" y="448" text-anchor="start" font-size="24" fill="#edf1ef">A 90° cylinder has positive internal pressure. Its contact line pulls twice as hard.</text>
+<text x="45" y="490" text-anchor="start" font-size="22" fill="#b5cbdb">At 95°, the pressure contribution alone would appear to beat a 5 mN load.</text>
+<text x="45" y="525" text-anchor="start" font-size="22" fill="#b5cbdb">Including the contact line leaves only 4.357 mN. The 5 mN load still wins.</text>
+<text x="45" y="586" text-anchor="start" font-size="16" fill="#64dfc3">PRESCRIBED GAP   /   STATIC MENISCUS   /   EQUAL WALL ANGLES   /   NO FOOD VALIDATION</text>
+</svg>

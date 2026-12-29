@@ -1,0 +1,140 @@
+{
+  "schema": "gastronomica.structured-fat.18.1",
+  "scope": "Partial, study-specific evidence only. Separate specimen routes are alternatives. No automatic joins or solver defaults. All listed priority profiles lack a jointly qualified source, boundary and film experiment.",
+  "rights": "Bibliography, isolated numerical facts and original analysis only. No third-party figures, substantial source tables, raw data, full texts or digital supplements are distributed. Each rights note concerns its source. Retain author attributions and links. The project licence does not relicense publications.",
+  "units": "C is Celsius, K is kelvin, mm and um denote millimetres and micrometres, Pa_s is pascal second, per_s denotes inverse seconds. pct means 100 times the indicated ratio. pp denotes percentage points. Uncertainty entries labelled pm are source plus-or-minus terms without an assigned coverage probability.",
+  "profiles": [
+    {"material":"dairy butter","evidence":["R14","D21"],"missing":"Same-batch split of recovered oil, aqueous outflow and evaporation, network connectivity, evolving permeability and compressive strength on heating. Do not combine R14 and D21."},
+    {"material":"clarified butter","evidence":["D21"],"missing":"Sample-specific residual water distribution, lipid composition, SFC, thermal transport, viscosity and release after the stated processing. Butter oil here is one laboratory preparation."},
+    {"material":"ghee","evidence":["G18"],"missing":"Thermal state and structure during shear, separate Newtonian liquid viscosity, yield at low rate, drainage and between-source variance."},
+    {"material":"beef tallow","evidence":["V26","Z24"],"missing":"Liquid viscosity independent of crystal network, donor and product SFC with oil trapped in each solid cut, pressure-dependent release. The feedstocks differ."},
+    {"material":"pork lard","evidence":["S14","V26"],"missing":"A common lot for phase history, structure, density, expressed-liquid viscosity and hydraulic tests. Never attach extraction viscosities to the separate commercial material."},
+    {"material":"duck fat","evidence":["B25"],"missing":"Paired thermal preparation for the two phase assays, calibrated conversion, pure-fat mechanics and pressure-dependent extraction. Emulsion mechanics cannot be assigned to native fat."},
+    {"material":"goose fat","evidence":["S14"],"missing":"Origin and rendering details, peak-integrated heat, phase-resolved enthalpy, rheology, permeability and receiver response for the same preparation."},
+    {"material":"rendered chicken fat","evidence":["V26","C02"],"missing":"Matched rendering route, fatty-acid mass recovery by fraction, SFC and drainage as functions of temperature, time and applied pressure. Abdominal fractionation and tissue extraction remain separate."},
+    {"material":"coconut oil","evidence":["H18","K19"],"missing":"Same-batch DSC and NMR under a common temperature trajectory, densities, expression, mechanical strength and liquid transport during partial melting. Do not transfer H18 phase fractions into K19."},
+    {"material":"cocoa butter","evidence":["M12"],"missing":"Outward permeability and pressure dependence after a measured tempering history. MRI of inward transfer from cream cannot supply these."}
+  ],
+  "studies": {
+    "R14": {
+      "source":"Rønholt et al. (2014), Food Structure, abstract, Fig. 1 and Figs. 5–10",
+      "url":"https://doi.org/10.1016/j.foostr.2014.07.001",
+      "rights":"Publisher article. No reuse grant assumed.",
+      "material":"Laboratory cream butter, about 22% water or with added water up to about 28%.",
+      "conditions":"Churned at 10 or 22 C, cream cooling at 4 K/min, storage at 5 C for about four weeks. Pulsed NMR, X-ray, calorimetry, microscopy and small-strain rheology.",
+      "pairing":"Treatment contrasts. Relative solid signal and droplet size sampled on different days. The abstract's summaries cannot pair individual observations.",
+      "measured":"Lower churning temperature gave higher relative solid signal and smaller water droplets. Predominantly beta-prime. Small-strain response did not consistently separate treatments.",
+      "uncertainty":"No paired covariance for abstract means. No thermal loading inference."
+    },
+    "D21": {
+      "source":"Demir and Andiç (2021), Gıda, Table 1, day 0, groups 2 and 4",
+      "url":"https://doi.org/10.15237/gida.GD20118",
+      "rights":"Facts only. No reuse of publisher material assumed.",
+      "material":"Butter oils from the cultured cream arm. Processing at 60 or 120 C after churning. No substitution of pure milk fat.",
+      "conditions":"Cream maturation at 21 C for 12 h. Dry matter by ISO (2003) in g/100 g and water activity from AquaLab LITE, dimensionless at baseline of 4 C storage. Assay temperature unverified.",
+      "pairing":"Split butter preparation under different clarification conditions. Treatment summaries, no pairing of individual readings.",
+      "measured":[{"process_C":60,"dry_pct":99.72,"dry_pm":0.04,"aw":0.77,"aw_pm":0.01},{"process_C":120,"dry_pct":99.55,"dry_pm":0.12,"aw":0.50,"aw_pm":0.02}],
+      "uncertainty":"Two replications and two parallels per analysis. Printed spreads. Dry matter entries share the same column group letter. Do not equate dry matter to lipid or infer a significant difference in moisture mass."
+    },
+    "G18": {
+      "source":"Duhan, Sahu and Naik (2018), J Food Sci Technol, methods and Fig. 2 discussion",
+      "url":"https://doi.org/10.1007/s13197-018-3332-6",
+      "rights":"Article via PMC6133837. No redistribution rights assumed.",
+      "material":"Ghee from milk of one cow, churned cream, clarification at 80–110 C.",
+      "conditions":"Reheated to 80 C for 5 min, cooled to 4 C at 10 K/min. Parallel plates 0.5 mm apart. Rate sweep reported as 0.01–100 per_s in abstract, also described as starting at 0. Oscillatory and steady viscosity differ.",
+      "pairing":"One preparation, apparent viscosity extremes in a single 24 C treatment, not necessarily one aliquot. Other temperatures 18, 30, 36 C.",
+      "measured":{"test_C":24,"sweep_high_Pa_s":20.01,"sweep_low_Pa_s":1.05},
+      "uncertainty":"No per-endpoint spreads established. Never evaluate a zero-rate viscosity or use these as intrinsic viscosity of expressed liquid."
+    },
+    "V26": {
+      "source":"Ramirez-Gutierrez, Caldas-Abril, Anaya, Isaza and Rodriguez-Garcia (2026), Processes 14, 3365, §§2.3.4 and Fig. 3 discussion",
+      "url":"https://doi.org/10.3390/pr14203365",
+      "rights":"Creative Commons Attribution, https://creativecommons.org/licenses/by/4.0/ . Selected approximate textual observations paraphrased here. No figures or data reproduced.",
+      "material":"Ground bovine, porcine and chicken adipose from butcheries in Querétaro. Distinct microwave and solvent extraction routes, 24 h vacuum conditioning. Industrial feedstock study.",
+      "conditions":"Concentric cylinders, ramp from 30 to 60 C at 1 K/min and 80 per_s. Separate 30 C rate sweep from 1 to 80 per_s by methods.",
+      "pairing":"Same study links extraction process, composition, rheology and cold flow. Separate tissue sources and extract treatments. No matching with the other studies.",
+      "measured":"Tallow shear thinned at 30 C. Approximate ramp-start apparent viscosity 2.5 Pa s for microwave and 4.2 Pa s for solvent. Lard and chicken nearly constant in the rate sweep.",
+      "uncertainty":"Fig. 3 caption and text disagree on panel order. Text gives about 0.05–0.10 Pa s for lard and chicken in the tallow comparison versus about 0.031–0.034 Pa s during the rate sweep. No single transferable number."
+    },
+    "Z24": {
+      "source":"Zhou et al. (2024), Food Chemistry, abstract and Fig. 1(a) discussion",
+      "url":"https://doi.org/10.1016/j.foodchem.2024.140736",
+      "rights":"Publisher summary and preview only. No redistribution assumed.",
+      "material":"Refined beef tallow, serial dry fractionation.",
+      "conditions":"Fraction mass yields, diffraction and calorimetry. Nominal 40, 30, 15 C cuts in abstract and output labels. Objectives also give 35 C, unresolved.",
+      "pairing":"Sequential filtered products, different residual feed after each cut.",
+      "measured":"Solid cuts plus final liquid account for 100% as reported. Product masses cannot be joined into one phase curve.",
+      "uncertainty":"Rounding closure and changing composition preclude identifying residual oil. Revisit of Lipids VII."
+    },
+    "S14": {
+      "source":"Soós, Pecznyik, Somogyi and Zeke (2014), Acta Alimentaria, §§1.1–2.3",
+      "url":"https://doi.org/10.1556/AAlim.43.2014.4.12",
+      "rights":"Repository copy. Facts only, no redistribution assumed.",
+      "material":"Industrial and market pure lard and goose fat arms. Blends with palm mid fraction excluded.",
+      "conditions":"Gas chromatography, stepped pulsed NMR at 5–40 C, separate 5 C crystallisation after 80 C for 15 min, sampled every 5 min over 6 h. Separate overnight conditioning and DSC 0 to 80 C at 1 K/min.",
+      "pairing":"Same materials and common methods, different aliquot histories for DSC and NMR. Lard and goose are independent.",
+      "measured":"Near plateau by about 10 min in lard and two stages to around 35 min in goose. Lard heating peak near 30 C. No characteristic heating peak identified in goose.",
+      "uncertainty":"Three parallel measurements, representative DSC curve. Times are approximate from author narrative and include cooling lag. Absence of a resolved peak does not imply zero transition heat."
+    },
+    "B25": {
+      "source":"Baechle, Marques, Via, Clausen and Vilgis (2025), Physics of Fluids 37, Tables III and IV and §§II–III",
+      "url":"https://doi.org/10.1063/5.0255813",
+      "rights":"Article CC BY-NC-ND 4.0, https://creativecommons.org/licenses/by-nc-nd/4.0/ . Only isolated numerical facts discussed, no source material or derivative figure included.",
+      "material":"Rendered duck fat and its 2 h lipase treatment at 40 C, excluding liver emulsions.",
+      "conditions":"Solid estimate from proton NMR with 30 min holds at 5 K intervals from -20 to 50 C. Crystalline estimate from wide-angle X-ray integrated intensity on smears at 5 C. Separate DSC of ~20 uL at 2 K/min, 25→75 C, hold 3 min then cool to -100 C and reheat to 75 C. Full heating peak integrals shown as positive magnitudes in J/g.",
+      "pairing":"Same treatment labels, different preparations and signal denominators. No confirmation of identical histories.",
+      "measured":[{"arm":"LTF0","C":5,"NMR_pct":29.0,"NMR_pm":4.1,"Xray_pct":11.0,"Xray_pm":0.6,"heat_J_g":71.9,"heat_pm":1.9},{"arm":"LTF2","C":5,"NMR_pct":26.4,"NMR_pm":4.2,"Xray_pct":32.6,"Xray_pm":5.1,"heat_J_g":146.6,"heat_pm":4.3}],
+      "uncertainty":"Printed spreads. No covariance or cross-instrument calibration. Do not interpret a signal difference as mobile or amorphous mass."
+    },
+    "C02": {
+      "source":"Chiu Chih Ming, Gioielli and Solis (2002), Grasas y Aceites, §§2.1–2.6 and Tables I–II",
+      "url":"https://doi.org/10.3989/gya.2002.v53.i3.320",
+      "rights":"Journal PDF. Isolated facts for testing closure only. No redistribution assumed.",
+      "material":"Chicken abdominal fat from multiple commercial breeds in São Paulo. Industrial processing history uncertain.",
+      "conditions":"Melt at 70 C, static fractionation at 17.5 or 20 C for 24 h, reduced-pressure filtration. Yields by weight. Fatty acid 18:2 as GC area-normalised percent. Separate NMR and cone tests on stearins.",
+      "pairing":"Parent and nominal products in the same paper. Exact batch and aliquot pairing unknown. Closure is a hypothesis to test.",
+      "measured":{"parent_C18_2_pct":21.2,"cuts":[{"C":17.5,"stearin_yield_pct":15.7,"stearin_C18_2_pct":15.3,"olein_C18_2_pct":19.5},{"C":20,"stearin_yield_pct":9.6,"stearin_C18_2_pct":14.7,"olein_C18_2_pct":18.8}]},
+      "uncertainty":"Printed to tenths. No error bars or recovered fatty-acid mass assumed. A rounding test excludes instrument error, unrecorded losses, extraction selectivity and heterogeneity."
+    },
+    "H18": {
+      "source":"Dhaygude, Soós, Zeke and Somogyi (2018), Hung J Ind Chem, §§2–3",
+      "url":"https://doi.org/10.1515/hjic-2018-0015",
+      "rights":"Selected facts only. No reuse assumed.",
+      "material":"Non-hydrogenated coconut oil from Hungarian industry. Hydrogenated and mixed samples excluded.",
+      "conditions":"Stored at 10 C. Pulsed NMR AOCS Cd 16b-93 in 5 K steps, 5–30 C. Separate DSC with 1 K/min heating to 80 C.",
+      "pairing":"Same material in distinct static and dynamic assays. Use original pNMR values before any normalisation.",
+      "measured":"At 5 C, solid signal 81.06%. At 20 C, 34.54%. Subsequent comparison plots use the initial signal as 100%.",
+      "uncertainty":"Triplicate means without individual spreads. Near-melting temperature and heat integral uncertainty discussed in Lipids X. No conversion from DSC index to absolute solids."
+    },
+    "K19": {
+      "source":"Kahwaji and White (2019), Appl Sci 9, 1627, Fig. 7, thermal properties and conclusions",
+      "url":"https://doi.org/10.3390/app9081627",
+      "rights":"CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ . Selected published estimates re-expressed in SI units and combined as diagnostic ratios.",
+      "material":"Refined retail coconut oil R-CNO. Excludes virgin and hydrogenated oils.",
+      "conditions":"DSC specific heat in J/(kg K), 0–50 C outside the transition. Conductivity in W/(m K) via PPMS conductance with ~50 uL specimen. Methods state -10 to 45 C, results mention 50 C. Transition integral in J/kg, separate cycling measurements.",
+      "pairing":"Single product across methods, separate samples and thermal histories. Thermal estimates by phase. Lipids X compared the integrated heats.",
+      "measured":{"solid":{"cp":1600,"cp_pm":200,"k":0.19,"k_pm":0.03},"liquid":{"cp":2200,"cp_pm":200,"k":0.17,"k_pm":0.03},"melting_J_kg":105000,"melting_pm":11000},
+      "uncertainty":"Use rounded uncertainties in conclusions. Joint covariance unknown. No extrapolation through phase change and no measured thermal contact or matching density."
+    },
+    "M12": {
+      "source":"Maleky, McCarthy, McCarthy and Marangoni (2012), J Food Sci, abstract",
+      "url":"https://doi.org/10.1111/j.1750-3841.2011.02575.x",
+      "rights":"Publisher abstract. Facts only. No reuse assumed.",
+      "material":"Cocoa butter against a model cream filling.",
+      "conditions":"Static, seeded and sheared preparations. MRI of liquid lipid at 25 C over 56 d.",
+      "pairing":"Paired layers observed over time. No matching to XVII DSC preparations.",
+      "measured":"Different fitted slopes of oil uptake versus square root of time by preparation.",
+      "uncertainty":"Direction is into the crystalline material. No outward flow coefficients or parameter spreads inferred."
+    },
+    "P13": {
+      "source":"Kanagaratnam, Hoque, Mat Sahri and Spowage (2013), J Food Eng, abstract and introduction",
+      "url":"https://doi.org/10.1016/j.jfoodeng.2013.03.021",
+      "rights":"Publisher preview. Three abstract-level facts only. No figures or datasets redistributed.",
+      "material":"Shortening from 90% palm oil and 10% palm stearin. Reported slip point 40 C. Auxiliary material.",
+      "conditions":"Different thermal conditioning programmes. Oil-binding capacity measured by near-infrared centrifugal separation. Conditioning times are not centrifugation times.",
+      "pairing":"Common formulation with crystal size, SFC and hardness comparisons. Batch replication and subsequent cooling details unconfirmed.",
+      "measured":[{"C":25,"hours":8,"binding_pct":99},{"C":40,"hours":8,"binding_pct":94},{"C":70,"hours":2,"binding_pct":89}],
+      "uncertainty":"Rounded whole percent summaries, assay temperature and force not established here. No experimental error estimate inferred."
+    }
+  }
+}

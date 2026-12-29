@@ -1,5 +1,13 @@
 # Gastronomica · Computational research
 
+## [Lipids XVIII · Breaking Contact](research/lipids-xviii/README.md)
+
+[![Pressure beneath the counterbalanced disk at the cooling switch](research/lipids-xviii/plates/Probe.png)](research/lipids-xviii/README.md)
+
+Can a finite liquid charge lift its own container? Start with the same heating history, change the temperature at three seconds and follow pressure, heat and displacement separately. The calculation starts flooded. Entry into dry contact is a separate experiment.
+
+**[Download the offline source lab](https://raw.githubusercontent.com/aljoni/gastronomica/research/lipids-xviii/research/lipids-xviii/downloads/Breaking-Contact.zip)** · [Start](research/lipids-xviii/lab/Guide.md) · [Ten fats](research/lipids-xviii/origin/README.md) · [What remains uncertain](research/lipids-xviii/Questions.md)
+
 ## [Lipids XVII · The Nature of Fat](research/lipids-xvii/README.md)
 
 [![Viscosity across a cooling liquid bridge](research/lipids-xvii/plates/Probe.png)](research/lipids-xvii/README.md)
