@@ -1,0 +1,6 @@
+{
+  "grids": [512,1024,2048,4096,8192,16384,32768],
+  "extended": [196608,393216,786432,1048576,1047552],
+  "targets": {"origin_mg":0.5,"liquid_by_origin_mg":0.15,"heat_J":0.001,"temperature_K":0.003,"false_A_mg":0.0001},
+  "budget": 30000000
+}

@@ -1,0 +1,54 @@
+GASTRONOMICA   /   LIPIDS X
+Two fats under matched heating
+
+Open Start.html for all the offline instruments. Landmarks.html calculates a
+temperature sweep from published assay landmarks. It requires no installation.
+
+To calculate and rotate the three-dimensional thermal arrays, use the source
+laboratory. Extract the entire ZIP. Use a JDK 21 with javac and a desktop.
+It works offline. No precompiled application or Java runtime is distributed.
+
+From a terminal in this extracted folder
+    macOS or Linux       sh Explore.command
+    Windows              Explore.cmd
+
+The launcher compiles into a fresh temporary directory. It keeps no user
+profile. macOS security settings may restrict downloaded launchers. Review
+the source before running. Do not bypass platform security controls.
+
+1. Wait for Recorded, then choose 18 s tour. This is the same viewport,
+   camera and section sequence as the headless 4K demonstration.
+2. Drag the view to orbit. Try Layer 1 and switch between solid fraction and
+   temperature. Dashed lines indicate the rest of the fixed geometry.
+3. Start rewinds. Play advances recorded states at 12 times simulated time.
+   Change the mesh, bath or heat assignment and choose Calculate.
+4. Export a PNG or whole-specimen CSV to a fresh filename on a local volume
+   supporting hard links. Keep the CSV to recover input settings.
+
+AMF is anhydrous milk fat. AMF41 is milk-fat stearin. Both are hypotheses
+about fixed 48 x 32 x 16 mm arrays, with thermal contact through the base.
+No whole-butter melting, physical spreading or movement of liquid is modelled.
+The material properties, contact and combinations of assays are approximations.
+No independent physical validation or food safety interpretation.
+
+At the default 600 s endpoint, expect mean 14.64 vs 16.09 degrees C and
+6.77 vs 12.11 g solid. Results apply only to this particular numerical fixture.
+Mac desktop checked. Other systems require local qualification.
+See Credits.txt, LICENSE and NOTICE for provenance.
+https://github.com/aljoni/gastronomica/tree/research/lipids-x/research/lipids-x/lab
+
+Shot opens an editable 18 s experiment and presentation. Open Matched.gshot,
+then Apply. Try changing the start in the first line from 10 to 20 and Save
+copy under a new name. Apply, wait for Recorded and play the tour again.
+The order of mean temperatures changes. Original restores the text in the
+editor. Choose Apply to restore the experiment. Project edits do not change
+the original. Shots are independent research fixtures, not Kitchen saves.
+
+To render the same tour at 60 fps with JDK 21, FFmpeg with libx264 and
+ffprobe installed, from a POSIX terminal in the extracted folder
+    mkdir classes
+    javac --release 21 -encoding UTF-8 -d classes source/*.java
+    sh movie.sh classes Comparison.mp4 Matched.gshot 60
+Use a new output filename. Check that the command succeeds before using it.
+Frames show 10 s samples with no interpolation of physical states. Higher
+frame rates smooth camera motion only. The file contains no audio.

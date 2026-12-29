@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>The third cylinder • Gastronomica Lipids X</title>
+<style>
+:root{color-scheme:dark;--fg:#eff6fb;--line:#314456;--mid:#b5c5d8;--gold:#ffc178;--mint:#77e5d1}
+*{box-sizing:border-box}
+body{font:16px/1.55 system-ui,sans-serif;margin:0;color:var(--fg);background:linear-gradient(150deg,#101c2b,#080f18)}
+main{max-width:1140px;margin:auto;padding:3em 5vw;min-height:100vh}
+h1,h2{font:normal clamp(2rem,5vw,3.8rem)/1.2 Georgia,serif;margin:.35em 0}
+h2{font-size:2rem}h3{font-size:1rem;color:var(--mint);font-weight:600;margin:.7em 0}
+p{color:var(--mid);margin:.55em 0 1em}
+header{letter-spacing:.2em;color:var(--mint);font-size:.85rem;font-weight:bold}
+.panel{display:flex;gap:.9em;flex-wrap:wrap;align-items:end;padding-top:1em;border-top:1px solid var(--line)}
+label,.label{display:block;color:var(--mid);font-size:.9rem}
+label{flex:1;min-width:min(100%,135px)}
+select,button{border:1px solid #56728b;border-radius:.45em;padding:.55em .8em;background:#172938;color:var(--fg);font:inherit;display:block;width:100%;margin-top:.3em}
+button{color:#101c2b;background:var(--mint);font-weight:bold;cursor:pointer;font-size:.9rem;width:auto}
+:is(button,select,input):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+svg{display:block;width:100%;margin:.5em 0;touch-action:pan-y;cursor:crosshair}
+input{width:100%;display:block;accent-color:var(--gold);margin:.6em 0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9em;margin:1.35em 0}
+.cards div{border-left:2px solid var(--line);padding-left:.85em}
+.cards strong{font-size:clamp(1rem,1.8vw,1.4rem);font-weight:500}
+.values{font-variant-numeric:tabular-nums}
+.gold{color:var(--gold)}.mint{color:var(--mint)}
+#note{border-left:2px solid var(--gold);padding-left:1em}
+small{display:block;color:var(--mid);margin-top:.8em}
+section+section{margin-top:3em}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+caption{text-align:left;color:var(--mid);margin-bottom:.6em}
+th,td{border-bottom:1px solid var(--line);padding:.48em;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:var(--mid)}
+footer{margin-top:2.5em;border-top:1px solid var(--line);padding-top:.9em;font-size:.85em;color:var(--mid)}
+@media(max-width:720px){main{padding:1.5em 4vw}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}th,td{padding:.5em .1em;font-size:.8rem}}
+</style>
+<main>
+<header>GASTRONOMICA &nbsp; / &nbsp; LIPIDS X</header>
+<h1>The third cylinder</h1>
+<p>Compress a gel, hold the gap steady and watch the force fall. Can the first two cylinders tell us how much stress the third will lose?</p>
+<section aria-label="PVA cylinder study">
+<div class="panel">
+<label>Test<select id="kind"><option value="hold">Hold only</option><option value="full">Ramp + hold</option></select></label>
+<label>Cylinder<select id="sample"><option>S1</option><option>S2</option><option selected>S3</option></select></label>
+<label>Cycle<select id="cycle"><option>1</option><option>2</option><option>3</option></select></label>
+<label style="flex:2">Model<select id="law"></select></label>
+<button id="export">Save trace CSV</button>
+</div>
+<h3 id="status"></h3>
+<p id="note"></p>
+<div class="cards values" aria-live="polite">
+<div><span class="label">Time</span><strong id="clock"></strong></div>
+<div><span class="label gold">● Observed</span><strong class="gold" id="obs"></strong></div>
+<div><span class="label mint">┄ Predicted</span><strong class="mint" id="pred"></strong></div>
+<div><span class="label">Whole test RMSE</span><strong id="err"></strong></div>
+</div>
+<svg id="plot" role="img" aria-label="Observed and predicted nominal stress in kilopascals versus time in seconds"></svg>
+<label><span id="hint">Inspect the recorded trace</span><input type="range" id="cursor" value="39" min="0" max="59"></label>
+<p id="explain"></p>
+<table class="values">
+<caption>Changes from ½-second means starting at hold times 0, 5 and 25 s</caption>
+<thead><tr><th>Stress change</th><th>Early · kPa</th><th>Late · kPa</th></tr></thead>
+<tbody id="changes"></tbody>
+</table>
+<small>Polyvinyl alcohol gel at 20 °C. A nominal 3 mm compression over 6 s precedes the 30 s hold. Stress is relative to the initial preload, per original area. S1 and S2 supplied their first cycles for fitting. S3 supplied no fitting records. The workbook omits unloading. Each cycle starts afresh in these calculations. Three holds on one cylinder share a material history.</small>
+</section>
+<section>
+<h2>When the load reverses</h2>
+<p>Earlier alginate and OHA-GEL tests also measured tension. A small overall error can hide a poor estimate of how the force changes near a pause or how the loop shrinks between cycles.</p>
+<div class="panel">
+<label>Gel<select id="group"><option value="1p2">Alginate 1.2%</option><option value="0p6">Alginate 0.6%</option><option value="0p3" selected>Alginate 0.3%</option><option value="OHA">OHA-GEL</option></select></label>
+<label>Diagnostic<select id="metric"><option value="loop1">Loop 2 − 1</option><option value="loop2">Loop 3 − 2</option><option value="c2">Compression pause</option><option value="t2">Tension pause</option></select></label>
+<label>Sampling<select id="cadence"><option value="primary">Reduced</option><option value="native">Native</option></select></label>
+</div>
+<h3 id="diagnosis" aria-live="polite"></h3>
+<table class="values">
+<caption>Two withheld specimens per group. Stress RMSE covers all cycles. MAE is the mean absolute error in the selected diagnostic.</caption>
+<thead id="labels"></thead>
+<tbody id="other"></tbody>
+</table>
+<p>Each model was fitted only to the first cycle of three other cylinders. All these results are exploratory. Near-holds are contiguous intervals of at least 1 s within 0.0002 strain of an extremum. Signed loops include storage and possible fixture effects.</p>
+</section>
+<footer>
+Recorded calculations, no live solver or fitted material identification. The two datasets test model classes on different gels. Neither establishes a culinary material law. Force diagnostics from the same history are correlated.<br><br>
+Derived from Schelkow, Peyrow Hedayati, Doß &amp; Böhm (2026), doi.org/10.5281/zenodo.21333840, and Faber et al. (2026), doi.org/10.5281/zenodo.18171138. Numerical data under CC BY 4.0, creativecommons.org/licenses/by/4.0/. Reference adjustment, selection, resampling, modelling and graphics by Gastronomica. AI-assisted research software.
+</footer>
+</main>
+<script>
+'use strict';
+const data=@@DATA@@;
+const el=k=>document.getElementById(k),get=k=>el(k).value,show=(id,v)=>el(id).textContent=v;
+const hold={two:'Two relaxation times',one:'One relaxation time',constant:'Constant stress',empirical:'Mean measured shape'};
+const full={eng_soft:'Weakening Maxwell',eng_spring:'Spring',eng_one:'One Maxwell',eng_two:'Two Maxwell',log_soft:'Log · weakening Maxwell',log_spring:'Log · spring',log_one:'Log · one Maxwell',log_two:'Log · two Maxwell'};
+const other={soft:'Weakening Maxwell',one:'One Maxwell',two:'Two Maxwell',spring:'Split spring',slider:'Fixed slider',slip:'Weakening slider',dual:'Slider + Maxwell',combined:'Weakening + Maxwell'};
+const fmt=x=>(x/1000).toFixed(3),row=v=>'<tr>'+v.map(a=>'<td>'+a+'</td>').join('')+'</tr>';
+let record;
+function options(){
+ el('law').replaceChildren(...Object.entries(get('kind')==='hold'?hold:full).map(([k,v])=>new Option(v,k)));
+ update();
+}
+function update(){
+ const name=get('sample')+'.'+get('cycle'),key=get('law'),partial=get('kind')==='hold';
+ const a=partial?data.hold.records[name]:data.full.series[name];
+ const y=partial?a.measured_Pa:a.measured.stress_Pa;
+ const fit=partial?data.hold.fits[key]:data.full.models[key].fit;
+ const j=partial?fit.shape.map(v=>v*y[0]):a[key].stress_Pa;
+ const times=y.map((_,i)=>partial?.25+i*.5:i*.25);
+ record={y,j,times,name,key,partial};
+ el('cursor').max=y.length-1;
+ show('status',(name.startsWith('S3')?'Withheld cylinder':name.endsWith('.1')?'Calibration cycle':'Repeat on a calibration cylinder')+'  /  '+(partial?'exploratory conditional test':'planned comparison'));
+ show('note',partial?'Each prediction starts with this hold’s measured first half-second mean. Errors cover the remaining 59 means. No prediction of starting stress.':'Predictions use measured displacement. Errors cover the ramp and hold at workbook cadence. Log uses logarithmic compression with nominal stress transformed back.');
+ show('hint',partial?'Inspect half-second means · time since hold began':'Inspect resampled values · time since ramp began');
+ const tau=fit.tau_s||[];
+ show('explain',(tau.length?'Active relaxation times in seconds · '+tau.map(v=>+v.toFixed(3)).join(' and ')+'. ':'')+(fit.scale?'Weakening scale '+fit.scale+' strain. ':'')+(partial?'Dots mark half-second means.':'Display at 0.25 s intervals by linear interpolation. '+(key.endsWith('soft')?'Several scales fit almost equally well.':'')));
+ show('err',fmt(a[key].RMSE_Pa)+' kPa');
+ el('changes').innerHTML=row(['Observed',...(partial?a.observed_early_late_Pa:a.measured.change_Pa).map(fmt)])+row(['Predicted',...(partial?a[key].early_late_Pa:a[key].change_Pa).map(fmt)]);
+ draw();
+}
+function draw(){
+ const {y,j,times,partial}=record,i=+get('cursor');
+ const W=Math.max(340,el('plot').clientWidth),H=W<520?242:330,L=48,R=W-20,B=H-40;
+ const max=partial?30:36, step=partial?2:10;
+ const hi=step*Math.ceil(Math.max(...y,...j)/1000/step);
+ const lo=step*Math.floor(Math.min(...y,...j)/1000/step);
+ const X=t=>L+t/max*(R-L),Y=a=>B-(a/1000-lo)*(B-20)/(hi-lo);
+ const line=(a,b,c,d,s='#314456')=>'<path d="M'+a+' '+b+' L'+c+' '+d+'" stroke="'+s+'"/>';
+ const label=(a,b,t,z='middle')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+z+'" fill="#b5c5d8" font-size="13">'+t+'</text>';
+ const dot=(a,b,c,r)=>'<circle cx="'+a+'" cy="'+b+'" fill="'+c+'" r="'+r+'"/>';
+ const pts=v=>v.map((a,i)=>X(times[i])+','+Y(a)).join(' ');
+ let sv='';
+ for(let k=lo;k<=hi;k+=step)sv+=line(L,Y(k*1000),R,Y(k*1000))+label(L-9,Y(k*1000)+4,k,'end');
+ for(let k=0;k<=max;k+=max/6)sv+=label(X(k),B+22,k);
+ sv+=label(1,12,'kPa','start')+label(R,B+38,partial?'Hold time (s)':'Elapsed time (s)','end');
+ if(!partial)sv+=line(X(6),18,X(6),B,'#8aa5c0')+label(X(6)+8,14,'Hold','start');
+ sv+='<polyline fill="none" stroke="#ffc178" stroke-width="2" points="'+pts(y)+'"/><polyline fill="none" stroke="#77e5d1" stroke-width="2.5" stroke-dasharray="6 4" points="'+pts(j)+'"/>';
+ if(partial)y.forEach((v,n)=>sv+=dot(X(times[n]),Y(v),'#ffc178',2.4));
+ sv+=line(X(times[i]),20,X(times[i]),B,'#eff6fb')+dot(X(times[i]),Y(y[i]),'#ffc178',5)+dot(X(times[i]),Y(j[i]),'#77e5d1',4);
+ el('plot').setAttribute('viewBox','0 0 '+W+' '+H);
+ el('plot').innerHTML=sv;
+ show('clock',times[i].toFixed(2)+' s');
+ el('cursor').setAttribute('aria-valuetext',el('clock').textContent);
+ show('obs',fmt(y[i])+' kPa');show('pred',fmt(j[i])+' kPa');
+}
+function diagnostics(){
+ const scores=data.faber[get('cadence')][get('group')],m=get('metric'),obs=scores.observed[m],unit=m.startsWith('loop')?'J/m³':'Pa';
+ show('diagnosis',obs?'Measured mean '+obs.mean.toFixed(2)+' '+unit+'  ·  '+obs.n+' comparisons':'Unavailable · recorded gaps in both third loops');
+ el('labels').innerHTML='<tr><th>Model</th><th>RMSE · Pa</th><th>Mean · '+unit+'</th><th>MAE · '+unit+'</th></tr>';
+ el('other').innerHTML=Object.entries(other).map(([id,name])=>{
+   const s=scores[id],v=s[m];return row([name,s.stress_RMSE_Pa.toFixed(1),v?v.mean.toFixed(2):'—',v?v.mae.toFixed(2):'—']);
+ }).join('');
+}
+el('export').onclick=()=>{
+ const {times,y,j,key,name,partial}=record;
+ const rows=['sample_cycle,model,'+(partial?'hold_bin_centre_s':'elapsed_s')+',observed_Pa,predicted_Pa,source,licence',
+ ...times.map((t,i)=>[name,key,t,y[i],j[i],'10.5281/zenodo.21333840','CC BY 4.0'].join(','))];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv'}));
+ a.download=name+'-'+key+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+el('kind').onchange=options;
+for(const k of ['sample','cycle','law'])el(k).onchange=update;
+for(const k of ['group','cadence','metric'])el(k).onchange=diagnostics;
+el('cursor').oninput=draw;
+el('plot').onclick=e=>{
+ const box=el('plot').getBoundingClientRect(),W=Math.max(340,el('plot').clientWidth);
+ const p=((e.clientX-box.left)/box.width*W-48)/(W-68);
+ el('cursor').value=record.partial?Math.round(60*p-.5):Math.round(144*p);draw();
+};
+window.addEventListener('resize',draw);options();diagnostics();
+</script></html>

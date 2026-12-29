@@ -1,0 +1,12 @@
+GSHOT-1 AMF AMF41 20 34 140 2 DSC
+time 0 0
+time 300 600
+camera 0 -34 19
+camera 431 31 33
+cut 0 0
+cut 40 0
+cut 130 100
+cut 330 100
+cut 430 0
+field 0 temperature
+field 308 solid

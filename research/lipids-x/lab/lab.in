@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Fat landmarks · Gastronomica / Lipids X</title>
+<style>
+:root{color-scheme:dark;--bg:#09151e;--card:#132733;--rule:#355260;--ink:#faf1df;--sub:#b9cbd1;--mint:#7ed5cc;--warm:#ffb570}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:1260px;padding:22px clamp(12px,3vw,40px) 34px}
+header,.line,.transport,.choose,.ticks,.facts{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header{border-bottom:1px solid var(--rule);padding-bottom:13px}
+header span,h1,h2{font:400 29px/1.1 Georgia,serif;margin:0}
+h1{font-size:clamp(37px,4vw,58px);letter-spacing:-.035em}
+p{color:var(--sub);margin:0}
+.hero{padding:20px 0}.hero p{max-width:540px}
+small,.small,.kicker{font-size:13px;color:var(--sub)}.kicker{text-transform:uppercase;color:var(--mint);font-weight:700;letter-spacing:.13em;font-size:12px}
+#settings{display:grid;grid-template-columns:1.45fr 1.45fr 1fr 1fr 1fr auto;align-items:end;gap:12px}
+label{display:grid;gap:6px;color:var(--sub);font-size:14px;font-weight:520}
+select,input,button{font:600 15px system-ui,sans-serif;color:var(--ink);cursor:pointer;min-height:40px}
+select,input[type=number],button{border:1px solid #43616d;background:#1b323e;border-radius:5px;padding:8px 12px;max-width:100%}
+select,input{width:100%}input[type=number]{cursor:text}
+:focus-visible{outline:3px solid var(--warm);outline-offset:3px}button:hover,select:hover{border-color:var(--mint)}button:disabled{opacity:.5}
+.a{color:var(--mint)}.b{color:var(--warm)}.tag{font-weight:700;font-size:14px}
+.spring{border:1px solid var(--rule);padding:13px 18px;background:var(--card);margin:14px 0}
+.transport{gap:16px}.transport input{flex:1 1 250px;accent-color:var(--mint)}.transport output{font-size:24px;font-weight:600}
+.ticks{justify-content:start;gap:6px}
+.ticks button{min-height:34px;font-size:13px;padding:6px 10px}
+#message{color:var(--warm);margin:8px 0}#message:empty{display:none}
+.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article{border-top:2px solid var(--rule);padding:17px 20px;background:var(--card)}
+article h2{margin:4px 0 5px;font-size:27px}
+article p{font-size:14px;min-height:42px}
+.facts{margin:12px 0 0}.facts strong{display:block;color:var(--ink);font-weight:540;font-size:clamp(19px,2vw,26px)}
+.facts div:last-child{text-align:right}
+svg{width:100%;height:212px;display:block;margin:4px auto 10px;cursor:crosshair;touch-action:pan-y}
+svg text{fill:var(--sub);font:12px system-ui,sans-serif}
+.change{border-top:1px solid var(--rule);padding-top:10px;color:var(--sub);font-size:14px}
+#note{margin:14px 0}
+#export{background:var(--warm);color:var(--bg);border:none}
+details{border-top:1px solid var(--rule);padding:15px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0;max-width:95ch}
+table{border-collapse:collapse;width:100%;max-width:760px;text-align:right;font-size:14px}
+td,th{padding:7px 6px;border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left}
+footer{border-top:1px solid var(--rule);padding-top:15px;font-size:13px;color:var(--sub)}
+a{color:var(--mint);overflow-wrap:anywhere}
+@media(max-width:1020px){#settings{grid-template-columns:repeat(3,1fr)}.hero{display:block}.hero p{margin-top:9px;max-width:70ch}}
+@media(max-width:780px){
+.plots{grid-template-columns:1fr}#settings{grid-template-columns:1fr 1fr}
+article,.spring{padding:14px}.spring{margin:12px 0}.transport{gap:7px}.transport input{order:5;flex:1 1 100%}
+select,input,button{font-size:14px;min-height:42px}article p{min-height:unset}
+.ticks button{min-height:36px}.ticks{gap:5px}
+svg{height:190px}td,th{padding:6px 2px}table{font-size:12px}
+header{gap:6px}#note{align-items:start}header span{font-size:25px}
+}
+@media(max-width:440px){select,input[type=number]{padding:7px 5px}main{padding-top:12px}label{font-size:13px}
+.facts{gap:9px}.facts .tag{font-size:13px}.facts strong{font-size:18px}article{padding:12px}article h2{font-size:24px}
+}
+[hidden]{display:none!important}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+nav [aria-pressed=true]{background:var(--mint);color:var(--bg);border-color:var(--mint)}
+#extracts .chart{margin:16px 0}#extracts article p{min-height:0;max-width:95ch}
+#extracts .hero h1{font-size:clamp(32px,3.25vw,46px)}
+#extracts .hero p{max-width:495px}
+#observations{padding:10px 0 0}
+#observations .bar{height:10px;background:#354854;margin:7px 0 20px}
+#observations .bar span{display:block;background:var(--mint);height:100%}
+#observations .tag{text-transform:capitalize}
+#extracts .small{margin:8px 0}#extracts table{max-width:none}
+#extracts th:last-child,#extracts td:last-child{padding-right:0}
+#extracts tr.chosen{background:#203945;color:var(--mint)}
+#extracts .line label{display:flex;align-items:center}#bath{width:101px}
+@media(max-width:440px){nav button{font-size:13px;padding:7px 9px}#extracts table{font-size:11px}}
+</style>
+<main>
+<header><span>Gastronomica</span><div class="kicker">Lipids X &nbsp; / &nbsp; Property explorer</div></header>
+<nav aria-label="Separate study methods">
+<button id="milk" aria-pressed="true" aria-controls="dairy">Milk fat · compare</button>
+<button id="animal" aria-pressed="false" aria-controls="extracts">Extracts · observations</button>
+</nav>
+<section id="dairy">
+<div class="line hero"><h1>Two fats, two assays</h1><p>Compare anhydrous milk fat with its harder stearin fraction. At the same temperature, how much appears solid? What does a separate calorimetry experiment suggest about energy?</p></div>
+<noscript>Enable JavaScript in a modern browser to use this offline calculation.</noscript>
+<div id="settings">
+<label class="a">● &nbsp; Sample A<select id="a"><option value="AMF">Milk fat · AMF</option><option value="AMF41">Stearin · AMF41</option></select></label>
+<label class="b">■ &nbsp; Sample B<select id="b"><option value="AMF41">Stearin · AMF41</option><option value="AMF">Milk fat · AMF</option></select></label>
+<label>Mass each · g<input id="mass" type="number" min="0.1" max="1000" step="0.1" value="20" required></label>
+<label>Start · °C<input id="start" type="number" min="10" max="35" step="0.1" value="10" required></label>
+<label>Target · °C<input id="end" type="number" min="10" max="35" step="0.1" value="35" required></label>
+<button id="reset">Reset</button>
+</div>
+<div id="message" role="alert"></div>
+<section class="spring">
+<div class="transport">
+<label for="temp">Explore at</label><output for="temp" id="current"></output>
+<input type="range" min="100" max="350" value="200" id="temp" aria-label="Inspection temperature">
+<div class="ticks"><button id="from">Start</button><button id="to">Target</button></div>
+</div>
+<div class="line small"><span id="status"></span><span>Temperature sweep only · No elapsed time or cooling law</span></div>
+</section>
+<div class="plots">
+<article>
+<div class="kicker">01 &nbsp; / &nbsp; Pulsed NMR</div>
+<h2>Apparent solid mass</h2>
+<p>Assume the reported solid percentage represents a mass fraction. Scale it by the amount you selected.</p>
+<div class="facts"><div class="a tag" id="an"></div><div class="b tag" id="bn"></div></div>
+<svg id="solid" role="img" aria-label="Solid mass in milligrams versus temperature"></svg>
+<div class="change" id="diffMass"></div>
+</article>
+<article>
+<div class="kicker">02 &nbsp; / &nbsp; Calorimetry</div>
+<h2>Excess energy from 10 °C</h2>
+<p>Scale the change in the DSC percentage by a reported melting enthalpy. This proxy excludes sensible heating.</p>
+<div class="facts"><div class="a tag" id="ae"></div><div class="b tag" id="be"></div></div>
+<svg id="energy" role="img" aria-label="Conditional energy in joules versus temperature"></svg>
+<div class="change" id="diffEnergy"></div>
+</article>
+</div>
+<div class="line" id="note">
+<div><p>Points mark assay temperatures. Lines interpolate. Shading marks your interval.</p>
+<p class="small">A uses circles and a solid line. B uses squares and a dashed line. Click a plot or use the slider’s arrow keys.</p></div>
+<button id="export">Export sweep CSV</button>
+</div>
+<details open>
+<summary>How to interpret these numbers</summary>
+<p>The two methods used different preparation histories. Keep them separate. The mass and energy estimates cannot establish that a specific amount of solid melted at this energy cost. Neither series measures spontaneous drainage, cooling, recrystallisation, heat transfer or a cooking time.</p>
+<p>Moving the cursor backwards revisits an earlier temperature on the same curve. No material evolves. The two samples never mix. No prediction for whole butter, a heated pan or food safety has been validated.</p>
+</details>
+<details>
+<summary>Inspect the original measurements and assumptions</summary>
+<p>Industrial anhydrous milk fat (AMF) and milk-fat stearin (AMF41). Indirect pulsed nuclear magnetic resonance (pNMR), ISO 8292-2:2010, triplicate. Differential scanning calorimetry (DSC) used an 80 °C hold, cooling to −80 °C, then reheating at 5 K/min. Table entries retain reported spreads. No error distribution or propagated uncertainty is assumed.</p>
+<table><thead><tr><th>Sample</th><th>°C</th><th>pNMR %</th><th>DSC %</th></tr></thead><tbody id="raw"></tbody></table>
+<p id="enthalpy"></p>
+<p>For a sample of mass m in g, apparent solid mg = 1,000 m × pNMR(T)/100. Conditional excess J = m H × [DSC(10) − DSC(T)]/100. H is the reported melting scale in J/g. Percentages use straight lines between adjacent readings. The 10 °C energy datum is a convention. Only intact samples within 10–35 °C are included.</p>
+<p>CSV rows cover your selected interval every 0.1 °C and distinguish source temperatures from interpolated ones. The derived quantities use unrounded arithmetic. The two arms can also be set equal as a control.</p>
+</details>
+<footer>Maureen Gerlei et al. (2024), <a href="https://doi.org/10.3390/foods13203305">Chemical Composition and Crystallization Behavior of Oil and Fat Blends for Spreadable Fat Applications</a>, <i>Foods</i> 13, 3305, Tables 3–4 and methods. Selected data transcribed in Lipids VIII, interpolated, scaled and replotted here under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. No endorsement implied. Gastronomica software under Apache 2.0 · AI-assisted analysis and presentation. All calculations run locally.</footer>
+</section>
+<section id="extracts" hidden>
+<div class="line hero"><h1>Three isolated extracts</h1><p>How much fat appeared solid after conditioning? Examine the published time-domain NMR readings at a common bath temperature.</p></div>
+<article class="chart">
+<div class="line"><div><div class="kicker">Faridah et al. · Table 3</div><h2>Solid fat content</h2></div><label>Bath<select id="bath"></select></label></div>
+<p class="small">Mean ± standard deviation · three replicates · each bar spans 0–100%</p>
+<div id="observations" aria-live="polite"></div>
+<p>Only measured temperatures are selectable. Missing readings stay unassigned. No heat estimate, interpolation or tissue behaviour is inferred from this study.</p>
+</article>
+<div class="line"><h2>Reported values</h2><button id="extractCSV">Export observations</button></div>
+<p class="small">In % of total fat · n.d. follows the paper and supplies no numerical value.</p>
+<table>
+<thead><tr><th>°C</th><th>Chicken</th><th>Beef</th><th>Mutton</th></tr></thead>
+<tbody id="animalRows"></tbody>
+</table>
+<p class="small">Only temperatures with at least one numeric result are shown. At 50 °C, the beef mean is smaller than its standard deviation. Both are preserved as reported.</p>
+<details open><summary>Why keep these results separate?</summary>
+<p>These are fats extracted from chicken skin and beef and mutton adipose tissue after grinding and freeze-drying. Supercritical extraction used 30 MPa and 50 °C. The TD-NMR protocol included 30 minutes at 70 °C and 90 minutes at 0 °C before the first measurement, followed by further conditioning. This differs from the milk-fat protocols.</p>
+<p>Each value belongs to an isolated extract under the authors’ preparation conditions. The curves of the milk-fat study cannot supply missing observations or predict the energy cost of heating these extracts.</p>
+</details>
+<footer>Mohd Razali Faridah et al. (2025), <a href="https://doi.org/10.1016/j.fochx.2025.102583">Comparison of the physicochemical properties of palm-based shortenings of various melting temperatures and animal fats</a>, <i>Food Chemistry: X</i> 28, 102583. © 2025 The Authors, published by Elsevier. Table 3 subset transcribed, reformatted and visualised under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Gastronomica software under Apache 2.0 · AI-assisted development.</footer>
+</section>
+</main>
+<script>
+'use strict';
+const samples=@@LANDMARKS@@;
+const $=id=>document.getElementById(id);
+const knots=samples.AMF.map(row=>row[0]);
+const colors=['#7ed5cc','#ffb570'];
+const fmt=(n,k=2)=>n.toLocaleString('en-US',{minimumFractionDigits:k,maximumFractionDigits:k});
+const signed=n=>(n>0?'+':'')+fmt(n,3);
+const pairs=[['a','A'],['b','B']];
+let settings=null;
+function at(name,t,grams){
+  const rows=samples[name];
+  if(t<10||t>35)throw Error('Temperature exceeds assay range');
+  const hi=Math.max(1,knots.findIndex(v=>v>=t)),b=rows[hi],a=rows[hi-1];
+  const f=(t-a[0])/(b[0]-a[0]);
+  const blend=i=>t===b[0]?b[i]:a[i]+f*(b[i]-a[i]);
+  const n=blend(1),d=blend(3);
+  return {n,d,solid:grams*10*n,energy:grams*rows[0][5]*(rows[0][3]-d)/100};
+}
+function read(){
+  const m=+$('mass').value,from=Math.round(10*+$('start').value),to=Math.round(10*+$('end').value);
+  const error=!$('mass').validity.valid?'Enter 0.1–1,000 g per sample in steps of 0.1 g.':
+    !$('start').validity.valid||!$('end').validity.valid?'Enter temperatures from 10 to 35 °C in steps of 0.1 °C.':
+    from>to?'Choose a target at or above the start. This assay does not predict cooling.':'';
+  $('message').textContent=error?error+' The plots retain the last valid settings.':'';
+  $('export').disabled=!!error;
+  if(error)return;
+  settings={m,from,to,a:$('a').value,b:$('b').value};
+  const t=+$('temp').value;
+  $('temp').min=from;$('temp').max=to;$('temp').value=Math.min(to,Math.max(from,t));
+  $('temp').disabled=from===to;
+  draw();
+}
+function plot(field,t){
+  const svg=$(field),w=svg.clientWidth,h=svg.clientHeight;
+  const l=56,r=w-14,y0=h-29,y1=14,x=v=>l+(v-10)*(r-l)/25;
+  const tracks=pairs.map(([id])=>knots.map(v=>at(settings[id],v,settings.m)[field]));
+  const max=Math.max(...tracks.flat()),factor=10**Math.floor(Math.log10(max));
+  const hi=Math.ceil(max/factor*2)*factor/2;
+  const y=v=>y0-(y0-y1)*v/hi;
+  const axis=v=>String(Number(v.toPrecision(6)));
+  let html='<rect x="'+x(settings.from/10)+'" y="'+y1+'" width="'+(x(settings.to/10)-x(settings.from/10))+'" height="'+(y0-y1)+'" fill="#203945"/>';
+  for(let i=0;i<=4;i++){
+    const v=hi*i/4,Y=y(v);
+    html+='<path d="M'+l+' '+Y+'H'+r+'" stroke="#39535e"/><text x="'+(l-8)+'" y="'+(Y+4)+'" text-anchor="end">'+axis(v)+'</text>';
+  }
+  for(const v of knots)html+='<text x="'+x(v)+'" y="'+(y0+21)+'" text-anchor="middle">'+v+'°</text>';
+  for(let j=0;j<2;j++){
+    const pts=tracks[j].map((v,i)=>[x(knots[i]),y(v)]);
+    html+='<polyline fill="none" points="'+pts.join(' ')+'" stroke="'+colors[j]+'" stroke-width="2.3" stroke-dasharray="'+(j?'7 4':'none')+'"/>';
+    for(const [a,b] of pts)html+=j?'<rect x="'+(a-3.5)+'" y="'+(b-3.5)+'" width="7" height="7" fill="'+colors[j]+'"/>':
+      '<circle cx="'+a+'" cy="'+b+'" r="4.5" fill="'+colors[j]+'"/>';
+  }
+  html+='<path d="M'+x(t)+' '+(y1-5)+'V'+(y0+5)+'" stroke="#fff6dc" stroke-width="1.4"/>';
+  pairs.forEach(([id],j)=>{
+    const value=at(settings[id],t,settings.m)[field];
+    html+='<circle cx="'+x(t)+'" cy="'+y(value)+'" r="'+(j?4:6.5)+'" fill="#132733" stroke-width="2.4" stroke="'+colors[j]+'"/>';
+  });
+  svg.innerHTML=html;
+}
+function draw(){
+  const s=settings,t=+$('temp').value/10;
+  $('current').textContent=t.toFixed(1)+' °C';$('temp').setAttribute('aria-valuetext',$('current').textContent);
+  $('status').textContent=(knots.includes(t)?'At an assay temperature':'Interpolated between assays')+'  ·  '+s.m+' g each  ·  '+s.from/10+'–'+s.to/10+' °C';
+  const values=[];
+  for(const [id,label] of pairs){
+    const v=at(s[id],t,s.m),base=at(s[id],s.from/10,s.m);values.push(v);
+    const name=label+' · '+s[id];
+    $(id+'n').innerHTML=name+'<strong>'+fmt(v.solid)+' mg</strong>'+fmt(v.n)+' % apparent';
+    $(id+'e').innerHTML=name+'<strong>'+fmt(v.energy,3)+' J</strong>'+fmt(v.energy-base.energy,3)+' J from start';
+  }
+  $('diffMass').textContent='B − A    '+signed(values[1].solid-values[0].solid)+' mg';
+  $('diffEnergy').textContent='B − A    '+signed(values[1].energy-values[0].energy)+' J';
+  plot('solid',t);plot('energy',t);
+}
+function seek(t){$('temp').value=Math.max(settings.from,Math.min(settings.to,t));draw()}
+for(const id of ['a','b','mass','start','end'])$(id).oninput=read;
+$('temp').oninput=draw;
+$('from').onclick=()=>seek(settings.from);$('to').onclick=()=>seek(settings.to);
+for(const id of ['solid','energy'])$(id).onclick=e=>{
+  const rect=$(id).getBoundingClientRect();
+  seek(Math.round(100+250*(e.clientX-rect.left-56)/(rect.width-70)));
+};
+$('reset').onclick=()=>{
+  for(const [id,v] of Object.entries({a:'AMF',b:'AMF41',mass:20,start:10,end:35}))$(id).value=v;
+  read();seek(200);
+};
+$('export').onclick=()=>{
+  const s=settings;
+  const rows=['arm,material,mass_g,start_C,target_C,temperature_C,assay_basis,pNMR_pct,DSC_pct,H_J_g,apparent_solid_mg,excess_from_10C_J,excess_from_start_J,source,licence'];
+  for(let k=s.from;k<=s.to;k++)for(const [id,label] of pairs){
+    const name=s[id],T=k/10,v=at(name,T,s.m);
+    rows.push([label,name,s.m,s.from/10,s.to/10,T,knots.includes(T)?'source_temperature':'linear_interpolation',v.n,v.d,samples[name][0][5],v.solid,v.energy,
+      v.energy-at(name,s.from/10,s.m).energy,'Gerlei et al. 2024 Tables 3-4 https://doi.org/10.3390/foods13203305','CC BY 4.0 https://creativecommons.org/licenses/by/4.0/'].join(','));
+  }
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'text/csv'}));
+  link.download='Milk-fat-assays.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+};
+for(const [name,rows] of Object.entries(samples)){
+  for(const [t,n,dn,d,dd] of rows){
+    const tr=$('raw').insertRow();
+    for(const value of [name,t,fmt(n)+' ± '+fmt(dn),fmt(d)+' ± '+fmt(dd)])tr.insertCell().textContent=value;
+  }
+  $('enthalpy').textContent+=name+' melting scale H = '+fmt(rows[0][5])+' ± '+fmt(rows[0][6])+' J/g. ';
+}
+const extracts=@@EXTRACTS@@;
+const observedTimes=extracts.beef.map(row=>row[0]);
+function reading(row){return row?fmt(row[1])+' ± '+fmt(row[2]):'n.d.'}
+for(const t of observedTimes){
+  $('bath').add(new Option(t+' °C',t));
+  const tr=$('animalRows').insertRow();
+  tr.insertCell().textContent=t;
+  for(const data of Object.values(extracts))tr.insertCell().textContent=reading(data.find(v=>v[0]===t));
+}
+function displayExtract(){
+  const t=+$('bath').value;
+  $('observations').replaceChildren();
+  for(const [key,rows] of Object.entries(extracts)){
+    const obs=rows.find(v=>v[0]===t),item=document.createElement('div');
+    item.innerHTML='<div class="line"><span class="tag">'+key+'</span><strong>'+reading(obs)+(obs?' %':'')+'</strong></div>'+
+      (obs?'<div class="bar"><span style="width:'+obs[1]+'%"></span></div>':'<p class="small">No numerical reading</p>');
+    $('observations').append(item);
+  }
+  for(const row of $('animalRows').rows)row.classList.toggle('chosen',+row.cells[0].textContent===t);
+}
+$('extractCSV').onclick=()=>{
+  const rows=['sample,temp_C,sfc_pct,sfc_sd_percentage_points,replicates,source,licence'];
+  for(const [key,values] of Object.entries(extracts))for(const [t,mean,sd] of values)
+    rows.push([key,t,fmt(mean),fmt(sd),3,'Faridah et al. 2025 Table 3 https://doi.org/10.1016/j.fochx.2025.102583','CC BY 4.0 https://creativecommons.org/licenses/by/4.0/'].join(','));
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'text/csv'}));
+  link.download='Extracts-TD-NMR.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+};
+$('bath').value=25;$('bath').onchange=displayExtract;displayExtract();
+for(const id of ['milk','animal'])$(id).onclick=()=>{
+  $('dairy').hidden=id!=='milk';$('extracts').hidden=id==='milk';
+  for(const button of ['milk','animal'])$(button).setAttribute('aria-pressed',button===id?'true':'false');
+  if(id==='milk')draw();
+};
+window.addEventListener('resize',()=>{if(!$('dairy').hidden)draw()});read();
+</script>
+</html>

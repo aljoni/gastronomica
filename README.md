@@ -1,5 +1,13 @@
 # Gastronomica · Computational research
 
+## [Lipids X · What moves, what remains?](research/lipids-x/README.md)
+
+[![Matched heating in two fixed arrays](research/lipids-x/plates/Heating.jpg)](research/lipids-x/plates/Heating.png)
+
+Which sample ends up warmer? Try two starting temperatures, edit the camera shot and reproduce the result. Investigate the separate case of a liquid film changing direction on a warm support.
+
+**[Download the offline laboratory](https://raw.githubusercontent.com/aljoni/gastronomica/research/lipids-x/research/lipids-x/downloads/Lipids-X.zip)** · [Checksums](research/lipids-x/downloads/SHA256SUMS) · [Experiments](research/lipids-x/README.md) · [Reproduction](research/lipids-x/README.md#reproduce) · [Verification](research/lipids-x/Verification.md)
+
 ## [Lipids IX · What survives a cycle?](research/lipids-ix/README.md)
 
 [![Thermal bands during two cycles](research/lipids-ix/plates/Return.jpg)](research/lipids-ix/plates/Return.png)

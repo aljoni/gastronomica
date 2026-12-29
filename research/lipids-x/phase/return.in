@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>What cooling can hide · Gastronomica</title>
+<style>
+:root{color-scheme:dark;--cold:#88dfda;--warm:#ffc381;--mist:#b6cad6;--ink:#fff4df;--rule:#31505d;--paper:#0e2332}
+*{box-sizing:border-box} body{margin:auto;background:#081622;color:var(--ink);font:16px/1.5 system-ui,sans-serif;max-width:1220px;padding:2rem 3vw}
+h1,h2{font:normal clamp(32px,5vw,64px)/1.15 Georgia,serif;margin:.25em 0}h2{font-size:clamp(25px,4vw,40px)}
+p{max-width:84ch;margin:8px 0 20px;color:var(--mist)}em{font-style:normal;font-weight:600;color:var(--cold)}
+b{color:var(--warm)}small,.kicker, label{color:var(--mist);font-size:.87rem}.kicker{letter-spacing:.13em;color:var(--cold);font-weight:600}
+button,select{cursor:pointer;border:1px solid #567082;border-radius:6px;padding:.48em .75em;background:var(--paper);color:var(--ink);font:inherit;max-width:100%}
+button:hover,select:hover{border-color:var(--cold)}#play{background:var(--cold);color:#071620;min-width:5em}
+select{display:block;margin-top:4px;font-size:1rem} input{accent-color:var(--cold);width:100%;min-height:28px}
+.row{display:flex;align-items:end;gap:1em;flex-wrap:wrap}.row label{max-width:100%}
+figure{margin:18px 0;border-block:1px solid var(--rule);padding:12px 0}
+svg{display:block;width:100%;height:auto} text{font:15px system-ui,sans-serif;fill:var(--mist)}
+#clock{margin-left:auto;font-variant-numeric:tabular-nums}#seek{margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:right}
+td,th{padding:6px 10px}tr{border-bottom:1px solid var(--rule)}th{font-weight:500;color:var(--mist)}
+th:first-child,td:first-child{text-align:left}td:nth-child(2){color:var(--cold)}td:last-child{color:var(--warm)}
+#interpretation{border-left:3px solid var(--warm);padding:2px 20px;margin:18px 0}
+article{padding-top:20px;margin-top:35px;border-top:1px solid var(--rule)}
+a{color:var(--cold)}details{margin-block:1em}summary{cursor:pointer;color:var(--cold)}
+@media(max-width:680px){body{padding-top:15px}.row{gap:.65em}td,th{padding:6px 3px;font-size:14px}#clock{margin:0;font-size:14px}}
+</style>
+<main>
+<header class=kicker>GASTRONOMICA  /  LIPIDS X  ·  PHASE STUDY</header>
+<h1>What cooling can hide</h1>
+<p id=subtitle></p>
+<div class=row>
+<label>Return law<select id=law>
+<option value=constant>Constant rate · 2 K lag</option>
+<option value=delayed>Age dependent · 2 K lag</option>
+<option value=noLag>Constant rate · no lag</option>
+<option value=arrested>No return</option>
+<option value=reversible>Reversible limit</option>
+</select></label>
+<label>Comparison withdrawal<select id=draw>
+<option value=blind>Hidden thresholds + base</option>
+<option value=half>Half from first interval</option>
+<option value=first>First interval · uniform</option>
+<option value=low>First interval · lowest first</option>
+<option value=high>First interval · highest first</option>
+<option value=slowHalf>Half · slower residue</option>
+<option value=intact>Intact control</option>
+</select></label>
+<label>History after draw<select id=protocol>
+<option value=partial>10 → 20 → 10 °C</option>
+<option value=full>35 → 10 → 35 → 10 °C</option>
+</select></label>
+<label>Quantity<select id=field>
+<option value=2>Phase heat per hold (J)</option>
+<option value=1>Total heat per hold (J)</option>
+<option value=3>Liquid remaining (g)</option>
+<option value=4>Excess in cell (J)</option>
+</select></label>
+</div>
+<figure>
+<div><em>— Base withdrawal</em>　 <b>┄ Comparison</b>　<small>Markers show recorded states. Coincident curves overlap.</small></div>
+<svg id=plot role=img aria-label="Compared calculations, successive 100 second holds"></svg>
+<input type=range min=1 max=300 value=100 step=1 id=seek aria-label="Time in seconds">
+<div class=row>
+<button id=play>Play</button><button id=reset>Rewind</button>
+<label>Rate<select id=speed><option>1</option><option selected>12</option><option>24</option></select></label>
+<button id=export>Export pair CSV</button>
+<output id=clock></output>
+</div>
+</figure>
+<table>
+<thead><tr><th>Current reading</th><th>Base</th><th>Comparison</th></tr></thead>
+<tbody id=values></tbody>
+</table>
+<p id=interpretation></p>
+<details><summary>Reading this experiment</summary>
+<p>At 20 °C, 11.520 g was already liquid at 10 °C and 5.702 g changed phase between 10 and 20 °C. The latter is the first interval. The base draw removes only original liquid. The hidden draw takes liquid from the first interval at thresholds ≤12 °C and makes up the balance from the base. With a 2 K lag, these thresholds cannot crystallise at or above 10 °C in this model. Compare with the no-lag law or switch to excess energy. “Slower residue” halves the freezing rate coefficient for that comparison only.</p>
+<p>The inference compares the first 100 s direct cooling segment against a separate intact control. It assumes the withdrawal samples the first interval uniformly and the remaining population responds as before. A ±1 J perturbation on each transition heat tests sensitivity. Outside the assumptions the estimate can be negative or exceed the draw. No clipping. Full cycles include several responding intervals so that estimator is withheld.</p>
+<p>Each block is a 100 s imposed temperature clamp. Heat resets at each boundary with the sensible jump in the first sample. Positive means into the specimen. Every second is recorded. Segments join samples only within a hold. Playback is retrospective. Recalculate interventions using Pairs.java. No rate, mobility, crystal identity or cookware prediction is measured here. See the research note for parameter sources and thermodynamic assumptions.</p></details>
+<article>
+<div class=kicker>WHOLE BUTTER  /  SEPARATE THERMAL CHALLENGE</div>
+<h2>How far does warmth penetrate?</h2>
+<p>20 g fixed slab, initially 4 °C, against a 10 °C support. The opposite face is insulated. Explore 128 cell centres and three assumed contact conductances. These are closed warming calculations with one effective enthalpy slope. No local crystal fraction, release or mobility inferred.</p>
+<label>Compared contact conductance in W/(m² K)<select id=contact><option>11</option><option selected>110</option><option>1100</option></select></label>
+<figure>
+<em>— Reference 11</em>　<b>┄ Comparison</b>　 <small>Temperature in °C</small>
+<svg id=profile role=img aria-label="Whole butter temperature versus depth below heated face"></svg>
+<div class=row><label style="flex:1">Elapsed time · 5 s records<input type=range min=1 max=180 value=60 id=moment></label>
+<label style="flex:1">Cell from support · 1 through 128<input type=range min=1 max=128 value=1 id=cell></label></div>
+<output id=probe></output>
+</figure>
+<p>Temperature marks denote cell centres. Lines connect those points. Contact and insulated boundaries are not directly sampled by the markers. Apparent properties from <a href="https://mro.massey.ac.nz/items/401f64b1-9260-4894-9d0f-868b2e823477">Nahid (2007)</a>, B16 thawing approximation. This configuration and thermal history are unvalidated.</p>
+</article>
+<article>
+<div class=kicker>EXPERIMENTAL CHALLENGE  /  PALM FRACTIONS</div>
+<h2>Can a constant rate explain the shape?</h2>
+<p>Separate experiment. The 10 °C pNMR traces accelerate after an initial burst. Compare a single constant rate against an elapsed-time rate after conditioning on the second plotted marker. The shaded suffix was excluded from fitting. Both plots were seen before analysis.</p>
+<label>Measured fraction<select id=fraction><option value=PS>Stearin</option><option value=PO>Olein</option></select></label>
+<figure>
+<em>— Age dependent</em>　<b>┄ Constant rate</b>　 ● Digitised signal
+<svg id=palm role=img aria-label="Solid fat content in percent versus minutes"></svg>
+<div id=errors></div>
+</figure>
+<p>Exploratory comparison within two series. No transfer of rates into dairy. The paper gives conflicting initial melt temperatures. Pixel precision does not include experimental uncertainty. Source and adapted points under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, <a href="https://doi.org/10.3390/molecules18011036">Zhang et al. (2013) Comparative Analysis of Thermal Behavior, Isothermal Crystallization Kinetics and Polymorphism of Palm Oil Fractions. © 2013 the authors. Licensee MDPI, Basel, Switzerland. Figs 5–6</a>. Filled-square centres digitised and fits added by this study.</p>
+</article>
+<small>Phase landmarks adapted from <a href="https://doi.org/10.3390/foods13203305">Gerlei et al. (2024), Tables 3–4</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. New band weights and simulated histories. No endorsement implied.<br>Offline research instrument · AI-assisted development · No independent physical validation or food safety qualification</small>
+</main>
+<script>
+"use strict";
+const D=__RECORDS__;
+const $=id=>document.getElementById(id), fmt=(x,n=3)=>x.toFixed(n);
+const cold="#88dfda",warm="#ffc381",cream="#fff4df",mist="#31505d";
+const val=id=>$(id).value;
+let timer=null,coord;
+function pair(){
+  const key=val("law")+"."+val("protocol")+".";
+  return [D.records[key+"base"],D.records[key+val("draw")]];
+}
+function add(root,kind,attrs,words){
+  const el=document.createElementNS("http://www.w3.org/2000/svg",kind);
+  for(let k in attrs)el.setAttribute(k,attrs[k]);
+  if(words!=null)el.textContent=words;
+  root.appendChild(el);return el;
+}
+function graph(root,max,lo,hi){
+  root.replaceChildren();
+  const w=Math.max(440,root.clientWidth), h=300, L=70,R=w-22, T=45,B=h-38;
+  root.setAttribute("viewBox","0 0 "+w+" "+h);
+  const x=t=>L+(R-L)*t/max,y=u=>B-(B-T)*(u-lo)/(hi-lo);
+  function line(x1,y1,x2,y2,stroke=mist){return add(root,"line",{x1,y1,x2,y2,stroke});}
+  function text(x,y,v,a="middle"){return add(root,"text",{x,y,"text-anchor":a},v);}
+  for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4; line(L,y(v),R,y(v));text(L-9,y(v)+5,fmt(v,hi-lo<20?1:0),"end");}
+  function curve(points,col,dashes){
+    add(root,"polyline",{points:points.map(a=>x(a[0])+","+y(a[1])).join(" "),fill:"none",stroke:col,"stroke-width":2.6,"stroke-dasharray":dashes?"6 5":"none"});
+  }
+  return {line,text,curve,x,y,T,B,L,R};
+}
+function chart(){
+  const [a,b]=pair(),n=a.seq.length,j=+val("field");
+  $("seek").max=n;
+  const points=a.seq.concat(b.seq).map(r=>r[j]),hi=Math.ceil(Math.max(...points)),lo=Math.floor(Math.min(...points));
+  coord=graph($("plot"),n,j<3 ? Math.min(lo,-1) : lo,Math.max(hi,lo+1));
+  const {x,y,line,text,curve,T,B}=coord;
+  for(let i=0;i<n;i+=100){
+    line(x(i),T,x(i),B);text(x(i),B+23,i);
+    text(x(i+50),25,a.seq[i][0]+" °C");
+    [a,b].forEach((rec,k)=>curve(rec.seq.slice(i,i+100).map((q,s)=>[i+s+1,q[j]]),k?warm:cold,k));
+  }
+  text(x(n),B+23,n+" s");
+  line(x(n),T,x(n),B);
+  add($("plot"),"g",{id:"marks"});
+  update();
+}
+function update(){
+  const t=+val("seek"),j=+val("field"),[a,b]=pair(),z=t-1,{x,y,T,B}=coord;
+  $("marks").replaceChildren();
+  add($("marks"),"line",{x1:x(t),x2:x(t),y1:T,y2:B,stroke:cream,"stroke-opacity":.8});
+  [a,b].forEach((rec,k)=>add($("marks"),"circle",{cx:x(t),cy:y(rec.seq[z][j]),r:k?3:5,fill:k?warm:cold}));
+  $("clock").textContent=t+" s · "+a.seq[z][0]+" °C · recorded";
+  const rows=[["Total heat in hold (J)",1],["Phase heat in hold (J)",2],["Liquid in cell (g)",3],["Excess in cell (J)",4],["Draw from first interval (g)","first"],["Energy in packet (J)","packet"]];
+  $("values").replaceChildren();
+  for(const [name,key] of rows){
+    let tr=$("values").insertRow();tr.insertCell().textContent=name;
+    for(const r of [a,b])tr.insertCell().textContent=fmt(typeof key=="number"?r.seq[z][key]:r[key]);
+  }
+  let note="For the paired estimate, choose the direct 10 °C return and a time in the first 100 s.";
+  if(val("protocol")=="partial" && t<=100){
+    const u=-D.records[val("law")+".partial.intact"].seq[z][2],v=-b.seq[z][2];
+    note="Transition heat too small to estimate the draw under the ±1 J challenge.";
+    if(u>1){
+      let mass=(p,q)=>5.702*(1-q/p);
+      const ends=[1,-1].flatMap(d=>[mass(u+d,v+1),mass(u+d,v-1)]);
+      note="If the first interval was sampled uniformly and the return law was unchanged, the paired heat signal would suggest "+fmt(mass(u,v))+" g from it ("+fmt(Math.min(...ends))+" to "+fmt(Math.max(...ends))+" g at ±1 J). Actual imposed amount "+fmt(b.first)+" g.";
+    }
+  }
+  $("interpretation").textContent=note;
+}
+function pause(){clearInterval(timer);timer=null;$("play").textContent="Play";}
+$("play").onclick=()=>{
+  if(timer!=null){pause();return;}
+  if(+val("seek")===+$("seek").max)$("seek").value=1;
+  $("play").textContent="Pause";
+  timer=setInterval(()=>{$("seek").stepUp();update();if(+val("seek")===+$("seek").max)pause();},1000/+val("speed"));
+};
+$("reset").onclick=()=>{pause();$("seek").value=1;update();};
+$("seek").oninput=()=>{pause();update();};
+for(const k of ["draw","law","field","protocol","speed"])$(k).onchange=()=>{pause();chart();};
+$("export").onclick=()=>{
+  let rows=["return,draw,protocol,thresholds_per_interval,withdrawal_g,elapsed_s,C,Q_J,Q_phase_J,liquid_g,excess_J,draw_first_g,packet_J"];
+  pair().forEach((r,i)=>r.seq.forEach((v,z)=>{
+    const d=i?val("draw"):"base";
+    rows.push([val("law"),d,val("protocol"),D.n,d=="intact"?0:D.draw,z+1,...v,r.first,r.packet].join(","));
+  }));
+  const a=document.createElement("a");a.download="matched-return.csv";a.href=URL.createObjectURL(new Blob([rows.join("\n")+"\n"],{type:"text/csv"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+function palm(){
+  const key=val("fraction"),data=D.obs[key],f=D.fits[key],n=data[data.length-1][0],root=$("palm");
+  let {x,y,line,text,T,B,R,curve}=graph(root,n,0,80);
+  const cut=x(f.fit_through_min);
+  add(root,"rect",{x:cut,y:T,width:R-cut,height:B-T,fill:"#7094a6",opacity:.18});
+  text(x(n*.8),24,"Held out");text(x(0),24,"SFC (%)","start");
+  for(let i=0;i<=5;i++)text(x(i*n/5),B+22,i===5?n+" min":i*n/5);
+  for(const name of ["constant","age"]){
+    const m=f[name],pts=[];
+    for(let i=0;i<=250;i++){
+      let dt=(n-m.t0_min)*i/250;
+      pts.push([m.t0_min+dt,m.start_pp+(m.asymptote_pp-m.start_pp)*-Math.expm1(-Math.pow(dt/m.tau_min,m.n))]);
+    }
+    curve(pts,name=="age"?cold:warm,name=="constant");
+  }
+  for(const [t,v] of data)add(root,"circle",{cx:x(t),cy:y(v),r:3,fill:cream,stroke:"#10212e"});
+  $("errors").textContent="Held-out root mean square error in percentage points · age dependent "+fmt(f.age.rmse_test_pp,2)+" · constant rate "+fmt(f.constant.rmse_test_pp,2);
+}
+$("subtitle").textContent="A 20 g anhydrous milk-fat proxy warms from 10 to 20 °C. Remove "+D.draw+" g in two different ways, then replay the calculated thermal response. The intact control keeps its full mass. Synthetic return laws · "+D.n+" thresholds per interval · one uniform temperature.";
+function profile(){
+  const root=$("profile"),{x,y,T,B,text,line,curve}=graph(root,10,4,10);
+  const j=+val("cell")-1,i=+val("moment")-1,h=val("contact"),z=k=>10*(k+.5)/128;
+  for(let k=0;k<=5;k++)text(x(2*k),B+22,k==5?"10 mm":2*k);
+  text(x(0),23,"Heated face","start");text(x(10),23,"Insulated","end");
+  line(x(z(j)),T,x(z(j)),B,cream);
+  const tracked=[D.slabs["11"][i],D.slabs[h][i]];
+  tracked.forEach((seq,idx)=>{
+    const p=seq.slice(5).reverse(),c=idx?warm:cold;
+    curve(p.map((v,k)=>[z(k),v]),c,idx);
+    add(root,"circle",{cx:x(z(j)),cy:y(p[j]),r:idx?3:5,fill:c});
+  });
+  $("probe").textContent=tracked[0][0]+" s · Cell "+(j+1)+" at "+fmt(z(j),3)+" mm · "+tracked.map(r=>fmt(r[132-j])+" °C").join(" vs ")+" · total heat "+tracked.map(r=>fmt(r[3],2)+" J").join(" vs ");
+}
+for(const id of ["contact","moment","cell"])$(id).oninput=profile;
+$("fraction").onchange=palm;
+window.onresize=()=>{chart();palm();profile();};chart();palm();profile();
+</script>
+</html>

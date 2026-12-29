@@ -1,0 +1,199 @@
+{
+  "turn": {
+    "left45_mg": 1965.3840140256589,
+    "left120_mg": 1309.9981123532714,
+    "max_label_gap_mg": 100.4041351726429,
+    "peak_temperature_span_K": 2.541614677491765,
+    "steps": 10545,
+    "dissipation_uJ": 4.410413654699769,
+    "max_mass_kg": 3.686287386450715e-18,
+    "max_energy_J": 5.723633857314522e-12,
+    "left_gap_to_n96": 0.05580709873856904,
+    "left_gap_to_t4": 0.08594272400046066
+  },
+  "hold": {
+    "left45_mg": 1965.3840140256589,
+    "left120_mg": 1994.613309857149,
+    "max_label_gap_mg": 53.92015680378441,
+    "peak_temperature_span_K": 3.0228112195942742,
+    "steps": 11455,
+    "dissipation_uJ": 0.9456896363543406,
+    "max_mass_kg": 8.239936510889834e-18,
+    "max_energy_J": 3.017636101664955e-12
+  },
+  "cool": {
+    "left45_mg": 1956.0805577307867,
+    "left120_mg": 1320.8423194866657,
+    "max_label_gap_mg": 98.87806563274462,
+    "peak_temperature_span_K": 3.5848231050295e-08,
+    "steps": 7956,
+    "dissipation_uJ": 4.309405206520239,
+    "max_mass_kg": 3.2526065174565133e-18,
+    "max_energy_J": 2.635096317310428e-12
+  },
+  "fixed": {
+    "left45_mg": 1975.6860343050075,
+    "left120_mg": 1309.5743256326919,
+    "max_label_gap_mg": 101.1115990381866,
+    "peak_temperature_span_K": 2.758135910989317,
+    "steps": 11413,
+    "dissipation_uJ": 4.519824038262585,
+    "max_mass_kg": 3.903127820947816e-18,
+    "max_energy_J": 2.8543181290345597e-12
+  },
+  "level": {
+    "left45_mg": 1649.52,
+    "left120_mg": 1649.52,
+    "max_label_gap_mg": 2.1316282072803006e-13,
+    "peak_temperature_span_K": 0.0,
+    "steps": 4706,
+    "dissipation_uJ": 0.0,
+    "max_mass_kg": 0.0,
+    "max_energy_J": 1.4779288903810084e-12
+  },
+  "strong": {
+    "left45_mg": 1972.759450989866,
+    "left120_mg": 1308.1994138001655,
+    "max_label_gap_mg": 100.48328599842507,
+    "peak_temperature_span_K": 2.1066621639975054,
+    "steps": 11646,
+    "dissipation_uJ": 4.488925014571839,
+    "max_mass_kg": 6.071532165918825e-18,
+    "max_energy_J": 3.7189941406935885e-12
+  },
+  "weak": {
+    "left45_mg": 1958.5033193766244,
+    "left120_mg": 1316.1776378795385,
+    "max_label_gap_mg": 99.36174574140048,
+    "peak_temperature_span_K": 0.9515207830516701,
+    "steps": 8737,
+    "dissipation_uJ": 4.336300182384703,
+    "max_mass_kg": 2.3852447794681098e-18,
+    "max_energy_J": 2.934600736785413e-12
+  },
+  "first": {
+    "left45_mg": 1960.3252341613227,
+    "left120_mg": 1315.0086411389655,
+    "max_label_gap_mg": 99.81589273570938,
+    "peak_temperature_span_K": 1.0958399747396186,
+    "steps": 9003,
+    "dissipation_uJ": 4.355837840588598,
+    "max_mass_kg": 3.0357660829594124e-18,
+    "max_energy_J": 3.0797537558250243e-12
+  },
+  "second": {
+    "left45_mg": 1990.8144720495034,
+    "left120_mg": 1304.3080751215025,
+    "max_label_gap_mg": 102.92292368950025,
+    "peak_temperature_span_K": 1.3639900073987334,
+    "steps": 20551,
+    "dissipation_uJ": 4.683032747199507,
+    "max_mass_kg": 3.2526065174565133e-18,
+    "max_energy_J": 4.139748622838859e-12
+  },
+  "cold": {
+    "left45_mg": 1988.9808745894968,
+    "left120_mg": 1324.7609433722555,
+    "max_label_gap_mg": 101.026602572285,
+    "peak_temperature_span_K": 4.5493115131712045,
+    "steps": 11764,
+    "dissipation_uJ": 4.4406304095017965,
+    "max_mass_kg": 5.637851296924623e-18,
+    "max_energy_J": 2.4835904817097076e-12
+  },
+  "n24": {
+    "left45_mg": 1965.4020128408529,
+    "left120_mg": 1309.990607602023,
+    "max_label_gap_mg": 139.95426172836602,
+    "peak_temperature_span_K": 2.4702857036204406,
+    "steps": 2583,
+    "dissipation_uJ": 4.4047231057440275,
+    "max_mass_kg": 1.951563910473908e-18,
+    "max_energy_J": 3.4948095324383076e-12,
+    "left_gap_to_turn": 0.21903208021376486
+  },
+  "n96": {
+    "left45_mg": 1965.3802681676489,
+    "left120_mg": 1310.000512983472,
+    "max_label_gap_mg": 72.83055777142731,
+    "peak_temperature_span_K": 2.570057331398516,
+    "steps": 42798,
+    "dissipation_uJ": 4.411844625094567,
+    "max_mass_kg": 7.589415207398531e-18,
+    "max_energy_J": 5.3184043540682735e-12,
+    "left_gap_to_n192": 0.014376344737229374
+  },
+  "n192": {
+    "left45_mg": 1965.3794259001095,
+    "left120_mg": 1310.0014627946105,
+    "max_label_gap_mg": 52.296735540443215,
+    "peak_temperature_span_K": 2.5791841076739033,
+    "steps": 172632,
+    "dissipation_uJ": 4.412203446246118,
+    "max_mass_kg": 7.15573433840433e-18,
+    "max_energy_J": 2.0761172901689494e-11,
+    "left_gap_to_n384": 0.0039627590940654045
+  },
+  "n384": {
+    "left45_mg": 1965.3792217669488,
+    "left120_mg": 1310.0018873178217,
+    "max_label_gap_mg": 37.0325961318927,
+    "peak_temperature_span_K": 2.5820749835203287,
+    "steps": 693636,
+    "dissipation_uJ": 4.412293253073089,
+    "max_mass_kg": 5.724587470723463e-17,
+    "max_energy_J": 2.1786815380215804e-11
+  },
+  "t4": {
+    "left45_mg": 1965.3704396782484,
+    "left120_mg": 1310.0029928650772,
+    "max_label_gap_mg": 100.53734604589232,
+    "peak_temperature_span_K": 2.5409186094585436,
+    "steps": 21029,
+    "dissipation_uJ": 4.410269310408262,
+    "max_mass_kg": 3.686287386450715e-18,
+    "max_energy_J": 2.5792686722184285e-12,
+    "left_gap_to_t2": 0.04306057068015434
+  },
+  "t2": {
+    "left45_mg": 1965.3636433744898,
+    "left120_mg": 1310.0054380057852,
+    "max_label_gap_mg": 100.60399222522348,
+    "peak_temperature_span_K": 2.5405706267347554,
+    "steps": 41989,
+    "dissipation_uJ": 4.410197041491749,
+    "max_mass_kg": 7.15573433840433e-18,
+    "max_energy_J": 5.5474638503873056e-12,
+    "left_gap_to_t1": 0.021542379784250443
+  },
+  "t1": {
+    "left45_mg": 1965.3602421529658,
+    "left120_mg": 1310.0066615673954,
+    "max_label_gap_mg": 100.63731788124859,
+    "peak_temperature_span_K": 2.540396558099708,
+    "steps": 83907,
+    "dissipation_uJ": 4.4101608745331085,
+    "max_mass_kg": 4.553649124439119e-18,
+    "max_energy_J": 1.5148420182020564e-11
+  },
+  "slow24": {
+    "left45_mg": 1965.3461959681497,
+    "left120_mg": 1310.0105546458867,
+    "max_label_gap_mg": 140.324737142164,
+    "peak_temperature_span_K": 2.4672258974090866,
+    "steps": 5105,
+    "dissipation_uJ": 4.404130167972089,
+    "max_mass_kg": 3.686287386450715e-18,
+    "max_energy_J": 3.228028438558776e-12
+  },
+  "slower24": {
+    "left45_mg": 1965.3181508885198,
+    "left120_mg": 1310.020621870155,
+    "max_label_gap_mg": 140.51141219395575,
+    "peak_temperature_span_K": 2.465695287570732,
+    "steps": 10147,
+    "dissipation_uJ": 4.403832251334345,
+    "max_mass_kg": 3.686287386450715e-18,
+    "max_energy_J": 7.597912975656367e-12
+  }
+}

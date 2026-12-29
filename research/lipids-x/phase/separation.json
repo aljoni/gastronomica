@@ -1,0 +1,24 @@
+{
+  "basis": "GC saturated fraction, conditional common mass basis and no losses",
+  "coupled_composition_reversals": 1,
+  "coupled_infeasible_excluding_interrupted": 3,
+  "coupled_infeasible_one_feed_spread_with_rounding": 4,
+  "coupled_infeasible_two_feed_spreads_with_rounding": 0,
+  "coupled_max_residual_gap_after_one_feed_spread_and_rounding_pp": 0.3599999999999983,
+  "coupled_min_abs_yield_pp_per_feed_pp": 62.11180124223605,
+  "coupled_nominal_max_gap_pp": 2.0799999999999983,
+  "coupled_nominal_min_gap_pp": 1.4499999999999993,
+  "coupled_physical_yield_identified": false,
+  "coupled_rows": 5,
+  "inferred_hardstock_percent": 13.343158372066657,
+  "nominal_blend_box_halfwidth_pp": 0.896,
+  "nominal_blend_minus_GC_pp": -0.30269999999999797,
+  "static_conditional_olein_percent_range": [
+    33.51461590754589,
+    65.83090379008748
+  ],
+  "static_max_abs_yield_pp_per_feed_pp": 6.798096532970769,
+  "static_minimum_contrast_pp": 14.709999999999999,
+  "static_nominal_feasible": 10,
+  "static_rows": 10
+}

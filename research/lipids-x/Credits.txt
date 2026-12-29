@@ -1,0 +1,33 @@
+Gastronomica · Lipids X
+Original research software under the repository Apache-2.0 licence. See LICENSE and NOTICE.
+AI assistance in scientific research, implementation, verification, writing and graphics.
+Data retain their separate rights. No endorsement or culinary validation implied.
+
+CC BY 4.0     https://creativecommons.org/licenses/by/4.0/
+Gerlei et al. (2024) Foods 13, 3305. Tables 3–4. https://doi.org/10.3390/foods13203305
+Selected AMF landmarks converted into artificial populations and simulated histories.
+Schelkow, Peyrow Hedayati, Doß & Böhm (2026), PVA gel relaxation.
+https://doi.org/10.5281/zenodo.21333840
+Faber, Lorke, Heidenreich, Bosserhoff, Boccaccini & Budday (2026), hydrogel axial tests.
+https://doi.org/10.5281/zenodo.18171138
+Selected, resampled and fitted records, derived stresses, diagnostics and new plots.
+
+Faridah et al. (2025) Food Chemistry X 28, 102583. © 2025 The Authors.
+https://doi.org/10.1016/j.fochx.2025.102583
+Selected Table 3 TD-NMR observations and SD adapted, relabelled and plotted.
+Non-detections unquantified, significance labels omitted.
+De Witte et al. (2023) https://doi.org/10.5281/zenodo.10370349
+Separate derived shape and composition diagnostics in the research branch.
+
+CC BY 3.0     https://creativecommons.org/licenses/by/3.0/
+Zhang, Li, Xie, Liang, Su, Liu & Li (2013). Molecules 18, 1036. Comparative Analysis of Thermal Behavior, Isothermal Crystallization Kinetics and Polymorphism of Palm Oil Fractions. © 2013 the authors. Licensee MDPI, Basel, Switzerland.
+https://doi.org/10.3390/molecules18011036
+Palm stearin and olein 10 °C markers digitised and fitted from Figs 5–6. See also Table 3.
+
+Other computational outputs use selected factual parameters from
+Garcia Rojas, Coimbra & Telis-Romero https://doi.org/10.1080/10942912.2011.604889
+Ghosh, Holmes & Povey https://doi.org/10.4172/2157-7110.1000676
+Nahid (2007) https://mro.massey.ac.nz/items/401f64b1-9260-4894-9d0f-868b2e823477
+No third-party articles, scanned tables, source figures, raw workbooks or fonts included.
+Methods, further credits, numerical input registers and limitations
+https://github.com/aljoni/gastronomica/tree/research/lipids-x/research/lipids-x

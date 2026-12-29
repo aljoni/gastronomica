@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>After the turn · Gastronomica / Lipids X</title>
+<style>
+:root{color-scheme:dark;--ground:#0b1317;--pad:#132025;--line:#32474b;--sub:#b0c4c6;--a:#82e1cf;--b:#ffb778;--ivory:#faf3e7}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--ground);color:var(--ivory);font:15px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1280px;padding:20px clamp(12px,3vw,38px) 30px;margin:auto}
+header,.tools,.striphead,.line,.transport,.setting,.key,.numbers,.foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.striphead,.line,.foot{justify-content:space-between}header{border-bottom:1px solid var(--line);padding-bottom:14px}
+.brand,h1,h2{font:400 28px/1.08 Georgia,serif;margin:0}h1{font-size:clamp(36px,4vw,59px);letter-spacing:-.03em}
+h2{font-size:25px}header .brand{font-size:26px}p{margin:0;color:var(--sub)}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0}
+.hero p{max-width:560px}.hero h1{flex-shrink:0}
+small,.small{font-size:13px;color:var(--sub)}
+.kicker{color:var(--a);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+button,select{font:600 14px system-ui;color:var(--ivory);background:#213239;border:1px solid #435961;border-radius:6px;padding:9px 11px;min-height:40px;max-width:100%;cursor:pointer}
+button:hover,select:hover{border-color:var(--a)}:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+button:disabled{opacity:.6;cursor:default}
+#play{background:var(--b);color:var(--ground);border:none;min-width:78px}
+input[type=range]{accent-color:var(--a);height:32px;cursor:pointer;margin:0}
+.transport{border-block:1px solid var(--line);padding:11px 0;margin-bottom:16px}
+.transport output{font:500 18px system-ui;font-variant-numeric:tabular-nums;min-width:75px;text-align:right}
+.transport input{flex:1 1 190px}.tools{justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
+article,.box{background:var(--pad);border:1px solid var(--line);border-radius:10px;padding:clamp(12px,1.6vw,20px)}
+article{--accent:var(--a)}article+article{--accent:var(--b)}.tag{font-weight:750;color:var(--accent);font-size:15px}
+.striphead select{flex:1}.download{border:0;background:none;padding:6px;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.numbers{margin-top:7px;justify-content:space-between;color:var(--sub);font-size:13px}
+.numbers strong{color:var(--ivory);font-size:20px;font-weight:500;display:block}
+.grid canvas{height:148px}canvas{display:block;cursor:crosshair;width:100%;height:175px;touch-action:pan-y}
+.probe{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;border-top:1px solid var(--line);margin:10px 0 0;padding-top:10px;font-size:14px}
+.probe div{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}.probe b{font-weight:550}.probe span{color:var(--sub)}
+.key{gap:8px;color:var(--sub);font-size:13px}.ramp{height:8px;width:88px;background:linear-gradient(90deg,#59bce0,#97d7bc,#ffbc66)}
+.probing{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;margin:4px 0 15px}.probing output{min-width:85px;text-align:right}
+.box{margin-bottom:12px}.chart-labels{display:flex;flex-wrap:wrap;gap:16px;font-weight:600;font-size:13px}
+#va{color:var(--a)}#vb{color:var(--b)}.line p{max-width:66ch}
+details{border-top:1px solid var(--line);padding:14px 0}summary{font-weight:600;color:var(--ivory);cursor:pointer}
+details p{max-width:90ch;margin-top:10px}.foot{font-size:13px;color:var(--sub);border-top:1px solid var(--line);padding-top:16px}
+#notice{font-weight:600;color:var(--b)}#work[aria-busy=true]{opacity:.35;pointer-events:none}
+[hidden]{display:none!important}
+@media(max-width:850px){.hero{align-items:flex-start;flex-direction:column;gap:7px}.hero p{max-width:100%}
+.grid{grid-template-columns:1fr}.transport input{order:5;flex-basis:100%}.transport,.tools,.setting{gap:7px}.striphead{gap:8px}
+.probe{font-size:13px}.numbers strong{font-size:17px}.grid canvas{height:130px}
+button,select{min-height:42px}.key{width:100%}.tools .setting{width:100%;justify-content:space-between}
+header{gap:5px}.kicker{font-size:11px}.numbers{gap:4px}.probing{gap:8px}.hero{padding:15px 0}
+}
+@media(max-width:450px){.transport{justify-content:space-between}.transport button,.transport select{padding:8px;min-width:0}#play{min-width:66px}
+.probe div{flex-direction:column;gap:1px}.striphead .download{font-size:13px}.striphead select{font-size:13px;padding-inline:5px}
+.numbers{font-size:12px}.probing label{font-size:13px}.chart-labels{gap:7px}.setting select{flex:1}
+}
+</style>
+<main>
+<header><div class="brand">Gastronomica</div><div class="kicker">Lipids X &nbsp; / &nbsp; Flow study</div></header>
+<div class="hero"><h1>After the turn</h1><p>Oil covers a thin strip. Raise the right edge, then reverse the incline at 45 seconds. How soon does the liquid change direction? Compare the same moment in both calculations.</p></div>
+<noscript>This offline inspector requires JavaScript and gzip decompression in a modern browser.</noscript>
+<div class="transport">
+<button id="play" type="button">Play</button><button id="start">Start</button><button id="turn">45 s</button>
+<select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value="3">3×</option><option value="6" selected>6×</option><option value="12">12×</option><option value="24">24×</option></select>
+<input id="time" type="range" min="0" max="120" value="68" aria-label="Recorded time in seconds">
+<output id="timeOut" for="time"></output>
+</div>
+<div class="tools">
+<label class="setting">Compare <select id="preset"><option value="base">Hold vs reverse</option><option value="law">Viscosity I vs II</option><option value="mesh">24 vs 384 cells</option><option value="step">Shorter steps</option><option value="custom" disabled>Custom pair</option></select></label>
+<label class="setting">Colour <select id="field"><option value="origin">Left origin</option><option value="heat">Temperature</option><option value="depth">Depth</option></select></label>
+<div class="key"><span id="lo"></span><span class="ramp"></span><span id="hi"></span></div>
+</div>
+<div id="notice" role="status">Opening the two recordings…</div>
+<div class="grid" id="cards"></div>
+<template id="card">
+<article>
+<div class="striphead"><span class="tag"></span><select></select><button class="download">CSV ↓</button></div>
+<div class="numbers">
+<div>Mass on left<strong class="mass"></strong></div>
+<div>Incline<strong class="angle"></strong></div>
+<div>Plate<strong class="plate"></strong></div>
+</div>
+<canvas role="img"></canvas>
+<div class="small pos"></div>
+<div class="probe"></div>
+</article>
+</template>
+<div id="work" aria-busy="true">
+<div class="probing"><label for="probe">Linked probe</label><input type="range" id="probe" min="0" max="768" value="376"><output for="probe" id="depth"></output></div>
+<section class="box">
+<div class="line">
+<h2>Over time</h2>
+<select id="measure" aria-label="History quantity"><option value="0">Mass on left half</option><option value="1">Origin label spread</option></select>
+<div class="chart-labels"><span id="va"></span><span id="vb"></span></div>
+</div>
+<canvas id="history" role="img" aria-label="Time histories. Solid A and dashed B. The time slider selects the same record."></canvas>
+<p id="finding"></p>
+</section>
+<div class="line"><p class="small">Calculated states every second · Local playback only · No independent physical validation</p></div>
+<br>
+<details open><summary>Read the sections</summary>
+<p>Each column represents one computational cell on a closed 120 × 30 mm strip. Height shows liquid depth normal to the plate, enlarged on a 0–2 mm scale. The strip is drawn flat. A positive incline means its right end is higher. Equal colours in both panels mean equal field values.</p>
+<p>Pick a column or move the linked probe with arrow keys. The probe follows position, not individual molecules. Cell numbers follow the zero-based CSV. On unequal meshes the selected columns may have different centres. Positive flux crosses the cell’s right face towards the right. At reversal the new flux is recorded immediately, before the next transport step.</p>
+<p>The strip begins covered in 1 mm of liquid at 32 °C. There is no melting, dry contact line, capillary model or second liquid. Heat exchange uses a finite isothermal support, initially 48 °C except in the viscosity comparison (39 °C). Viscosity laws I and II use different measurement sources. Their difference is a sensitivity test. The smaller-step case reduces the numerical safety factor from 0.8 to 0.1.</p>
+</details>
+<details><summary>Where did the liquid come from?</summary>
+<p>Mass on the left counts all oil now in the first 60 mm. The colour field “Left origin” counts the local percentage that started there. Initially the two halves carry different numerical labels. The calculation transfers fractions of each label between cells.</p>
+<p>For a sharp reference, allocate the current total left-origin mass to each column from the left in order, up to its current capacity. One column can be partly filled by this label. The spread in mg is half the sum of absolute differences between simulated and ordered left-label mass per cell. It measures numerical redistribution relative to that reference. It cannot measure physical diffusion. Try 24 versus 384 cells.</p>
+</details>
+<details><summary>Check the record</summary>
+<p>Each CSV button extracts the selected original solver file, including all 121 times, source masses and the thermal and mechanical ledgers. System totals repeat on each cell row. The chart joins samples only as a visual guide. The probe reads one recorded cell with no time or spatial interpolation.</p>
+<p id="references"></p>
+</details>
+</div>
+<div class="foot"><span>Gastronomica · Experimental science</span><span>Offline reader &nbsp; / &nbsp; AI-assisted development</span></div>
+</main>
+<script>
+'use strict';
+const records=@@RECORDINGS@@;
+const $=id=>document.getElementById(id);
+const presets={base:['hold','turn'],law:['first','second'],mesh:['n24','n384'],step:['turn','t1']};
+const colors=['#82e1cf','#ffb778'];
+let playing=0,generation=0,pair=[],ready=false;
+let startAt,base;
+const stamp=t=>t+' s';
+const unit=(v,n,u)=>v.toFixed(n)+' '+u;
+const signed=(v,n,u)=>(v>0?'+':'')+unit(v,n,u);
+const index=() => +$('time').value;
+const position=() => +$("probe").value/768;
+function pause(){cancelAnimationFrame(playing);playing=0;$('play').textContent='Play'}
+function drawTime(t){$('time').value=t;draw()}
+function tick(now){
+  const t=Math.min(120,base+Math.floor(Math.max(0,now-startAt)*+$('speed').value/1000));
+  if(t!==index())drawTime(t);
+  if(t>=120)pause();else playing=requestAnimationFrame(tick);
+}
+$('play').onclick=()=>{
+  if(!ready)return;
+  if(playing){pause();return}
+  if(index()===120)drawTime(0);
+  base=index();startAt=performance.now();$('play').textContent='Pause';playing=requestAnimationFrame(tick);
+};
+$('speed').onchange=()=>{base=index();startAt=performance.now()};
+function seek(t){pause();drawTime(t)}
+$('time').oninput=()=>seek(index());
+$('start').onclick=()=>seek(0);
+$('turn').onclick=()=>seek(45);
+$('field').onchange=()=>draw();
+$('measure').onchange=()=>draw();
+$('probe').oninput=()=>draw();
+function pick(canvas,e,margin){
+  const r=canvas.getBoundingClientRect();
+  return Math.min(1,Math.max(0,(e.clientX-r.left-margin)/(r.width-margin-12)));
+}
+$('history').onclick=e=>seek(Math.round(120*pick($('history'),e,58)));
+const ui=['A','B'].map((side,j)=>{
+  const el=$('card').content.firstElementChild.cloneNode(true), q=s=>el.querySelector(s);
+  q('.tag').textContent=side;
+  const sel=q('select'), download=q('button'), canvas=q('canvas');
+  sel.id='run'+side;sel.setAttribute('aria-label','Run '+side);
+  download.id='export'+side;download.setAttribute('aria-label','Download '+side+' as CSV');
+  for(const [key,r] of Object.entries(records))sel.add(new Option(r.name,key));
+  sel.onchange=()=>{$('preset').value='custom';load()};
+  download.onclick=()=>{
+    if(!ready)return;
+    const run=pair[j], link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([run.bytes],{type:'text/csv'}));
+    link.download=run.key+'.csv';link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+  };
+  canvas.onclick=e=>{
+    if(!ready)return;
+    const n=pair[j].n,i=Math.min(n-1,Math.floor(pick(canvas,e,44)*n));
+    $('probe').value=Math.floor((i+.5)*768/n);draw();
+  };
+  const cells=['Depth','Temperature','Left origin','Right flux'].map(title=>{
+    const v=document.createElement('div'), b=document.createElement('b'),label=document.createElement('span');
+    label.textContent=title;v.append(label,b);q('.probe').append(v);return b;
+  });
+  $('cards').append(el);
+  return {q,sel,download,canvas,side,cells};
+});
+async function decode(key){
+  const existing=pair.find(p=>p.key===key);
+  if(existing)return existing;
+  const r=records[key];
+  const buffer=Uint8Array.from(atob(r.source), c=>c.charCodeAt(0));
+  const stream=new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const bytes=await new Response(stream).arrayBuffer();
+  const lines=new TextDecoder().decode(bytes).trim().split(/\r?\n/);
+  const values=new Float64Array(121*r.n*8);
+  for(let i=1;i<lines.length;i++){
+    const fields=lines[i].split(',');
+    for(let j=0;j<8;j++)values[(i-1)*8+j]=+fields[[2,3,4,5,6,7,8,13][j]];
+  }
+  return {...r,values,bytes,key};
+}
+async function load(){
+  const id=++generation;
+  pause();ready=false;$('play').disabled=true;$('work').setAttribute('aria-busy','true');
+  $('notice').textContent='Opening the two recordings…';
+  for(const p of ui){p.download.disabled=true;p.q('.numbers').hidden=true;p.canvas.hidden=true;p.q('.probe').hidden=true;p.q('.pos').hidden=true}
+  $('work').hidden=true;
+  try{
+    const chosen=await Promise.all(ui.map(p=>decode(p.sel.value)));
+    if(id!==generation)return;
+    pair=chosen;ready=true;$('work').hidden=false;$('work').setAttribute('aria-busy','false');
+    for(const p of ui){p.download.disabled=false;p.q('.numbers').hidden=false;p.canvas.hidden=false;p.q('.probe').hidden=false;p.q('.pos').hidden=false}
+    $('notice').textContent='';$('play').disabled=false;
+    $('references').textContent=pair.map((r,j)=>ui[j].side+' · '+r.key+'.csv · SHA-256 '+r.sha).join('   /   ');
+    $('references').style.overflowWrap='anywhere';draw();
+  }catch(e){
+    if(id===generation){console.error(e);ready=false;$('notice').textContent='The recording could not be read. Use a browser with gzip DecompressionStream support and a complete copy of this file.'}
+  }
+}
+function preset(){
+  const keys=presets[$('preset').value];
+  ui.forEach((u,j)=>u.sel.value=keys[j]);
+  $('field').value='origin';$('measure').value=$('preset').value==='mesh'?'1':'0';load();
+}
+$('preset').onchange=preset;
+function context(c){
+  const w=c.clientWidth,h=c.clientHeight,k=window.devicePixelRatio||1;
+  c.width=Math.round(w*k);c.height=Math.round(h*k);
+  const g=c.getContext('2d');
+  g.setTransform(k,0,0,k,0,0);
+  g.font='12px system-ui';g.textBaseline='middle';return [g,w,h];
+}
+function text(g,v,x,y,align='left'){g.fillStyle='#b0c4c6';g.textAlign=align;g.fillText(v,x,y)}
+function line(g,x1,y1,x2,y2,c='#34494c'){g.strokeStyle=c;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function rgb(f){
+  const [a,b,t]=f<=.5?[[89,188,224],[151,215,188],f*2]:[[151,215,188],[255,188,102],f*2-1];
+  return 'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')';
+}
+function profile(p,r,s){
+  const [g,w,h]=context(p.canvas), left=44, width=w-left-12, bottom=h-21, high=bottom-10;
+  const x=v=>left+v*width/r.n, y=v=>bottom-v*high/2;
+  const V=r.values,off=s*r.n*8,selected=Math.min(r.n-1,Math.floor(position()*r.n));
+  const heat=$('field').value==='heat',depth=$('field').value==='depth';
+  for(let m=0;m<=2;m++){
+    line(g,left,y(m),w-12,y(m));text(g,m===2?"2 mm":m+"",left-8,y(m),'right');
+  }
+  for(let i=0;i<r.n;i++){
+    const o=off+i*8,value=heat?(V[o+2]-30)/20:depth?V[o+1]/2:V[o+3]/(V[o+3]+V[o+4]);
+    g.fillStyle=rgb(value);
+    const k=window.devicePixelRatio||1,l=Math.round(x(i)*k)/k,right=Math.round(x(i+1)*k)/k;
+    g.fillRect(l,y(V[o+1]),right-l,bottom-y(V[o+1]));
+  }
+  g.strokeStyle='#f8f5ec';g.lineWidth=2;line(g,x(selected+.5),8,x(selected+.5),bottom,'#071219');
+  g.lineWidth=1;line(g,x(selected+.5),8,x(selected+.5),bottom,'white');
+  text(g,'0',left,bottom+14);text(g,'60',x(r.n/2),bottom+14,'center');text(g,'120 mm',w-12,bottom+14,'right');
+  const o=off+selected*8;
+  p.q('.pos').textContent='Index '+selected+' · '+r.n+' cells · centre '+unit(120*(selected+.5)/r.n,3,'mm');
+  p.q('.mass').textContent=unit(r.records[s][0]/1000,4,'g');
+  p.q('.angle').textContent=signed(V[o],1,'°');p.q('.plate').textContent=unit(V[o+6],2,'°C');
+  const fields=[unit(V[o+1],4,'mm'),unit(V[o+2],3,'°C'),unit(100*V[o+3]/(V[o+3]+V[o+4]),2,'%'),signed(V[o+5],3,'mg/s')];
+  p.cells.forEach((v,i)=>v.textContent=fields[i]);
+  p.canvas.setAttribute('aria-label',p.side+' depth profile. '+p.q('.pos').textContent+' · '+fields.join(' · '));
+}
+function chart(s){
+  const m=+$('measure').value,[g,w,h]=context($('history')),left=58,bottom=h-23;
+  const lo=m?0:1200,hi=m?150:2100,units=m?'mg':'g';
+  const x=t=>left+(w-left-12)*t/120,y=v=>bottom-(bottom-14)*(v-lo)/(hi-lo);
+  const value=(v,prec)=>unit(m?v:v/1000,prec,units);
+  for(let j=0;j<4;j++){
+    const v=lo+(hi-lo)*j/3;line(g,left,y(v),w-12,y(v));text(g,value(v,m?0:1),left-8,y(v),'right');
+  }
+  for(const t of [0,45,90,120]){
+    text(g,stamp(t),x(t),bottom+15,t===120?'right':'center');line(g,x(t),14,x(t),bottom);
+  }
+  for(let j=0;j<2;j++){
+    const r=pair[j];
+    g.strokeStyle=colors[j];g.lineWidth=2;g.setLineDash(j?[5,4]:[]);g.beginPath();
+    r.records.forEach((v,k)=>k?g.lineTo(x(k),y(v[m])):g.moveTo(x(k),y(v[m])));
+    g.stroke();g.setLineDash([]);g.lineWidth=1;
+    $('v'+ui[j].side.toLowerCase()).textContent=ui[j].side+(j?'  ┄  ':'  ━  ')+value(r.records[s][m],m?2:5);
+  }
+  line(g,x(s),7,x(s),bottom,'#fffbeb');
+  const peaks=pair.map(r=>Math.max(...r.records.map(v=>v[1])));
+  const delta=pair[1].records[s][m]-pair[0].records[s][m];
+  $('finding').textContent=m?
+    'Peak spread against ordered labels over 120 s · A '+unit(peaks[0],3,'mg')+'  /  B '+unit(peaks[1],3,'mg')+'. Numerical mixing affects local attribution.':
+    'At '+stamp(s)+', B − A on the left half is '+signed(delta,4,'mg')+'. Select origin label spread to inspect the effect of numerical mixing.';
+}
+function draw(){
+  if(!ready)return;
+  const s=index();
+  $('timeOut').textContent=stamp(s);$('depth').textContent=unit(position()*120,2,'mm');
+  $('time').setAttribute('aria-valuetext',stamp(s));$('probe').setAttribute('aria-valuetext',$('depth').textContent);
+  const limits={origin:['0%','100%'],heat:['30 °C','50 °C'],depth:['0 mm','2 mm']}[$('field').value];
+  $('lo').textContent=limits[0];$('hi').textContent=limits[1];
+  ui.forEach((p,j)=>profile(p,pair[j],s));chart(s);
+}
+window.addEventListener('resize',draw);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+preset();
+</script>
+</html>

@@ -1,0 +1,20 @@
+# case,cells,angle_deg,reverse_s(121=never),liquid_C,plate_C,contact_W_m2K,safety,law
+turn,48,0.4,45,32,48,25,0.8,primary
+hold,48,0.4,121,32,48,25,0.8,primary
+cool,48,0.4,45,32,32,25,0.8,primary
+fixed,48,0.4,45,32,48,25,0.8,fixed
+level,48,0,45,32,48,25,0.8,primary
+strong,48,0.4,45,32,48,75,0.8,primary
+weak,48,0.4,45,32,48,5,0.8,primary
+first,48,0.4,45,32,39,25,0.8,primary
+second,48,0.4,45,32,39,25,0.8,second
+cold,48,0.4,45,8,38,25,0.8,cold
+n24,24,0.4,45,32,48,25,0.8,primary
+n96,96,0.4,45,32,48,25,0.8,primary
+n192,192,0.4,45,32,48,25,0.8,primary
+n384,384,0.4,45,32,48,25,0.8,primary
+t4,48,0.4,45,32,48,25,0.4,primary
+t2,48,0.4,45,32,48,25,0.2,primary
+t1,48,0.4,45,32,48,25,0.1,primary
+slow24,24,0.4,45,32,48,25,0.4,primary
+slower24,24,0.4,45,32,48,25,0.2,primary
