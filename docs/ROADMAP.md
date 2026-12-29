@@ -258,3 +258,27 @@ Study high-pressure food processing as its own experimental domain. Require appr
 Preliminary leads for independent critical assessment are [Serrano et al. (2004)](https://pubmed.ncbi.nlm.nih.gov/15377595/) and [Wick et al. (2004)](https://pubmed.ncbi.nlm.nih.gov/15068073/). Verify the actual material, treatment and observation window before use. A laboratory pressure overlap cannot justify astronomical duration, scale or composition.
 
 Support explicit units and coordinate scales, conditioning checks, adaptive resolution and multiscale methods. Verify continuum assumptions and constitutive validity at each scale. A model valid in one regime can refuse another. Keep existing culinary calculations and evidence boundaries intact. This entry adds no numerical work to any experiment.
+
+## Physical appearance and scientific rendering
+
+Permanent research objective. Derive visual appearance from characterised matter and its calculated state. Neither a solver nor a physical shader should select an outcome from an ingredient, brand, recipe or appliance name. Keep the existing illustrative modes. A useful acceptance test is to introduce a previously unnamed material whose physical and optical properties lie within supported domains. Calculate and render it without adding ingredient code. Renaming it alone must leave the numerical state and physical rendering unchanged.
+
+### Five distinct responsibilities
+
+1. **Material evolution** owns geometry, composition, history, temperature and resolved structure. Numerical resolution belongs to this calculation.
+2. **Optical property models** are separately versioned interpretations with independent evidence, uncertainty, units, scales, wavelength ranges and validity domains. Preserve competing models and the option to report missing evidence.
+3. **Rendering inputs and light transport** consume a documented read-only description of surfaces, volumes and optical fields. Include coordinate frames, units, support, resolution, timestamps, interpolation rules, medium boundaries, provenance and missing-field masks. Preserve field export for external scientific and cinematic pipelines and expensive offline rendering at independent image resolutions.
+4. **Observation and presentation** specify camera response, viewing position, display lighting and artistic choices. These settings cannot change the calculated experiment. A physical radiant source that supplies energy belongs in the boundary conditions with an absorption model and energy ledger. Replacing an observational optical model may reuse a saved state when the required physical fields exist. Changing an absorption law used in heating invalidates dependent physical history.
+5. **Scientific diagnostics** retain raw geometry, numerical fields and quantitative scales. Distinguish those views from illustrative colour, physically informed optics and experimentally assessed optics. Label the mode and evidence domain. Permit inspection of the contributing cells, interfaces, physical properties, optical model and assumptions for a visible region. A rendered image is never a scientific restart state.
+
+Investigate combinations of temperature, constituent and moisture distributions, phase shares, crystal morphology, protein state, porosity, gas and bubble distributions, geometry, roughness, film coverage and thickness, particle sizes, reaction products, damage, and mechanical and thermal history. Independently characterise links to spectral absorption and scattering, anisotropy, refractive index, transmission, subsurface transport, surface microgeometry, reflectance and physically relevant emission. Do not assume a single state variable determines an appearance. Avoid scripted visual transitions.
+
+### The Butter Glisten Experiment
+
+Characterise a fat specimen during heating. Record surface liquid coverage, phase, geometry, roughness and composition alongside directional reflectance. Test whether independently characterised material evolution and light interaction reproduce the onset, distribution and persistence of gloss. Compare specimens at matched temperature with different surface histories and repeat observations at different lighting and view angles. Include conditions where no measurable change occurs. Never switch on a highlight by elapsed time or temperature.
+
+Treat appearance as an additional observable. Use controlled illumination, calibrated photography, reference colour targets, characterised camera response and spectral reflectance and transmission measurements where available. Register spatial maps and time series. Separate calibration from withheld assessment, compare radiometric values before artistic grading and account for acquisition, registration, model and numerical uncertainty. Test optical models on independently measured geometry and material fields to distinguish optical errors from errors upstream. Photorealism alone cannot validate either model.
+
+Further independent benchmarks include egg-white opacity during protein transformation, onion translucency on heating, chocolate tempering, gloss and fat bloom, cheese surface gloss, milk and emulsion scattering, bread browning and crust development, absorption during caramelisation, optical changes during dehydration and reflections from evolving liquid films.
+
+This entry defines future research only. Lipids XIV retains illustrative shading and numerical diagnostics. No optical solver, dependency, extra state or change to qualified histories is introduced.
