@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the first reversal · Gastronomica</title>
+<style>
+:root{color-scheme:dark;--ink:#faf1d9;--dim:#a9b9c5;--teal:#70ddca;--orange:#ffb787;--grid:#243c50;--bg:#091523;accent-color:var(--teal)}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(14px,3vw,40px);max-width:1430px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+a{color:var(--teal)}h1,h2,p{margin:0}h1{font:normal clamp(31px,4.5vw,66px)/1.16 Georgia,serif;letter-spacing:-.035em;margin:.16em 0}
+.kicker,label,small{font-size:12px;letter-spacing:.11em;font-weight:650;text-transform:uppercase;color:var(--dim)}
+.kicker{color:var(--teal)}.lede{max-width:80ch;color:var(--dim);font-size:17px}
+.controls{display:flex;gap:14px;flex-wrap:wrap;margin:24px 0 10px}
+label{flex:1;min-width:170px}label:first-child{flex:1.25}select,button{display:block;border:1px solid #446278;border-radius:6px;padding:10px;background:#12283b;font:500 15px/1.3 system-ui;color:inherit;cursor:pointer}
+select{margin-top:6px;color:var(--ink);width:100%}button:hover{border-color:var(--teal)}button{min-width:82px}button,select,input{outline-offset:4px}
+#qual{color:var(--dim);font-size:14px}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin:18px 0 0}.measured{color:var(--teal)}.prediction{color:var(--orange)}
+.plots{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+figure{margin:0;background:#0e2031;border:1px solid var(--grid);border-radius:10px;overflow:hidden}
+figcaption{padding:15px 18px 0;font-weight:600}svg{width:100%;height:auto;display:block;font:14px system-ui;color:var(--dim);touch-action:pan-y}svg text{fill:currentColor}svg line{stroke:var(--grid)}
+#time{cursor:crosshair}.nav,.readings{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav input{flex:1;min-width:120px}.readings{gap:8px 28px;margin:14px 0 24px;font-variant-numeric:tabular-nums}
+strong{font-weight:600}output{font-variant-numeric:tabular-nums}
+#details{display:grid;grid-template-columns:1fr 1fr;gap:28px;border-block:1px solid var(--grid);padding:22px 0}
+h2{font:normal 25px/1.2 Georgia,serif;margin-bottom:10px}
+table{font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:right;padding:5px 0}th{font-weight:500;color:var(--dim)}td:first-child,th:first-child{text-align:left}
+footer{margin-top:20px;font-size:14px;color:var(--dim);max-width:115ch}footer p+p{margin-top:10px}
+@media(max-width:880px){.plots,#details{grid-template-columns:1fr}.legend{gap:12px}.controls label:first-child{min-width:100%}.controls label{min-width:138px}svg{font-size:16px}select{font-size:14px;padding:8px}.nav{gap:10px}.nav button{flex:0 auto}.nav input{min-width:100%;order:3}.nav button:last-child{margin-left:auto}}
+</style>
+<header>
+  <div class="kicker">Gastronomica &nbsp; / &nbsp; Lipids VIII &nbsp; / &nbsp; Alginate</div>
+  <h1>After the first reversal</h1>
+  <p class="lede">Fifteen cylinders. Three cycles of compression and tension. Can a model fitted to the first cycle predict how a separate specimen responds?</p>
+</header>
+<main>
+  <div class="controls">
+    <label>Specimen<select id="spec"></select></label>
+    <label>Cycle<select id="cycle"><option value="0">1 · First</option><option value="1" selected>2 · Repeat</option><option value="2">3 · Repeat</option></select></label>
+    <label>Model<select id="model"><option value="linear">Linear spring</option><option value="split">Split spring</option><option value="maxwell">Split + Maxwell</option><option value="slider" selected>Split + slider</option></select></label>
+  </div>
+  <p id="qual"></p>
+  <div class="legend"><span class="measured">━━ Derived from measured force</span><span class="prediction">┅┅ Prediction</span><strong id="rmse"></strong></div>
+  <div class="plots">
+    <figure><figcaption>Nominal stress · kPa</figcaption><svg id="loop" viewBox="0 0 552 306" role="img" aria-label="Stress against strain. Negative strain denotes tension and positive strain compression."></svg></figure>
+    <figure><figcaption>Nominal stress over time · kPa</figcaption><svg id="time" viewBox="0 0 552 306" role="img" aria-label="Matched stress histories. Select a time to examine both curves."></svg></figure>
+  </div>
+  <div class="nav"><button id="play">Play 12×</button><input id="seek" type="range" min="0" step="1" aria-label="Displayed sample"><button id="reset">Rewind</button><button id="export">Export points</button></div>
+  <div class="readings"><output id="clock"></output><output id="strain"></output><output class="measured" id="obs"></output><output class="prediction" id="pred"></output></div>
+  <section id="details">
+    <div><h2>Loop area · J/m³</h2>
+      <table><thead><tr><th>Cycle</th><th>First</th><th>Second</th><th>Third</th></tr></thead><tbody id="areas"></tbody></table>
+    </div>
+    <div><h2>A missed change</h2>
+      <p>The measured loop area fell on the second cycle in all 15 records. Both models with memory predicted an increase in every case. These curves alone cannot distinguish material damage, fixture motion and internal redistribution.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Compression is positive. Stress uses initial force as a reference and the recorded nominal cross-section. The first cycle of three specimens per group set the model parameters. Two others were held out in each group. Every prediction uses that specimen’s gap history. No independent physical validation or inferred permeability.</p>
+  <p>Playback steps through a display subset, about one point per 0.39 s. Lines join samples. A gap marks a missing interval. Error uses the primary analysis at about 0.098 s. Areas use native sampling, separate native fits and a closing chord. A dash marks an incomplete cycle. Loop area alone does not establish dissipation or irreversible deformation.</p>
+  <p>Derived from Faber et al. (2026), <a href="https://doi.org/10.5281/zenodo.18171138">Zenodo 18171138</a>. Curves converted, resampled and compared with model predictions. Data attribution under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Experimental research instrument developed with AI assistance.</p>
+</footer>
+<script>
+'use strict';
+const catalog=@SERIES@;
+const el=id=>document.getElementById(id);
+const names=['linear','split','maxwell','slider'];
+const chart={l:59,r:528,t:19,b:250};
+const fmt=n=>Math.abs(n)<.00001?'0':n.toFixed(1).replace(/-/,'−');
+const point=(x,y,color)=>'<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="'+color+'" stroke="#091523" stroke-width="2"/>';
+const line=(x,y,u,v)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'"/>';
+const text=(x,y,s,pos='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+pos+'">'+s+'</text>';
+let sample,series,pts,which,field,index,coordinates,frame;
+catalog.forEach((s,i)=>el('spec').add(new Option(s.group+' · '+s.id+' · '+(s.held?'withheld':'fit group'),i)));
+el('spec').value=3;
+function plot(id,extent){
+  const loop=id==='loop', {l,r,t,b}=chart;
+  const X=d=>l+(loop?(d[1]+15.5)/31:(d[0]-pts[0][0])/(pts.at(-1)[0]-pts[0][0]))*(r-l);
+  const Y=d=>b-(d/extent+1)*(b-t)/2;
+  let svg='';
+  for(let i=-2;i<=2;i++){
+    const v=extent*i/2,y=Y(v);
+    svg+=line(l,y,r,y)+text(l-9,y+5,fmt(v/1000),'end');
+  }
+  const ticks=loop?6:4;
+  for(let i=0;i<=ticks;i++){
+    const value=loop?(-15+i*5):pts[0][0]+i*(pts.at(-1)[0]-pts[0][0])/ticks;
+    const x=X([value,value]);
+    svg+=line(x,t,x,b)+text(x,b+20,loop?Math.round(value):fmt(value));
+  }
+  svg+=text((l+r)/2,297,loop?'Tension   ←    Strain (%)    →   Compression':'Time from start of record (s)');
+  for(const k of [2,field]){
+    const d=pts.map((p,i)=>(i===0||series.breaks.includes(i)?'M':'L')+X(p).toFixed(2)+' '+Y(p[k]).toFixed(2)).join(' ');
+    svg+='<path fill="none" stroke="'+(k===2?'#70ddca':'#ffb787')+'" stroke-width="2.2" '+(k===2?'':'stroke-dasharray="7 4"')+' d="'+d+'"/>';
+  }
+  el(id).innerHTML=svg+'<g id="'+id+'Dot"></g>';
+  coordinates[id]=p=>point(X(p),Y(p[2]),'#70ddca')+point(X(p),Y(p[field]),'#ffb787');
+}
+function select(i){
+  index=i; const p=pts[i];
+  el('seek').value=i;
+  el('clock').textContent='Record '+p[0].toFixed(2)+' s';
+  el('strain').textContent='Strain '+p[1].toFixed(2)+'%';
+  el('obs').textContent='Derived '+p[2].toFixed(1)+' Pa';
+  el('pred').textContent='Predicted '+p[field].toFixed(1)+' Pa';
+  for(const id of ['time','loop']) el(id+'Dot').innerHTML=coordinates[id](p);
+}
+function pause(){
+  cancelAnimationFrame(frame); frame=0; el('play').textContent='Play 12×';
+}
+function update(){
+  pause();
+  sample=catalog[+el('spec').value];
+  series=sample.records[+el('cycle').value]; pts=series.points;
+  which=el('model').value; field=3+names.indexOf(which); coordinates={};
+  el('seek').max=pts.length-1;
+  el('qual').textContent=(sample.held?'Withheld specimen':+el('cycle').value===0?'Calibration cycle':'Held-out repeat')+
+     '  ·  Initial gap '+sample.h.toFixed(3)+' mm  ·  Radius '+sample.r.toFixed(3)+' mm'+(series.breaks.length?'  ·  Missing interval, partial score':'');
+  el('rmse').textContent='RMS error '+series.score[which].toFixed(1)+' Pa';
+  let max=0;
+  for(const rec of sample.records) for(const p of rec.points) max=Math.max(max,Math.abs(p[2]),Math.abs(p[field]));
+  const extent=200*Math.ceil(max*1.07/200);
+  plot('loop',extent); plot('time',extent);
+  el('areas').innerHTML=['observed',which].map(k=>'<tr><td>'+(k==='observed'?'Derived':'Predicted')+'</td>'+
+       sample.area[k].map(a=>'<td>'+(a===null?'—':fmt(a))+'</td>').join('')+'</tr>').join('');
+  select(Math.floor(pts.length/3));
+}
+for(const id of ['spec','cycle','model']) el(id).onchange=update;
+el('seek').oninput=e=>{pause();select(+e.target.value)};
+el('reset').onclick=()=>{pause();select(0)};
+el('time').onclick=e=>{
+  const x=(e.clientX-el('time').getBoundingClientRect().left)*552/el('time').getBoundingClientRect().width;
+  const t=pts[0][0]+(x-chart.l)/(chart.r-chart.l)*(pts.at(-1)[0]-pts[0][0]);
+  let j=0;while(j+1<pts.length&&pts[j+1][0]<=t)j++;
+  pause();select(j);
+};
+el('play').onclick=()=>{
+  if(frame){pause();return}
+  if(index===pts.length-1)select(0);
+  const start=performance.now(),base=pts[index][0];
+  el('play').textContent='Pause';
+  function tick(now){
+    const t=base+12*(now-start)/1000;let j=index;
+    while(j+1<pts.length&&pts[j+1][0]<=t)j++;
+    if(j!==index)select(j);
+    if(j===pts.length-1)pause();else frame=requestAnimationFrame(tick);
+  }
+  frame=requestAnimationFrame(tick);
+};
+el('export').onclick=()=>{
+  const csv=['record_s,strain_percent,derived_Pa,linear_Pa,split_Pa,maxwell_Pa,slider_Pa,gap_before,source_DOI,CC_BY_4.0',
+    ...pts.map((p,i)=>p.join(',')+','+Number(series.breaks.includes(i))+',10.5281/zenodo.18171138,Faber et al. (2026)')].join('\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  const a=document.createElement('a');a.href=url;
+  a.download='alginate-'+sample.group+'-'+sample.id+'-C'+(+el('cycle').value+1)+'.csv';
+  a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+update();
+</script>
+</html>

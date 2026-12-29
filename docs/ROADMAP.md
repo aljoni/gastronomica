@@ -39,3 +39,19 @@ Before adoption, test latency, memory and interruption across supported platform
 A permanent objective across Core, headless research and interactive clients. Let people choose computational cost for the scientific question and hardware. Offer accessible presets with actual grid spacing, layers and integration tolerances shown, alongside custom values. Forecast memory, recording size and elapsed time from the intended work and short measured pilots. Allow compute-only runs to take longer than playback and resume from recoverable checkpoints. Preserve prescribed settings and physical histories independently from graphics resolution, frame rate and playback speed.
 
 Keep the base level practical on ordinary laptops. Permit substantial refinement on larger systems when the model and numerical methods support it. Do not turn a tested example size or a device-specific budget into a permanent ceiling. Report convergence of each relevant observable and numerical uncertainty separately from uncertainty in material properties and physical validation. See [resolution policy](../engine/docs/architecture.md#resolution-is-an-experimental-input).
+
+## Spatially variable heat sources
+
+Permanent research and architectural objective. Describe localised, directional and moving sources through an intervention history in simulation time. Preserve the source trajectory, intensity, distance and orientation relative to the evolving receiving surface. Distinguish prescribed heat flux in W/m² from calculated convective and radiative exchange. Resolve the footprint and surface gradients with appropriate local spatial and temporal refinement. Check the integrated energy delivered over repeated passes, including under mesh changes. Camera motion must never supply heat.
+
+A future test could expose a sugar layer over custard to a moving handheld torch. Measure surface and depth temperatures independently to test thermal penetration. Retain local exposure, moisture loss, composition and transformation history through cooling and solidification. Eventual brittle fracture under an applied load would require a separately characterised material state, loading history and failure law. Neither caramelisation nor fracture follows from the tool name or a colour change. Use the same principles for other sources and materials.
+
+See [thermal boundary history](../engine/docs/architecture.md#thermal-boundary-history). Lipids VIII adds no torch, combustion, sugar chemistry or fracture model.
+
+## Physically based acoustics and procedural sound synthesis
+
+Long-term scientific and architectural objective. Investigate how calculated contacts, impacts, fracture events, friction, scraping, structural vibration and resonance could give rise to audible behaviour. Include utensils, cookware, fluid and bubble acoustics, boiling, sizzling and evaporation where suitable physical descriptions exist. Investigate changes with geometry, temperature, composition and evolving material state, together with spatial sound and listener position.
+
+A representative future experiment would tap a caramelised sugar surface with a teaspoon. A supported calculation would link the applied intervention and the layer's mechanical state to fracture, vibration and acoustic emission. A plausible sound alone would establish none of those mechanisms. Distinguish a resolved acoustic simulation, a physically informed procedural synthesis and an illustrative effect in both records and presentation. Assess each against appropriate observations.
+
+Preserve [mechanical evidence for acoustics](../engine/docs/architecture.md#mechanical-evidence-for-acoustics) where available. This is a future investigation only. Lipids VIII adds no audio processing, dependencies or acoustic workload.

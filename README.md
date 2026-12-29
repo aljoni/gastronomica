@@ -1,5 +1,15 @@
 # Gastronomica · Computational research
 
+## [Lipids VIII · What does a sample remember?](research/lipids-viii/README.md)
+
+[![A memory of heat · current and peak temperatures](research/lipids-viii/plates/Memory.jpg)](research/lipids-viii/plates/Memory.png)
+
+Explore an isolated lipid heat balance, a failed prediction on measured gel cycles, a receiver that hides reversed flow and a numerical tracer test. Change a withdrawal and recompute from a checkpoint. These scientific studies are separate from Studio. No validated culinary prediction or new application release.
+
+**[Download four offline research instruments](https://raw.githubusercontent.com/aljoni/gastronomica/research/lipids-viii/research/lipids-viii/downloads/Lipids-VIII.zip)** · [Checksums](research/lipids-viii/downloads/SHA256SUMS) · [Reproduce](research/lipids-viii/README.md#reproduce) · [Evidence and limitations](research/lipids-viii/Verification.md)
+
+Extract and open **Start.html** in a current browser. AI-assisted development. [Data and software terms](research/lipids-viii/Credits.txt).
+
 ## [Lipids VII · Can the outlet mimic the material?](research/lipids-vii/README.md)
 
 Change the valve on a deformable column, test a weak tracer connection and inspect 3D warm specimens at the same central temperature. These are computational experiments. Physical validation remains open. [Measurements](research/lipids-vii/evidence/README.md) · [Resolution limits](research/lipids-vii/Resolution.md) · [Verification](research/lipids-vii/Qualification.md)

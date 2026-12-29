@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>After the draw · Gastronomica VIII</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'">
+<style>
+*{box-sizing:border-box}body{background:#07121e;color:#fcf2db;margin:0;font:16px/1.45 system-ui,sans-serif}
+main{width:min(100% - 38px,1250px);margin:3vh auto 7vh}h1,h2{font:normal 3.1em/1.1 Georgia,serif;margin:.26em 0}
+h2{font-size:1.65em}p{margin:.55em 0;color:#b3cada}small,.note{font-size:.9rem;color:#afc4d4}
+b,.blue{color:#75e3d2}strong,.gold{color:#ffb477}header{letter-spacing:.22em;color:#6fdccf;font-size:.77em;font-weight:680}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:9px 17px}.row>*{max-width:100%}.spacer{flex:auto}
+.panel{background:#0f2132;border:1px solid #21394d;border-radius:13px;padding:14px 18px;margin:13px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}button,select,input{font:inherit;accent-color:#73dacf;color:inherit}
+input[type=range]{width:111px;min-width:0;vertical-align:middle}#seek{width:200px;flex:1 1 145px}output{font-variant-numeric:tabular-nums}
+select,button{border:1px solid #35526b;border-radius:6px;padding:7px 10px;background:#132d43;cursor:pointer}
+button:hover,select:hover{background:#1a4056}button:disabled{opacity:.5}button.primary{background:#8ce1d0;color:#071622;font-weight:650}
+canvas{width:100%;display:block;cursor:crosshair;touch-action:manipulation}#trace{margin-top:10px}
+label{display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px;color:#c3d7e3}
+legend{padding:0 10px;font-weight:600}#legend{height:10px;width:155px;background:linear-gradient(to right,#163156,#1a8fa9,#69d4b2,#ffce7a,#ff7652);border-radius:3px}
+.input{width:84px;background:#0c1b2b;border:1px solid #42647c;border-radius:4px;padding:6px}
+.read{font:1.04em/1.7 ui-monospace,monospace}#clock{font:1.8em Georgia;min-width:80px}#status{padding:7px 0 0;font-size:.92em}
+summary{cursor:pointer}a{color:#80dfd5}label:has(select){color:#91acbf}
+@media(max-width:800px){.grid{grid-template-columns:1fr;gap:14px}main{width:calc(100% - 26px)}h1{font-size:2.35em}.panel{padding:12px}.row{gap:8px 10px}select{max-width:100%}.read{font-size:.92em}}
+</style></head><body>
+<main><header>GASTRONOMICA &nbsp; / &nbsp; LIPIDS VIII &nbsp; / &nbsp; PHASE LAB</header>
+<h1>After the draw</h1>
+<p>How much heat goes with the liquid? Explore an isolated milk-fat proxy on a fixed grid of 3,072 thermal cells.
+The draw is prescribed. Cooling holds phase inventories fixed. No physical validation.</p>
+<div class="row panel">
+<button id="play" class="primary">Play</button><button id="rew">Rewind</button>
+<select aria-label="Simulated seconds per second" id="speed"><option>1×</option><option selected>12×</option><option>30×</option><option>60×</option></select>
+<input type="range" min="0" max="60" value="24" id="seek" aria-label="Recorded frame"><output id="clock"></output>
+<span class="note" id="bath"></span><button id="csv">Cell CSV ↓</button></div>
+<div class="row">
+<label>Field <select id="field"><option>Temperature</option><option>Peak temperature</option><option>Crystalline mass</option><option>Retained liquid</option><option>Enthalpy</option><option>Liquid drawn</option></select></label>
+<label>Section <select id="view"><option>Z · top</option><option>Y · front</option><option>X · side</option></select></label>
+<label>Layer <input id="layer" type="range" min="0" value="0" max="7"><output id="where"></output></label>
+<div class="row"><span id="lo"></span><span id="legend"></span><span id="hi"></span></div>
+</div>
+<div class="grid">
+<section><h2 class="blue">A &nbsp;·&nbsp; Intact</h2><div class="note">Recorded &nbsp; / &nbsp; No draw &nbsp; / &nbsp; Reheat to a 34 °C bath</div>
+<canvas id="a" width="1104" height="552" aria-label="Reference section"></canvas><div class="read" id="va"></div></section>
+<section><h2 class="gold" id="name">B &nbsp;·&nbsp; Liquid removed</h2><div class="note" id="desc"></div>
+<canvas id="b" width="1104" height="552" aria-label="Alternative section"></canvas><div class="read" id="vb"></div></section>
+</div>
+<div class="panel">
+<div class="row"><b id="selected"></b><span class="note">Select either map to follow the same cell.</span><span class="spacer"></span>
+<span class="blue">━ A</span><span class="gold">┄ B</span><span id="delta"></span></div>
+<canvas width="1812" height="165" id="trace" aria-label="Linked cell history in simulation seconds"></canvas>
+<small>Displayed differences include rounding up to 0.00039 °C, 0.00012 mg or 0.0112 mJ. A gap marks a draw in affected traces.</small>
+</div>
+<fieldset class="panel"><legend>Branch from the 120 s checkpoint</legend>
+<form class="row" id="settings"><label>Draw at (s) <input class="input" required type="number" id="time" min="130" max="290" step="10" value="180"></label>
+<label>Liquid (%) <input required class="input" type="number" id="cut" min="0" max="60" step="1" value="45"></label>
+<label>Bath from 360 s (°C) <input required class="input" type="number" id="last" min="10" max="35" value="22"></label>
+<button class="primary" id="go">Recalculate B</button><button type="button" id="reset">Restore recording</button></form>
+<div aria-live="polite" id="status"></div></fieldset>
+<details><summary>How to interpret this experiment</summary>
+<p>The 48 × 32 × 16 mm fixture has 2 mm spacing. Material stays in each compartment until a draw removes the specified percentage of every liquid channel. The base is coupled more strongly over a rectangular patch. All other boundaries are insulated. No free surface, network collapse or fat migration is calculated. The bath switches from 34 to 11 °C at 240 s and returns to its final setting at 360 s. Every step is 0.5 s. Each chart segment joins 10 s samples. After a draw the displayed state includes the removal.</p>
+<p>The drawn mass map uses the specified fraction and the displayed crystalline inventory at the intervention. Both original records come from Java. Both maps encode each field with 16 bits across its display domain (mass 0–7.336 mg, energy 0–733.6 mJ, temperature 10–35 °C). A recalculation uses the full precision 120 s state and an independent local numerical implementation. It retains the original prefix. Calculated alternatives are temporary. CSV exports include the 16-bit recordings and full precision local recalculations of this cell, event settings and record type. For archived precision, configurable grids, other samples or restart at 300 s, use the command-line study.</p>
+<p>Latent heat follows a conditional allocation across four landmarks. The peak records the one-way heating history. A drop in temperature does not restore crystals. This apparatus has no calibrated counterpart. Never infer accessibility, mixture behaviour or food safety. Starting data adapted from Gerlei et al. (2024), <a href="https://doi.org/10.3390/foods13203305">Tables 3 and 4</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. AI-assisted research software.</p>
+</details>
+</main>
+<script id="worker" type="text/plain">@FORK@</script>
+<script>
+"use strict";
+const [rawA,rawB,bounds,seed,knots]=@DATA@;
+const el=id=>document.getElementById(id),N=3072,size=[24,16,8],idx=([x,y,z])=>x+24*y+384*z;
+function decode(data){
+  let bytes=Uint8Array.from(atob(data),v=>v.charCodeAt(0)),d=new DataView(bytes.buffer);
+  return Array.from({length:61},(_,i)=>Float64Array.from({length:N*5},(_,j)=>{
+    let [a,b]=bounds[j%5];return a+b*d.getUint16((i*N*5+j)*2,true)/65535
+  }));
+}
+const A=decode(rawA),record=decode(rawB);
+let rawFork=null,B=record,cell=[8,9,0],step=24,field=0,normal=2,playing=0,task,config=[180,45,34],mode="Recorded";
+const units=['°C','°C','mg','mg','mJ','mg'],ranges=[[10,35],[10,35],[0,3.2],[0,7.336],[0,734],[0,4.5]];
+const value=(f,k)=>field===5?((B.indexOf(f)*10>=config[0]) ? (7.336-1e6*B[config[0]/10][k*5+2])*config[1]/100 : 0):f[5*k+field]*[1,1,1e6,1e6,1000][field];
+const axes=()=>[[1,2],[0,2],[0,1]][normal], mm=v=>2*v+1;
+function colour(v){
+  let [low,high]=ranges[field],x=4*(v-low)/(high-low);
+  if(x<0||x>4)throw Error("Field exceeds scale");
+  const p=[[22,49,86],[26,143,169],[105,212,178],[255,206,122],[255,118,82]],i=Math.min(3,Math.floor(x));
+  return 'rgb('+p[i].map((a,j)=>Math.round(a+(x-i)*(p[i+1][j]-a)))+')'
+}
+function mapper(id,frames,col){
+  let c=el(id),g=c.getContext('2d'),[u,v]=axes(),w=size[u],h=size[v],d=43,ox=(c.width-d*w)/2,oy=22;
+  c.height=d*h+70;
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+    let xyz=cell.slice(); xyz[u]=i;xyz[v]=j;
+    let a=value(frames[step],idx(xyz));g.fillStyle=colour(a);
+    g.fillRect(ox+d*i,oy+d*(h-j-1),d-1,d-1);
+  }
+  const x=ox+d*cell[u],y=oy+d*(h-cell[v]-1);
+  for(let [w,b] of [[9,'#071522'],[4,col]]){
+    g.lineWidth=w;g.strokeStyle=b;g.strokeRect(x-2,y-2,d+3,d+3);
+  }
+  g.fillStyle='#a9c0d2';g.font='26px system-ui';
+  g.fillText('↑ '+'XYZ'[v]+'     '+'XYZ'[u]+' →     mm',ox,c.height-8);
+  g.textAlign='right';g.fillText(2*w+' × '+2*h,ox+d*w,c.height-8);
+  c.onclick=e=>{
+    let r=c.getBoundingClientRect(),i=Math.floor(((e.clientX-r.left)*c.width/r.width-ox)/d),j=Math.floor(((e.clientY-r.top)*c.height/r.height-oy)/d);
+    if(i>=0&&i<w&&j>=0&&j<h){cell[u]=i;cell[v]=h-j-1;show()}
+  };
+  let f=frames[step],k=idx(cell),m=0;
+  for(let j=0;j<N;j++)m+=f[5*j+2]+f[5*j+3];
+  el('v'+id).textContent=value(f,k).toFixed(3)+' '+units[field]+'   ·   '+(m*1000).toFixed(3)+' g in array'
+}
+function chart(k){
+  const c=el('trace'),W=c.width=Math.max(540,Math.round(c.clientWidth*2)),H=c.height=224,
+    g=c.getContext('2d'),x=i=>78+(W-120)*i/60;
+  const [l,r]=ranges[field],y=v=>H-53-(v-l)*(H-76)/(r-l);
+  g.fillStyle='#c0d1de';g.font='24px system-ui';g.textAlign='right';
+  for(let v of [l,r]){
+    g.fillText(+v.toFixed(1),68,y(v)+7);g.fillStyle='#32495e';g.fillRect(x(0),y(v),x(60)-x(0),1);g.fillStyle='#c0d1de';
+  }
+  g.textAlign='center';
+  for(let i=0;i<=60;i+=(W>1100?6:12))g.fillText(i*10+' s',x(i),H-10);
+  g.fillStyle='#5a5249';g.fillRect(x(config[0]/10),14,3,H-62);
+  for(let [data,color,style] of [[A,'#75e3d2',[]],[B,'#ffb477',[12,9]]]){
+    g.lineWidth=4;g.strokeStyle=color;g.setLineDash(style);g.beginPath();
+    data.forEach((f,i)=>{
+      if(data===B&&config[1]>0&&i===config[0]/10&&field>=3)g.moveTo(x(i),y(value(f,k)));
+      else g.lineTo(x(i),y(value(f,k)));
+    });g.stroke();
+  }
+  g.fillStyle='#fff3db';g.fillRect(x(step)-1,9,3,H-55);
+  c.onclick=e=>seek(Math.round((e.offsetX/c.clientWidth*W-78)*60/(W-120)))
+}
+function show(){
+  field=el('field').selectedIndex;normal=2-el('view').selectedIndex;
+  el('layer').max=size[normal]-1;el('layer').value=cell[normal];el('where').textContent=mm(cell[normal])+' mm';
+  el('lo').textContent=ranges[field][0];el('hi').textContent=ranges[field][1]+' '+units[field];
+  el('seek').value=step;el('clock').textContent=step*10+' s';
+  el('bath').textContent='Bath A / B   '+(step<24?'34 / 34':step<36?'11 / 11':'34 / '+config[2])+' °C';
+  el('desc').textContent=mode+'   /   '+config[1]+'% at '+config[0]+' s   /   Final bath '+config[2]+' °C';
+  el('selected').textContent='XYZ   '+cell.map(mm).join(' · ')+' mm';
+  mapper('a',A,'#75e3d2');mapper('b',B,'#ffb477');let k=idx(cell);chart(k);
+  el('delta').textContent='B − A   '+(value(B[step],k)-value(A[step],k)).toFixed(3)+' '+units[field]
+}
+function stop(){clearInterval(playing);playing=0;el('play').textContent='Play'}
+function seek(i){stop();step=Math.min(60,Math.max(0,i));show()}
+el('play').onclick=()=>{
+  if(playing){stop();return} if(step===60)step=0;
+  let t=performance.now(),s=step;show();el('play').textContent='Pause';
+  playing=setInterval(()=>{
+    const i=Math.min(60,s+Math.floor((performance.now()-t)*parseInt(el('speed').value)/10000));
+    if(i!==step){step=i;show()} if(i===60)stop();
+  },35)
+};
+el('speed').onchange=()=>{if(playing){stop();el('play').click()}};
+el('seek').oninput=e=>seek(+e.target.value);el('rew').onclick=()=>seek(0);
+el('layer').oninput=e=>{cell[normal]=+e.target.value;show()};
+for(let id of ['view','field'])el(id).onchange=show;
+el('settings').onsubmit=e=>{
+  e.preventDefault();stop();let next=['time','cut','last'].map(k=>+el(k).value);
+  const url=URL.createObjectURL(new Blob([el('worker').textContent],{type:'text/javascript'}));
+  task=new Worker(url);URL.revokeObjectURL(url);
+  el('go').disabled=el('reset').disabled=true;el('status').textContent='Solving from 120 s. Previous B remains visible.';
+  const finish=msg=>{task.terminate();el('status').textContent=msg;el('go').disabled=el('reset').disabled=false};
+  task.onerror=()=>finish('Branch failed. Previous B retained.');
+  task.onmessage=({data:d})=>{
+    if(d.error){finish(d.error+'. Previous B retained.');return}
+    rawFork=A.slice(0,13).concat(d.frames);
+    B=A.slice(0,13).concat(d.frames.map(f=>f.map((v,i)=>{
+      const [a,b]=bounds[i%5];return a+b*Math.round((v-a)/b*65535)/65535
+    })));config=next;mode='Recalculated';
+    finish('B calculated locally · '+d.catchJ.toFixed(2)+' J removed · maximum energy imbalance '+d.maxJ.toExponential(2)+' J. A is unchanged.');
+    seek(60)
+  };
+  task.postMessage([seed,knots,next[0],next[1]/100,next[2]])
+};
+el('reset').onclick=()=>{mode='Recorded';rawFork=null;config=[180,45,34];B=record;el('status').textContent='Original B restored.';seek(24)};
+el('csv').onclick=()=>{
+  const k=5*idx(cell),rows=['case,source,draw_s,fraction,bath3_C,time_s,x_mm,y_mm,z_mm,C,peak_C,solid_kg,liquid_kg,J'];
+  for(let [name,data] of [['A',A],['B',rawFork||B]])data.forEach((f,i)=>{
+    const source=(i<13||data===A||data===record)?'Java-display16':'JS-local64';
+    rows.push([name,source,...(name==='A'?['',0,34]:[config[0],config[1]/100,config[2]]),i*10,...cell.map(mm),...f.slice(k,k+5)].join(','))
+  });
+  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'text/csv'}));
+  a.download='phase-compare.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+window.onresize=show;show()
+</script></body></html>

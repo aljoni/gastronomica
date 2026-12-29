@@ -1,0 +1,23 @@
+Gastronomica · Lipids VIII
+Original research software under the repository Apache-2.0 licence. See LICENSE and NOTICE.
+AI assistance in literature review, design, software, interpretation, testing and presentation.
+The thermal array, pressure rig and pulse are calculations. The force study uses physical records.
+
+Data terms apply separately. The following original numerical sources and derived tables and
+visualisations based on those data carry CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+No endorsement is implied.
+
+Jessica Faber, Markus Lorke, Shanice Heidenreich, Anja Bosserhoff, Aldo Boccaccini and Silvia
+Budday (2026). Experimental data of OHA-GEL, ADA-GEL and alginate hydrogels for hyperelastic
+parameter identification. Zenodo v1. https://doi.org/10.5281/zenodo.18171138
+Subset of raw observations, retared and resampled, transformed to engineering quantities,
+segmented, compared with calculations and visualised in Cycles. No raw archive bundled.
+
+Maureen Gerlei et al. (2024). Chemical Composition and Crystallization Behavior of Oil and
+Fat Blends for Spreadable Fat Applications. Foods 13, 3305. https://doi.org/10.3390/foods13203305
+Selected quantities in Tables 3, 4 and 6 and methods. Reformatted, converted to fractions,
+used in conditional energy calculations, critical comparisons, Phase and the thermal plate.
+The reported heating, drawing and cooling trials are numerical constructs by Gastronomica.
+
+Methods, contributors and regeneration sources
+https://github.com/aljoni/gastronomica/tree/research/lipids-viii/research/lipids-viii

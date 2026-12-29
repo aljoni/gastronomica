@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>When the collector conceals a reversal · Gastronomica</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1421;--paper:#fbefd8;--soft:#b9c8d0;--teal:#79dece;--orange:#ffb382;--line:#324256}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,95%);margin:32px auto 5rem}
+h1,h2{font:normal clamp(2rem,4.3vw,3.6rem)/1.12 Georgia,serif;margin:.25em 0}
+h2{font-size:clamp(1.5rem,3vw,2.2rem)}
+p{max-width:80ch;color:var(--soft);margin:.5em 0}
+small,label{color:var(--soft);font-size:.88rem}
+.kicker{letter-spacing:.13em;font-weight:600;font-size:.8rem;color:var(--teal)}
+header,.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}
+section{margin:1.25rem 0;padding:clamp(10px,2vw,24px);background:#101d2e;border:1px solid var(--line);border-radius:12px}
+button,select,a{padding:.55rem .72rem;border:1px solid #52637a;color:var(--paper);background:#1c2c40;font:inherit;border-radius:7px;text-decoration:none;cursor:pointer;max-width:100%}
+button:hover,a:hover,select:hover{border-color:var(--teal)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+#play{background:var(--teal);color:var(--bg);min-width:6em}
+#snap{width:100%;height:28px;accent-color:var(--teal);cursor:pointer}
+#when{margin-left:auto;font-size:1.4rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:1rem 0}
+.readings div{background:#0a1626;border-top:2px solid currentColor;padding:.7rem;border-radius:4px}
+strong{font-weight:500;font-size:clamp(1.1rem,2.5vw,1.75rem);display:block;line-height:1.4}
+.a{color:var(--teal)} .b{color:var(--orange)}
+#sign{font-weight:600}
+#meaning{padding:.35em 0}
+svg{display:block;width:100%;max-height:270px;margin:.4rem auto}
+table{border-collapse:collapse;width:100%;text-align:right;margin:.8rem 0}
+th,td{padding:.45rem .25rem;border-bottom:1px solid var(--line)}
+th{font-weight:500}thead{color:var(--soft)}tr>*:first-child{text-align:left}
+caption{text-align:left;color:var(--teal)}
+footer{border-top:1px solid var(--line);padding:1rem 0}
+@media(max-width:780px){.pair{grid-template-columns:1fr}.readings div{padding:.3rem}body{font-size:14px}small{font-size:.77rem}#when{margin-left:0}button,select{min-height:42px}}
+@media(max-width:460px){.readings{grid-template-columns:1fr} .readings div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:space-between}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="kicker">GASTRONOMICA &nbsp; / &nbsp; LIPIDS VIII</span><a id="save" download="plug.csv">Download all 8 histories · CSV</a></header>
+<h1>Can a collector hide a reversal?</h1>
+<p>A confined plug pushes liquid through a porous piston into a compliant chamber. A second outlet connects it to a wet bath. Watch what happens when the load falls.</p>
+<p><small>Synthetic, isothermal calculation · 32 layers · 0.25 s steps · sampled every 5 s · no physical validation.</small></p>
+<section>
+<div class="row">
+<label for="experiment">Boundary</label>
+<select id="experiment">
+<option value="reference">Reference line</option>
+<option value="identified">Calibrated from two valves</option>
+<option value="alias">One-valve lookalike</option>
+<option value="aliasFit">Lookalike + fitted plug</option>
+<option value="wrongSharedC">Unrecognised compliance drift</option>
+<option value="wrongSharedCFit">Drift + fitted plug</option>
+<option value="sealed">Sealed outlet</option>
+<option value="immediate">Direct drain</option>
+</select>
+<span id="when"></span>
+</div>
+<p id="meaning"></p>
+<div class="row">
+<button id="play">Play</button>
+<button id="first">Rewind</button>
+<label for="speed">Playback</label>
+<select id="speed"><option>12</option><option selected>24</option><option>60</option></select>×
+<button id="unload">165 s · release</button><button id="reload">365 s · reload</button>
+</div>
+<input id="snap" aria-label="Recorded time in seconds" type="range" min="5" max="720" step="5" value="165">
+<small>Recorded playback, no interpolation or live solve. Zero-pressure bath, signed exchange. Positive flow runs from plug towards bath.</small>
+<div class="readings">
+<div><small>Midplane · µL/s</small><strong id="mid"></strong><small>within the plug</small></div>
+<div class="a"><small>Piston · µL/s</small><strong id="piston"></strong><small id="plugDir"></small></div>
+<div class="b"><small>Bath · µL/s</small><strong id="bath"></strong><small id="bathDir"></small></div>
+</div>
+<div id="sign"></div>
+<div class="pair">
+<div>
+<p><span class="a">Piston</span> and <span class="b">bath</span> flows · µL/s</p>
+<svg viewBox="0 0 488 197" id="flows" role="img" aria-label="Signed boundary flows"></svg>
+</div>
+<div>
+<p><span class="a">Sealed-end cell</span> and <span class="b">chamber</span> pressures · kPa</p>
+<svg viewBox="0 0 488 197" id="pressures" role="img" aria-label="Gauge pressures"></svg>
+</div>
+</div>
+<small>Each dot is one recorded end-of-step reading. Axes stay fixed across cases. Hollow and filled points distinguish the two series.</small>
+<div class="pair">
+<table>
+<caption>Cumulative exchange · µL</caption>
+<thead><tr><th>Location</th><th>Out</th><th>Back</th><th>Net</th></tr></thead>
+<tbody id="split"></tbody></table>
+<table>
+<caption>Same time, different assumptions</caption>
+<thead><tr><th>Observable</th><th>Selected</th><th>Reference</th></tr></thead>
+<tbody id="comparison"></tbody></table>
+</div>
+<p id="ledger"></p>
+<p><small>Gross crossings include repeated transfers. A sign change cannot identify which molecules returned. Midplane flow records redistribution across one material face. Every pore is connected in this model.</small></p>
+</section>
+<section>
+<span class="kicker">LEAVE THE PLUG OUT</span>
+<h2>How much can an outlet trace hide?</h2>
+<p>On a rigid blank under prescribed pressure, two lines with different storage and resistance can produce identical bath records. In this test a second valve position separates them only if compliance stays fixed. What happens if the second setting changes compliance by 5%?</p>
+<table>
+<caption>Independent synthetic checks · 4,000 trials per condition</caption>
+<thead><tr><th>Diagnostic</th><th>False alarms</th><th>Drift detected</th></tr></thead>
+<tbody id="drift"></tbody></table>
+<p>Each test has its own cutoff from 4,000 other no-drift simulations. Valve checks use a third setting held out of the fit. Ratios refer to conductance relative to the first setting. No combined decision rule was tested.</p>
+<p><small>Assumed sensor noise and calibration drift only. These rates do not establish real instrument performance. Compare the two fitted histories at 160 s and after unloading. In each alternative line the fitted plug mobility reproduces the reference bath volume at 160 s.</small></p>
+</section>
+<footer><small>Research instrument · Model and data in research/lipids-viii/receiver · No Studio integration or culinary prediction.</small></footer>
+</main>
+<script>
+"use strict";
+const csv=atob("@PLUG@");
+const drift=@DRIFT@;
+const byId=id=>document.getElementById(id);
+const lines=csv.trim().split(/\r?\n/), fields=lines.shift().split(",");
+const series=Object.create(null);
+for(const line of lines){
+  const a=line.split(","), key=a.shift(), v={};
+  for(let j=1;j<fields.length;j++) v[fields[j]]=Number(a[j-1]);
+  (series[key]??=[]).push(v);
+}
+byId("save").href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+const descriptions={
+ reference:"Assumed rig with 30 µL stock, 2 µL/kPa compliance, 1 kPa s/µL inlet and 0.1 µL/(s kPa) outlet.",
+ identified:"Two clean pressure pulses recover the reference line without any plug observations.",
+ alias:"An alternative rig matches the entire blank bath response at one valve. Its chamber pressure differs.",
+ aliasFit:"The same lookalike rig with material mobility scaled to 0.659× fits the 160 s bath endpoint.",
+ wrongSharedC:"Assuming unchanged compliance in a drifting two-valve test biases the inferred rig.",
+ wrongSharedCFit:"The biased rig with mobility scaled to 1.175× also fits the 160 s bath endpoint.",
+ sealed:"No bath exchange. The compliant chamber can still store water and return it to the plug.",
+ immediate:"No line storage or inlet resistance. Piston and bath record the same exchange."
+};
+const snap=byId("snap"), exp=byId("experiment");
+exp.value="reference"; snap.value=165;
+const colors=["#79dece","#ffb382"];
+function fmt(x,n=3){return Math.abs(x)>0&&Math.abs(x)<.5*10**(-n)?x.toExponential(1):x.toFixed(n)}
+function signed(x){return (x>0?"+":"")+fmt(x,4)}
+function plot(id,keys,all){
+  const a=all.flatMap(d=>keys.map(k=>d[k]));
+  const hi=Math.ceil(Math.max(...a)*2)/2,lo=Math.floor(Math.min(...a)*2)/2;
+  const X=t=>50+(t/720)*416, Y=v=>13+(hi-v)*148/(hi-lo);
+  return (data,i)=>{
+    let s="";
+    for(const p of [lo,0,hi]) s+='<path d="M50 '+Y(p)+'H468" stroke="#516074"/><text x="44" y="'+(5+Y(p))+'" text-anchor="end" fill="#bdcad6">'+p+'</text>';
+    for(const t of [0,180,360,540,720]) s+='<text x="'+X(t)+'" y="187" fill="#bdcad6" text-anchor="middle">'+t+' s</text>';
+    s+='<path d="M'+X(data[i].t_s)+' 10V165" stroke="#fbefd8"/>';
+    for(const j of [0,1]){
+      const style=j?'fill="'+colors[j]+'"':'stroke="'+colors[j]+'" fill="none" stroke-width="1.2"';
+      for(const d of data) s+='<circle cx="'+X(d.t_s)+'" cy="'+Y(d[keys[j]])+'" r="'+((data[i]===d?4:0)+(j?1.45:2.5))+'" '+style+'/>';
+    }
+    byId(id).innerHTML=s;
+  };
+}
+const all=Object.values(series).flat();
+const flow=plot("flows",["pistonQ_uL_s","bathQ_uL_s"],all);
+const pressure=plot("pressures",["baseCell_kPa","chamber_kPa"],all);
+const row=(key,vals)=>'<tr><th scope="row">'+key+'</th>'+vals.map(x=>'<td>'+x+'</td>').join("")+'</tr>';
+byId("drift").innerHTML=drift.map((a,i)=>row(["Tap at 1×","Tap at 4×","2× valve","10× valve"][i],
+ [a.null_over/a.null_valid,a.drift_over/a.drift_valid].map(x=>(x*100).toFixed(3)+"%"))).join("");
+function display(){
+  const rec=series[exp.value], i=Number(snap.value)/5-1, a=rec[i], b=series.reference[i];
+  byId("when").textContent=a.t_s+" s / 720 s";
+  byId("meaning").textContent=descriptions[exp.value];
+  for(const k of ["mid","piston","bath"]) byId(k).textContent=signed(a[k+"Q_uL_s"]);
+  const q=a.pistonQ_uL_s, y=a.bathQ_uL_s;
+  byId("plugDir").textContent=q<0?"into plug":q>0?"out of plug":"no exchange";
+  byId("bathDir").textContent=y<0?"from bath":y>0?"into bath":"no exchange";
+  byId("sign").textContent=q*y<0?(q<0?"The plug takes liquid back while the bath still collects.":"The plug expels liquid while the bath also feeds the chamber."):
+    (y===0?"Zero bath flow at this sample.":q===0?"Zero piston flow at this sample.":"The two boundary flows have the same sign.");
+  flow(rec,i); pressure(rec,i);
+  byId("split").innerHTML=["mid","piston","bath"].map((k,j)=>{
+    const out=a[k+"Out_uL"], back=a[k+"Back_uL"];
+    return row(["Midplane","Piston","Bath"][j],[out,back,out-back].map(x=>fmt(x)));
+  }).join("");
+  byId("comparison").innerHTML=[
+    ["Load · kPa","load_kPa"],["Stroke · µm","short_um"],["Base cell · kPa","baseCell_kPa"],
+    ["Surface · kPa","surface_kPa"],["Chamber · kPa","chamber_kPa"],["Bath net · µL","bathNet_uL"]
+    ].map(([label,k])=>row(label,[fmt(a[k]),fmt(b[k])])).join("");
+  byId("ledger").textContent="Liquid in plug "+fmt(a.water_uL)+" µL. Chamber change "+fmt(a.storedChange_uL)+" µL. Opposite flow signs for "+a.opposed_s.toFixed(2)+" s so far, including "+fmt(a.opposedBack_uL)+" µL returned to the plug during bath collection.";
+}
+let timer=null;
+function pause(){
+  if(timer!==null)clearInterval(timer);
+  timer=null;byId("play").textContent="Play";
+}
+function seek(t){pause();snap.value=t;display()}
+function play(){
+  if(+snap.value===720)seek(5);
+  byId("play").textContent="Pause";
+  timer=setInterval(()=>{snap.value=+snap.value+5;display();if(+snap.value===720)pause()},5000/Number(byId("speed").value));
+}
+byId("play").onclick=()=>timer===null?play():pause();
+byId("speed").onchange=()=>{if(timer!==null){pause();play()}};
+for(const [id,t] of [["first",5],["unload",165],["reload",365]])byId(id).onclick=()=>seek(t);
+snap.oninput=()=>seek(snap.value);
+exp.onchange=()=>seek(snap.value);
+display();
+</script>
+</body>
+</html>
