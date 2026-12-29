@@ -1,5 +1,13 @@
 # Gastronomica · Computational research
 
+## [Lipids XX · What makes a fat melt?](research/lipids-xx/README.md)
+
+Can a shrinking specimen still hold all the material inside it? Measure how much space each constituent needs, then compare two withdrawals that look the same until cooling.
+
+[![Calculated phase inventories and withdrawals in the synthetic column](research/lipids-xx/figures/Column.svg)](research/lipids-xx/Guide.md)
+
+[Guide](research/lipids-xx/Guide.md) · [Download the offline inspector](https://raw.githubusercontent.com/aljoni/gastronomica/research/lipids-xx/research/lipids-xx/Inspect.html) · [Reproduce](research/lipids-xx/Reproduce.md) · [Verification and limitations](research/lipids-xx/Verification.md)
+
 ## [Lipids XIX · Into the Frying Pan](research/lipids-xix/README.md)
 
 [![Calculated depth around the synthetic specimen after the heat stops](research/lipids-xix/plates/Surface.png)](research/lipids-xix/README.md)
