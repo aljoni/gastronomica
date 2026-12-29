@@ -1,5 +1,13 @@
 # Gastronomica · Computational research
 
+## [Lipids XVI · Beneath the Surface](research/lipids-xvi/README.md)
+
+[![Diagnostic pressure beneath a 20 mm guided body](research/lipids-xvi/plates/Pulse-601.png)](research/lipids-xvi/README.md)
+
+Does a pressure supply have to stay on to support a body? Inspect the liquid underneath, follow the load back to two rails and change the intervention at 12 seconds. A fully flooded synthetic strip, with separate tests of entry, sliding and tracer error.
+
+**[Download the offline source lab](https://raw.githubusercontent.com/aljoni/gastronomica/research/lipids-xvi/research/lipids-xvi/downloads/Beneath-the-Surface.zip)** · [Start](research/lipids-xvi/lab/Start.txt) · [Evidence](research/lipids-xvi/evidence/Evidence.md) · [Verification](research/lipids-xvi/Verification.md) · [Checksum](research/lipids-xvi/downloads/SHA256SUMS)
+
 ## [Lipids XV · Breaking Free](research/lipids-xv/README.md)
 
 [![Film around the specimen at 210 seconds](research/lipids-xv/plates/Island-5.8.png)](research/lipids-xv/README.md)

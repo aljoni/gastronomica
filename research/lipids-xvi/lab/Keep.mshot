@@ -1,0 +1,4 @@
+0 240 SECTION HEAT -36 21 1 30 Return to 12 s. Cool the base to 15 °C again. This time keep the inlet at 600 Pa.
+180 350 SECTION HEAT -18 26 1 30 The supplied pressure keeps the body above the rails during cooling.
+285 430 BELOW FLUX 8 53 1 30 Negative flux means heat returns to the base.
+360 480 BELOW FLUX 0 68 1 30 End

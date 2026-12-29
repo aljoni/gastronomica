@@ -1,0 +1,10 @@
+Gastronomica   /   Lipids XVI   /   Beneath the Surface
+
+Extract the entire archive. Use a JDK 21 with javac and desktop graphics.
+macOS or Linux from this folder in Terminal     sh Explore.command
+Windows from this folder                       Explore.cmd
+No network or installed Studio is required. Read Guide.md for fields and reproduction.
+
+Try BELOW, then Play. Keep feed branches the experiment at tick 240.
+Compare the two supports at tick 300. Synthetic, prefilled and fully flooded.
+No butter prediction or food safety inference.

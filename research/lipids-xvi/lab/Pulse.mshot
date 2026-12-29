@@ -1,0 +1,8 @@
+0 0 OUTSIDE HEIGHT -43 23 1 30 A guided body rests on two rails. Liquid already fills the 80 µm channel between them.
+150 30 OUTSIDE HEIGHT -23 20 1 30 The rails and the liquid share the load.
+210 40 SECTION PRESSURE -29 24 1 22 Raise the inlet pressure. The body is free to lift against its weight and a spring.
+420 180 SECTION PRESSURE -12 23 1 22 Flow through the widening gap carries heat and replaces the starting liquid.
+510 240 BELOW PRESSURE -14 43 1 24 Cut the supply pressure. Both ends stay flooded.
+612 264 BELOW PRESSURE 0 72 1 24 Squeeze pressure supports the load while the gap closes.
+732 300 BELOW PRESSURE 8 56 1 24 On contact, the rails take over. A liquid layer remains between them.
+840 480 BELOW HEAT 12 54 1 24 End

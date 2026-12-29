@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 590" role="img">
+<title>The time of the first 1 µm depth ring depends on detector size</title>
+<desc>At fixed source resolution, changing the detector size changes onset from 90 to 33.5 seconds.
+Once the mesh resolves the 1 mm detector its reported time is stable at 51.75 seconds.
+The 2 mm result still changes. Lines connect individual runs.</desc>
+<rect width="1100" height="590" fill="#f7f8f5"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32.00" y="47.00" fill="#284455" font-size="32" text-anchor="start" font-weight="700">When does the film surround the specimen?</text>
+<text x="33.00" y="80.00" fill="#284455" font-size="19" text-anchor="start" font-weight="400">First 1 µm depth ring   /   four-sided release   /   4³ specimen   /   0.25 s sampling</text>
+<text x="32.00" y="123.00" fill="#284455" font-size="17" text-anchor="start" font-weight="700">Time (s)</text>
+<path d="M82 460.0H774" stroke="#d3dcd9"/>
+<text x="66.00" y="466.00" fill="#284455" font-size="17" text-anchor="end" font-weight="400">30</text>
+<path d="M82 410.0H774" stroke="#d3dcd9"/>
+<text x="66.00" y="416.00" fill="#284455" font-size="17" text-anchor="end" font-weight="400">40</text>
+<path d="M82 360.0H774" stroke="#d3dcd9"/>
+<text x="66.00" y="366.00" fill="#284455" font-size="17" text-anchor="end" font-weight="400">50</text>
+<path d="M82 310.0H774" stroke="#d3dcd9"/>
+<text x="66.00" y="316.00" fill="#284455" font-size="17" text-anchor="end" font-weight="400">60</text>
+<path d="M82 260.0H774" stroke="#d3dcd9"/>
+<text x="66.00" y="266.00" fill="#284455" font-size="17" text-anchor="end" font-weight="400">70</text>
+<path d="M82 210.0H774" stroke="#d3dcd9"/>
+<text x="66.00" y="216.00" fill="#284455" font-size="17" text-anchor="end" font-weight="400">80</text>
+<path d="M82 160.0H774" stroke="#d3dcd9"/>
+<text x="66.00" y="166.00" fill="#284455" font-size="17" text-anchor="end" font-weight="400">90</text>
+<text x="82.00" y="509.00" fill="#284455" font-size="16" text-anchor="middle" font-weight="400">18</text>
+<text x="153.80" y="509.00" fill="#284455" font-size="16" text-anchor="middle" font-weight="400">24</text>
+<text x="209.50" y="509.00" fill="#284455" font-size="16" text-anchor="middle" font-weight="400">30</text>
+<text x="326.80" y="509.00" fill="#284455" font-size="16" text-anchor="middle" font-weight="400">48</text>
+<text x="382.50" y="509.00" fill="#284455" font-size="16" text-anchor="middle" font-weight="400">60</text>
+<text x="499.80" y="509.00" fill="#284455" font-size="16" text-anchor="middle" font-weight="400">96</text>
+<text x="555.50" y="509.00" fill="#284455" font-size="16" text-anchor="middle" font-weight="400">120</text>
+<text x="601.00" y="509.00" fill="#284455" font-size="16" text-anchor="middle" font-weight="400">144</text>
+<text x="672.80" y="509.00" fill="#284455" font-size="16" text-anchor="middle" font-weight="400">192</text>
+<text x="728.50" y="509.00" fill="#284455" font-size="16" text-anchor="middle" font-weight="400">240</text>
+<text x="774.00" y="509.00" fill="#284455" font-size="16" text-anchor="middle" font-weight="400">288</text>
+<text x="428.00" y="540.00" fill="#284455" font-size="18" text-anchor="middle" font-weight="400">Plate columns per axis  ·  logarithmic scale</text>
+<polyline points="82.00,160.00 153.80,217.50 209.50,255.00 326.80,323.75 382.50,351.25 499.80,392.50 555.50,407.50 601.00,417.50 672.80,428.75 728.50,436.25 774.00,442.50" fill="none" stroke="#993d19" stroke-width="3.3" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="82.00" cy="160.00" r="4.8" stroke="#993d19" stroke-width="2.7" fill="white"/>
+<circle cx="153.80" cy="217.50" r="4.8" stroke="#993d19" stroke-width="2.7" fill="white"/>
+<circle cx="209.50" cy="255.00" r="4.8" stroke="#993d19" stroke-width="2.7" fill="white"/>
+<circle cx="326.80" cy="323.75" r="4.8" stroke="#993d19" stroke-width="2.7" fill="white"/>
+<circle cx="382.50" cy="351.25" r="4.8" stroke="#993d19" stroke-width="2.7" fill="white"/>
+<circle cx="499.80" cy="392.50" r="4.8" stroke="#993d19" stroke-width="2.7" fill="white"/>
+<circle cx="555.50" cy="407.50" r="4.8" stroke="#993d19" stroke-width="2.7" fill="white"/>
+<circle cx="601.00" cy="417.50" r="4.8" stroke="#993d19" stroke-width="2.7" fill="white"/>
+<circle cx="672.80" cy="428.75" r="4.8" stroke="#993d19" stroke-width="2.7" fill="white"/>
+<circle cx="728.50" cy="436.25" r="4.8" stroke="#993d19" stroke-width="2.7" fill="white"/>
+<circle cx="774.00" cy="442.50" r="4.8" stroke="#993d19" stroke-width="2.7" fill="white"/>
+<text x="797.00" y="448.50" fill="#993d19" font-size="19" text-anchor="start" font-weight="700">One cell   ·   33.5 s</text>
+<polyline points="382.50,351.25 499.80,351.25 555.50,351.25 601.00,351.25 672.80,351.25 728.50,351.25 774.00,351.25" fill="none" stroke="#175575" stroke-width="3.3" stroke-linecap="round" stroke-dasharray="9 5"/>
+<circle cx="382.50" cy="351.25" r="4.8" stroke="#175575" stroke-width="2.7" fill="white"/>
+<circle cx="499.80" cy="351.25" r="4.8" stroke="#175575" stroke-width="2.7" fill="white"/>
+<circle cx="555.50" cy="351.25" r="4.8" stroke="#175575" stroke-width="2.7" fill="white"/>
+<circle cx="601.00" cy="351.25" r="4.8" stroke="#175575" stroke-width="2.7" fill="white"/>
+<circle cx="672.80" cy="351.25" r="4.8" stroke="#175575" stroke-width="2.7" fill="white"/>
+<circle cx="728.50" cy="351.25" r="4.8" stroke="#175575" stroke-width="2.7" fill="white"/>
+<circle cx="774.00" cy="351.25" r="4.8" stroke="#175575" stroke-width="2.7" fill="white"/>
+<text x="797.00" y="357.25" fill="#175575" font-size="19" text-anchor="start" font-weight="700">Fixed 1 mm   ·   51.75 s</text>
+<polyline points="209.50,255.00 326.80,255.00 382.50,255.00 499.80,256.25 555.50,256.25 601.00,257.50 672.80,261.25 728.50,267.50 774.00,271.25" fill="none" stroke="#037258" stroke-width="3.3" stroke-linecap="round" stroke-dasharray="2 6"/>
+<circle cx="209.50" cy="255.00" r="4.8" stroke="#037258" stroke-width="2.7" fill="white"/>
+<circle cx="326.80" cy="255.00" r="4.8" stroke="#037258" stroke-width="2.7" fill="white"/>
+<circle cx="382.50" cy="255.00" r="4.8" stroke="#037258" stroke-width="2.7" fill="white"/>
+<circle cx="499.80" cy="256.25" r="4.8" stroke="#037258" stroke-width="2.7" fill="white"/>
+<circle cx="555.50" cy="256.25" r="4.8" stroke="#037258" stroke-width="2.7" fill="white"/>
+<circle cx="601.00" cy="257.50" r="4.8" stroke="#037258" stroke-width="2.7" fill="white"/>
+<circle cx="672.80" cy="261.25" r="4.8" stroke="#037258" stroke-width="2.7" fill="white"/>
+<circle cx="728.50" cy="267.50" r="4.8" stroke="#037258" stroke-width="2.7" fill="white"/>
+<circle cx="774.00" cy="271.25" r="4.8" stroke="#037258" stroke-width="2.7" fill="white"/>
+<text x="797.00" y="277.25" fill="#037258" font-size="19" text-anchor="start" font-weight="700">Fixed 2 mm   ·   67.75 s</text>
+<text x="32.00" y="574.00" fill="#284455" font-size="16" text-anchor="start" font-weight="400">Fixed gauges shown for grids at least as fine as each gauge. Lines connect runs. No physical validation.</text>
+</g></svg>
