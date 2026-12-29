@@ -48,13 +48,35 @@ public final class Studio {
             child.shutdown();throw ex;
         }
     }
+    // Research navigation never replaces the user's kitchen or its parked replay editor.
+    static void returnToKitchen(){
+        for(var editor:editors)if(editor.isKitchenVisible()){
+            editor.frame.setExtendedState(editor.frame.getExtendedState() & ~Frame.ICONIFIED);
+            editor.frame.toFront();return;
+        }
+        new Studio().show();
+    }
+    private boolean isKitchenVisible(){return !replaying()&&frame.isVisible();}
+
     static boolean quitAll(){
-        if(RenderDialog.busy())return false;
+        if(RenderDialog.busy()||!LipidDesk.mayClose()||!org.gastronomica.research.HobLab.mayClose())return false;
         var arrangements=List.copyOf(Arrangement.windows);
         for(var v:arrangements)if(!v.mayClose())return false;
         var all=List.copyOf(editors);
         for(var editor:all)if(editor.watching!=null)editor.watching.shutdown();
         for(var editor:all)if(!editor.allowReplace())return false;
+        org.gastronomica.research.FatLab.close();
+        org.gastronomica.research.VolumeLab.close();
+        org.gastronomica.research.MaterialLab.close();
+        org.gastronomica.research.HobLab.close();
+        org.gastronomica.research.LiftLab.close();
+        org.gastronomica.research.DoseLab.close();
+        org.gastronomica.research.GapLab.close();
+        org.gastronomica.research.IslandLab.close();
+        org.gastronomica.research.PanLab.close();
+        org.gastronomica.research.MemoryLab.close();
+        if(FlowDesk.window!=null)FlowDesk.window.dispose();
+        LipidDesk.shutdown();
         for(var v:arrangements)v.shutdown();
         for(var editor:all)editor.shutdown();
         return true;
@@ -155,7 +177,8 @@ public final class Studio {
         frame.setSize(width,height);frame.setLocationRelativeTo(null);
         if(!replaying()){
             bind("meta S",()->saveDialog(false));bind("meta shift S",()->saveDialog(true));bind("meta O",this::openDialog);
-            bind("meta J",()->Arrangement.fromKitchen(this));bind("meta N",this::newSession);bind("meta R",this::watch);
+            bind("meta E",()->{pause();WorkspaceIndex.show(frame);});bind("meta P",()->{pause();PanStudio.open(Studio::returnToKitchen);});
+            bind("meta L",()->LipidDesk.open(null,frame.getGraphicsConfiguration()));bind("meta J",()->Arrangement.fromKitchen(this));bind("meta N",this::newSession);bind("meta R",this::watch);
         }else{
             bind("SPACE",viewer::toggle);bind("meta R",viewer::restart);
             bind("meta W",this::close);
@@ -199,7 +222,9 @@ public final class Studio {
         var p=panel(new BorderLayout(10,0),BG,0,0);
         var title=panel(new FlowLayout(FlowLayout.LEFT,8,0),BG,0,0);
         var brand=label("Gastronomica",23,INK,true);brand.setFont(display(27));title.add(brand);
-        title.add(label("DCW    /    KITCHEN",12,WARM,true));p.add(title,BorderLayout.WEST);
+        title.add(btn("Frying pan","Inspect a finite pan and compare heating histories · ⌘P",()->{pause();PanStudio.open(Studio::returnToKitchen);}).primary());
+        title.add(btn("Explore","Open the experiment collection · ⌘E",()->{pause();WorkspaceIndex.show(frame);}));
+        p.add(title,BorderLayout.WEST);
         var tools=panel(new FlowLayout(FlowLayout.RIGHT,6,0),BG,0,0);
         for(var a:List.of(btn("New","New empty kitchen",this::newSession),btn("Open","Restore a kitchen or replay a TSV",this::openDialog),
           btn("Save","Save the complete experiment",()->saveDialog(false)),btn("Save As…","Save an independent branch",()->saveDialog(true)),
@@ -319,7 +344,7 @@ public final class Studio {
             extendBtn.setText(session.extended()?"Extended":"Extend…");
             exportBtn.setEnabled(!session.extended());
             frame.setTitle((replaying()?viewer.title():(session.extended()?"Extended · ":"Full · ")+(dirty?"• ":"")+
-                (saved==null?"Untitled kitchen":saved.getFileName().toString()))+" — Gastronomica Studio DCW Alpha");
+                (saved==null?"Untitled kitchen":saved.getFileName().toString()))+" — Gastronomica Studio 0.3.0 Alpha");
             for(int i=0;i<5;i++)stations[i].update(session.at(i),session.at(i)==null?"":session.name(i),
                 session.stirring(i),i==selected,i>=3?session.target(i):20);
             String slot=Session.SLOTS.get(selected);
@@ -561,7 +586,9 @@ public final class Studio {
         s.append(String.join("\n",session.log()));card("Inspection  /  "+Session.SLOTS.get(selected),s.toString());
     }
     void guide(){
-        pause();card("Studio DCW Alpha   /   Experimental kitchen","""
+        pause();card("Studio 0.3.0 Alpha   /   Experimental kitchen","""
+            Frying pan (⌘P) opens a separate finite-metal experiment. Let Direct finish, then press Play. Try Section and Temperature. Use Inventory for hidden liquid, Branch for alternative heating, and Director to arrange shots. The specimen is synthetic. Explore (⌘E) groups earlier studies. Neither changes the current Kitchen. Milk fat is available with ⌘L.
+
             Arrangement or ⌘J opens a separate editable timeline of this Full kitchen. Choose Demo for a camera and timing comparison. In Arrangement, Kitchen opens an independent editable state at the playhead.
 
             Replay a Full experiment
@@ -610,6 +637,21 @@ public final class Studio {
             """);
     }
     public static void main(String[] args)throws Exception{
+        if(args.length>1&&args[0].equals("--film")){
+            PanStudio.render(java.util.Arrays.copyOfRange(args,1,args.length));return;
+        }
+        if(args.length==2&&args[0].equals("--verify-pan")){
+            org.gastronomica.research.HobLab.verify(Path.of(args[1]));return;
+        }
+        if(args.length>=3&&args[0].equals("--calculate-pan")){
+            org.gastronomica.research.Hob.main(java.util.Arrays.copyOfRange(args,1,args.length));return;
+        }
+        if(args.length==2&&args[0].equals("--verify-lipid")){
+            var opened=LipidFile.read(Path.of(args[1]),n->{});
+            System.out.println("Verified 61 frozen-phase records per arm. A "+LipidFile.digest(opened.data().a()));
+            System.out.println("B "+LipidFile.digest(opened.data().b()));
+            return;
+        }
         if(args.length==1&&args[0].equals("--check-metal")){
             if(!NativeView.READY)throw new IllegalStateException(NativeView.DEVICE);
             SwingUtilities.invokeAndWait(()->{
@@ -642,12 +684,22 @@ public final class Studio {
             Path f=Path.of(args[1]);var x=f.toString().toLowerCase(java.util.Locale.ROOT).endsWith(".tsv")?Session.replay(f):Session.load(f);
             x.verify();System.out.println("Verified "+x.seconds()+" s "+x.account());return;
         }
-        System.setProperty("apple.awt.application.name","Gastronomica Studio DCW Alpha");
+        System.setProperty("apple.awt.application.name","Gastronomica Studio 0.3.0 Alpha");
         UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
         UIManager.put("ToolTip.background",LIFT);UIManager.put("ToolTip.foreground",INK);
         SwingUtilities.invokeLater(()->{
             try{
-                if(args.length==1&&args[0].equals("--demo"))Arrangement.demo();
+                if(args.length>=1&&args.length<=2&&args[0].equals("--lipids"))LipidDesk.open(args.length==2?Path.of(args[1]):null);
+                else if(args.length==1&&args[0].equals("--volume"))org.gastronomica.research.VolumeLab.open();
+                else if(args.length==1&&args[0].equals("--hob"))PanStudio.open(Studio::returnToKitchen);
+                else if(args.length==1&&args[0].equals("--lift"))org.gastronomica.research.LiftLab.open(()->LipidDesk.open(null));
+                else if(args.length==1&&args[0].equals("--dose"))org.gastronomica.research.DoseLab.open(()->LipidDesk.open(null));
+                else if(args.length==1&&args[0].equals("--gap"))org.gastronomica.research.GapLab.open(()->LipidDesk.open(null));
+                else if(args.length==1&&args[0].equals("--island"))org.gastronomica.research.IslandLab.open(()->LipidDesk.open(null));
+                else if(args.length==1&&args[0].equals("--pan"))org.gastronomica.research.PanLab.open(()->LipidDesk.open(null));
+                else if(args.length==1&&args[0].equals("--memory"))org.gastronomica.research.MemoryLab.open(()->LipidDesk.open(null));
+                else if(args.length==1&&args[0].equals("--material"))org.gastronomica.research.MaterialLab.open();
+                else if(args.length==1&&args[0].equals("--demo"))Arrangement.demo();
                 else if(args.length==2&&args[0].equals("--arrange"))Arrangement.open(Path.of(args[1]));
                 else new Studio().show();
             }catch(Exception ex){JOptionPane.showMessageDialog(null,ex.getMessage(),"Unable to open arrangement",JOptionPane.ERROR_MESSAGE);new Studio().show();}

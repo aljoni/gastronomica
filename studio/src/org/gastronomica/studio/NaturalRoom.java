@@ -236,6 +236,8 @@ final class NaturalRoom {
     }
 
 
+    // Per-view replacement, installed before building the immutable room. Null in all legacy rooms.
+    java.util.function.Consumer<LabMesh> experiment;
     private void hob(){
         mesh.object(3,X[3],0,Z[3]);
         // Brushed steel rim and smoked glass, double track and control bank.
@@ -250,7 +252,12 @@ final class NaturalRoom {
             mesh.lathe(0x7e8e90,MATTE,false,26,.44,27.7,.44);
         }
         mesh.object(3,X[3],Y[3],Z[3]);
-        pan();
+        if(experiment==null)pan();
+        else{
+            // The top of the glass is at 9 mm. Illustrative 1 mm support for a 4 mm base.
+            mesh.object(3,X[3],0,Z[3]);
+            mesh.lathe(0x1c2024,MATTE,false,0,10,99,10,99,9);
+        }
     }
 
     private void ovens(){
@@ -352,6 +359,11 @@ final class NaturalRoom {
     org.gastronomica.FlowLayer.Reading flow;
     void live(LabMesh m,Observation[] readings,CellularSlab.Reading tin,int[] targets){
         mesh=m;
+        if(experiment!=null){
+            mesh.object(3,X[3],14,Z[3]);
+            experiment.accept(mesh);
+            return;
+        }
         for(int slot=0;slot<5;slot++){
             mesh.object(slot,X[slot],Y[slot],Z[slot]);
             if(slot==3&&flow!=null)FlowSurface.draw(mesh,flow,parcels);

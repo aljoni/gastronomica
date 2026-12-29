@@ -1,0 +1,9 @@
+MCAM-1 HEAT
+# screen_s physical_s yaw elevation zoom field axis percent_kept side caption
+0 0 41 21 1.04 0 1 100 1 The moment it loses its shape
+4 100 18 15 1.06 0 1 100 1 Heat enters from below
+8 200 -30 25 1.04 0 1 100 1 The same mass. A wider base.
+10 200 -42 35 1.00 0 1 100 2 Two histories under gravity
+12 200 -42 26 1.00 2 1 100 2 Where the melt remains
+14 200 -18 18 1.00 2 1 50 2 Where the melt remains
+16 200 12 21 1.00 2 1 50 2 Where the melt remains
