@@ -1,0 +1,13 @@
+ISLAND-SHOT-1 ISLE-1 REHEAT 3 270 1080 75 55 15 30 1 1
+# screen_s physical_s yaw elevation zoom shiftX shiftY field axis keep side light_deg caption
+0      0  -23 28 1.6  0 .05  0 1 100 1 -14 Heat the plate, then cool it
+1.6  300  -12 40 1.43 0 .03  0 1 100 1  -7 Heat the plate, then cool it
+3    600    4 56 1.17 0 -.02  0 1 100 1   5 Heat the plate, then cool it
+3.1  600    4 56 1.17 0 -.02 12 1 100 2   5 Which film stays immobilised?
+4    600    4 56 1.17 0 -.02 12 1 100 2   5 Which film stays immobilised?
+6.8 1080    0 84 1.01 0 -.02   12 1 100 2   5 Which film stays immobilised?
+7.7 1080    0 84 1.01 0 -.02   12 1 100 2   5 Which film stays immobilised?
+7.8 1080    0 84 1.01 0 -.02    0 1 100 1   5 Rewind the recorded history
+8.65  621   -7 55 1.09 0 -.02  0 1 100 1  -3 Rewind the recorded history
+9.8    0  -31 18 1.78 0 .07  0 1 100 1 -18 Rewind the recorded history
+10     0  -31 18 1.78 0 .07  0 1 100 1 -18 Rewind the recorded history

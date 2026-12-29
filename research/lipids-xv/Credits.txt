@@ -1,0 +1,5 @@
+Gastronomica    /    Material Lab    /    Lipids XV
+Original code and presentation under the accompanying project licence and notices.
+Research, software, graphics, analysis and testing developed with AI assistance from OpenAI Codex.
+Synthetic parameters only. No third-party datasets, graphics, JVM, FFmpeg or Studio binaries included.
+https://github.com/aljoni/gastronomica/tree/research/lipids-xv/research/lipids-xv

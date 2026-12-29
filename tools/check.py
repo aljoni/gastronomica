@@ -18,6 +18,7 @@ PINS = {
 }
 # Reviewed, immutable offline research kits. Other archives remain forbidden.
 KITS = {
+    "research/lipids-xv/downloads/Breaking-Free.zip": "cfb67df20af11443a32691d32a83ada3baea6743442b97636e07633e14232f69",
     "research/lipids-ix/downloads/Lipids-IX.zip": "2f8cb300d295b8505bb8217efd1a8e41aba15c5f57911152fd8afe9fa5ad8bd5",
     "research/lipids-vii/downloads/Column-Lab-Source.zip": "d1012f5e05379de968b6c5cf18589e8ce12be9c0eb274ceef679a0cc6abc6641",
     "research/lipids-vii/downloads/Lipids-VII.zip": "b7242a3f79926a4962611826a1f3a9327846b692263c422212bac44f627df7b4",

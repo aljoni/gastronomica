@@ -1,5 +1,13 @@
 # Gastronomica · Computational research
 
+## [Lipids XV · Breaking Free](research/lipids-xv/README.md)
+
+[![Film around the specimen at 210 seconds](research/lipids-xv/plates/Island-5.8.png)](research/lipids-xv/README.md)
+
+Where can liquid go on a shared plate? Follow a deforming synthetic specimen, close a source, reverse gravity along the plate and reheat an immobilised deposit. Investigate why an obstacle can send one stream farther and why an accurate depth can carry an inaccurate label. Four families of routes are assumed. Real butter and coupled wetting remain unqualified.
+
+**[Download the offline source lab](https://raw.githubusercontent.com/aljoni/gastronomica/research/lipids-xv/research/lipids-xv/downloads/Breaking-Free.zip)** · [Start](research/lipids-xv/lab/Start.txt) · [Findings](research/lipids-xv/Verification.md) · [Reproduce the sequence](research/lipids-xv/README.md#reproduce-the-silent-sequence) · [Evidence](research/lipids-xv/evidence/Evidence.md) · [Checksum](research/lipids-xv/downloads/SHA256SUMS)
+
 ## [Lipids XIV · Into the Pan](research/lipids-xiv/README.md)
 
 [![An inclined plate with and without an obstacle](research/lipids-xiv/plates/Diversion-8.png)](research/lipids-xiv/README.md)

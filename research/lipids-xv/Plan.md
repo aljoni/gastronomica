@@ -1,0 +1,11 @@
+# Breaking Free · questions before calculation
+
+Preserve the XIV guided edge, XIII receiving tray, XII reversible control, original thermal evidence limits and all saved projects. Reproduce them separately. The new synthetic experiment asks what changes if the east guide is replaced by identical opportunities on all four sides. A sealed twin and an east-only twin separate permissions from transport. No recipe selects a material response.
+
+Use the XIV gravitational and ordered enthalpy inventories. Constrain planar displacements to a centred square dilation, keep the 3D temperature, axial displacement, set and loss fields. Use a finite, spatially conductive square plate. Exchange heat over actual contact and compare a reference-area law. Allow discharge only from connected material within a fixed 5 mm reference distance of an exposed side. Compare heads simultaneously. Do not require release or a ring. Monitor four side totals, quarter-turn errors, one and ten micrometre coverage, connectivity around the body, first positive transfer and the centre of deposition. Test a thermal gradient, one-sided load and gravity changes separately.
+
+Use moving cut areas and common face apertures. Transfer displaced mobile inventory to adjacent, accessible columns with an explicit mechanical work account. A frozen contact can constrain the footprint. Reject unresolved crossings. Investigate contact sensitivity before drawing conclusions about wetting. Keep capillary and contact-angle experiments separate until independent qualification allows coupling.
+
+Require nonnegative inventories, disjoint occupancy, source and origin closure to 1e-12 kg and first-law residual under 1e-8 J. Independently vary n, film pitch and coupling interval. Check local origins separately. Change the numerical representation without changing the scientific input where possible. Preserve failures. Compare uninterrupted, fresh-process restart and changed interventions. Test the historical obstacle ordering and the 320² tip-label error independently. Never equate a passed synthetic benchmark with measured culinary behaviour.
+
+All new material, geometric and apparatus parameters are synthetic scenarios. Publication requires isolation from the private Studio tree and recovery from both archives.

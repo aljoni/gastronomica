@@ -1,0 +1,9 @@
+# Traces and diversion · computational plan
+
+The published XIV wave and obstacle endpoints were known before this design. The unchanged PanCheck wave has just been rerun. This is numerical verification with synthetic inputs. There is no experimental calibration or blind validation.
+
+1. Recompute the 20 and 30 mm initial fronts and compare the historical donor law with separate, conservative end sweeps of linear and two-state reconstructions in donor mass coordinates. All labels see one common mass evolution. Also compare immutable ordered initial parcels in a closed strip, a special one-dimensional limit. Score each label and the depth separately, including the small tip, spatial refinement and split sensitivity. Require positivity and closure. Treat a sharpened step as insufficient evidence of improvement on arbitrary mixtures.
+2. Use known periodic translation to isolate transport. Try a sharp band, a smooth signal and a constant mixture. Reverse velocity after a finite displacement. Check bounds, errors at the turn and errors on return. Check failure with insufficient resolution.
+3. Repeat Diversion in PanRig with unchanged historical physics. Test simultaneous plate-grid refinement in both arms and split refinement at fixed grid. Measure detector fronts, centroid, peak thickness, mass past the fixed x = 50 mm section and near the obstacle and its flanks over time. Keep the possibility that the apparent advantage reverses. Isolate geometry under common supply in a separate liquid-only instrument. Move and mirror the mask, change its size and include full-width blockage. Distinguish integrated downstream inventory, mean motion and leading edge. Repeat the shared-feed comparison on finer grids and in time. Perturbing the detector is a measurement change only.
+
+This plan records the intended comparisons before the alternative transport and obstacle calculations. Subsequent diagnostics and numerical regression tolerances are exploratory.

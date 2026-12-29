@@ -1,0 +1,41 @@
+BREAKING FREE   /   Gastronomica Material Lab XV
+
+Extract the complete kit to a fresh folder. Use a JDK 21 with java and
+javac on the path. On macOS or Linux run sh Explore.command there.
+On Windows run Explore.cmd in Command Prompt. Each launch compiles into
+a new temporary folder. The lab runs offline without Studio. Tested on
+Apple Silicon. Other systems await native qualification.
+
+Open Island.gisle for the film's opening experiment. A is sealed. B can
+supply liquid around its square footprint. Play starts from zero at the
+end of a recording. Select Release and click the coloured edge to see
+local transfer. Change to Open area, Plate or Film depth at that same ID.
+
+Open Gate.gisle to restrict A to one side. Turn.gisle reverses B's tilt.
+Again.gisle reheats B after cooling both arms. Gradient.gisle compares
+uniform and spatially varying heat transfer. Each pair uses synthetic
+properties, constrained motion and a depth-averaged film. This is a
+numerical experiment, with no claim to predict real butter or wetting.
+
+.gisle   Calculate a fresh paired history from text inputs.
+.gisland Reopen both histories with scientific restart states.
+.mshot   Preview an editable camera on its matching experiment.
+
+Use BreakingFree.md for controls, field scales, export and camera keys.
+See Credits.txt for links to the broader research.
+
+Headless reproduction from the extracted kit with JDK 21 in a POSIX shell
+
+  mkdir classes recordings
+  javac --release 21 -encoding UTF-8 -d classes source/*.java
+  for shot in Island Gate Turn Again Gradient
+  do
+    java -Xmx1g -cp classes org.gastronomica.research.IslandRun "$shot.gisle" "$shot"
+    cp "$shot/record.gisland" "recordings/$shot.gisland"
+    java -Xmx1g -cp classes org.gastronomica.research.IslandImageCheck "recordings/$shot.gisland" "$shot.mshot"
+  done
+  java -Xmx1g -cp classes org.gastronomica.research.IslandPlate recordings/Island.gisland Island.mshot 3840 5.8 Island.png
+
+Optional silent movie with FFmpeg, libx264 and ffprobe
+
+  bash movie.sh classes recordings . Breaking-Free.mp4
