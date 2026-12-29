@@ -1,0 +1,9 @@
+Controls passed. Worst independent RK4 difference 4.6874e-20 kg.
+Time 0.004 mm2 low 0 common 2.000783 2.000391 PASS
+Time 0.004 mm2 low 0 endpoint 1.999219 1.999609 PASS
+Time 0.004 mm2 low 1 common 1.146764 4.453245 FAIL
+Time 0.004 mm2 low 1 endpoint 1.999327 1.999272 PASS
+Time 0.002 mm2 low 0 common 2.001334 2.000666 PASS
+Time 0.002 mm2 low 0 endpoint 1.998671 1.999335 PASS
+Time 0.002 mm2 low 1 common 5.913602 0.939865 FAIL
+Time 0.002 mm2 low 1 endpoint 1.997246 1.999410 PASS

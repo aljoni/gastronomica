@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 820" width="1280" height="820" font-family="Helvetica Neue,Arial,sans-serif">
+<title>A way to tell the histories apart</title>
+<rect x="0" y="0" width="1280" height="820" fill="#f8f8f2"/>
+<rect x="0" y="0" width="1280" height="10" fill="#006d67"/>
+<text x="64" y="61" fill="#006d67" font-size="18" font-weight="700" text-anchor="start">GASTRONOMICA    /    LIPIDS XX      +      MATERIAL VOLUME</text>
+<text x="1215" y="61" fill="#52696c" font-size="18" font-weight="600" text-anchor="end">03   /   03</text>
+<text x="61" y="126" fill="#102e35" font-size="46" font-weight="700" text-anchor="start">A way to tell the histories apart</text>
+<text x="64" y="168" fill="#52696c" font-size="23" font-weight="400" text-anchor="start">At 25 °C, draw 0.360 g from 0.720 g of liquid. Vary which fractions leave. Then cool to a common target.</text>
+<text x="68" y="235" fill="#102e35" font-size="23" font-weight="700" text-anchor="start">Heat given up during cooling from 25 °C   /   J</text>
+<rect x="70" y="261" width="20" height="20" fill="#006d67"/>
+<text x="102" y="278" fill="#102e35" font-size="20" font-weight="400" text-anchor="start">Lowest melting first</text>
+<rect x="455" y="261" width="20" height="20" fill="#4254a0"/>
+<text x="487" y="278" fill="#102e35" font-size="20" font-weight="400" text-anchor="start">Equal share of each</text>
+<rect x="840" y="261" width="20" height="20" fill="#ad3c2c"/>
+<text x="872" y="278" fill="#102e35" font-size="20" font-weight="400" text-anchor="start">Highest melting liquid first</text>
+<text x="246" y="346" fill="#102e35" font-size="22" font-weight="600" text-anchor="middle">Cool to 22.5 °C</text>
+<path d="M95 620.0 L388 620.0" stroke="#c4d1ce" stroke-width="1" />
+<text x="83" y="626.0" fill="#52696c" font-size="16" font-weight="500" text-anchor="end">0</text>
+<path d="M95 495.0 L388 495.0" stroke="#c4d1ce" stroke-width="1" />
+<text x="83" y="501.0" fill="#52696c" font-size="16" font-weight="500" text-anchor="end">50</text>
+<path d="M95 370.0 L388 370.0" stroke="#c4d1ce" stroke-width="1" />
+<text x="83" y="376.0" fill="#52696c" font-size="16" font-weight="500" text-anchor="end">100</text>
+<rect x="107" y="509.7500000000001" width="77" height="110.24999999999991" fill="#006d67"/>
+<text x="145.5" y="501.7500000000001" fill="#102e35" font-size="20" font-weight="600" text-anchor="middle">44.1</text>
+<rect x="202" y="543.5" width="77" height="76.49999999999994" fill="#4254a0"/>
+<text x="240.5" y="535.5" fill="#102e35" font-size="20" font-weight="600" text-anchor="middle">30.6</text>
+<rect x="297" y="577.2500000000001" width="77" height="42.749999999999915" fill="#ad3c2c"/>
+<text x="335.5" y="569.2500000000001" fill="#102e35" font-size="20" font-weight="600" text-anchor="middle">17.1</text>
+<text x="636" y="346" fill="#102e35" font-size="22" font-weight="600" text-anchor="middle">Cool to 20 °C</text>
+<path d="M485 620.0 L778 620.0" stroke="#c4d1ce" stroke-width="1" />
+<path d="M485 495.0 L778 495.0" stroke="#c4d1ce" stroke-width="1" />
+<path d="M485 370.0 L778 370.0" stroke="#c4d1ce" stroke-width="1" />
+<rect x="497" y="467.0000000000001" width="77" height="152.99999999999986" fill="#006d67"/>
+<text x="535.5" y="459.0000000000001" fill="#102e35" font-size="20" font-weight="600" text-anchor="middle">61.2</text>
+<rect x="592" y="467.0000000000001" width="77" height="152.9999999999999" fill="#4254a0"/>
+<text x="630.5" y="459.0000000000001" fill="#102e35" font-size="20" font-weight="600" text-anchor="middle">61.2</text>
+<rect x="687" y="467.0000000000001" width="77" height="152.99999999999986" fill="#ad3c2c"/>
+<text x="725.5" y="459.0000000000001" fill="#102e35" font-size="20" font-weight="600" text-anchor="middle">61.2</text>
+<text x="1026" y="346" fill="#102e35" font-size="22" font-weight="600" text-anchor="middle">Cool to 15 °C</text>
+<path d="M875 620.0 L1168 620.0" stroke="#c4d1ce" stroke-width="1" />
+<path d="M875 495.0 L1168 495.0" stroke="#c4d1ce" stroke-width="1" />
+<path d="M875 370.0 L1168 370.0" stroke="#c4d1ce" stroke-width="1" />
+<rect x="887" y="381.50000000000034" width="77" height="238.4999999999997" fill="#006d67"/>
+<text x="925.5" y="373.50000000000034" fill="#102e35" font-size="20" font-weight="600" text-anchor="middle">95.4</text>
+<rect x="982" y="381.5000000000003" width="77" height="238.49999999999972" fill="#4254a0"/>
+<text x="1020.5" y="373.5000000000003" fill="#102e35" font-size="20" font-weight="600" text-anchor="middle">95.4</text>
+<rect x="1077" y="381.50000000000034" width="77" height="238.4999999999997" fill="#ad3c2c"/>
+<text x="1115.5" y="373.50000000000034" fill="#102e35" font-size="20" font-weight="600" text-anchor="middle">95.4</text>
+<text x="66" y="700" fill="#102e35" font-size="23" font-weight="500" text-anchor="start">At 22.5 °C, the three samples differ by up to 27 J. Once fully solid, all three agree.</text>
+<path d="M63 747 L1216 747" stroke="#c4d1ce" stroke-width="1" />
+<text x="64" y="789" fill="#52696c" font-size="19" font-weight="400" text-anchor="start">Synthetic equilibrium bands. Each bar is a separate hold from 25 °C. The 4, 40 and 400 band calculations agree at these targets.</text>
+</svg>

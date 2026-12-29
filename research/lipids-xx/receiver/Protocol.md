@@ -1,0 +1,15 @@
+# Prospective receiving-strip challenge
+
+Freeze before computing the sweeps. One fixed, level, well mixed receiving column of area A, one or two vertical point donors of finite mobile mass at fixed elevations. Unit overlap, one route per donor, full accessibility, no adjacent flow, no heat, no evaporation, no moving wall. No pressure source beyond hydrostatic head. No re-entry. Isolate a numerical subproblem of the XIX split. This cannot establish a continuum moving boundary, a reversal in a pan or the behaviour of food.
+
+Use SI with g = 9.81 m/s², density 900 kg/m³ and k = 2.5 × 10⁻⁵ Pa⁻¹ s⁻¹, inherited synthetic scales. Upper donor 22.5 mg at 10.5 mm. Lower donor at 1.5 mm, mass specified relative to the upper. Initial height zero in sweeps. Duration 0.25 s. A is a 2 mm strip times an open width. Changing A changes *physical storage* in this subproblem. Refinement here means varying timestep at fixed A. Short tests use separate stated initial conditions.
+
+Compare the published frozen head and common capacity factor, a continuous-in-time hydrostatic reference with donor shutoff at first equality, and an implicit endpoint head shared by all donors with independent nonnegative demand. Keep mass by donor and receiver, elevation and gravitational work. Quantify signed total and absolute origin errors separately.
+
+- Area sweep at 4, 0.4, 0.04, 0.008, 0.004 and 0.002 mm². One step. Lower donor ratios 0, 1 and 10⁻¹².
+- Trace sweep at 0.004 mm². One step. Lower donor ratios 1, 10⁻³, 10⁻⁶, 10⁻⁹, 10⁻¹² and 0. Test whether reducing the low donor to zero produces a continuous change in high donor release.
+- Time sweep at 0.004 and 0.002 mm². Lower ratios 0 and 1. Double steps from 1 through 1,024. Require both numerical schemes to reduce the sum of absolute per-origin errors by at least 1.8 on each of the last two doublings to describe that case as near first order. Report any failure rather than generalising or changing the criterion.
+- Controls include nonpositive head, zero rate, disabled or absent sources, equal initial donor mass and head capacity, source permutation, inadmissible inputs, and subdivision into equivalent parallel strips with area and source masses scaled together. Verify deterministic replay of both step laws and continuation across the midpoint.
+- Cross-check the event solution against the exact single-donor limit and a separate fine time integration of the right-hand sides in the two-donor challenge. Require respective absolute agreement below 10⁻¹⁷ and 10⁻¹⁵ kg per origin. Reject any negative inventory or negative computed dissipation. Require absolute errors below 10⁻¹² kg for both origin and total mass balances and 10⁻¹⁰ J for the potential ledger. Keep receivers below 10 mm for this test family. Report numerical checks separately from physical interpretation.
+
+All trials are synthetic. There is no fit, no rendition of culinary appearance, no wetting law and no deposition-width claim. The original XIX histories and coefficients stay unchanged.

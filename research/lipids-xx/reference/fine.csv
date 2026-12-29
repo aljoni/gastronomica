@@ -1,0 +1,2 @@
+trial,n,hz,status,end_s,first_matrix_s,max_cell_d,cell_peak_s,cell_id,f_at_peak,w_at_peak,max_global_d,global_peak_s,max_excess_ml,max_matrix_alone_excess_ml,min_J,max_J,max_f,end_film_ml,end_height_mm,end_contact_mm2,max_residual_J
+Direct,10,4,sweep,360.0,90.0,0.374314175725707,104.75,44,1.0,0.0,0.11824340555593807,236.75,1.0884366508904753,0.38721873559930786,0.625685824274293,1.085154526678,1.0,0.3109602237003916,11.722765966452776,614.3229921030803,1.9326762412674725E-11

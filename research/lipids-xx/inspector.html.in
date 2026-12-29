@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Which liquid left? • Gastronomica XX</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f4ed;color:#142f35;font:16px/1.45 system-ui;margin:0;border-top:7px solid #00665f}main{width:min(1160px,95%);margin:auto;padding:24px 0}
+h1{font:500 clamp(30px,5vw,49px)/1.15 Georgia;margin:12px 0}p{margin:6px 0 15px}strong{font-weight:660}
+.k{font:bold 13px system-ui;color:#05635c;letter-spacing:2px}
+#time{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:16px}button,select{border:1px solid #78918c;padding:8px 12px;background:white;border-radius:4px;font:inherit;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#095b57;color:white}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ac3926;outline-offset:3px}
+.group{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(445px,100%),1fr));gap:16px}
+article{background:#fff;border:1px solid #c5d3d0;padding:16px;border-radius:6px}article select{font-weight:bold;width:100%}
+small,.note{font-size:14px;color:#39535a}#layer{accent-color:#02665e;margin:0 12px;width:min(340px,70%)}.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+.marker{display:inline-block;width:12px;height:12px;margin-right:5px}.legend{display:flex;gap:15px;flex-wrap:wrap;margin:8px 0 18px;font-size:14px}
+svg{display:block;width:100%;height:auto;cursor:crosshair}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 6px;font-variant-numeric:tabular-nums}
+.metrics b{display:block;font-size:clamp(15px,2vw,22px)}.probe{background:#edf2f0;padding:12px;font-size:15px;font-variant-numeric:tabular-nums}
+details{margin:18px auto}summary{cursor:pointer;color:#00665f;font-weight:bold}
+@media(max-width:550px){article{padding:10px}.metrics small{font-size:12px}.bar{gap:5px}.metrics{gap:4px}button{padding:6px}}
+</style>
+<main><div class="k">GASTRONOMICA   /   LIPIDS XX   +   SYNTHETIC COLUMN</div>
+<h1>Which liquid left the specimen?</h1>
+<p>Heat from below, cool and heat again. Compare a sealed column with one that loses liquid through a metered outlet in each layer. These are recorded model results. No commercial fat was tested.</p>
+<div id="time" role="group" aria-label="Recorded time"><b>Time</b></div>
+<div class="bar"><label for="layer">Layer from base</label><input id="layer" type="range" min="1" max="32" value="1"><output id="ix" for="layer"></output></div>
+<div class="legend"><span><i class="marker" style="background:#455591"></i>Solid now</span><span><i class="marker" style="background:#017568"></i>Liquid inside</span><span><i class="marker" style="background:#e2a340"></i>Collected</span><span>Each row accounts for 100% of its original convertible mass.</span></div>
+<div class="group"><article><select id="a" aria-label="First experiment"></select><div id="aa"></div></article>
+<article><select id="b" aria-label="Second experiment"></select><div id="bb"></div></article></div>
+<details open><summary>Reading this instrument</summary>
+<p>Choose an observation, then move the slider or point to a row. Layer 1 touches the bath. Rows follow the original material, with equal screen spacing. Each bar is an inventory, including material that left. Its coloured sections have no physical location across the width. The readout gives the actual calculated height interval. The stage changes at the indicated boundary affect subsequent steps.</p>
+<p>The heat capacity, transition range and densities are synthetic. Each column starts with 80% inert matrix and 20% convertible mass. Only this 20% appears in the bars. A metered outlet removes a share of whatever is liquid after each heat step. Lower melting fractions leave first by assumption. The bath imposes temperature at a finite contact resistance. This differs from the pan experiment in XIX.</p>
+<p>Seven snapshots per experiment. No interpolation or restart from observations. Layer numbers are one-based here and zero-based in the data. A displayed zero may reflect rounding. Net heat is signed energy received from the bath since the start. Exported heat travels with the liquid.</p></details>
+</main>
+<script>
+const [plans,data]=/*DATA*/;
+const names={standard:"Metered • reference",retained:"Sealed • reference",equalOpen:"Metered • equal densities",equalSealed:"Sealed • equal densities",denserLiquid:"Sealed • denser liquid",noReturn:"Metered • no reheating",continued:"Metered • sustained heat",early:"Metered • cool at 64 s",slowMeter:"Metered • quarter rate",fastMeter:"Metered • fourfold rate",halfContact:"Metered • half contact",halfDepth:"Metered • half depth",coolStart:"Metered • start at 8 °C",subThreshold:"Metered • below onset"};
+const el=id=>document.getElementById(id),fixed=(n,d=3)=>Number(n).toFixed(d);
+let sec=180;
+for(const id of ["a","b"]){
+ for(const name of Object.keys(names)) if(plans[name])el(id).add(new Option(names[name],name));
+ el(id).value=id=="a"?"retained":"standard";el(id).onchange=draw;
+}
+for(const t of Object.keys(data.standard)){
+ const b=document.createElement("button");b.textContent=t+" s";b.dataset.t=t;b.onclick=()=>{sec=+t;draw()};el("time").append(b);
+}
+el("layer").oninput=draw;
+function draw(){
+ for(const b of document.querySelectorAll("button"))b.setAttribute("aria-pressed",+b.dataset.t===sec);
+ const i=+el("layer").value-1;el("ix").value=(i+1)+" / 32";
+ for(const id of ["a","b"]){
+ const name=el(id).value,p=plans[name],v=data[name][sec],list=v.cells;
+ let bars='<svg role="img" aria-label="Phase shares by layer. Select a layer with the slider." viewBox="0 0 480 300">';
+ for(let j=0;j<32;j++){
+ const [t,w,f]=list[j],y=10+8.5*(31-j);
+ bars+='<rect x="43" y="'+y+'" width="'+390*(1-f)+'" height="7.5" fill="#455591"/>';
+ bars+='<rect x="'+(43+390*(1-f))+'" y="'+y+'" width="'+390*(f-w)+'" height="7.5" fill="#017568"/>';
+ bars+='<rect x="'+(433-390*w)+'" y="'+y+'" width="'+390*w+'" height="7.5" fill="#e2a340"/>';
+ if([0,7,15,23,31].includes(j))bars+='<text font-size="14" x="12" y="'+(y+8)+'">'+(j+1)+'</text>';
+ if(j==i)bars+='<path d="M438 '+(y+3.75)+'l13 -7v14z" fill="#172e38"/><rect x="40" width="396" y="'+(y-1)+'" height="9.5" stroke-width="2" stroke="#172e38" fill="none"/>';
+ }
+ const [t,w,f,h,dx]=list[i],z=list.slice(0,i).reduce((sum,c)=>sum+1000*c[4],0),mg=+p.mass_g*200/32;
+ const stage=+p.off_s===720?"720 s at this setting":p.off_s+" s hot → "+p.coldC+" °C"+(+p.return_s<720?" → reheat at "+p.return_s+" s":"");
+ const card=el(id+id);
+ card.innerHTML='<p class="note">'+p.hotC+' °C bath · '+stage+'<br>'+p.mass_g+' g · '+p.rhoL+' kg/m³ liquid · '+p.contact+' W/(m² K) · '+p["tap_s-1"]+' s⁻¹</p>'+
+ '<div class="metrics"><div><small>Height</small><b>'+fixed(v.height_mm)+' mm</b></div><div><small>Liquid inside</small><b>'+fixed(v.liquid_g)+' g</b></div><div><small>Collected</small><b>'+fixed(v.collected_g)+' g</b></div></div>'+
+ bars+'</svg><div class="probe"><strong>Layer '+(i+1)+' · '+fixed(t,2)+' °C · '+fixed(z)+'–'+fixed(z+1000*dx)+' mm</strong><br>Solid '+fixed(mg*(1-f))+' mg · Liquid '+fixed(mg*(f-w))+' mg · Out '+fixed(mg*w)+' mg<br>Layer enthalpy '+fixed(h,4)+' J</div>'+
+ '<small>Net heat '+fixed(v.bath_J)+' J · Exported '+fixed(v.collected_J)+' J · '+p.hz+' steps/s</small>';
+ const svg=card.querySelector('svg');svg.onclick=e=>{const q=svg.getBoundingClientRect(),j=31-Math.floor(((e.clientY-q.top)*300/q.height-10)/8.5);if(j>=0&&j<32){el("layer").value=j+1;draw()}};
+ }
+}
+draw()
+</script></html>

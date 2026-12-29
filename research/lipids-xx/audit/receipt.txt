@@ -1,0 +1,17 @@
+Direct 207223b936e7eee38b278c537b83bb7e0aa15103363cdf9a103da0e80288d642 361 states verified
+Closed 0e3e54448ead7f7bbdffbb8d6f59dabb4ed3741a5aa49f2ea47555917b9411ad 361 states verified
+Early 405780199d244ddf8cbd4f8311c496779bad0fcfa4ac286ead541f214a51c86e 361 states verified
+Continue 166c74e92592dc78f0b897ae5079526aef082bb63b9fbe4128a7a335c82cecd2 361 states verified
+PASS 1,444 observations. Fixed XIX kinematic compatibility only.
+8e9f57cca6e3dda12b68b2e1cb962ba41e775c73877140d67e492a8588a07206 reference/history.csv
+cc3d493ffb42f21503c774f2e0216439a9a05df522bca33d1010ff16dd496e11 reference/layers.csv
+f001f860579215a678ef1cc3fcd57a6dd8295fe51a3f91291566768d4a82a0e2 reference/summary.csv
+PASS Python 3.9.6 and 3.15.2 produced byte-identical CSVs on the same host.
+PASS altered fixture rejected before output.
+XIX Balance.csv post-test, 722 Direct / Continue rows. Max absolute delta volume_mL 5.0004e-12
+XIX Balance.csv post-test, 722 Direct / Continue rows. Max absolute delta area_mm2 5.0011e-10
+XIX Balance.csv post-test, 722 Direct / Continue rows. Max absolute delta mass_g 5.0004e-12
+XIX Balance.csv post-test, 722 Direct / Continue rows. Max absolute delta film_mL 5.0004e-13
+XIX Balance.csv post-test, 722 Direct / Continue rows. Max absolute delta internal_liquid_g 5e-12
+XIX Balance.csv post-test, 722 Direct / Continue rows. Max absolute delta body_thermal_J 5.0005e-10
+XIX Balance.csv post-test, 722 Direct / Continue rows. Max absolute delta body_latent_J 5.0008e-11
