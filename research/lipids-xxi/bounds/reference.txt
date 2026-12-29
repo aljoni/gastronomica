@@ -1,0 +1,24 @@
+Closed column | 2.4 mL, 400 mm^2, 6 mm, A = 0.432 g
+rho_kg_m3  delta_mL   free_h_mm  area_at_6mm_mm2  apparent_exit_g  rigid_saturated
+      900   0.000000   6.000000       400.000000         0.000000  fits
+      810   0.053333   6.133333       408.888889        -0.048000  infeasible
+      990  -0.043636   5.890909       392.727273         0.039273  infeasible
+Rigid chamber with 0.120 mL of isothermal ideal gas replacing carrier
+  900 kg/m^3    gas 0.120000 mL    101325 Pa absolute    0 Pa gauge
+  810 kg/m^3    gas 0.066667 mL    182385 Pa absolute    81060 Pa gauge
+  990 kg/m^3    gas 0.163636 mL    74305 Pa absolute    -27020 Pa gauge
+  +4 kPa gas-pressure ceiling    accommodates 0.004557 mL
+  for the 810 case would require 1.404333 mL gas, exceeding carrier
+  zero final gas volume and 2% initial gas both rejected for 810
+One half melts at 810, both halves assigned equal new thickness
+  total capacity error 0.000000 mL    bottom -0.013333 mL    top +0.013333 mL    both local checks reject
+
+Four independent thresholds | 21, 23, 26, 29 C | 0.1 g each
+35 C    0.400 g preheated by 46 J    0.200 g removed with 23 J
+retained      H15_J    H22_J    H24_J    H27_J    H35_J    recovered_g
+  X             0.00    10.30    11.10    19.80    23.00    0.10 0.00 0.10 0.00
+  Y             0.00     2.80    11.10    12.30    23.00    0.00 0.10 0.00 0.10
+  mixed         0.00     6.55    11.10    16.05    23.00    0.05 0.05 0.05 0.05
+  ranks    mass + H15,H35,H24 = 2    add either H22 or H27 = 3    add both = 4
+  decreasing cumulative liquid and excessive cohort mass both rejected
+All exact checks passed. Display values are rounded.

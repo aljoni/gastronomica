@@ -1,0 +1,12 @@
+Continuous hz 16 valid 497.312500 near NaN far NaN maxP 4.000e+03 Tmax 44.423188 base_e 0.1999930852 phi 0.562504 W 0.0010012 reason Outside small-strain study
+Continuous hz 32 valid 497.375000 near NaN far NaN maxP 4.000e+03 Tmax 44.423505 base_e 0.1999953499 phi 0.562503 W 0.0010012 reason Outside small-strain study
+Continuous hz 64 valid 497.406250 near NaN far NaN maxP 4.000e+03 Tmax 44.423663 base_e 0.1999964828 phi 0.562502 W 0.0010012 reason Outside small-strain study
+Continuous hz 128 valid 497.429688 near NaN far NaN maxP 4.000e+03 Tmax 44.423834 base_e 0.1999992300 phi 0.562500 W 0.0010013 reason Outside small-strain study
+Continuous hz 256 valid 497.437500 near NaN far NaN maxP 4.000e+03 Tmax 44.423873 base_e 0.1999995131 phi 0.562500 W 0.0010013 reason Outside small-strain study
+Continuous hz 512 valid 497.441406 near NaN far NaN maxP 4.000e+03 Tmax 44.423893 base_e 0.1999996547 phi 0.562500 W 0.0010013 reason Outside small-strain study
+SameRateCold hz 16 valid 503.125000 near 493.250000 far 502.062500 maxP 1.961e+06 Tmax 15.000919 base_e 0.1972179471 phi 0.00346551 W 0.0012815 reason Piston rating
+SameRateCold hz 32 valid 503.093750 near 493.187500 far 502.031250 maxP 1.974e+06 Tmax 15.000912 base_e 0.1971939238 phi 0.00349534 W 0.0012792 reason Piston rating
+SameRateCold hz 64 valid 503.078125 near 493.171875 far 501.984375 maxP 1.981e+06 Tmax 15.000909 base_e 0.1971819133 phi 0.00351024 W 0.0012780 reason Piston rating
+SameRateCold hz 128 valid 503.078125 near 493.156250 far 501.976563 maxP 1.995e+06 Tmax 15.000911 base_e 0.1971842183 phi 0.00350738 W 0.0012800 reason Piston rating
+SameRateCold hz 256 valid 503.074219 near 493.152344 far 501.968750 maxP 1.997e+06 Tmax 15.000910 base_e 0.1971812158 phi 0.00351111 W 0.0012797 reason Piston rating
+SameRateCold hz 512 valid 503.072266 near 493.148438 far 501.966797 maxP 1.998e+06 Tmax 15.000909 base_e 0.1971797146 phi 0.00351297 W 0.0012795 reason Piston rating

@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'">
+<title>Confined bed · Gastronomica XXI</title>
+<style>
+:root{--ink:#1e322e;--dim:#536761;--line:#d8ded4;--bg:#f2f2eb;--panel:#fffefa;--a:#006860;--b:#b54118;--paper:#e7ede5;--mobile:#16766c;--crystal:#b4c5be;--lost:#ce6532}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,header{width:min(1180px,95%);margin:auto}
+.mast{background:var(--ink);color:#f4f2e8}
+header,.row,.controls,.pill,.heading,.key,.group,.topline{display:flex;align-items:center}
+header,.row,.heading,.topline{justify-content:space-between;gap:12px}
+header{height:51px;font:600 11px/1.3 "SFMono-Regular",Consolas,monospace;text-transform:uppercase;letter-spacing:.14em}
+header .group{gap:10px}
+header .mark{width:26px}
+header .edition{color:#b5d4ca}
+main{padding:24px 0 44px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.035em;line-height:1.07}
+h1{font-size:clamp(36px,4vw,52px)}
+h2{font-size:26px}
+h3,.cap{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.1em;color:var(--dim)}
+small,.note,.sub{font-size:13px;color:var(--dim);line-height:1.45}
+.sub{font-size:14px;margin-top:5px}
+.hero{margin-bottom:20px;align-items:end}
+#counts{text-align:right}
+button,select,input{font:inherit;color:inherit;cursor:pointer;min-width:0}
+button,select{min-height:38px;border:1px solid #c1cbc1;border-radius:7px;padding:7px 12px;background:var(--panel);font-weight:550}
+button:hover:not(:disabled),select:hover{background:#e0ede6;border-color:#709c8e}
+button:disabled{cursor:default;opacity:.38}
+:focus-visible{outline:3px solid #368571;outline-offset:3px}
+.controls{display:grid;grid-template-columns:1fr auto 1fr;gap:14px}
+.pick{display:grid;grid-template-columns:auto minmax(0,auto) 1fr;align-items:center;gap:12px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;border-left:4px solid var(--a)}
+.pick:last-child{border-left-color:var(--b)}
+.pick select{width:100%;min-height:40px;font-size:16px;padding-right:6px}
+.pick small{max-width:270px}
+.tag{display:inline-flex;align-items:center;justify-content:center;background:var(--a);color:white;font:600 12px/1 monospace;border-radius:5px;width:23px;height:23px;flex-shrink:0}
+.tag.b{background:var(--b)}
+#swap{font-size:22px;background:transparent;border-radius:50%;width:40px;padding:0}
+#limit{margin:9px 0 0;font-size:13px;color:var(--dim);line-height:1.5}
+#limit:empty{display:none}
+#limit.warn{background:#fbebd1;color:#723c11;padding:10px 14px;border-left:3px solid #c97111;border-radius:3px}
+nav{padding:13px 0;position:sticky;z-index:4;top:0;background:var(--bg)}
+.seek{display:flex;gap:14px;align-items:center;padding:12px 16px;background:var(--ink);color:white;border-radius:11px}
+.seek button{color:#fafbf7;background:transparent;border:1px solid #63817a;padding:5px 9px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.seek button:hover:not(:disabled),.seek button.current{background:#e4ede0;color:var(--ink);border-color:transparent}
+.seek input{flex:1;width:100%;height:31px;margin:0;accent-color:#edc477}
+.seek output{font:500 25px/1.05 Georgia,serif;white-space:nowrap;min-width:57px;text-align:center}
+.seek .group{gap:5px}
+#jumps button{font-size:12px;min-height:32px}
+#prev,#next,#play{height:36px;min-height:36px;width:36px;font-size:17px}
+#play{background:#f6eed8;color:var(--ink);border:0}
+.split{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:15px;margin-bottom:15px}
+article,details{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:14px;min-width:0}
+.heading{margin-bottom:12px}
+.heading select{max-width:53%;font-size:14px}
+.key,.group{gap:7px}
+.key{font-weight:600;color:var(--dim);font-size:13px;overflow-wrap:anywhere}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.keys .key{justify-content:center}
+.aText{color:var(--a)}
+.bText{color:var(--b)}
+.view{width:100%;display:block;overflow:visible}
+#bed{height:288px;touch-action:manipulation}
+#bed [data-i]{cursor:crosshair}
+#bed [data-i]:hover{stroke:var(--ink);stroke-width:1.7}
+#plot{height:179px;cursor:crosshair;touch-action:pan-y}
+svg text{font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--dim);font-variant-numeric:tabular-nums}
+svg .bold{font-size:13px;fill:var(--ink);font-weight:650}
+#scale{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font-size:12px;font-weight:550}
+#ramp{height:8px;border-radius:4px}
+#fieldNote{margin:8px 0 12px}
+#readout{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:10px}
+#readout>div{min-width:0}
+.value{font:400 clamp(20px,2.1vw,29px)/1.35 Georgia,serif;font-variant-numeric:tabular-nums;display:block;overflow-wrap:anywhere;letter-spacing:-.025em}
+.line{width:19px;border-top:3px solid var(--a)}
+.line.b{border-color:var(--b);border-top-style:dashed}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;line-height:1.35}
+td,th{padding:6px 0;text-align:right;vertical-align:middle;overflow-wrap:anywhere}
+th{text-align:right;font-weight:550}
+tr>*:first-child{text-align:left;width:43%;padding-right:6px}
+tr>*:not(:first-child){padding-left:4px}
+tbody tr{border-top:1px solid #e4e6df}
+thead{font-size:13px;color:var(--dim)}
+thead th:nth-child(2){color:var(--a)}
+thead th:nth-child(3){color:var(--b)}
+#whole{margin-top:9px}
+#whole tr>*:first-child{width:38%}
+.detail{margin-top:13px}
+.footnote{margin-top:10px;font-size:12px;color:var(--dim)}
+.focusRow{background:#eef2e6}
+.layerNav{gap:4px}
+.layerNav button{width:35px;padding:0;font-size:17px}
+#layer{max-width:none}
+.legend{display:flex;flex-wrap:wrap;gap:12px;color:var(--dim);font-size:12px}
+.legend span{display:flex;gap:5px;align-items:center}
+.dot{width:11px;height:11px;border-radius:3px}
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:14px 0 10px}
+.ledger>div{min-width:0}
+.ledger table tr>*:first-child{width:22%}
+.ledger table thead th{font-size:12px;color:var(--dim)}
+.ledger table tbody tr:last-child{font-weight:600}
+.bar{display:flex;height:13px;border-radius:4px;overflow:hidden;background:var(--paper);margin:11px 0}
+#inventory{margin-bottom:15px}
+details{margin-top:15px}
+summary{font-weight:600;cursor:pointer}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.notes p{color:var(--dim);font-size:14px}
+.notes strong{display:block;color:var(--ink);margin-bottom:5px}
+footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 0;font-size:12px;color:var(--dim)}
+@media(max-width:1000px){
+ .pick{grid-template-columns:auto 1fr;gap:8px}
+ .pick small{grid-column:1/-1;max-width:none}
+ .seek{gap:10px;padding:10px}
+ #jumps button{padding:5px 7px}
+ article{padding:15px}
+ .split{gap:10px}
+ .heading h2{font-size:23px}
+}
+@media(max-width:820px){
+ .split,.ledger,.notes{grid-template-columns:minmax(0,1fr)}
+ .ledger{gap:17px}
+ .value{font-size:25px}
+ #plot{height:175px}
+ #bed{height:290px}
+ #compare{display:flex;flex-direction:column-reverse}
+ .seek{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 11px}
+ #jumps{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,1fr)}
+ .hero{align-items:start}
+ #counts{display:none}
+ .hero p{max-width:520px}
+}
+@media(max-width:570px){
+ main,header{width:calc(100% - 24px)}
+ header{font-size:10px;height:44px;letter-spacing:.09em}
+ main{padding-top:15px}
+ .hero{margin-bottom:12px}
+ .controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
+ .pick{padding:8px;display:block;border-left:1px solid var(--line);border-top:3px solid var(--a)}
+ .pick:last-child{border-left-color:var(--line);border-top-color:var(--b)}
+ .pick select{padding:0 1px;font-size:14px;min-height:35px}
+ .pick .tag,#swap{display:none}
+ .pick small{display:block;margin-top:5px;font-size:12px}
+ .seek{padding:9px;gap:6px}
+ .seek output{font-size:20px;min-width:46px}
+ .seek .group{gap:3px}
+ #prev,#next,#play{width:32px}
+ #jumps button{padding:4px 1px;min-height:33px}
+ .heading{gap:6px;flex-wrap:wrap;margin-bottom:9px}
+ .heading select{max-width:58%;padding:7px;font-size:13px}
+ .heading h2{font-size:22px}
+ .key,table{font-size:13px}
+ .value{font-size:22px}
+ .line{width:12px}
+ article,details{padding:13px}
+ nav{padding:8px 0}
+ #whole{margin-top:6px}
+ #inventory .heading{display:block}
+ .legend{margin-top:9px}
+ .ledger table{font-size:12px}
+ .ledger table tbody th,.ledger table thead th{font-size:11px}
+ .ledger table tr>*:first-child{width:19%}
+ .notes{margin-top:9px}
+}
+@media(max-width:385px){
+ .heading select{max-width:100%}
+ .value{font-size:19px}
+ .line{display:none}
+ .key{font-size:12px}
+ .ledger table{font-size:11px}
+}
+@media print{
+ nav{position:static}
+ .seek input,.seek button,#swap{display:none}
+ article,details{break-inside:avoid}
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="mast"><header>
+  <div class="group">
+    <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="#f1c578" stroke-width="1.6" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+    Gastronomica &nbsp; / &nbsp; Lipids XXI
+  </div>
+  <span class="edition">Study XXI</span>
+</header></div>
+<main>
+  <div class="row hero"><div>
+    <h1>Inside a confined bed</h1>
+    <p class="sub">Follow heat, compaction and oil release through 16 moving layers.</p>
+  </div><div id="counts" class="note"></div></div>
+  <noscript>This interactive study needs JavaScript enabled. All measurements are embedded in this file.</noscript>
+  <section class="controls" aria-label="Compared cases">
+    <label class="pick"><span class="tag">1</span><select id="left" aria-label="First case"></select><small id="note1"></small></label>
+    <button id="swap" aria-label="Swap cases" title="Swap cases">⇄</button>
+    <label class="pick"><span class="tag b">2</span><select id="right" aria-label="Second case"></select><small id="note2"></small></label>
+  </section>
+  <div role="status" id="limit"></div>
+  <nav aria-label="Shared time">
+    <div class="seek">
+      <div class="group">
+        <button id="prev" aria-label="Previous snapshot" title="Previous snapshot">‹</button>
+        <button id="play" aria-label="Play snapshots" title="Play snapshots">▶</button>
+        <button id="next" aria-label="Next snapshot" title="Next snapshot">›</button>
+      </div>
+      <input id="time" type="range" min="0" max="720" step="1" value="180" aria-label="Elapsed time in seconds">
+      <output id="seconds" for="time">180 s</output>
+      <div id="jumps" class="group" aria-label="Jump to seconds"></div>
+    </div>
+  </nav>
+  <section class="split" id="compare">
+    <article>
+      <div class="heading"><h2>Layer profile</h2><select id="field" aria-label="Layer field"></select></div>
+      <div class="keys" id="bedKeys"></div>
+      <svg id="bed" class="view" aria-label="Two confined beds on a common vertical scale. Select a layer below or touch a band."></svg>
+      <div id="scale"><span id="min"></span><div id="ramp"></div><span id="max"></span></div>
+      <p id="fieldNote" class="note"></p>
+      <div class="row">
+        <div class="group layerNav">
+          <button id="down" title="Toward the outlet" aria-label="Layer nearer outlet">−</button>
+          <select id="layer" aria-label="Material layer from base"></select>
+          <button id="up" title="Toward the piston" aria-label="Layer nearer piston">+</button>
+        </div>
+        <small id="selected" style="text-align:right"></small>
+      </div>
+    </article>
+    <article>
+      <div class="heading"><h2>Trajectory</h2><select id="metric" aria-label="Trajectory metric"></select></div>
+      <div id="readout"></div>
+      <svg class="view" id="plot" aria-label="Time series for paired cases. Choose a time with the slider or touch this plot."></svg>
+      <p class="note" id="timeline"></p>
+      <table id="whole" aria-label="Whole bed state at selected second"></table>
+    </article>
+  </section>
+  <article id="inventory">
+    <div class="heading"><h2>Where the lipid is</h2>
+      <div class="legend"><span><i class="dot" style="background:var(--mobile)"></i>Mobile</span><span><i class="dot" style="background:var(--crystal)"></i>Crystalline</span><span><i class="dot" style="background:var(--lost)"></i>Expelled</span></div>
+    </div>
+    <div id="mass" class="ledger"></div>
+    <p class="note">All masses in mg. Retained combines mobile and crystalline lipid. Each bar spans the initial 1,404 mg of lipid and excludes the 840 mg frame.</p>
+  </article>
+  <section class="split">
+    <article>
+      <div class="heading"><h2 id="layerTitle">Inside the layer</h2><small id="layerTime"></small></div>
+      <table id="local" aria-label="Selected layer data"></table>
+      <p class="footnote">Layer 0 touches the outlet. Positive flow through a layer’s lower face points toward the outlet. Flow is from the last step, while pressure describes the resulting state.</p>
+    </article>
+    <article>
+      <div class="heading"><h2>Energy balance</h2><small id="energyTime"></small></div>
+      <table id="energy" aria-label="Energy accounting"></table>
+      <p class="footnote">Stored enthalpy includes the frame. The reference is 15 °C with solid A and B. Work splits into elastic storage and two heat terms. Dissipated heat is already in the thermal accounting.</p>
+      <p class="footnote">Residual = stored enthalpy + elastic storage + exported enthalpy − net bath heat − piston work.</p>
+    </article>
+  </section>
+  <details id="methods">
+    <summary>How to read the experiment</summary>
+    <div class="notes">
+      <p><strong>Recorded states only</strong>Points pair the same second in both whole-bed histories and both layer records. Lines connect samples for orientation. Seek with the slider, arrows or plot. Playback advances one saved state at a time, including the extra observations at 181 and 541 s when available.</p>
+      <p><strong>Boundary timing</strong>The temperature and load shown at each nonzero time describe the step just completed. In the reference run the bath changes from 46 to 12 °C after 180 s, then returns to 46 °C after 540 s. Load follows 4, 1 and 4 kPa. At 0 s the bed is unforced. In speed-controlled runs load is a response.</p>
+      <p><strong>Material coordinates</strong>Layer numbers track frame material as it compacts. Thicknesses share a vertical scale. Width is schematic. The section is fixed at 400 mm², the piston insulated and the lower outlet one-way when open. Mean temperature and mean set use equal layer weights. Set is the permanent part of compressive strain.</p>
+      <p><strong>Phase and pressure</strong>The carrier stays mobile. A melts at 22 °C and B at 30 °C. A partially melted band can stay at its transition temperature. Mobile fraction uses current bulk volume. Pressure is relative to ambient. Negative gauge pressure does not draw liquid back through the receiver.</p>
+      <p><strong>Interpretation limits</strong>These are synthetic calculations with a saturated frame, equal lipid densities and no gas, gravity, capillarity or phase expansion. Height loss follows discharged volume by construction. The bulk totals stabilised on finer grids. Local transition fractions failed the resolution test even at 256 layers. The 16 layers here are for exploration. Liquid in a layer may have no open path to the receiver.</p>
+      <p id="stopInfo"></p>
+    </div>
+  </details>
+  <footer><span>Gastronomica · Confined bed · Synthetic cases</span><span>Local records from history.csv and layers.csv</span></footer>
+</main>
+<script type="application/json" id="records">@@RECORDS@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const db=JSON.parse($('records').textContent), runs=db.runs, ids=Object.keys(runs);
+const names={NoForce:'No force',NoPath:'No path',FixedMobility:'Fixed mobility',FixedYield:'Fixed yield',LowMobility:'Low mobility',DryStart:'Dry start',SteadyLoad:'Steady load',NoReheat:'No reheat',SameRateCold:'Same rate cold'};
+const name=id=>names[id]||id;
+const obj=(keys,x)=>Object.fromEntries(keys.map((k,i)=>[k,x[i]]));
+const lab=(i,id,line=false)=>`<span class="key ${i?'bText':'aText'}">${line?`<i class="line ${i?'b':''}"></i>`:`<span class="tag ${i?'b':''}">${i+1}</span>`}${name(id)}</span>`;
+const f=(x,d=2)=>Math.abs(x)<.5*10**(-d)?(0).toFixed(d):x.toFixed(d).replace('-','−');
+const signed=(x,d)=>x>=.5*10**(-d)?'+'+f(x,d):f(x,d);
+const mg=x=>x*1e6;
+const option=(node,key,label)=>node.add(new Option(label,key));
+const fields={
+ T_C:['Temperature','°C',1,2,12,46,'Band A melts at 22 °C and B at 30 °C. Tap a layer to compare.'],
+ p_Pa:['Pore pressure','kPa',.001,3,-4,4,'Gauge pressure equals total load less frame stress. Zero is ambient.'],
+ phi:['Mobile volume','%',100,2,0,65,'Liquid volume as a share of current bulk layer volume, including the frame.'],
+ e:['Compression','%',100,2,0,20,'Thickness lost as a share of the original layer thickness.'],
+ z:['Permanent set','%',100,2,0,20,'Irreversible strain relative to the starting thickness.'],
+ frame_Pa:['Frame stress','kPa',.001,3,0,10,'Compressive stress supported by the porous frame.'],
+ Y_Pa:['Yield threshold','kPa',.001,3,0,8,'Stress threshold for set when the frame permits irreversible compaction.'],
+ H_J:['Layer enthalpy','J',1,3,-1,12,'Sensible and latent energy stored in this layer relative to the 15 °C reference.'],
+ dx_m:['Thickness','µm',1e6,2,300,375,'Current layer thickness. All layers started at 375 µm.'],
+ mobile:['Mobile mass','mg',1,3,0,90,'Carrier oil plus molten A and B. Some liquid may remain trapped.'],
+ la_kg:['Liquid A','mg',1e6,3,0,55,'Molten A remaining in the layer.'],
+ lb_kg:['Liquid B','mg',1e6,3,0,35,'Molten B remaining in the layer.']
+};
+const metrics={
+ total_out_g:['Expelled lipid','mg',1000,2],
+ height_mm:['Bed height','mm',1,3],
+ mean_C:['Mean temperature','°C',1,2],
+ load_Pa:['Total load','kPa',.001,3],
+ in_liquid_g:['Mobile lipid','mg',1000,2],
+ retained:['Retained lipid','mg',1,2],
+ crystal_g:['Crystalline lipid','mg',1000,2],
+ out_oil_g:['Expelled carrier','mg',1000,2],
+ out_a_g:['Expelled A','mg',1000,2],
+ out_b_g:['Expelled B','mg',1000,2],
+ base_Pa:['Base pressure','kPa',.001,3],
+ top_Pa:['Top pressure','kPa',.001,3],
+ mean_set:['Mean set','%',100,3],
+ thermal_J:['Stored enthalpy','J',1,3],
+ out_J:['Exported enthalpy','J',1,3],
+ bath_J:['Bath heat','J',1,3],
+ work_J:['Piston work','mJ',1000,4],
+ elastic_J:['Elastic storage','mJ',1000,4]
+};
+for (const [id,r] of Object.entries(runs)){
+  for (const slot of ['left','right']) option($(slot),id,name(id)+(r.last<720?' *':''));
+  r.times=Object.keys(r.frames).map(Number).sort((a,b)=>a-b);
+  for(const t of r.times){
+    const [h,l]=r.frames[t];
+    const state=obj(db.history,h);
+    state.retained=1000*(state.oil_g+state.a_g+state.b_g);
+    state.layers=l.map(row=>{
+      const c=obj(db.fields,row);
+      c.mobile=mg(c.oil_kg+c.la_kg+c.lb_kg);
+      c.retained=mg(c.oil_kg+c.a_kg+c.b_kg);
+      return c;
+    });
+    state.bath=t===0?null:state.bath_C;
+    r.frames[t]=state;
+  }
+}
+for(const [id,field] of Object.entries(fields)) option($('field'),id,field[0]);
+for(const [id,metric] of Object.entries(metrics)) option($('metric'),id,metric[0]+' · '+metric[1]);
+for(let i=0;i<16;i++)option($('layer'),i,'Layer '+i);
+$('left').value=runs.Reference?'Reference':ids[0];
+$('right').value=runs.Closed?'Closed':ids[1];
+$('counts').innerHTML=`${ids.length} synthetic cases · 6 mm initial depth<br>Paired snapshots · 0–720 s programme`;
+const stopped=ids.filter(id=>runs[id].last<720);
+function stopText(id){
+  const r=runs[id];
+  const reason=r.stop && r.stop[2]==='Outside small-strain study'?'20% local strain limit':
+    r.stop && r.stop[2]==='Piston rating'?'2 MPa piston rating':'solver limit';
+  return name(id)+' has layer records to '+r.last+' s and history to '+r.historyEnd+' s.'+
+    (r.stop?' The last accepted state is at '+r.stop[0]+' s. The step to '+r.stop[1]+' s exceeded the '+reason+'.':'');
+}
+$('stopInfo').innerHTML='<strong>Recording limits</strong>'+stopped.map(stopText).join(' ')+' Only complete, paired records appear in the plots.';
+let pair=[], times=[], si=0, sec=180, l=0, timer=null, scale=[12,46], xStart=0, xEnd=1;
+const now=()=>pair.map(id=>runs[id].frames[sec]);
+function updateCases(){
+  pause();
+  pair=[$('left').value,$('right').value];
+  const a=runs[pair[0]],b=runs[pair[1]];
+  times=a.times.filter(t=>b.frames[t]);
+  const end=times[times.length-1];
+  $('time').max=end;
+  $('note1').textContent=a.desc;
+  $('note2').textContent=b.desc;
+  $('limit').className=end<720?'warn':'';
+  $('limit').textContent=end<720?'Shared snapshots end at '+end+' s. '+[...new Set(pair)].filter(id=>runs[id].last<720).map(stopText).join(' '):'';
+  $('jumps').innerHTML=[0,30,180,181,360,540,541,720].map(t=>`<button data-s="${t}" aria-label="Go to ${t} seconds" ${times.includes(t)?'':'disabled'}>${t}</button>`).join('');
+  $('bedKeys').innerHTML=pair.map((id,j)=>lab(j,id)).join('');
+  setScale();
+  seek(sec);
+}
+function seek(t){
+  let best=0;
+  for(let j=1;j<times.length;j++)if(Math.abs(times[j]-t)<Math.abs(times[best]-t))best=j;
+  setIndex(best);
+}
+function setIndex(i){
+  si=Math.max(0,Math.min(times.length-1,i));
+  sec=times[si];
+  $('seconds').textContent=sec+' s';
+  $('time').value=sec;
+  $('time').setAttribute('aria-valuetext',sec+' seconds');
+  $('prev').disabled=si===0;
+  $('next').disabled=si===times.length-1;
+  for(const b of $('jumps').children)b.classList.toggle('current',Number(b.dataset.s)===sec);
+  if(si===times.length-1)pause();
+  draw();
+}
+function pause(){
+  clearInterval(timer);timer=null;
+  $('play').textContent='▶';
+  $('play').title='Play snapshots';
+  $('play').setAttribute('aria-label',$('play').title);
+}
+$('play').onclick=()=>{
+  if(timer){pause();return;}
+  if(si===times.length-1)setIndex(0);
+  $('play').textContent='Ⅱ';
+  $('play').title='Pause snapshots';
+  $('play').setAttribute('aria-label',$('play').title);
+  timer=setInterval(()=>setIndex(si+1),260);
+};
+$('left').onchange=$('right').onchange=updateCases;
+$('swap').onclick=()=>{[$('left').value,$('right').value]=pair.slice().reverse();updateCases();};
+$('time').oninput=e=>{pause();seek(+e.target.value);};
+$('time').onkeydown=e=>{
+  const steps={ArrowLeft:-1,ArrowRight:1,ArrowDown:-1,ArrowUp:1,PageDown:-5,PageUp:5,Home:-times.length,End:times.length};
+  if(e.key in steps){e.preventDefault();pause();setIndex(si+steps[e.key]);}
+};
+$('prev').onclick=()=>{pause();setIndex(si-1);};
+$('next').onclick=()=>{pause();setIndex(si+1);};
+$('jumps').onclick=e=>{if(e.target.hasAttribute('data-s')){pause();seek(+e.target.dataset.s);}};
+$('metric').onchange=drawPlot;
+$('field').onchange=()=>{setScale();drawLocal();};
+function chooseLayer(i){
+  l=Math.min(15,Math.max(0,i));
+  $('layer').value=l;
+  drawLocal();
+}
+$('layer').onchange=e=>chooseLayer(+e.target.value);
+$('down').onclick=()=>chooseLayer(l-1);
+$('up').onclick=()=>chooseLayer(l+1);
+$('bed').onclick=e=>{
+  const node=e.target.closest('[data-i]');
+  if(node)chooseLayer(+node.dataset.i);
+};
+$('plot').onclick=e=>{
+  const x=e.clientX-$('plot').getBoundingClientRect().left;
+  pause();seek((x-xStart)/(xEnd-xStart)*720);
+};
+const thermal=['#194a66','#3a858d','#91c3ae','#f2df97','#db883f','#aa3f29'];
+const sequential=['#edf0de','#c3dec7','#65a99c','#207e78','#0a4950'];
+const diverge=['#48558e','#94b0c7','#f2eee2','#efb57f','#af3b1a'];
+let colors=thermal;
+function setScale(){
+  const field=$('field').value, [,unit,m,,lo,hi,note]=fields[field];
+  let floor=lo, ceiling=hi;
+  for(const id of pair)for(const t of times)for(const c of runs[id].frames[t].layers){
+    floor=Math.min(floor,c[field]*m);
+    ceiling=Math.max(ceiling,c[field]*m);
+  }
+  scale=[Math.floor(floor+1e-8),Math.ceil(ceiling-1e-8)];
+  colors=field==='T_C'?thermal:field==='p_Pa'?diverge:sequential;
+  if(field==='p_Pa')scale=[-scale[1],scale[1]];
+  $('min').textContent=scale[0]+' '+unit;
+  $('max').textContent=scale[1]+' '+unit;
+  $('ramp').style.background='linear-gradient(to right,'+colors.join(',')+')';
+  $('fieldNote').textContent=note;
+}
+function color(x){
+  const pos=Math.min(1,Math.max(0,(x-scale[0])/(scale[1]-scale[0])))*(colors.length-1);
+  const i=Math.min(colors.length-2,Math.floor(pos)), w=pos-i;
+  const comp=(j,c)=>parseInt(colors[j].slice(c,c+2),16);
+  return 'rgb('+[1,3,5].map(k=>Math.round((1-w)*comp(i,k)+w*comp(i+1,k))).join(',')+')';
+}
+const text=(x,y,s,align='middle',klass='')=>`<text x="${x}" y="${y}" text-anchor="${align}" class="${klass}">${s}</text>`;
+const line=(x,y,u,v,color='#d6ded7',dash='')=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${color}" stroke-dasharray="${dash}"/>`;
+function drawBed(){
+  const node=$('bed'), w=node.clientWidth, h=node.clientHeight;
+  const states=now(), field=$('field').value, [,unit,m,d]=fields[field];
+  const base=h-35, ratio=(base-33)/6, width=Math.min(147,w*.303);
+  let svg='<title>Bed height in millimetres. Select a band to inspect its state.</title>';
+  for(let j=0;j<=6;j++){
+    const y=base-j*ratio;
+    svg+=line(18,y,w-5,y,'#ccd6cf','3 4')+text(12,y+4,j,'end');
+  }
+  svg+=text(4,17,'mm','start');
+  states.forEach((r,j)=>{
+    const mid=w*(j?.75:.25)+3, x=mid-width/2, roof=base-r.height_mm*ratio;
+    const accent=j?'#b54118':'#006860';
+    svg+=`<rect x="${x}" y="33" width="${width}" height="${base-33}" fill="#edf0eb"/>`;
+    for(let side of [x-2,x+width+2])svg+=line(side,30,side,base,'#6d8177');
+    let y=base;
+    r.layers.forEach((cell,i)=>{
+      const height=cell.dx_m*1000*ratio;
+      y-=height;
+      const val=cell[field]*m;
+      svg+=`<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="0.5" stroke="#fffefa" stroke-width=".85" fill="${color(val)}" data-i="${i}"><title>${name(pair[j])} · Layer ${i} · ${f(val,d)} ${unit}</title></rect>`;
+      if(i===l){
+        svg+=`<path d="M${x-4} ${y+height/2}l-7 -5v10zM${x+width+4} ${y+height/2}l7 -5v10z" fill="#18312b"/>`;
+        svg+=`<rect x="${x+.9}" y="${y+.9}" width="${width-1.8}" height="${height-1.8}" stroke="#1b2b29" stroke-width="1.8" fill="none" pointer-events="none"/>`;
+      }
+    });
+    svg+=`<rect x="${x-2}" y="${roof-5}" width="${width+4}" height="5" fill="${accent}" rx="1"/>`;
+    svg+=text(mid,18,f(r.height_mm,3)+' mm','middle','bold');
+    svg+=`<rect x="${x-3}" y="${base+1}" width="${width+6}" height="4" rx="1" fill="#56665f"/>`;
+    svg+=text(mid,base+23,f(r.layers[l][field]*m,d)+' '+unit,'middle','bold');
+  });
+  node.innerHTML=svg;
+  $('selected').textContent=fields[field][0]+' at '+sec+' s';
+}
+
+function drawPlot(){
+  const node=$('plot'), w=node.clientWidth, h=node.clientHeight, metric=$('metric').value;
+  const [label,unit,m,d]=metrics[metric];
+  const ys=pair.map(id=>times.map(t=>runs[id].frames[t][metric]*m));
+  const all=ys.flat(), ymin=Math.min(...all), ymax=Math.max(...all);
+  const end=times[times.length-1];
+  let low=metric==='height_mm'?Math.min(5.9,ymin):Math.min(0,ymin);
+  let high=Math.max(0,ymax);
+  if(metric==='mean_C'){low=Math.min(ymin,12);high=Math.max(46,ymax);}
+  if(high-low<1e-9) high=low+1;
+  const step0=(high-low)/4, base=10**Math.floor(Math.log10(step0));
+  const dy=base*[1,2,2.5,5,10].find(v=>v>=step0/base-1e-12);
+  low=Math.floor(low/dy+1e-10)*dy;high=Math.ceil(high/dy-1e-10)*dy;
+  const decimals=Math.max(0,Math.ceil(-Math.log10(dy))+(dy/base===2.5?1:0));
+  xStart=Math.max(34,Math.max(f(low,decimals).length,f(high,decimals).length)*8+11);
+  xEnd=w-20;
+  const x=t=>xStart+t/720*(xEnd-xStart), y=v=>h-25-(v-low)/(high-low)*(h-39);
+  const diff=ys[0][si]-ys[1][si];
+  $('readout').innerHTML=pair.map((id,j)=>`<div>${lab(j,id,true)}<span class="value ${j?'bText':'aText'}">${f(ys[j][si],d)}</span></div>`).join('')+
+    `<div><div class="key">1 − 2 · ${unit}</div><span class="value">${signed(diff,d)}</span></div>`;
+  let svg=`<title>${label} in ${unit} against time in seconds. Last shared record at ${end} s.</title>`;
+  if(end<720){
+    svg+=`<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#e0daca"/></pattern></defs><rect x="${x(end)}" y="14" width="${x(720)-x(end)}" height="${h-39}" fill="url(#hatch)"/>`;
+  }
+  for(let j=0;j<=Math.round((high-low)/dy);j++){
+    const value=low+j*dy, py=y(value);
+    svg+=line(xStart,py,xEnd,py)+text(xStart-7,py+4,f(value,decimals),'end');
+  }
+  for(const t of [0,180,360,540,720]){
+    if(t===180||t===540)svg+=line(x(t),14,x(t),h-25,'#aebfb7','4 4');
+    svg+=text(x(t),h-5,t+(t===720?' s':''));
+  }
+  const loc=x(sec);
+  svg+=line(loc,8,loc,h-25,'#263f38');
+  for(let j=0;j<2;j++){
+    const ink=j?'#b54118':'#006860';
+    const points=ys[j].map((v,k)=>x(times[k])+','+y(v)).join(' ');
+    svg+=`<polyline points="${points}" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="${j?'6 4':'none'}"/>`;
+    svg+=ys[j].map((v,k)=>`<circle cx="${x(times[k])}" cy="${y(v)}" r="1.2" fill="${ink}"><title>${name(pair[j])} · ${times[k]} s · ${f(v,d)} ${unit}</title></circle>`).join('');
+  }
+  for(let j=0;j<2;j++)svg+=`<circle cx="${loc}" cy="${y(ys[j][si])}" r="${j?3.9:6.6}" stroke="white" stroke-width="1.7" fill="${j?'#b54118':'#006860'}"/>`;
+  node.innerHTML=svg;
+  const coincide=ys[0].every((v,i)=>Math.abs(v-ys[1][i])<1e-9);
+  $('timeline').textContent='Snapshot '+(si+1)+' of '+times.length+' · '+(end<720?'Hatching marks unavailable times. ': 'Tap the plot to seek. ')+(coincide?'The two traces coincide.':'');
+}
+function table(node,rows,focus=''){
+  node.innerHTML='<thead><tr><th>Quantity</th>'+pair.map(id=>`<th>${name(id)}</th>`).join('')+'</tr></thead><tbody>'+
+    rows.map(([title,key,m=1,d=2])=>{
+      const cols=now().map(r=>{
+        const v=typeof key==='function'?key(r):r[key];
+        return '<td>'+(v===null?'—':typeof v==='string'?v:f(v*m,d))+'</td>';
+      });
+      return `<tr class="${key===focus?'focusRow':''}"><th scope="row">${title}</th>${cols.join('')}</tr>`;
+    }).join('')+'</tbody>';
+}
+function drawLocal(){
+  drawBed();
+  $('up').disabled=l===15;
+  $('down').disabled=l===0;
+  $('layerTitle').textContent='Inside layer '+l;
+  $('layerTime').textContent=sec+' s';
+  const local=[
+    ['Thickness · µm','dx_m',1e6],['Temperature · °C','T_C',1],
+    ['Mobile volume · %','phi',100],['Mobile · mg','mobile',1,3],
+    ['Retained · mg','retained',1,3],['Carrier · mg','oil_kg',1e6,3],
+    ['Liquid A · mg','la_kg',1e6,3],['Liquid B · mg','lb_kg',1e6,3],
+    ['Compression · %','e',100,3],['Set · %','z',100,3],
+    ['Frame · kPa','frame_Pa',.001,3],['Pores · kPa','p_Pa',.001,3],
+    ['Threshold · kPa','Y_Pa',.001,3],['Lower face · nL/s','face_m3_s',1e12,3],
+    ['Enthalpy · J','H_J',1,4]
+  ];
+  table($('local'),local.map(([label,key,m,d])=>[label,r=>r.layers[l][key],m,d]));
+  $('local').tBodies[0].rows[local.findIndex(row=>row[1]===$('field').value)].className='focusRow';
+}
+function drawMass(){
+  $('mass').innerHTML=now().map((h,j)=>{
+    const sum=k=>h.layers.reduce((a,c)=>a+c[k]*1e6,0);
+    const rows=[['Carrier',1000*h.oil_g,1000*h.oil_g,1000*h.out_oil_g],
+      ['Band A',1000*h.a_g,sum('la_kg'),1000*h.out_a_g],
+      ['Band B',1000*h.b_g,sum('lb_kg'),1000*h.out_b_g],
+      ['Total',h.retained,1000*h.in_liquid_g,1000*h.total_out_g]];
+    const bar=[h.in_liquid_g,h.crystal_g,h.total_out_g].map((v,k)=>
+      `<span style="width:${Math.max(0,100*v/1.404)}%;background:var(--${['mobile','crystal','lost'][k]})"></span>`).join('');
+    return `<div>${lab(j,pair[j])}<div class="bar" aria-hidden="true">${bar}</div>
+      <table aria-label="${name(pair[j])} inventory in milligrams"><thead><tr><th>mg</th><th>Retained</th><th>Mobile</th><th>Crystal</th><th>Expelled</th></tr></thead>
+      <tbody>${rows.map(([key,r,m,o])=>`<tr><th scope="row">${key}</th>${[r,m,r-m,o].map(v=>'<td>'+f(v,2)+'</td>').join('')}</tr>`).join('')}</tbody></table></div>`;
+  }).join('');
+}
+function draw(){
+  drawPlot();drawLocal();drawMass();
+  table($('whole'),[
+    ['Bath · °C','bath',1,0],['Load · kPa','load_Pa',.001,3],['Mean · °C','mean_C'],
+    ['Height · mm','height_mm',1,3],['Mobile · mg','in_liquid_g',1000],['Expelled · mg','total_out_g',1000]
+  ]);
+  $('energyTime').textContent=sec+' s';
+  table($('energy'),[
+    ['Net bath heat · J','bath_J',1,4],['Piston work · mJ','work_J',1000,5],
+    ['Stored enthalpy · J','thermal_J',1,4],['Exported · J','out_J',1,4],
+    ['Elastic · mJ','elastic_J',1000,5],['Hydraulic heat · mJ','hydraulic_J',1000,5],
+    ['Set heat · mJ','plastic_J',1000,5],['Residual · J',r=>r.error_J.toExponential(2)],
+  ]);
+}
+window.addEventListener('resize',()=>{drawPlot();drawBed()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+updateCases();
+</script>
+</body>
+</html>

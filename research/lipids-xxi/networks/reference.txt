@@ -1,0 +1,18 @@
+Palm shortening | final temperature 25 C
+  clear layer (B-A), pp = 4.600, 1 SD range [3.850, 5.350]
+  SFC (A-B), pp = 5.000, 1 SD range [4.630, 5.370]
+  clear layer (%) at B | interpolated 7.885714, observed 5.700000, difference +2.185714
+    difference at 1 SD [+0.920498, +3.452301]
+    difference at 2 SD [-0.343243, +4.720163]
+  hardness (g) at B | interpolated 43.571429, observed 82.000000, difference -38.428571
+    difference at 1 SD [-43.032218, -33.698536]
+    difference at 2 SD [-47.518256, -28.832432]
+  Alternate C hardness SD | difference at 2 SD [-48.581798, -27.962523] g
+Organogel | 16% (8:2) minus 12% (6:4)
+  Mass losses (%) = 17.68, 14.37
+  hardness (g) = +193.740, 1 SD range [+171.790, +215.690]
+  loss (pp) = +3.310, 1 SD range [+2.740, +3.880]
+  SFC (pp) = -0.060, 1 SD range [-0.150, +0.030]
+Palm kernel blend | reported means at 5 C
+  Centrifuge loss range [0.06, 0.87] %
+  Paper loss 5.18 %, minimum gap 4.31 pp

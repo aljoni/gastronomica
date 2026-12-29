@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700" role="img"><title>Same height, different internal stress</title>
+<rect x="0" y="0" width="1100" height="700" fill="#faf9f3"/>
+<rect x="0" y="0" width="1100" height="45" fill="#153531"/>
+<text x="38" y="30" font-size="15" fill="#faf9f3" font-weight="bold" text-anchor="start" font-family="Arial, sans-serif">G A S T R O N O M I C A     /     L I P I D S   X X I</text>
+<text x="1062" y="30" font-size="15" fill="#f3bb4a" font-weight="bold" text-anchor="end" font-family="Arial, sans-serif">SYNTHETIC    /    02</text>
+<text x="40" y="101" font-size="44" fill="#153531" font-weight="normal" text-anchor="start" font-family="Georgia, serif">Same height, different internal stress</text>
+<text x="40" y="137" font-size="21" fill="#526863" font-weight="normal" text-anchor="start" font-family="Arial, sans-serif">A 300 s piston stroke either precedes or follows a sealed hold. The outlet opens again at 601 s.</text>
+<text x="52" y="199" font-size="26" fill="#153531" font-weight="bold" text-anchor="start" font-family="Arial, sans-serif">Stroke first</text>
+<text x="52" y="235" font-size="18" fill="#526863" font-weight="normal" text-anchor="start" font-family="Arial, sans-serif">5.700 mm   ·   108 mg collected   ·   2 kPa applied</text>
+<text x="52" y="293" font-size="20" fill="#153531" font-weight="bold" text-anchor="start" font-family="Arial, sans-serif">Who carries the load at 601 s?</text>
+<rect x="52" y="311" width="271.3574813805094" height="36" fill="#06796f"/>
+<rect x="323.3574813805094" y="311" width="173.6425186194906" height="36" fill="#f3bb4a"/>
+<text x="52" y="378" font-size="18" fill="#06796f" font-weight="bold" text-anchor="start" font-family="Arial, sans-serif">Frame    1219.6 Pa</text>
+<text x="497" y="378" font-size="18" fill="#835012" font-weight="bold" text-anchor="end" font-family="Arial, sans-serif">Liquid    780.4 Pa</text>
+<text x="52" y="448" font-size="20" fill="#153531" font-weight="bold" text-anchor="start" font-family="Arial, sans-serif">Additional liquid over the next 120 s</text>
+<rect x="52" y="473" width="445" height="37" fill="#e0e4db"/>
+<rect x="52" y="473" width="414.9901583701594" height="37" fill="#b1461f"/>
+<text x="52" y="537" font-size="16" fill="#153531" font-weight="normal" text-anchor="start" font-family="Arial, sans-serif">0</text>
+<text x="497" y="537" font-size="16" fill="#153531" font-weight="normal" text-anchor="end" font-family="Arial, sans-serif">20 mg</text>
+<text x="52" y="597" font-size="38" fill="#b1461f" font-weight="normal" text-anchor="start" font-family="Georgia, serif">+ 18.651 mg</text>
+<text x="579" y="199" font-size="26" fill="#153531" font-weight="bold" text-anchor="start" font-family="Arial, sans-serif">Hold first</text>
+<text x="579" y="235" font-size="18" fill="#526863" font-weight="normal" text-anchor="start" font-family="Arial, sans-serif">5.700 mm   ·   108 mg collected   ·   2 kPa applied</text>
+<text x="579" y="293" font-size="20" fill="#153531" font-weight="bold" text-anchor="start" font-family="Arial, sans-serif">Who carries the load at 601 s?</text>
+<rect x="579" y="311" width="441.46404030728684" height="36" fill="#06796f"/>
+<rect x="1020.4640403072868" y="311" width="3.5359596927131633" height="36" fill="#f3bb4a"/>
+<text x="579" y="378" font-size="18" fill="#06796f" font-weight="bold" text-anchor="start" font-family="Arial, sans-serif">Frame    1984.1 Pa</text>
+<text x="1024" y="378" font-size="18" fill="#835012" font-weight="bold" text-anchor="end" font-family="Arial, sans-serif">Liquid    15.9 Pa</text>
+<text x="579" y="448" font-size="20" fill="#153531" font-weight="bold" text-anchor="start" font-family="Arial, sans-serif">Additional liquid over the next 120 s</text>
+<rect x="579" y="473" width="445" height="37" fill="#e0e4db"/>
+<rect x="579" y="473" width="137.1961449449338" height="37" fill="#b1461f"/>
+<text x="579" y="537" font-size="16" fill="#153531" font-weight="normal" text-anchor="start" font-family="Arial, sans-serif">0</text>
+<text x="1024" y="537" font-size="16" fill="#153531" font-weight="normal" text-anchor="end" font-family="Arial, sans-serif">20 mg</text>
+<text x="579" y="597" font-size="38" fill="#b1461f" font-weight="normal" text-anchor="start" font-family="Georgia, serif">+ 6.166 mg</text>
+<polyline fill="none" points="40.000,635.000 1060.000,635.000" stroke="#b7d7ce" stroke-width="2" stroke-dasharray="none"/>
+<text x="40" y="674" font-size="18" fill="#526863" font-weight="normal" text-anchor="start" font-family="Arial, sans-serif">Single layer with a liquid carrier. Temperatures differ by less than 0.00002 °C. Bar lengths represent pressure or mass.</text>
+</svg>

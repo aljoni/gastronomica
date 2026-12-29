@@ -1,0 +1,29 @@
+Continuous hz 16 valid 497.312500 near NaN far NaN maxP 4.000e+03 Tmax 44.423188 base_e 0.1999930852 phi 0.562504 W 0.0010012 reason Outside small-strain study
+Continuous hz 32 valid 497.375000 near NaN far NaN maxP 4.000e+03 Tmax 44.423505 base_e 0.1999953499 phi 0.562503 W 0.0010012 reason Outside small-strain study
+Continuous hz 64 valid 497.406250 near NaN far NaN maxP 4.000e+03 Tmax 44.423663 base_e 0.1999964828 phi 0.562502 W 0.0010012 reason Outside small-strain study
+Continuous hz 128 valid 497.429688 near NaN far NaN maxP 4.000e+03 Tmax 44.423834 base_e 0.1999992300 phi 0.562500 W 0.0010013 reason Outside small-strain study
+Continuous hz 256 valid 497.437500 near NaN far NaN maxP 4.000e+03 Tmax 44.423873 base_e 0.1999995131 phi 0.562500 W 0.0010013 reason Outside small-strain study
+Continuous hz 512 valid 497.441406 near NaN far NaN maxP 4.000e+03 Tmax 44.423893 base_e 0.1999996547 phi 0.562500 W 0.0010013 reason Outside small-strain study
+SameRateCold hz 16 valid 505.687500 near 493.250000 far 502.062500 maxP 1.138e+09 Tmax 15.091984 base_e 0.1999486610 phi 6.41696e-05 W 0.027286 reason Disconnected or exhausted donor
+SameRateCold hz 32 valid 505.718750 near 493.187500 far 502.031250 maxP 8.960e+09 Tmax 15.330002 base_e 0.1999912833 phi 1.08958e-05 W 0.084734 reason Disconnected or exhausted donor
+SameRateCold hz 64 valid 505.718750 near 493.171875 far 501.984375 maxP 3.684e+10 Tmax 15.703774 base_e 0.1999959290 phi 5.08874e-06 W 0.17227 reason Disconnected or exhausted donor
+SameRateCold hz 128 valid 505.718750 near 493.156250 far 501.976563 maxP 1.559e+11 Tmax 16.508724 base_e 0.1999982520 phi 2.18502e-06 W 0.35781 reason Disconnected or exhausted donor
+SameRateCold hz 256 valid 505.718750 near 493.152344 far 501.968750 maxP 7.013e+11 Tmax 18.342492 base_e 0.1999994135 phi 7.33095e-07 W 0.77673 reason Disconnected or exhausted donor
+SameRateCold hz 512 valid 505.718750 near 493.148438 far 501.966797 maxP 3.631e+12 Tmax 22.000000 base_e 0.1999999943 phi 0.0321296 W 1.8694 reason Outside small-strain study
+trace unchanged oil? true out 2.8402366863905325E-24
+dry unchanged oil? true out 2.8402366863905335E-33
+load 1799999.9999999998 unloading from 121306.13194252666 yields absolute pressure -19981.131942526656
+accepted step, absolute pressure after relaxation 56698.96797031404
+n=1 f=1.000e-06 p=1.9012e+14 W=228.15000000 T=42.3730 la=8.6400e-04 lb=5.4000e-04 E=0.00e+00
+n=2 f=1.000e-06 p=1.1883e+03 W=114.07500000 T=25.9793 la=8.6400e-04 lb=0.0000e+00 E=0.00e+00
+n=4 f=1.000e-06 p=7.6008e+03 W=57.03750001 T=22.0000 la=3.4162e-04 lb=0.0000e+00 E=7.11e-15
+n=8 f=1.000e-06 p=5.7139e+03 W=60.96675001 T=22.0000 la=3.9401e-04 lb=0.0000e+00 E=2.13e-14
+n=16 f=1.000e-06 p=2.4532e+04 W=45.67754776 T=22.0000 la=1.9015e-04 lb=0.0000e+00 E=-2.84e-14
+n=32 f=1.000e-06 p=1.1355e+05 W=38.04480996 T=22.0000 la=8.8383e-05 lb=0.0000e+00 E=-2.13e-14
+n=64 f=1.000e-06 p=6.2945e+05 W=34.23141411 T=22.0000 la=3.7538e-05 lb=0.0000e+00 E=1.28e-13
+n=128 f=1.000e-06 p=6.0314e+06 W=32.32546511 T=22.0000 la=1.2125e-05 lb=0.0000e+00 E=-1.35e-13
+n=256 f=1.000e-06 p=5.2489e+06 W=32.39091115 T=22.0000 la=1.2998e-05 lb=0.0000e+00 E=-4.33e-13
+n=512 f=1.000e-06 p=2.0152e+07 W=31.91351627 T=22.0000 la=6.6326e-06 lb=0.0000e+00 E=-1.17e-13
+n=1024 f=1.000e-06 p=7.9697e+09 W=31.44094879 T=22.0000 la=3.3173e-07 lb=0.0000e+00 E=1.07e-14
+n=2048 f=1.000e-06 p=7.4232e+09 W=31.44184848 T=22.0000 la=3.4373e-07 lb=0.0000e+00 E=-3.55e-15
+n=4096 f=1.000e-06 p=6.8024e+09 W=31.44300345 T=22.0000 la=3.5913e-07 lb=0.0000e+00 E=5.68e-14

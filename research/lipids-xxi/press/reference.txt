@@ -1,0 +1,16 @@
+Delft pilot press
+  nominal capacity 19.2 L, oil equivalent 17.472 kg
+  test 2 model minus measured thickness -1.5 mm (-6.17%)
+  conditional upper bounds 3.648 L, 3.31968 kg
+  symmetric mean per face at most 3.125 um/s over 912 s
+Palm oil and stearin
+  nominal chamber 49.26 mL, feed about 4.06 chamber volumes
+  M1 minus M4 olein yield 11.9 percentage points
+  opposing one-SD endpoints [10.5, 13.3] percentage points
+Unmodified palm controls
+  US 5621125 I-B implied olein yield 58.065%
+    solids residual +0.200 g, rounding [-8.425, +8.875] g, includes zero
+  US 5872270 1-B implied olein yield 64.706%
+    solids residual +31.440 g, rounding [+20.850, +42.090] g, excludes zero
+  US 5872270 2-B implied olein yield 74.151%
+    solids residual +58.200 g, rounding [+52.350, +64.110] g, excludes zero

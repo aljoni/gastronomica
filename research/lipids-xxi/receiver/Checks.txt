@@ -1,0 +1,7 @@
+multi RK4 worst per donor by grid (kg) 4.49977981423e-20|1.73872072289e-20 grid difference (kg) 4.71348192548e-20
+inactive RK4 worst per donor by grid (kg) 4.49977981423e-20|1.73872072289e-20 grid difference (kg) 4.71348192548e-20
+Old controls. Common high change (kg) 7.63279432702e-09 endpoint low (kg) 0
+Event step. High change (kg) 1.00916034731e-22 early low (kg) 3.69798453631e-10
+77 two-donor trials. Max absolute (kg) 2.97785020519e-23 max relative 2.72481971566e-15
+79 trials. Max ledger residuals (kg, J) 9.48362572292e-20 8.59812887718e-21
+PASS. Replay, midpoint, order, half-strips where supported, stops and continuation.

@@ -1,5 +1,13 @@
 # Gastronomica · Computational research
 
+## [Lipids XXI · What holds a fat together?](research/lipids-xxi/README.md)
+
+Two columns have the same height and collected mass. Open the outlet. Why does one deliver three times as much again? Inspect a synthetic pressure and stress experiment, including the cases that failed.
+
+[![Two piston schedules, their internal stresses and subsequent release](research/lipids-xxi/figures/Timing.svg)](research/lipids-xxi/Guide.md)
+
+[Guide](research/lipids-xxi/Guide.md) · [Download the offline inspector](https://raw.githubusercontent.com/aljoni/gastronomica/research/lipids-xxi/research/lipids-xxi/Inspect.html) · [Reproduce](research/lipids-xxi/Reproduce.md) · [Verification and limitations](research/lipids-xxi/Verification.md)
+
 ## [Lipids XX · What makes a fat melt?](research/lipids-xx/README.md)
 
 Can a shrinking specimen still hold all the material inside it? Measure how much space each constituent needs, then compare two withdrawals that look the same until cooling.
