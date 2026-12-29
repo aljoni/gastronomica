@@ -1,0 +1,9 @@
+id,source,scope,property_SI,value,status,conditions,uncertainty,restriction
+O1,https://doi.org/10.1080/10942912.2017.1360905,extra virgin olive oil Table 2,density kg/m3,885.8,measured,60 C buoyancy triplicate,SD rounded 0.0 no total error,selected fact only
+O2,https://doi.org/10.1080/10942912.2017.1360905,olive series Table 6 and Fig 3,dynamic viscosity Pa s,0.0211,measured,60 C Brookfield after heating n>=3,SD 0.0009 use Fig 3 unit,selected fact only separate test histories
+O3,https://doi.org/10.1080/10942912.2017.1360905,olive series Table 4,surface tension N/m,0.0300|0.0295,measured,60 C pendant drop in air KRUSS|rame-hart,SD printed 0.0000|0.0001 n>=3,selected facts only no dynamic interface test
+O4,https://doi.org/10.1080/10942912.2017.1360905,olive series Table 5,minus surface tension slope N/m/K,0.000055|0.000070,fitted,23 to 180 C full temperature slopes KRUSS|rame-hart,R squared 0.994|0.999 no slope error assumed,selected facts only no matched heated pan
+D1,https://doi.org/10.1063/5.0035547,heated sunflower film on coated sandwich pan Table I,rim speed m/s,0.055,experimental video,dry spot in initially continuous 0.0015 m layer at 120 C,replicate and velocity error unresolved,rights retained by authors and publisher no video or figure
+D2,https://doi.org/10.1063/5.0035547,Eq 1 Table I,density kg/m3|tension N/m|angle degrees,857|0.0266|30,reported inputs,120 C first two quantities attributed there to ref 16,angle definition and uncertainty unresolved,arithmetic check only no primary property transfer
+Synthetic,shear.py,local slot,gravity m/s2|gradient K/m|tilt degrees,9.80665|150|2.5,imposed,35 to 250 micrometre thickness near 60 C,mirrored and zero gradient controls,original test
+Wave,shear.py,linearised film,depth m|period m|temperature amplitude K,0.00025|0.04|0.1,imposed,around 60 C 20 s then relax for 20 s,no heat transfer model,original test

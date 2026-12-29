@@ -1,0 +1,8 @@
+GASTRONOMICA  /  Into the Frying Pan
+Extract all files. Use a desktop JDK 21 with java and javac on the path.
+macOS or Linux terminal in this folder    sh Explore.command
+Windows                                  Explore.cmd
+Follow Guide.md. Run Direct, press Close and seek to 180 s, then 360 s.
+The illustrated geometry follows a constrained synthetic calculation.
+This cannot predict real butter or establish a cooking procedure.
+Optional independent studies require the full research checkout for relative paths.

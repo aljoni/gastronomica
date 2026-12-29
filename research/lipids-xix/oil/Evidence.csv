@@ -1,0 +1,15 @@
+id,property,unit,value,status,source,material_and_conditions,domain,uncertainty,applicability_and_rights
+A,dynamic viscosity,mPa s,46.29|27.18|18.07,reported slopes,https://doi.org/10.1080/10942910701586273,olive oil at 35|50|65 C concentric cylinders with duplicate runs Table 1,1 to 100 per second,pointwise error unavailable,isolated facts only no slope transfer to semi-solid materials
+B,dynamic viscosity,mPa s,42.49|25.79|17.21,reported slopes,https://doi.org/10.1080/10942910701586273,canola oil at 35|50|65 C same protocol,1 to 100 per second,pointwise error unavailable,isolated facts only
+C,dynamic viscosity,mPa s,35.27|22.32|14.87,reported slopes,https://doi.org/10.1080/10942910701586273,safflower oil at 35|50|65 C same protocol,1 to 100 per second,pointwise error unavailable,isolated facts only
+Interpolation,dynamic viscosity,Pa s,log linear in temperature,inferred,Bridge.Curve,viscosity substitutions A B C,35 to 65 C,0.9x and 1.1x synthetic sensitivity only,constant Newtonian extension to other shear rates hypothetical
+Density,mass per volume,kg/m3,900,assumed,Bridge.RHO,XVIII control shared by all substitutions,constant,no statistical basis,original sensitivity control no buoyancy correction
+Gravity,acceleration,m/s2,9.80665,conventional,https://physics.nist.gov/cgi-bin/cuu/Value?gn,standard gravity,constant,exact definition,not a measured local field
+Geometry,floor radius and rise,m,0.100|0|0.0005,synthetic,OilChecks.java,impermeable outer boundary and shallow upturn from radius 80 mm,incline 0 or +/-2.5 degrees,no probabilistic interpretation,original illustrative geometry
+Supply,volume and initial radius,m3|m,1.6e-6|0.032,synthetic,OilChecks.java,smooth interior paraboloid centred at x 0 or 0.048 m,35 to 65 C local imposed environment,no experimental history,original sensitivity control
+Horizontal,axisymmetric spreading,reference,constant volume,analytical control,https://doi.org/10.1017/S0022112082001797,Huppert 1982 includes silicone oils into air,viscous gravity and zero surface shear,independent asymptotic limit only,reference only no empirical transfer
+Slope,instability,reference,downslope current,mechanism,https://doi.org/10.1038/300427a0,Huppert 1982 broad sloping release,capillary-controlled wavelength,unresolved onset,reference only
+Bed,curvilinear spreading,reference,low-dimensional approximation,theory,https://doi.org/10.1017/jfm.2024.1063,Di and Huppert 2024 study non-flat profiles,lubrication assumptions,distinct geometry,CC BY 4.0 reference only
+Pinning,retention force,reference,tilt and hysteresis,mechanism,https://www.sciencedirect.com/science/article/pii/0095852262900119,Furmidge 1962 aqueous drops on wax and cellulose acetate,different wetting systems,unqualified geometry factor and angles,reference only
+Interface,surface tension,N/m,0.030,synthetic,XVIII static bridge control,dimensional force-scale check only,no corresponding oil or surface test,no statistical basis,excluded from transport
+Area,reporting depth,m,0|1e-5|1e-4,diagnostic choice,OilChecks.java,hydraulic depth above bed,control comparison,front depends on resolution,never reassigned as zero mass

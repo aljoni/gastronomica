@@ -1,0 +1,100 @@
+{
+  "schema": "gastronomica.phase.19.1",
+  "scope": "Ten partial research profiles. Measurements inform arithmetic controls. No complete ingredient prescription or identification of mobile mass. Consult the XVIII origin register for earlier evidence and caveats.",
+  "units": "C denotes °C, cp in J/(kg K), k in W/(m K), specific DSC heat in J/g or J/kg as marked, pct in percent of the specified basis. Arrays labelled pm give estimate then printed spread. These are not confidence bounds.",
+  "rights": "Sources are referenced for verification. Isolated reported facts, independent calculations and paraphrased findings only. No raw datasets, source figures, full source tables, text extracts or third-party software bundled. Rights remain with the source owners.",
+  "profiles": [
+    {"material":"Dairy butter","keys":["B22"],"scope":"High melting peak in whole emulsion after specified DSC cycle.","gap":"Ice overlaps earlier events. Separate water, fat and non-fat solids, heating history and structural tests needed."},
+    {"material":"Clarified butter","keys":["B22"],"scope":"Filtered laboratory fat from corresponding milk butter. High peak positions and areas compared across cycles.","gap":"Clarification changes phase organisation. Retained water, mass recovery, loss of solids and thermal transport unresolved."},
+    {"material":"Ghee","keys":["C06"],"scope":"Species and preparation interact in the reported liquid portion.","gap":"No assay temperature found for liquid portion. Reconcile viscosity discrepancies and supply controlled temperature and shear history."},
+    {"material":"Beef tallow","keys":["L26"],"scope":"Pure beef sample in the multisample cooling study. Separate static and shear structural histories.","gap":"No use of blend properties or identification with another cut or fraction. Need peak areas and expressed-liquid rheology."},
+    {"material":"Pork lard","keys":["A17","S14"],"scope":"Pure calibrant versus blend calorimetry. Separate composition and crystallisation comparison.","gap":"No join across studies. Unknown crystal population, oil migration and batch dependence."},
+    {"material":"Duck fat","keys":["D25"],"scope":"Native rendered fat. Challenge temperature interpolation by reserving intermediate pNMR points for checking.","gap":"No mobile mass inferred. Mechanical measurements on pâté do not characterise the isolated fat."},
+    {"material":"Goose fat","keys":["S14"],"scope":"Matched-method composition and low-temperature crystallisation comparison against lard.","gap":"No distinctive DSC heating peak assigned. Need absolute heat by temperature, not a single temperature from a visual assay."},
+    {"material":"Rendered chicken fat","keys":["L26"],"scope":"Two characterised chicken fractions. Only a processing sensitivity for the wider rendered category.","gap":"Unresolved rendering history, fraction yield and accessible liquid. Neither fraction represents whole chicken fat."},
+    {"material":"Coconut oil","keys":["K19","E21"],"scope":"R-CNO phase coefficients in a bounded one-way slab test. E21 explicitly excluded.","gap":"No matched effective density, depth profile, phase fraction, contact or kinetic law. Clarify how much of a full DSC integral applies to an 18 C start."},
+    {"material":"Cocoa butter","keys":["A17"],"scope":"Pure calibrant versus blend heat test.","gap":"Require tempering history and polymorph-resolved calorimetry matched to transport and rheology. No interpretation as tempered chocolate."}
+  ],
+  "sources": {
+    "K19": {
+      "citation":"Kahwaji and White (2019), Applied Sciences 9, 1627, sections 2, 3.2 and conclusions",
+      "url":"https://doi.org/10.3390/app9081627",
+      "rights":"CC BY 4.0. Selected estimates converted to SI. Added closure and uncertainty tests are independent work.",
+      "material":"Refined retail coconut oil R-CNO. Separate aliquots of one product. No confirmed identical crystal history across methods.",
+      "conditions":"DSC of 10–15 mg sealed samples, He. Latent heat from heating at 10 K/min, peak location at 2 K/min. DSC cp from 0 to 50 C outside transformation. PPMS conductivity on about 50 uL, methods -10 to 45 C, text mentions 50 C. Different bulk test on a stirred 15 mL sample, ten prior cycles, hot-air heating 18–28 C.",
+      "measured":{"solid_cp_pm":[1600,200],"liquid_cp_pm":[2200,200],"solid_k_pm":[0.19,0.03],"liquid_k_pm":[0.17,0.03],"average20_J_kg_pm":[105000,11000],"first_J_kg_pm":[127000,13000],"after200_J_kg_pm":[94000,9000],"peak_cycle2_C_pm":[24.4,1.5],"visual_start_C":21,"visual_opaque_liquid_C":24.7,"visual_clear_C":27.2},
+      "uncertainty":"Rounded author uncertainties. Visual endpoints are approximate and do not define a phase fraction. DSC first heating spans roughly -7 to 32 C and changes shape afterwards. Bulk recalescence about 0.9 K. DSC peak separation up to 19 K at 10 K/min. The protocols differ.",
+      "use":"Order-of-magnitude heating control with a hypothesised latent budget. The average over 20 cycles does not refer to a known single cycle. Use only 0 to 45 C and compare alternative histories separately."
+    },
+    "E21": {
+      "citation":"Eller et al. (2021), Sustainability 13, 10731, section 2.2",
+      "url":"https://doi.org/10.3390/su131910731",
+      "rights":"MDPI open article. No extracts redistributed.",
+      "material":"Authors specify two parts coconut oil, one part sodium benzoate. No assumption on mass or volume basis.",
+      "conditions":"DSC heating and cooling at 1 K/min. Conductivity from other literature.",
+      "measured":{"peak_C":25,"transition_width_K":9},
+      "uncertainty":"No endpoint uncertainty used.",
+      "use":"Reject transfer to pure R-CNO even though the peak is close."
+    },
+    "B22": {
+      "citation":"Brożek et al. (2022), Polish Journal of Food and Nutrition Sciences 72, pp. 407–419, composition and Table 3, peak F",
+      "url":"https://doi.org/10.31883/pjfns/155838",
+      "rights":"CC BY-NC-ND 4.0. Factual comparisons only. No adapted figures or tables.",
+      "material":"Three industrial sweet cream butter batches (MB) and fat clarified from each at 60 C, filtered (MBF). Excludes whey butter.",
+      "conditions":"Sealed 10±1 mg DSC, nitrogen. Heat -40 to 95 C then cool in reverse at 10 K/min with minute holds. Cycle I followed by a three-repeat cycle II.",
+      "measured":{"milk_fat_pct_pm":[83.94,0.06],"water_pct_pm":[14.93,0.08],"whole_F_II_J_g_pm":[15.19,0.72],"clarified_F_II_J_g_pm":[15.56,0.37],"clarified_F_I_onset_C_pm":[21.66,0.32],"clarified_F_II_onset_C_pm":[20.46,0.13]},
+      "uncertainty":"Means ± SD, n=3. Paired raw observations and covariance unavailable. Ice obscures low-temperature whole-butter peaks.",
+      "use":"Check a naïve per-gram dilution rule for one high melting event only. It assumes the same peak basis and unaltered fat upon clarification."
+    },
+    "C06": {
+      "citation":"Changade, Tambat and Kanoje (2006), J Dairying Foods & HS 25, pp. 101–104, Table 2, liquid portion",
+      "url":"https://arccarticles.s3.amazonaws.com/webArticle/articles/jdfhs252005.pdf",
+      "rights":"Journal PDF. No redistribution permission assumed.",
+      "material":"Cow and buffalo milk ghee, comparing the fresh creamery control and ripened cream method. Clarified at 115 C.",
+      "conditions":"Joshi and Vyas liquid portion method. Temperature and conditioning duration for this assay unresolved. Specific gravity temperature must not be assigned to this assay.",
+      "measured":{"control_cow_pct":64.1,"control_buffalo_pct":33.4,"ripened_cow_pct":56.6,"ripened_buffalo_pct":55.9},
+      "uncertainty":"No per-cell uncertainty extracted. Species-level cow viscosity differs between abstract and body. No viscosity adopted.",
+      "use":"Assay interaction only. Do not interpret as NMR signal, free outflow, thermodynamic liquid fraction or pan-temperature response."
+    },
+    "L26": {
+      "citation":"Lessona et al. (2026), Molecular Nutrition & Food Research, sections 2.1–2.6, 3.3–3.4, Table 5",
+      "url":"https://doi.org/10.1002/mnfr.70485",
+      "rights":"Publisher web article. Facts only. No redistribution of the original assumed.",
+      "material":"Beef fat BF1, chicken fat fractions CF1 and CF2. Palm and oleic-acid blends excluded.",
+      "conditions":"Sealed DSC around 3 mg, 80 C for 5 min, 5 K/min down to 15 C, hold 10 min, 5 K/min to 80 C. Separate capillary cooling to 20 C and shear setup at 1000 per second.",
+      "measured":{"BF1_high_peak_C":48.9,"CF1_high_peak_C":49.7,"CF2_high_peak_C":34.9},
+      "uncertainty":"Highest reported heating peaks, no per-peak spreads in summary. Not offsets or complete melting temperatures.",
+      "use":"Processing comparison. For CF1 and BF1 the authors distinguish direct beta prime formation under shear from an intermediate alpha state in a static capillary. Geometry and shear both changed."
+    },
+    "A17": {
+      "citation":"Azir et al. (2017), Foods 6, 98, sections 2.2–2.6 and 3.3",
+      "url":"https://doi.org/10.3390/foods6110098",
+      "rights":"Open MDPI article. Isolated reported estimates used in a new test.",
+      "material":"Filtered Malaysian lard rendered at 90–100 C, stored 4 C. Cocoa butter from Malaysian Palm Oil Board. Blends prepared at 60 C.",
+      "conditions":"Sealed 4–8 mg DSC, nitrogen, cool 50 to -70 C, hold 5 min, reheat to 50 C at 5 K/min. Methods give blends in g/100 g. Abstract says v/v.",
+      "measured":{"lard_J_g":29.86,"cocoa_J_g":86.81,"blend_1_pct_J_g":84.53,"blend_30_pct_J_g":72.63},
+      "uncertainty":"Reported means from triplicates. No per-endpoint standard deviation extracted. Instrument descriptions differ within methods.",
+      "use":"Test a conditional mass-weighted heat hypothesis and calculate the density ratio required for volume-based agreement. No identification of a specific interaction from discrepancies."
+    },
+    "D25": {
+      "citation":"Baechle et al. (2025), Physics of Fluids 37, Table IV",
+      "url":"https://doi.org/10.1063/5.0255813",
+      "rights":"CC BY-NC-ND 4.0. Selected numerical facts only, no third-party source material reproduced.",
+      "material":"Native rendered duck fat LTF0 only, distinct from lipase treatments and all liver emulsions.",
+      "conditions":"pNMR, stepped temperatures -20 to 50 C at 5 K intervals with 30 min holds. Selected values below in percent of solid signal.",
+      "measured":{"at_5_pct_pm":[29.0,4.1],"at_15_pct_pm":[11.3,2.0],"at_25_pct_pm":[5.3,1.5]},
+      "uncertainty":"Printed spreads, no covariance assumed. This curve was examined earlier. Intermediate omission is a diagnostic exercise, not blind validation.",
+      "use":"Challenge a linear interpolation and extension. Avoid interpreting a signal as liberated mass."
+    },
+    "S14": {
+      "citation":"Soós et al. (2014), Acta Alimentaria 43, pp. 623–631, Table 1 and section 2.3",
+      "url":"https://doi.org/10.1556/AAlim.43.2014.4.12",
+      "rights":"Repository PDF. No redistribution assumed.",
+      "material":"Goose fat and lard, local industrial and market sources. Pure arms only.",
+      "conditions":"GC fatty acid profiles. Separate pNMR of samples transferred after 15 min at 80 C to a 5 C bath, 5 min sampling. DSC heating on separate overnight conditioned material.",
+      "measured":{"goose_C16_0_pct":22.7,"lard_C16_0_pct":23.1,"goose_C18_0_pct":7.1,"lard_C18_0_pct":13.1,"goose_plateau_min_approx":35,"lard_plateau_min_approx":10},
+      "uncertainty":"GC percentages lack usable spreads here. pNMR triplicate means. Approximate plateau descriptions include thermal lag and are censored by sampling.",
+      "use":"Place XVIII's contrasting kinetics beside the same study's composition. No one-component explanation or fitted time constant."
+    }
+  }
+}

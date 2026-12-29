@@ -12,7 +12,10 @@ for path in sorted((here/'lab').iterdir()):
         files[path.name]=path.read_bytes()
 for k in 'IslandRun IslandSurface IslandView IslandLab IslandPlate Checks IslandDeskCheck IslandImageCheck'.split():
     files['source/'+k+'.java']=(here/'lab'/(k+'.java')).read_bytes()
-for k in 'IslandBody IslandFilm IslandRig'.split():
+# The immutable XV source kit must retain its pre-XIX sheet-only rig.
+# XV's numerical regression still compiles the live Core from the repository.
+files['source/IslandRig.java']=(here/'archive/IslandRig.java').read_bytes()
+for k in 'IslandBody IslandFilm'.split():
     files['source/'+k+'.java']=(root/'engine/core/src/main/java/org/gastronomica'/(k+'.java')).read_bytes()
 files['source/IslandStudies.java']=(here/'IslandStudies.java').read_bytes()
 files['SHA256SUMS']=''.join(sha(files[k])+'  '+k+'\n' for k in sorted(files)).encode()

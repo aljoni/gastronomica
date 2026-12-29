@@ -150,7 +150,7 @@ public final class IslandRig {
         if(!(fall>=0))throw new ArithmeticException("Unfunded discharge");
         loss+=fall;
     }
-    private void split(double dt,double bath,Gate gate,double rate,double load,double mu,double gradient,boolean half){
+    private void split(double dt,double bath,Gate gate,double rate,double load,double mu,double gradient,boolean half,double[] outward){
         int n=solid.resolution(),m=film.nx(),size=m*m;
         double[][] w=new double[n][m];
         for(int i=0;i<n;i++)for(int j=0;j<m;j++)w[i][j]=overlap(i,j);
@@ -166,6 +166,14 @@ public final class IslandRig {
         Arrays.fill(flux,0);
         if(gate!=Gate.CLOSED && rate!=0)release(dt,gate,rate);
         film.step(dt,plate,layerQ,mu);
+        if(outward!=null){
+            // External floor owns every joule. No sheet capacity or bypass here.
+            for(int i=0;i<size;i++){
+                outward[i]=debit[i]+layerQ[i];
+                heater+=outward[i];
+            }
+            return;
+        }
         // Thickness 2 mm, k=8 W/(m K), areal capacity CAP / .060². Insulated edges.
         double kSheet=.002*8,cell=CAP/size;
         int sub=(int)ceil(dt*(4*kSheet+(2*HEATER+AIR)/size)/(.8*cell));
@@ -184,6 +192,31 @@ public final class IslandRig {
             for(int i=0;i<size;i++)plate[i]+=delta[i];
         }
     }
+    /**
+     * One horizontal direct-contact step. Restricted to a fresh rig or its
+     * direct continuations. Use the outer HOB1 model tag for restart. In this
+     * mode the sheet stays at its energy datum and is never sampled as matter.
+     * The returned cell debits (J) must be applied to the external floor once.
+     */
+    public double[] floorStep(double dt,double[] surface,double rate){
+        if(!(dt>0 && dt<=.25 && surface.length==plate.length && rate>=0 && rate<=.0001 &&
+             air==0 && !compensate && plateJ()==0 && solid.ax()==0 && solid.ay()==0))
+            throw new IllegalArgumentException("Direct floor interface");
+        for(double c:surface)if(!(c>=10 && c<=55))throw new IllegalArgumentException("Floor outside 10–55 °C");
+        byte[] before=checkpoint();
+        double[] out=new double[plate.length];
+        try{
+            double[] original=plate;
+            plate=surface;
+            split(dt,15,Gate.OPEN,rate,0,1,0,false,out);
+            plate=original;
+            audit();return out;
+        }catch(RuntimeException ex){
+            IslandRig p=restore(before);
+            onset=p.onset;pinned=p.pinned;totals=p.totals;flux=p.flux;solid=p.solid;film=p.film;plate=p.plate;heater=p.heater;air=p.air;other=p.other;loss=p.loss;
+            throw ex;
+        }
+    }
     public void advance(double seconds,double bath,double ax,double ay,Gate gate,double rate,double topPa,double split){
         advance(seconds,bath,ax,ay,gate,rate,topPa,split,1,0,false);
     }
@@ -198,7 +231,7 @@ public final class IslandRig {
             solid.orient(ax,ay);film.orient(ax,ay);
             int pieces=(int)ceil(seconds/split);
             double dt=seconds/pieces;
-            for(int j=0;j<pieces;j++)split(dt,bath,gate,rate,topPa,viscosity,gradient,half);
+            for(int j=0;j<pieces;j++)split(dt,bath,gate,rate,topPa,viscosity,gradient,half,null);
             audit();
         }catch(RuntimeException ex){
             IslandRig p=restore(before);

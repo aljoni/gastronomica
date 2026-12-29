@@ -1,5 +1,13 @@
 # Gastronomica · Computational research
 
+## [Lipids XIX · Into the Frying Pan](research/lipids-xix/README.md)
+
+[![Calculated depth around the synthetic specimen after the heat stops](research/lipids-xix/plates/Surface.png)](research/lipids-xix/README.md)
+
+Switch the heater off and follow the heat through a finite metal floor, a deforming body and the liquid outside it. Test a sealed control, a different heating history or a reversing oil film. These are bounded computational experiments.
+
+[Download the offline lab](https://raw.githubusercontent.com/aljoni/gastronomica/research/lipids-xix/research/lipids-xix/downloads/Into-the-Frying-Pan.zip) · [Open a first experiment](research/lipids-xix/Guide.md) · [Scientific questions](research/lipids-xix/Questions.md) · [Reproduce the calculations](research/lipids-xix/Verification.md)
+
 ## [Lipids XVIII · Breaking Contact](research/lipids-xviii/README.md)
 
 [![Pressure beneath the counterbalanced disk at the cooling switch](research/lipids-xviii/plates/Probe.png)](research/lipids-xviii/README.md)

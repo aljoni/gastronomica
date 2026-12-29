@@ -1,0 +1,9 @@
+# Plate qualification protocol
+
+Test the radial operator independently before interpreting a contact calculation. Do not infer radial accuracy from a global heat balance. Compare trajectories with these criteria held fixed.
+
+* Unforced equilibrium must be exactly stationary. Invalid patches, bad energy, negative absolute temperature, nonfinite drive and failed increments must be refused without changing a successful state. Restore nominal experiments exactly at the same floating point precision.
+* At the reference settings require net energy closure within 1e−8 J for the benchmark trajectories. Exercise a patch smaller than a cell, reverse heat flow, unequal source and contact radii, no sidewall and zero parasitic transfer. A passive insulated disk with a sustained positive source may not develop a negative temperature rise.
+* Compare the first and second nonconstant radial Neumann moments of the flat plate with the exact backward Euler projection in continuous radius. Expect second order as grids double with the source boundaries aligned. Require error reduction by at least 3.5 over each of the last two doublings through 160 rings and absolute error under 0.001 K at 160. At fixed fine grid require a factor over 1.8 on the final two timestep halvings for first-order time convergence against exact physical time.
+* Compare base and lumped sidewall responses against independently integrated energy balances on an aligned coarse mesh. Require maximum temperature disagreement below 0.002 K when refining time. A distributed sidewall changes the physical model. No agreement criterion between model choices or against external data.
+* Use explicit thermal history, prescribed absorbed power and declared auxiliary loss. Distinguish averaged temperature, surface observations, numerical error and physical model uncertainty. No empirical confidence claim.

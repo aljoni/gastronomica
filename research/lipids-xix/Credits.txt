@@ -1,0 +1,4 @@
+Gastronomica • Lipids XIX • Into the Frying Pan
+Original research software, documentation and graphics under the accompanying project licence and notices. Developed with AI assistance from OpenAI Codex.
+Selected viscosity facts converted from Fasina & Colley (2008), Table 1, DOI 10.1080/10942910701586273. Thermal inputs include Kahwaji and White (2019), DOI 10.3390/app9081627. See the evidence registers and Guide.md for methods and limitations. No third-party publication, raw data, binary runtime, private application or film included.
+https://github.com/aljoni/gastronomica/tree/research/lipids-xix/research/lipids-xix

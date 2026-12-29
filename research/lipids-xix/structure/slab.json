@@ -1,0 +1,17 @@
+{
+  "model": "fixed-slab-19.1",
+  "identity": "R-CNO coefficient substitution, hypothetical loading and phase profile",
+  "plate_C": 38.0,
+  "initial_C": 18.0,
+  "contact_W_m2K": 200.0,
+  "mass_kg_m2": 4.5,
+  "depth_m": 0.005,
+  "thermal": {
+    "solid_cp_J_kgK": 1600.0, "liquid_cp_J_kgK": 2200.0,
+    "solid_k_W_mK": 0.19, "liquid_k_W_mK": 0.17,
+    "latent_J_kg": 105000.0, "lower_C": 21.0, "upper_C": 24.7, "curvature": 0.0
+  },
+  "layers": 16,
+  "step_s": 0.05,
+  "duration_s": 180.0
+}
