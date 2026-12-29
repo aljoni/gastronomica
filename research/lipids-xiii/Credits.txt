@@ -1,0 +1,7 @@
+Gastronomica    /    Material Lab    /    Lipids XIII
+Original code and presentation under the accompanying project licence and notices.
+Research, software, graphics, analysis and testing developed with AI assistance from OpenAI Codex.
+Synthetic parameters only. No third-party datasets, graphics, JVM, FFmpeg or Studio binaries included.
+The separate research repository attributes the CC BY 4.0 adaptation of Nelson, Barbano and Drake (2025)
+in evidence/README.md. That CSV retains its original licence and is outside this kit.
+https://github.com/aljoni/gastronomica/tree/research/lipids-xiii/research/lipids-xiii

@@ -1,0 +1,36 @@
+MATTER REMEMBERS    /    Gastronomica Material Lab XIII
+
+Extract the entire kit into a new folder. Use a JDK 21 with java and javac on
+your path. In this folder run sh Explore.command on macOS or Linux, or
+Explore.cmd from Command Prompt on Windows. A graphical desktop is needed.
+Tested on Apple Silicon. Windows and Linux launchers await qualification.
+
+Open AtRest.gexp. Let the pair calculate. Both 7.2 g blocks start at 15 °C.
+After heating and cooling, compare the heights. The blocks recover their
+stiffness, but only the right one can change its stress-free dimensions.
+Drag to orbit, use the wheel for zoom and click an element for its readings.
+Play or seek through the timeline. Camera loads the matching AtRest.mshot.
+The camera can move between observations. The specimen holds a recorded state.
+
+Open Outflow.gexp to compare the sealed block with one connected to a
+shallow tray by ideal drains. The source loses the transferred mass.
+Both liquid amount and thickness are calculated. No physical stream,
+contact angle or moving three-dimensional liquid interface is resolved.
+
+Try Cooling.gexp. Seek inside the common history, change the second
+temperature and choose Branch B here. Compare the result with A. Keep
+the original file. Save record to a new .gmem, Inputs to .gexp and export
+the numerical readings. For the original films always use the original inputs.
+A record loads without repeating the entire experiment. A .gexp recalculates.
+
+These are controlled synthetic tests with a guided base and imposed thermal
+conditions. No measurements calibrate the specimen. No cooking or safety
+prediction follows. The material in the tray stays liquid by assumption.
+
+For command-line operation from this directory on macOS or Linux
+  mkdir classes
+  javac --release 21 -encoding UTF-8 -d classes source/*.java
+  java -Xmx1g -cp classes org.gastronomica.research.Checks new-checks
+  java -Xmx1g -cp classes org.gastronomica.research.MemoryRun Memory.gexp new-run
+  java -Xmx1g -cp classes org.gastronomica.research.MemoryPlate new-run/record.gmem Memory.mshot 3840 8 plate.png
+See Credits.txt for the complete reproducible study and scientific boundaries.

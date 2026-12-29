@@ -1,0 +1,15 @@
+# Memory · 13.1 · decision record before extraction
+
+**Question.** Does returning to the same nominal temperature suffice to reproduce a fat's earlier response? Test distinct assay-level hypotheses. No assay supplies a parameter for the synthetic solver. There is no physical validation or food-safety claim. Preserve signs, outliers, ambiguous data, missing arms and ranking changes.
+
+## Whole butter
+
+Use the first legible whole-butter series in each of [Rukke et al. 2011](https://nordicrheologysociety.org/Content/Transactions/2011/4.Rukke2011.pdf) and [2013](https://nrs.blob.core.windows.net/pdfs/nrspdf-f1c27d4e-8d92-4364-a4cb-a62d2002a947.pdf) measuring repeated warm/cold exposures at one measuring temperature. First choice is storage modulus G′, then complex modulus magnitude, then penetration peak if modulus cannot be recovered. Prefer tabulated means to figures. Compare the earliest such endpoint with the last. If ≥3 ordered measurements, challenge two predictions at all points after the second. Predict a constant initial reading or a constant increment per cycle calibrated at the first two. Quote signed errors (prediction less observation), RMSE and ratios to the initial value. Retain negative estimates. Avoid pooling different protocols. Exclude mixed spreads, overlapping or censored points, differently measured temperatures and points lacking identifiable units. Document every exclusion. For plot readings test sensitivity of endpoint differences to ±1 raster pixel on each ordinate. If unsuitable leave as qualitative evidence. We saw titles, abstract framing and introductory snippets, no quantitative endpoint readings. Prior work suggested both softening and stiffening.
+
+## Extracted milk fat
+
+[Table 2 in Nelson et al.](https://doi.org/10.3168/jds.2025-26576) provides paired protocols on the same 40 fats. Lipids II already printed rows 30–43 °C and the direction and approximate size of the shift at 15 °C have been seen. This is a retrospective contrast, **not** a blind test. Compare cumulative DSC area in percent from the two reheats starting at 1 °C (B,C). Evaluate every common published temperature between 1 and 25 °C inclusive, no extrapolation. Predict C using B unchanged and by adding the observed 15 °C shift to B. Exclude 15 °C from scores. Report signed errors and RMSE in percentage points, no clipping or edits. For the shift C minus B at each point assess uncertainty in the standard error of the mean using the full correlation bounds ±1 with the tabulated SDs, assuming independent paired fats. No p-values or transfer of the inferred shifts to a mass fraction. Record ambiguities in the methods.
+
+## Collection in a different fat
+
+Attempt the unresolved [Lipids XI test](../../lipids-xi/mechanics/PLAN.md) unchanged, including the reading sensitivity. The results and trends in the article text are known, plotted marks have not been read here. Unreadable points must remain unresolved. Keep source publications out of distribution. Provide inputs only where licensing permits. A paper collector and a heating surface impose different boundary conditions.

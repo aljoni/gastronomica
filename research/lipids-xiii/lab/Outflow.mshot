@@ -1,0 +1,8 @@
+MOTION-1 VALVE
+0 0 -18 32 1.04 0 1 100 1 Start again with a gravity drain.
+2 90 5 30 1.07 2 1 100 1 How much liquid stays inside?
+4 180 18 40 1.03 8 1 50 1 Material leaves through a manifold
+5 210 23 51 1.01 10 1 100 1 A shallow film spreads in the tray
+7 340 8 68 1.03 10 1 100 1 A shallow film spreads in the tray
+8 420 -3 54 .98 0 1 100 2 One mass budget
+10 420 -12 41 .95 0 1 100 2 One mass budget

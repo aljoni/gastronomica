@@ -1,5 +1,13 @@
 # Gastronomica · Computational research
 
+## [Lipids XIII · Matter remembers](research/lipids-xiii/README.md)
+
+[![Two models recover their stiffness after cooling. Only one regains the cold control shape.](research/lipids-xiii/plates/AtRest-7.png)](research/lipids-xiii/README.md)
+
+Heat two identical blocks, watch their shapes diverge and follow released liquid into a shallow collector. Rewind a calculation and change the intervention. These synthetic experiments investigate what can persist after cooling. Their results have no independent validation as butter predictions.
+
+**[Download the offline research laboratory](https://raw.githubusercontent.com/aljoni/gastronomica/research/lipids-xiii/research/lipids-xiii/downloads/Matter-Remembers.zip)** · [Getting started](research/lipids-xiii/lab/Start.txt) · [Reproduce the studies and film](research/lipids-xiii/README.md#reproduce) · [Evidence](research/lipids-xiii/evidence/README.md) · [Verification](research/lipids-xiii/Verification.md) · [Checksum](research/lipids-xiii/downloads/SHA256SUMS)
+
 ## [Lipids XII · The moment it loses its shape](research/lipids-xii/README.md)
 
 [![The same synthetic material under two heating conditions](research/lipids-xii/plates/Shape-10.png)](research/lipids-xii/README.md)

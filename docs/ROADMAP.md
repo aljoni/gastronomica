@@ -156,3 +156,93 @@ Close constituent and energy balances across specimen, chamber, heat source, exh
 Place a characterised deformable specimen between two independently driven rigid surfaces. Establish measured contact, adhesion and dwell before separating the surfaces. Compare initial temperatures, separation velocities, dwell times and contact geometries. Track tensile response, temperature-dependent viscoelasticity, sag under gravity, thinning, necking, possible strand formation, detachment, cohesive rupture and elastic recovery. Inspect the load, work and material remaining on each surface and in any detached regions. Account for every constituent through each change in connectivity.
 
 Start with synthetic verification cases. A heated mozzarella experiment needs its own measured constitutive, adhesion and failure data. Preserve the option of large-strain discretisations with evolving topology and distinct interface and bulk failure laws. Never specify the bridge shape, number of strands or rupture location. The model may also predict separation without a strand. This is a future benchmark. The fixed-connectivity deformation study in Lipids XII cannot establish fracture.
+
+### The Butter Memory Experiment
+
+**Accepted long-term benchmark after Lipids XII.** Can two specimens reach the same temperature and still carry different mechanical and compositional histories? Preserve [the reversible synthetic specimen](../research/lipids-xii/solid/Results.md) as a numerical control. It recovers much of its height when its constitutive law restores stiffness. That result does not establish corresponding recovery of a manufactured butter structure.
+
+Start each arm from the same characterised batch, preparation, constituent and phase inventories, geometry and temperature field. Record support, atmosphere, imposed heat, mechanical loads and times. Retain the chronological records and independent specimens needed for destructive assays.
+
+| Arm | Intervention history |
+|---|---|
+| A | Maintain refrigeration. |
+| B | Heat continuously. |
+| C | Heat, allow or impose documented deformation, then cool. |
+| D | Repeat C and reheat. |
+| E | Apply repeated thermal cycles and record each turning point and dwell. |
+
+Compare geometry, internal distributions, mechanical properties, contact areas, retained and released constituents, temperature histories, energy inventories and work. Compare both endpoints and matched-temperature observations along the paths. Report the matching tolerance, gradients, elapsed time since loading and any remaining temperature differences. A matching centre reading alone cannot distinguish structural memory from an unresolved thermal gradient.
+
+Separate elastic recovery, rate-dependent viscoelastic relaxation, temperature-dependent yield, irreversible plastic strain, weakening and permanent network damage. Investigate evolving stress-free geometry independently of the current geometry. Track material separation, redistribution, adhesion, wetting, changing contact and mechanical properties alongside melting, crystal growth and recrystallisation. Recrystallisation alone must never restore the old shape, network or spatial distribution. Permit complete, partial, delayed or absent recovery as the selected equations and measurements support. Never prescribe a permanent fraction, a final geometry or a rule chosen by an ingredient name.
+
+Test simpler explanations first. Use independently measured phase and thermal histories, loading and unloading curves, creep and recovery over multiple dwell times, geometry, contact, collection and residual composition. Reserve unseen batches and cycles for predictive checks. Seek independent measurements before making claims about culinary materials.
+
+Where mechanisms need them, scientific restart states must retain the evolving reference configuration, plastic and viscous internal variables, damage and structural history, phase and crystal populations, composition, provenance, interfacial and equipment history, residual stress, inventories, energy and solver state. Keep this contract separate from visual playback. Verify fresh-process continuation at turning points and between them, with unchanged and altered interventions. Compare subsequent forces, fields, transfers, hysteresis and energy budgets as well as the visible geometry. No new mechanism is enabled by this entry.
+
+#### The Butter Mould Experiment
+
+An independent preparation-history benchmark within the Butter Memory programme. **If observable initial conditions match, can we still distinguish the subsequent responses?** Use whole butter from the same characterised batch. Keep preparation histories distinct from the later test protocol.
+
+| Arm | Preparation |
+|---|---|
+| A · Original control | Cut a cylinder from refrigerated butter with minimal mechanical disturbance. Document cutting, orientation and handling. |
+| B · Reconstituted | Melt under controlled conditions, transfer to a cylindrical mould and cool using a recorded reference programme. |
+| C · Rapid cooling | Repeat B with a faster controlled cooling programme. |
+| D · Slow cooling | Repeat B with a slower controlled cooling programme. |
+
+Record preparation temperatures, times, heating and cooling rates, transfer losses, demoulding, final dwell and any conditioning. Where achievable, match dimensions and shape, mass, overall constituent composition, spatial temperature field, support and contact conditions, and environment before the test. Set tolerances and measurement uncertainties before comparison. Report residual differences, including density, trapped air, moisture loss and phase separation. Equal mass and external volume constrain bulk density. Do not silently alter the material to force mutually incompatible matches. If necessary compare separate mass-matched and geometry-matched series and identify confounders.
+
+Apply the same subsequent heating and mechanical interventions to all arms. Compare thermal response, crystal morphology and solid fat content, stiffness and yield, onset and progression of deformation, liquid retention and escape, contact area, spreading, possible collapse and spatial constituent redistribution. Record mass, energy and collection balances. Use replicate specimens for destructive tests. Compare variation within and between histories, with uncertainty. Distinguish an unresolved difference from evidence of equivalence within a declared measurement margin. Identical outcomes are legitimate.
+
+**State and restart rule.** Observable geometry, bulk composition and temperature do not uniquely specify internal state. Where supported, preserve structural history, crystal populations, damage, phase organisation and irreversible transformations as physically meaningful variables. Carry them through full checkpointing, reopening, branching and continuation. Repeat an identical intervention after fresh-process restoration and compare against uninterrupted histories. A preparation label may identify the record. A “previously melted” flag must never select the outcome. Preserve the reversible synthetic case as a separate control. This is a future study with no change to the Lipids XII solvers.
+
+## Electromagnetic heating and volumetric energy deposition
+
+**Accepted future research objective.** Extend [spatially variable heat sources](#spatially-variable-heat-sources) to both surfaces and volumes. An experiment should describe the apparatus geometry, materials, surroundings, excitation, boundary conditions, motion and operating history. A microwave oven, induction hob or radiant grill may supply a convenient configuration. Its name and the ingredient label must never determine where energy goes or what the material does.
+
+### What enters the energy balance
+
+Support independently characterised conduction, convection, thermal radiation, microwave and radio-frequency dielectric heating, electromagnetic induction and resistive heating. Permit time programmes, spatial variation and motion relative to the evolving material. Record the physical meaning, units, support, sign convention and reference frame of every input.
+
+| Specification | Quantity to record | Accounting question |
+|---|---|---|
+| Prescribed temperature | Temperature in K or °C at an identified boundary over time | What heat transfer follows from the contact and transport model? |
+| Prescribed heat flux | Signed power per area in W/m² | Over which moving surface and exposure interval is it integrated? |
+| Incident energy | Power in W or energy in J crossing a declared boundary, with frequency and field information where relevant | What is reflected, transmitted, stored or absorbed, and by which subsystem? |
+| Absorbed energy | Local deposition in W/m³ or W/m², and its integral in J over the identified receiver | What becomes thermal energy in the specimen, vessel or surroundings? |
+
+A power setting, a boundary temperature and the specimen's absorbed energy are different observations. Track energy passing between source, field, vessel, material and surroundings. Reconcile integrated power with changes in storage and outward transfers, with an explicit residual. Account for heat conducted from an absorbing vessel into the specimen separately from direct deposition there. Never count the same energy twice. Check conservation when fields are transferred across meshes, moving boundaries, time averages and adaptive changes of resolution.
+
+### Material and field coupling
+
+Preserve access to frequency-dependent complex permittivity and dielectric losses, electrical conductivity and magnetic properties. Record measurement method, uncertainty, applicable frequency, composition, temperature and phase state. Declare the loss convention so an electrical contribution represented in a measured effective property is not added again. Investigate how field distributions, reflection, transmission and absorption change as the vessel or sample moves, melts, deforms or redistributes its constituents. Test when the thermal and material evolution requires the field to be solved again.
+
+Allow measured or otherwise justified reduced deposition models alongside field calculations. Each needs its own geometry, operating domain, assumptions, provenance, error tests and limitations. Compare spatial patterns as well as integrated absorption against independent measurements where available. Reject unsupported transfer between apparatuses or compositions. Do not infer a unique deposition field from a final mean temperature.
+
+### The Microwave Butter Experiment
+
+Use a characterised specimen of whole butter or an explicitly declared synthetic precursor in a characterised glass vessel. Record specimen and vessel geometry and properties, initial fields, preparation history, environmental exchanges and the source history. Compare a stationary sample with measured turntable motion, and continuous delivery with intermittent delivery. Include power-off observation, cooling, possible recrystallisation and a separately characterised conventional heating control.
+
+Examine spatial deposition, temperature gradients, local phase changes, vessel temperature, thermal exchange and redistribution after power removal. Measure or compute deformation and constituent movement only when their own mechanisms are supported. Separate three comparisons with declared tolerances and uncertainty.
+
+1. **Equal incident energy.** Match the integral at the same defined system boundary. Compare energy absorbed by each component and the resulting internal fields.
+2. **Equal specimen absorption.** Independently establish the absorbed energy in the specimen. Report vessel-mediated transfer and losses separately. Compare spatial distribution and thermal response.
+3. **Equal terminal temperature.** Specify the sensor location, statistic or spatial field used for matching. Compare the remaining gradients, energy requirements, exposure times and material histories.
+
+Do not presume the matches can all be realised together. Retain incomplete matches and negative results. Couple this benchmark to [the Butter Mould Experiment](#the-butter-mould-experiment) by crossing preparation and heating method with the cooling programmes. Compare subsequently cooled cylinders at matched observable geometry and test temperature under identical later interventions. Preserve actual internal state, prior absorption, phase organisation, damage and preparation histories through checkpointing, reopening and branching. Test for observable differences, including the possibility of no detectable difference.
+
+### Scientific inspection and cinematic playback
+
+Allow Studio to inspect, section, record, export and visualise electromagnetic, thermal and material fields independently. Preserve units, coordinate transforms, time support, sampling, averaging, uncertainty and model identity. Distinguish instantaneous fields, cycle-averaged power, accumulated energy, derived diagnostics and illustrative colour. A thermal record cannot reconstruct an unresolved electromagnetic waveform.
+
+Keep physical time, computational execution time and presentation time independent. Allow expensive offline calculations and subsequent recorded playback, alternative views and editable cinematic authoring. Keep all state required for continuation in a qualified scientific restart, independent of the display record. Camera, viewing speed and output frame rate must have no effect on absorbed energy or subsequent evolution. This entry introduces no solver, dependency, new appliance behaviour or change to qualified experiments.
+
+## Long-duration material evolution · The Cheese Ageing Experiment
+
+Follow a characterised specimen from manufacture through maturation, refrigeration and cooking. Compare batches with different recorded environmental histories under identical later heating and loading. Track moisture migration, dissolved salt, composition, acidity, biochemical changes, structural organisation, rind, gas cavities and changing mechanical and thermal properties only where evidence supports each mechanism. Ask whether these histories predict measurable differences in melting or deformation. Keep null results. Identify empirical approximations, experimental support and speculative hypotheses separately.
+
+Physical durations may span sub-millisecond interventions through hours, days, months and years. Allow conservative transfers between validated models at different timescales. Record phase and structure histories, time units, boundary exchanges, solver versions and the complete restart state. Verify long waits independently of observation spacing, rendering and playback clocks. No ageing or biological solver is introduced.
+
+## Scientific validity and extreme experiments
+
+Report numerical validity, resource limits, measured property ranges, constitutive validity, physical regime and evidence coverage separately. For each limit identify the quantity, units, cell or interface, time, attempted value, allowed range and source. Retain the last certified state. A smaller timestep may resolve an integration failure but cannot supply absent physical evidence. Never silently extrapolate or prescribe an outcome. Additional regimes require versioned physics and evidence. Keep hypotheses opt-in, label extrapolation proposals as research, and preserve historical refusal behaviour.
