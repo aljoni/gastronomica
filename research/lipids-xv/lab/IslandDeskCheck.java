@@ -106,7 +106,12 @@ public final class IslandDeskCheck {
                 photo(out.resolve("Film.png"));
                 int selected=d.selected,at=d.record();
                 check(d.start.getY()+d.start.getHeight()<=d.start.getParent().getHeight());
+                d.field.setSelectedIndex(11);
+                check(d.info.getText().contains("Numerical mixing") && d.info.getToolTipText().contains("Grid-sensitive"));
+                check(d.selected==selected && d.record()==at && d.views[1].m.column(selected-m.count).equals(m.column(selected-m.count)));
+                photo(out.resolve("Origin.png"));
                 d.field.setSelectedIndex(13);
+                check(d.info.getToolTipText()==null && !d.info.getText().contains("Numerical mixing"));
                 check(d.selected==selected&&d.record()==at&&d.views[1].detail.getText().contains("Plate #"));
                 d.field.setSelectedIndex(14);
                 check(d.views[1].m.shown==0);photo(out.resolve("Access.png"));

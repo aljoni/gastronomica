@@ -202,8 +202,9 @@ public final class IslandLab {
         int id=field.getSelectedIndex();
         axis.setEnabled(id<13);cut.setEnabled(id<13);light.setEnabled(id==0);
         light.setToolTipText("Illustrative light rotation   "+light.getValue()+"°");
-        info.setText("Synthetic   /   square body   /   "+(id>=13?"plate only   /   body outlined":
-            "film ≥ 1 µm   /   "+(id==11?"lower half at start":"no wetting law")));
+        info.setText(id==11?"Synthetic  /  Numerical mixing can blur origins":
+            "Synthetic   /   square body   /   "+(id>=13?"plate only   /   body outlined":"film ≥ 1 µm   /   no wetting law"));
+        info.setToolTipText(id==11?"Mass share from below 10 mm at the start. Grid-sensitive estimate. A cell cannot identify a precise path.":null);
     }
     String trialLabel(Plan p){
         lbl.setToolTipText(fmt("Body pitch %.4g mm   •   plate pitch %.4g mm   •   observation interval %.4g s",20./p.n(),60./p.m(),p.seconds()/p.steps()));
@@ -443,6 +444,7 @@ public final class IslandLab {
             p measures axial log set. Positive p shortens the unloaded vertical axis.
             Melt and withdrawn refer to initial active mass. Contact is a basal ratio.
             Lower origin tracks mass initially below 10 mm. Film solid is a bulk share.
+            Numerical mixing can blur local origins even when totals agree.
             Plate, Open area and Release show columns with the footprint outlined.
             Release is the last coupling step average. Open area excludes obstacles.
             Colour endpoints saturate. Cells exports values even below 1 µm.
