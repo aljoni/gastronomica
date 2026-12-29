@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+case "$(uname -s)" in Linux) ;; *) echo 'This candidate requires Linux.' >&2; exit 1;; esac
+case "$(uname -m)" in aarch64|arm64) ;; *) echo 'Choose the build for your processor.' >&2; exit 1;; esac
+root=$(dirname -- "$(readlink -f -- "$0")")/..
+if [ ! -x "$root/runtime/bin/java" ]; then
+    echo 'The bundled runtime is missing or not executable. Extract the archive on a Linux filesystem.' >&2
+    exit 1
+fi
+case "$root" in *:*) echo 'Use an installation path without a colon.' >&2; exit 1;; esac
+exec "$root/runtime/bin/java" -Xmx1024m -cp "$root/lib/studio.jar:$root/lib/core.jar" org.gastronomica.studio.Studio "$@"

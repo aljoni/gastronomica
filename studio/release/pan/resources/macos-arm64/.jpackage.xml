@@ -1,0 +1,7 @@
+<?xml version="1.0" ?>
+<jpackage-state version="21.0.13.1" platform="macOS">
+  <app-version>25</app-version>
+  <main-launcher>Gastronomica Studio 0.3.0 Alpha</main-launcher>
+  <main-class>org.gastronomica.studio.Studio</main-class>
+  <signed>false</signed>
+  <app-store>false</app-store></jpackage-state>

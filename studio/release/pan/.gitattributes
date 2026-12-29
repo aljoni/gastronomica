@@ -1,0 +1,4 @@
+resources/** -text -eol -whitespace
+resources/**/Studio.cmd whitespace=cr-at-eol
+resources/**/launcher-seal binary
+resources/**/*.dylib binary

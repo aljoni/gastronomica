@@ -1,0 +1,26 @@
+Gastronomica Studio 0.3.0-alpha · Software and experiment provenance
+
+Copyright 2026 Alex Nicholson. Apache 2.0 covers the original software.
+See LICENSE, NOTICE, Credits.txt and THIRD_PARTY.md. The existing credits
+describe prior releases and research as well as components in this build.
+RUNTIME.txt identifies the bundled Temurin image. The accompanying OpenJDK
+source archive belongs alongside this release and has its own licences.
+No raw study data, SDK, music, external video encoder or video is bundled.
+Direct.pan is regenerated from Direct.hob and checked against the public
+reference. First-light.film is an original editable Studio tutorial.
+
+The earlier public examples are from the DCW alpha, including the egg
+and cream timing trial. The five HOB1 inputs are unchanged plain-text
+examples from the public research branch at commit
+6a712410ecd17d48ebcf6f69a6b5c9adc41b9c0a
+https://github.com/aljoni/gastronomica/tree/6a712410ecd17d48ebcf6f69a6b5c9adc41b9c0a/research/lipids-xix
+
+Selected viscosity measurements from Fasina and Colley (2008), Table 1,
+DOI 10.1080/10942910701586273 were converted to solver units. Thermal
+inputs include Kahwaji and White (2019), DOI 10.3390/app9081627. See
+the public register, methods, limitations and independent release audit.
+The heating histories are computational experiments.
+
+Original research and design directed by Alex Nicholson with substantial
+assistance from OpenAI Codex and ChatGPT. No endorsement by the cited
+researchers is implied.

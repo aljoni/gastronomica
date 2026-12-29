@@ -1,0 +1,33 @@
+Gastronomica Studio 0.3.0-alpha · Apple Silicon
+
+This application uses the launcher and linked Eclipse Temurin
+OpenJDK 21.0.13.1+2 runtime from the SHA-256 pinned public Apple Silicon
+0.1.7 ZIP. The Studio and Core JARs, icon and Metal library were built
+from Studio sources. No FFmpeg or platform SDK ships in the package.
+
+Java modules
+java.base, java.datatransfer, java.desktop, java.logging, java.prefs,
+java.xml, jdk.crypto.ec and jdk.unsupported
+
+Preserve all licence files and symbolic links in
+Gastronomica Studio 0.3.0 Alpha.app/Contents/runtime/Contents/Home/legal.
+The OpenJDK materials retain their own licences, including GPLv2,
+applicable Classpath Exceptions and separate third-party notices.
+See LICENSE, NOTICE, THIRD_PARTY.md and Credits.txt for project terms.
+
+Verified prior launcher and runtime package
+https://github.com/aljoni/gastronomica/releases/download/studio-v0.1.7/Gastronomica-Studio-0.1.7-macos-arm64.zip
+SHA-256 b3e31aa2ef10d513c94c342a6a3357110af8e000e7c0d1ad341ad99ddf52082c
+Original packaging recipe
+https://github.com/aljoni/gastronomica/tree/studio-v0.1.7/studio/release/mac
+Pinned JDK archive
+https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_mac_hotspot_21.0.13.1_2.tar.gz
+SHA-256 48067f2b7c958ed104a9d8a5749be7d25220b0a356b4d2d1bcfaab3e16ad0b14
+
+Matching source archive for distribution alongside Studio
+https://github.com/aljoni/gastronomica/releases/download/studio-v0.1.7/OpenJDK21U-jdk-sources_21.0.13.1_2.tar.gz
+SHA-256 427e3eaec042f61c93258b5a42c86f3ddbad45a2ba95132dd4a3e3c07414bc8c
+https://github.com/adoptium/temurin-build
+
+The application is ad hoc signed. It has no Developer ID signature
+or Apple notarisation. See INSTALL.md for platform limitations.

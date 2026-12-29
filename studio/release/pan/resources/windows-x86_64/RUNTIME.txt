@@ -1,0 +1,31 @@
+Gastronomica Studio 0.3.0-alpha · Windows x86-64
+
+Core and the examples are shared across platforms. The Windows distribution excludes
+the Apple launcher, SDK, linked runtime and Metal native library. It carries
+a Windows command launcher and the complete Eclipse Temurin 21.0.13.1+2
+Windows x64 JRE. No system Java installation is required. See INSTALL.md.
+
+Retain the JRE's NOTICE, complete runtime/legal directory and all third-party
+notices and licences. OpenJDK terms include GPLv2 and the Classpath Exception
+for designated files. Keep LICENSE, NOTICE, THIRD_PARTY.md, Credits.txt and
+PROVENANCE.txt for project, research and data credits. The matching source
+archive must remain available alongside any authorised binary distribution.
+
+JRE
+https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_windows_hotspot_21.0.13.1_2.zip
+SHA-256 e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1
+
+OpenJDK source
+https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk-sources_21.0.13.1_2.tar.gz
+SHA-256 427e3eaec042f61c93258b5a42c86f3ddbad45a2ba95132dd4a3e3c07414bc8c
+https://github.com/adoptium/temurin-build
+
+
+Process-local numerical settings in Studio.cmd
+-XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_dexp,_dlog,_dpow
+These settings apply only to the application process and do not change
+operating-system policy or any installed JDK. Keep the bundled launcher for
+scientific replay, including earlier supported Kitchen records.
+
+The portable Studio build adds a software Kitchen renderer.
+Studio SHA-256 b5e382fe22adc0a4950e27292b36bdd73324f3e7e1466c3b811e8fcd33b1f276

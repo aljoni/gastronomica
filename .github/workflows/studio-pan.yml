@@ -1,0 +1,109 @@
+name: Studio 0.3.0-alpha qualification
+on:
+  push:
+    branches: [release/studio-0.3.0-qualification]
+    tags: [studio-v0.3.0-alpha]
+
+permissions:
+  contents: read
+
+jobs:
+  assemble:
+    name: Assemble pinned packages
+    if: github.ref == 'refs/heads/release/studio-0.3.0-qualification'
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          overwrite-settings: false
+      - name: Compile both Studio targets and reproduce the release archives
+        run: /usr/bin/python3 -IB -u studio/release/pan/rebuild.py "$RUNNER_TEMP/assembly"
+      - name: Keep only exact release bytes
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pan-verified-inputs
+          path: ${{ runner.temp }}/assembly/packages/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  native:
+    if: github.ref == 'refs/heads/release/studio-0.3.0-qualification'
+    needs: assemble
+    name: Native ${{ matrix.system }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2025
+            system: windows
+          - os: ubuntu-24.04
+            system: linux
+          - os: ubuntu-24.04-arm
+            system: arm64
+          - os: macos-15
+            system: macos
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          overwrite-settings: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: pan-verified-inputs
+          path: packages
+      - name: Confirm manifest
+        shell: bash
+        run: cmp studio/release/pan/SHA256SUMS packages/SHA256SUMS
+      - name: Test the extracted runtime and desktop
+        if: runner.os != 'Linux'
+        run: python -IB studio/release/pan/ci/test.py packages ${{ matrix.system }}
+      - name: Test the extracted runtime and graphical desktop on X11
+        if: runner.os == 'Linux'
+        run: |
+          if ! command -v xvfb-run || ! command -v xauth; then
+            sudo apt-get update
+            sudo apt-get install -y xvfb xauth libxi6 libxtst6 libxrender1 fonts-dejavu-core
+          fi
+          xvfb-run -a -s '-screen 0 1600x1000x24 -nolisten tcp' python -IB studio/release/pan/ci/test.py packages ${{ matrix.system }}
+
+  prerelease:
+    if: github.repository == 'aljoni/gastronomica' && github.ref == 'refs/tags/studio-v0.3.0-alpha'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify the tagged qualification run and publish the same bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash studio/release/pan/prerelease.sh

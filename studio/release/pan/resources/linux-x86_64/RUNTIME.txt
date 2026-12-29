@@ -1,0 +1,29 @@
+Gastronomica Studio 0.3.0-alpha · Linux x86-64
+
+Core and the examples are shared across platforms.
+Studio SHA-256 b5e382fe22adc0a4950e27292b36bdd73324f3e7e1466c3b811e8fcd33b1f276
+The Linux software Kitchen camera is enabled.
+Use the launcher for numerical reproducibility. Target-specific Java settings
+-XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_dexp,_dlog,_dpow
+
+In the x86-64 emulated test environment the default runtime diverged from
+the Direct reference at observation 6. Suppressing HotSpot exp and log
+intrinsics restored Direct. The oil benchmarks needed pow as well. These
+settings change numerical evaluation. Replay still checks every byte.
+Requalify a different CPU or JVM before assuming identical histories.
+
+The launch script uses the bundled Eclipse Temurin 21.0.13.1+2 GNU/Linux JRE.
+The original runtime files, notices and relative legal links are preserved.
+Read runtime/NOTICE and runtime/legal. OpenJDK licences include GPLv2, applicable
+Classpath Exceptions and third-party notices. See project NOTICE and LICENSE.
+
+Runtime origin
+https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz
+SHA-256 18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0
+The corresponding OpenJDK source archive must accompany any distribution.
+https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk-sources_21.0.13.1_2.tar.gz
+SHA-256 427e3eaec042f61c93258b5a42c86f3ddbad45a2ba95132dd4a3e3c07414bc8c
+https://github.com/adoptium/temurin-build
+
+No JNI Metal library or other macOS executable is bundled. Existing Metal text
+resources in the unchanged JAR are unused by the Linux software renderer.

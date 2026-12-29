@@ -1,0 +1,23 @@
+Gastronomica Studio 0.3.0-alpha · Linux ARM64
+Experimental computational food science. No food-safety qualification.
+
+Choose Kitchen for a cooking session, Arrangement for editable timing,
+or the frying pan for a finite metal surface with experimental materials.
+Use a local folder for work. Keep original documents and give each changed
+history a new filename. Existing projects do not become new experiments
+merely because another view is available.
+
+Direct starts with a 20 mm synthetic material in contact with warm metal.
+Run to 180 seconds, then observe it during the next three minutes as
+power stays off. Compare with Closed, in which the liquid remains inside.
+Thermal, deformation and discharge parameters belong to this synthetic
+experiment. No commercial butter is predicted. Appearance is illustrative.
+Do not infer discharge from height or count displayed cells to measure mass.
+
+Source and evidence for the independent published pan model
+https://github.com/aljoni/gastronomica/tree/research/lipids-xix/research/lipids-xix
+See the accompanying installation notes for support and example files.
+
+Designed and directed by Alex Nicholson with substantial assistance from
+OpenAI Codex and ChatGPT in implementation, testing, research and documentation.
+Keep the original project and third-party notices with the application.

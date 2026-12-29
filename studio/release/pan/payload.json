@@ -1,0 +1,226 @@
+{
+  "386c075a7a5d7ce29a31cc6bf957f36a9bbd990011643619062e20d18f020ba1": [
+    "file",
+    "resources/linux-arm64/CONTENTS.sha256"
+  ],
+  "c9dfcb6972f5e61c98d82f954cf12d527648f291d4ef30d4a9b701350f291e27": [
+    "source",
+    "research/lipids-viii/Credits.txt"
+  ],
+  "99e87bbb97137350c5d9dc493a548b668fd3b7b3d4964f9fcc411bbf953bba3c": [
+    "source",
+    "studio/release/alpha/Examples/Closed.hob"
+  ],
+  "1951a768c5312659a7f0f6b774a62fecd9a8c0fdfb26ec02461f33e434166946": [
+    "source",
+    "studio/release/alpha/Examples/Column.hob"
+  ],
+  "2a6eabd2be95b8586a43361d3a0e54046c8f46b8b617c0e8580ea13ca5262a2a": [
+    "source",
+    "studio/release/alpha/Examples/Continue.hob"
+  ],
+  "dd1bde94ef66ac47e865defbaa9ac53450f5214262e9f5352f39b87c5a757625": [
+    "source",
+    "studio/examples/Control.tsv"
+  ],
+  "77a6424534b9aa5c2cee4b3b8bfd6f85f9b545164004789f200bbadceeb6ab67": [
+    "source",
+    "studio/examples/Cream-timing.dcw"
+  ],
+  "3e797a2873649319779ceb7a285a88f00d58fc2b4d2fc3cd08b7f5533d15e707": [
+    "source",
+    "studio/examples/Cream.tsv"
+  ],
+  "36ceee9dfe1bdb6913fedbdaadab04af224629452220054b29c7030456653b8a": [
+    "source",
+    "studio/release/alpha/Examples/Direct.hob"
+  ],
+  "207223b936e7eee38b278c537b83bb7e0aa15103363cdf9a103da0e80288d642": [
+    "output",
+    "tutorial/history.pan"
+  ],
+  "ea7f275e88dad41203bfdba08c1f29897b7f18a9366df089dd67fa35d1c7d87a": [
+    "source",
+    "studio/release/alpha/Examples/First-light.film"
+  ],
+  "e90b9ee5344df0d0a7fd75d533ec53d8c8d46eeb5fc420cb308efd9419c23780": [
+    "source",
+    "studio/examples/Fork.tsv"
+  ],
+  "d352da3314e50b0ed738a90f81fb54c5f656b01393bffaf10fe29f19a8562e56": [
+    "source",
+    "studio/release/alpha/Examples/Reverse.hob"
+  ],
+  "9795dad206caf063acc41da045915d4618839f9ef6c34f5ddf67bb699a750c48": [
+    "source",
+    "studio/examples/Tin-section.dcw"
+  ],
+  "6748f7c624648ebd5ab167068fece310ccc74cc5ccdb5a8931c8ced91fe90bb4": [
+    "file",
+    "resources/linux-arm64/INSTALL.md"
+  ],
+  "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30": [
+    "source",
+    "LICENSE"
+  ],
+  "bcd1d7ad8b4c91831dcbaab9242c85562619ffcc0b7322554840deffe0c97dc0": [
+    "source",
+    "NOTICE"
+  ],
+  "669c2b01f244ff01feb2161a2f79b293d57acfc46dec5ca294530a9a73295acf": [
+    "file",
+    "resources/linux-arm64/PROVENANCE.txt"
+  ],
+  "92cadc26866455e36417c81131d6b2ad606c9c665abf28cf88e8421354a4423c": [
+    "file",
+    "resources/linux-arm64/QA.md"
+  ],
+  "ff63771bbe4f500d9ff659ba593d02efeac4b0e4a8b9424a9e418a8d3c547718": [
+    "file",
+    "resources/linux-arm64/RUNTIME.txt"
+  ],
+  "9968fef32ae4c5e3ac9a72e6d035bf3091fd3831a277ddbd377ea3554c3bfc8d": [
+    "file",
+    "resources/linux-arm64/SCOPE.md"
+  ],
+  "8e14fadb902032f05d4153613e5dd9da1ee2b9187c6be277196e27b2ebd0dc53": [
+    "file",
+    "resources/linux-arm64/Start.md"
+  ],
+  "e6733b96c23e0c31807533406bcaeb95e6f1cc85a6dd374564f24e86c1076f3a": [
+    "source",
+    "THIRD_PARTY.md"
+  ],
+  "9dc87299d2700f61da9c2805a198c91d48ec8f07138e2be251bee953594c7fe8": [
+    "file",
+    "resources/linux-arm64/USING.txt"
+  ],
+  "8b5a2245e4d543655bbafbc0b3902fbe33086e0c02d39703859f2f5724ebd559": [
+    "file",
+    "resources/linux-arm64/Gastronomica-Studio"
+  ],
+  "3d1dbb5912976522179a38cf4b0075188b60690a9036ecdd71c456c97c5524f9": [
+    "output",
+    "core.jar"
+  ],
+  "b5e382fe22adc0a4950e27292b36bdd73324f3e7e1466c3b811e8fcd33b1f276": [
+    "output",
+    "portable.jar"
+  ],
+  "d02d763d6b5793009b1a148748c99c0e5cdc6d43cb6b3f8213c3e6408c6faa17": [
+    "file",
+    "resources/linux-x86_64/CONTENTS.sha256"
+  ],
+  "7cc605d16deafebeff4e3c3e2346921c01683df119b5cfe1b4dfc8ecf24a8423": [
+    "file",
+    "resources/linux-x86_64/INSTALL.md"
+  ],
+  "a418e547c013279520a66468174b187cb7c2b9f2ebf21f458bb7c97f1ad79fc8": [
+    "file",
+    "resources/linux-x86_64/RUNTIME.txt"
+  ],
+  "22c9fbbf2f5d03a2ad50ccf42bcee921711ca0ddf2048c99cbe64f8a32eca8a4": [
+    "file",
+    "resources/linux-x86_64/USING.txt"
+  ],
+  "28c4593dd40b6a316633cdbbfe97cc270e75248113e06daf2a182c185fed57ea": [
+    "file",
+    "resources/linux-x86_64/Gastronomica-Studio"
+  ],
+  "e975d44a5eeafaabc38a9efe02005df1281431f3694441368f9eea05b8451d09": [
+    "file",
+    "resources/macos-arm64/QA.md"
+  ],
+  "abb9dad7a4cd020aef5d3c5d1d7c5b2a3ecf50f24b56e4f8ce046bebb46901e2": [
+    "file",
+    "resources/macos-arm64/SCOPE.md"
+  ],
+  "8f451b5601813c812b36dcc3f03ff3e17f5751ebe2bd705586d1de3cdcbd5a5d": [
+    "file",
+    "resources/macos-arm64/RUNTIME.txt"
+  ],
+  "a593d328a86a64b6effb9eb0b39e218ecc32c1bc77157fb5412eba4fe050bc4d": [
+    "file",
+    "resources/macos-arm64/INSTALL.md"
+  ],
+  "695b1d7c1eab89e50faba5d38a1c24e61164b9a253410aa1bcd070ebabc6e279": [
+    "file",
+    "resources/macos-arm64/USING.txt"
+  ],
+  "c12a9d8d999f223fa16c36ed83f8decb4b1ce114296aa751bdce2ae266cd76b2": [
+    "file",
+    "resources/macos-arm64/CodeResources"
+  ],
+  "1b383b0654dfc695bebc75e91ce7fd37e303f05c3b7795787ac842f385fc7d6b": [
+    "launcher",
+    "resources/macos-arm64/launcher-seal"
+  ],
+  "31f61ba7fb57961bb9eaaa5ea8009eac860e11975955d4ab32603401a9cf5a3f": [
+    "file",
+    "resources/macos-arm64/libGastronomicaMetal.dylib"
+  ],
+  "446176d030ea3df78a7a886e55a76d74340ac2ee773378606b2f43c3ba979499": [
+    "output",
+    "macos.jar"
+  ],
+  "fbaaab77aa85e55051ebe7b136a8fe04d7e00b4437b5c12bfd7c3fb6eb38d35a": [
+    "file",
+    "resources/macos-arm64/.jpackage.xml"
+  ],
+  "db6124e506e3f451b7cbfafa8c1a646be05269763895f62653e6454418162d1d": [
+    "file",
+    "resources/macos-arm64/Gastronomica Studio 0.3.0 Alpha.cfg"
+  ],
+  "2a4271930e8b0634b991a5ba5e3920a1e425d9ded9a513c71ed2e557093f81c1": [
+    "file",
+    "resources/macos-arm64/signed-RUNTIME.txt"
+  ],
+  "c54e57e8ce92ea57a94bd6a7184b8505e417bf5ff78429a201e1ade99bf0b76a": [
+    "file",
+    "resources/macos-arm64/Gastronomica Studio 0.3.0 Alpha.icns"
+  ],
+  "c604142756589754e08d82bacb75d1135b665ed964c4ae96fd0c1e3e266246d4": [
+    "file",
+    "resources/macos-arm64/signed-USING.txt"
+  ],
+  "7a7b56e06549d4c641fbe987bc3b92ce049f7e579950265d97b904275da30cdd": [
+    "file",
+    "resources/macos-arm64/Info.plist"
+  ],
+  "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0": [
+    "file",
+    "resources/macos-arm64/PkgInfo"
+  ],
+  "26d3175dd003f4fccca14337855142729c5ce1e8ea49353fb1d5ee4db026491f": [
+    "file",
+    "resources/macos-arm64/Start.md"
+  ],
+  "67f66bd591a2c1b038afc7df68271210830b44c99cf33354dc20f95f726edfec": [
+    "file",
+    "resources/windows-x86_64/SCOPE.md"
+  ],
+  "c5e0e4d09ec04411bf570e802630aa757c487ccf25ac74b3eac0c05d77674969": [
+    "file",
+    "resources/windows-x86_64/Start.md"
+  ],
+  "d914e2606772a7995bb011d6a9ec1bdeed976033b67c78062ca4828a9b435b4a": [
+    "file",
+    "resources/windows-x86_64/INSTALL.md"
+  ],
+  "4bebe9ec38db3a4ef0ea22bf5fc43ac649a207853720e71fa57eb5dccd4e7082": [
+    "file",
+    "resources/windows-x86_64/RUNTIME.txt"
+  ],
+  "f7c2d181df08e82714adf6997bc5b8b38c63008061b675d26fb33c37cc089763": [
+    "file",
+    "resources/windows-x86_64/Studio.cmd"
+  ],
+  "b5c81c65bb88f5e07d64e25d9405e586d6980c44deca137cb3627e59d70eeece": [
+    "file",
+    "resources/windows-x86_64/TEMURIN-SOURCE.sha256"
+  ],
+  "db3362c552b7a82cf02ae24d393c021c647e4fbf653a95ebd3a5305eb7aa30d4": [
+    "file",
+    "resources/windows-x86_64/SHA256SUMS"
+  ]
+}
