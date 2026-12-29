@@ -8,6 +8,8 @@
 
 Extract the archive. With a desktop JDK 21, run `sh Explore.command` from the extracted directory on macOS or Linux or launch `Explore.cmd` on Windows. No installation of Studio is needed. **Direct** opens on launch. Choose **Close**, press **Play** and inspect **Depth** after 180 s. Click a liquid patch and open **History**. Choose **Closed**, press **Run** and select **Pair**. The sealed control retains its liquid even when the transition index reaches one.
 
+**[Where did the height go?](release/README.md)** An independent reconstruction finds a 41% reduction in height with 4.2% mass loss. The outer film first becomes drawable 33 seconds after release begins. Doubling the input advances phase conversion, yet the sign of the tiny difference in final discharge changes with the film grid. The audit includes a new comparison input and reproducible checks. The original downloadable kit is unchanged.
+
 ## Five ways to use the same pan
 
 | Trial | Calculated interaction | Boundary |

@@ -1,0 +1,4 @@
+Direct summed_cap_adjustment_uL -0.249191303625 first_cap_s 304.250 last_cap_s 304.500
+Direct margin_full_s 303.500 full_s 303.750 first_render_s 44 max_omitted_uL 1.51993893 at_s 43 last_s_uL 1.06809007 cap_hits 68/63244 max_demand_cap 6.21251513 worst_kg_donor 1.946e-21 body_mL_error 1.243e-14 visible_mL_error 1.166e-15 mass_g_error 9.770e-15
+Continue summed_cap_adjustment_uL -0.488469675016 first_cap_s 283.000 last_cap_s 283.750
+Continue margin_full_s 277.000 full_s 277.250 first_render_s 44 max_omitted_uL 1.51993893 at_s 43 last_s_uL 1.06461211 cap_hits 136/63908 max_demand_cap 6.66449282 worst_kg_donor 2.074e-21 body_mL_error 1.243e-14 visible_mL_error 9.437e-16 mass_g_error 8.882e-15
