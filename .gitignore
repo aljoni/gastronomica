@@ -19,6 +19,7 @@ xcuserdata/
 *.dmg
 *.pkg
 *.zip
+!/docs/Gastronomica-inspectors.zip
 *.tar
 *.tar.gz
 *.mp4

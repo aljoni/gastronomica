@@ -25,3 +25,7 @@ Use [issues](https://github.com/aljoni/gastronomica/issues) for reproducible pro
 From the root, run `python3 tools/check.py` and `(cd engine && ./gradlew clean build :cli:installDist)`. Use the [development guide](docs/DEVELOPMENT.md) for native checks. Run affected scientific reproductions from a fresh checkout. Check `git diff --check`, the staged diff and the file inventory. Exclude local data, binaries and private paths. Keep logs and ad hoc trials under ignored `build/` or `scratch/`.
 
 Use the surrounding Java, Swift and shell conventions. Core targets Java 21 with compiler warnings treated as errors. Explain changed assumptions and observable effects in the patch description. Report the checks you actually ran, relevant platform details and remaining uncertainties. Security-sensitive cases follow [SECURITY.md](SECURITY.md).
+
+## Research checkpoints
+
+For a completed investigation, follow the [scientific publication procedure](docs/PUBLICATION.md). Include a short explanation, an exact reproduction path and the limits of the evidence. Public scientific editions can advance independently of Studio releases.

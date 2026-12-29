@@ -6,6 +6,7 @@ from pathlib import Path
 import posixpath
 import re
 import subprocess
+import sys
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -104,13 +105,15 @@ def main():
         p = Path(name)
         check(p.is_file() and not p.is_symlink(), f"Expected regular file {name}")
         check(p.suffix != ".jar" or name in PINS, f"Unreviewed JAR {name}")
-        check(p.suffix not in {".class", ".zip", ".pkg", ".dmg", ".pem", ".key", ".p12", ".log", ".mp4"}
+        check((name == "docs/Gastronomica-inspectors.zip" or p.suffix != ".zip")
+              and p.suffix not in {".class", ".pkg", ".dmg", ".pem", ".key", ".p12", ".log", ".mp4"}
               and not p.name.startswith(".env") and "build" not in p.parts, f"Review unexpected file {name}")
-        if p.suffix not in MAGIC and name not in PINS:
-            check(not re.search(rb"/(?:Users|home)/[^/\s]+/|[A-Z]:\\Users\\", p.read_bytes()),
+        if p.suffix not in MAGIC and name not in PINS and name != "docs/Gastronomica-inspectors.zip":
+            check(not re.search(rb"/(?:Users|home|Volumes)/[^/\s]+/|[A-Z]:\\Users\\", p.read_bytes()),
                   f"Review user path in {name}")
     verify_pins(files)
     markdown(files)
+    subprocess.run([sys.executable, "-IB", "tools/publication.py"], check=True)
 
 
 if __name__ == "__main__":

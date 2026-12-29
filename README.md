@@ -1,12 +1,59 @@
 # Gastronomica
 
-**A material-based cooking simulator for Java 21, with interactive laboratories for macOS, Windows and Linux.**
+**An open-source computational food science library and research platform.** Describe the materials, equipment and interventions. Follow heat, moisture and motion through the calculation. Rewind to change one decision and compare the resulting histories.
 
-> **AI-assisted development.** Alex Nicholson conceived and directs Gastronomica. OpenAI Codex and ChatGPT contributed substantially to research, implementation, testing and documentation. [How the project is developed and verified](docs/AI-DEVELOPMENT.md)
+[Download Studio](https://github.com/aljoni/gastronomica/releases/tag/studio-v0.3.0-alpha) · [Scientific research index](docs/RESEARCH.md) · [Offline experiments](docs/REPRODUCE.md) · [Java library](engine/README.md) · [Contribute](CONTRIBUTING.md)
+
+## What happens when you turn off the heat?
+
+[![Calculated surface after six simulated minutes. The grid shows the depth of liquid outside a deforming synthetic specimen on a finite pan.](https://raw.githubusercontent.com/aljoni/gastronomica/6a712410ecd17d48ebcf6f69a6b5c9adc41b9c0a/research/lipids-xix/plates/Surface.png)](https://github.com/aljoni/gastronomica/tree/6a712410ecd17d48ebcf6f69a6b5c9adc41b9c0a/research/lipids-xix)
+
+The heater stops halfway through a six-minute experiment. The pan keeps transferring stored heat. In this run, about **70% of the liquid outside the specimen at six minutes** left it after switch-off. The body also became 41% shorter while losing just 4% of its mass. What else changed?
+
+[Watch *Into the Frying Pan*](https://www.youtube.com/watch?v=C9bndMo9qMU) · [Read the Lipids XIX experiment](https://github.com/aljoni/gastronomica/tree/6a712410ecd17d48ebcf6f69a6b5c9adc41b9c0a/research/lipids-xix) · [Examine the volume question in XX](https://github.com/aljoni/gastronomica/tree/c8a9e1a70e81ec42d8f27077b28a5255f0059bbc/research/lipids-xx)
+
+This is a computational experiment with a synthetic specimen. The result does not establish how commercial butter will behave. **Gastronomica cannot determine food safety.** [Scientific limits](#capabilities-and-limits) · [How to read the evidence](docs/REPRODUCE.md#evidence)
 
 ## Gastronomica Studio · Digital Culinary Workstation
 
-**0.2.0 experimental alpha** · [Download Studio](https://github.com/aljoni/gastronomica/releases/tag/studio-v0.2.0-alpha) · [Installation and checks](https://github.com/aljoni/gastronomica/blob/studio-v0.2.0-alpha/studio/release/dcw/INSTALL.md) · [Editable premiere projects](https://github.com/aljoni/gastronomica/releases/download/studio-v0.2.0-alpha/Composing-a-Kitchen-Projects.zip) · [Studio guide and source](https://github.com/aljoni/gastronomica/tree/studio-v0.2.0-alpha/studio)
+**[Studio 0.3.0-alpha](https://github.com/aljoni/gastronomica/releases/tag/studio-v0.3.0-alpha)** is the interactive desktop application. Each package includes Java 21, examples and an offline guide. Check the [installation instructions](https://github.com/aljoni/gastronomica/blob/studio-v0.3.0-alpha/studio/release/pan/INSTALL.md) and [SHA-256 checksums](https://github.com/aljoni/gastronomica/releases/download/studio-v0.3.0-alpha/SHA256SUMS) before opening it.
+
+| Download | First launch |
+| --- | --- |
+| [macOS · Apple Silicon, ZIP](https://github.com/aljoni/gastronomica/releases/download/studio-v0.3.0-alpha/Gastronomica-Studio-0.3.0-alpha-macos-arm64.zip) | Open the app in **Application**. Requires Metal. Ad hoc signed, unnotarised. |
+| [Windows · x86-64, ZIP](https://github.com/aljoni/gastronomica/releases/download/studio-v0.3.0-alpha/Gastronomica-Studio-0.3.0-alpha-windows-x86_64.zip) | Use **Extract All** and open `Studio.cmd`. The launcher is unsigned. |
+| [Linux · x86-64, tar.gz](https://github.com/aljoni/gastronomica/releases/download/studio-v0.3.0-alpha/Gastronomica-Studio-0.3.0-alpha-linux-x86_64.tar.gz) | Extract with tar, then run `./bin/Gastronomica-Studio`. |
+| [Linux · ARM64, tar.gz](https://github.com/aljoni/gastronomica/releases/download/studio-v0.3.0-alpha/Gastronomica-Studio-0.3.0-alpha-linux-arm64.tar.gz) | Use a 64-bit ARM desktop and the same launcher. |
+
+Windows and Linux use software graphics. Linux needs glibc, desktop fonts and X11 or XWayland. Leave system protections enabled. See [platform tests and limitations](https://github.com/aljoni/gastronomica/blob/studio-v0.3.0-alpha/studio/release/pan/QA.md) and the [Studio source](https://github.com/aljoni/gastronomica/tree/studio-v0.3.0-alpha/studio).
+
+**Try the film experiment.** Open **Frying pan**. When **Direct** is ready, use **Go to → 180**, choose **Temperature** and press **Play**. At 360 s, compare **Inventory** with the change in height. Rewind to try another intervention. [First six minutes](https://github.com/aljoni/gastronomica/blob/studio-v0.3.0-alpha/studio/release/pan/Start.md) · [What the pan models](https://github.com/aljoni/gastronomica/blob/studio-v0.3.0-alpha/studio/release/pan/SCOPE.md)
+
+## Explore the research
+
+The [research index](docs/RESEARCH.md) follows the project from mixed batches and proofing through The British Kitchen, drying, contact mechanics and Lipids I–XXI. Each investigation links to its own evidence, including failed tests and limits.
+
+| Question | Try it |
+| --- | --- |
+| [XX · What makes a fat melt?](https://github.com/aljoni/gastronomica/tree/c8a9e1a70e81ec42d8f27077b28a5255f0059bbc/research/lipids-xx) | Compare liquid inside a heated column with the amount that actually leaves. |
+| [XXI · What holds a fat together?](https://github.com/aljoni/gastronomica/tree/2a427de123d7bc5fcd380ddd1b60147f146bf259/research/lipids-xxi) | Change when a piston moves. Two specimens can reach the same height yet react differently when the outlet opens. |
+
+**[Download both interactive inspectors](https://raw.githubusercontent.com/aljoni/gastronomica/main/docs/Gastronomica-inspectors.zip)** · [Recompute the studies](docs/REPRODUCE.md) · [Publication procedure](docs/PUBLICATION.md)
+
+Extract the ZIP and open either HTML file in a browser. Each reads recorded observations offline. The research branches contain the solvers and editable inputs. These later experiments are separate from the film and Studio 0.3.0-alpha.
+
+## Build, cite or contribute
+
+The default branch documents Core and CLI 0.10.0, Lab 0.8.0 and the wider project. Use the [Java example](#use-core-from-java), [API guide](engine/docs/api.md) and [verification guide](docs/VERIFICATION.md) to get started. For version-specific work, use the release tag or the pinned research commit. [All releases](https://github.com/aljoni/gastronomica/releases) · [Contributing](CONTRIBUTING.md) · [Citation file](CITATION.cff) · [How to cite a result](docs/REPRODUCE.md#citation)
+
+Alex Nicholson conceived and directs Gastronomica. OpenAI Codex and ChatGPT contributed substantially to research, code, tests, documentation and production. [AI assistance and review](docs/AI-DEVELOPMENT.md) · [Apache 2.0](LICENSE) · [Notice](NOTICE) · [Third-party material](THIRD_PARTY.md) · [Report a security concern](SECURITY.md)
+
+## Earlier experiments and practical guides
+
+<details>
+<summary>Studio · Compare cream timing in Arrangement</summary>
+
+Open **Explore → Eggs &amp; cream** for the earlier experiment. These illustrations show the original DCW presentation.
 
 **What changes if you add the cream eleven seconds later?** Open **Arrangement → Demo**, then choose **A / B** and **Measurements**. Compare the pans at 51, 62 and 100 simulated seconds. Drag the gold cream event to try another time. Core recalculates the edited experiment while the reference keeps its original timing.
 
@@ -27,7 +74,10 @@ Record your own experiment in **Kitchen** using Full recording. Replay it withou
 
 The pan resolves a horizontal layer with depth-averaged values. The tin resolves depth and assumes lateral uniformity. The cream comparison changes the timing of a whole emulsion. It cannot isolate a fat effect. These are experimental predictions. Reproducing them does not establish physical accuracy or food safety.
 
-Each download includes Java 21. The **Apple Silicon Mac** app uses Metal and is ad hoc signed and unnotarised. **Windows x86-64** (unsigned) and **Linux x86-64** (X11 or XWayland) use software graphics. Their desktop tests ran on hosted Windows Server and Ubuntu runners. Check the [platform notes](https://github.com/aljoni/gastronomica/blob/studio-v0.2.0-alpha/studio/release/dcw/INSTALL.md) before installing.
+</details>
+
+<details>
+<summary>Lab, filmed experiments and installation</summary>
 
 ## The Art of Lasagne
 
@@ -181,6 +231,8 @@ The resulting `build/Gastronomica Lab.app` includes its Java runtime. The defaul
 | ![Blue gaps and orange supported regions along two strip projections](docs/media/support.jpg) | ![Temperature section and selected cell readings in Lab](docs/media/steak-temperature.jpg) |
 
 [Explore egg, steak, moisture, material layers, liquids and interactive reports](docs/GALLERY.md)
+
+</details>
 
 ## Use Core from Java
 

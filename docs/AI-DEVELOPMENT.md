@@ -15,3 +15,7 @@ OpenAI Codex and ChatGPT have provided substantial research assistance and gener
 AI assistance provides no guarantee of scientific accuracy. No claim is made that every generated passage, implementation or cited result has received independent human expert review. Check the primary sources and [evidence register](EVIDENCE.md) for the scope and limitations of each result. Report discrepancies with the relevant commit, conditions and outputs. Never use Gastronomica to determine food safety.
 
 The [Apache License 2.0](../LICENSE) and [third-party notices](../THIRD_PARTY.md) continue to apply.
+
+## Scientific publications and films
+
+AI assistance extends to experimental design, independent code review passes, educational material, interactive instruments, production tools, editorial work and repository maintenance. A second AI-assisted pass can identify mistakes. It does not confer peer review, institutional endorsement or independent physical validation. Follow the [study references](RESEARCH.md) to the original measurements and cite them directly.
