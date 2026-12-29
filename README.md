@@ -1,5 +1,13 @@
 # Gastronomica · Computational research
 
+## [Lipids XIV · Into the Pan](research/lipids-xiv/README.md)
+
+[![An inclined plate with and without an obstacle](research/lipids-xiv/plates/Diversion-8.png)](research/lipids-xiv/README.md)
+
+Heat a 7.2 g synthetic block. Reverse the incline. Follow material through a guided outlet onto a shared plate and test what happens when the layer cools. The source is three-dimensional, the film is depth-integrated and the plate has one thermal state. Spontaneous detachment and real butter remain unqualified. Runs independently of the public Studio release.
+
+**[Download the offline source lab](https://raw.githubusercontent.com/aljoni/gastronomica/research/lipids-xiv/research/lipids-xiv/downloads/Into-the-Pan.zip)** · [Start](research/lipids-xiv/lab/Start.txt) · [Compare results](research/lipids-xiv/Verification.md) · [Reproduce the film](research/lipids-xiv/README.md#repeat-the-film) · [Evidence](research/lipids-xiv/evidence/README.md) · [Checksum](research/lipids-xiv/downloads/SHA256SUMS)
+
 ## [Lipids XIII · Matter remembers](research/lipids-xiii/README.md)
 
 [![Two models recover their stiffness after cooling. Only one regains the cold control shape.](research/lipids-xiii/plates/AtRest-7.png)](research/lipids-xiii/README.md)

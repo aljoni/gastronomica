@@ -1,0 +1,43 @@
+INTO THE PAN    /    Gastronomica Material Lab XIV
+
+Extract the whole archive into a new folder. Use a JDK 21 with both java
+and javac on your path. From that folder, run sh Explore.command in a
+terminal on macOS or Linux, or Explore.cmd in Command Prompt on Windows.
+A graphical desktop is needed. Tested on Apple Silicon. The other platforms
+await native qualification. The source kit works offline and uses no Studio
+installation. Temporary compilation uses a fresh folder on each launch.
+
+Open First.gpan to run the exact opening shot experiment. Follow the
+amber layer on the right. Tilt.gpan compares a level surface to a positive
+tilt. Turn.gpan reverses an existing tilt. Cool.gpan compares a layer kept
+liquid to a layer allowed to freeze. All are paired, synthetic calculations.
+Read IntoThePan.md for controls, field definitions and camera instructions.
+You can also read that file in any text editor.
+
+A .gpan calculates a new pair. A .gplate restores the full experiment.
+A .mshot controls the camera and which calculated states to show.
+Use a matching original history with each supplied camera. When changing
+inputs check all captions, times and framing again.
+
+The plate is shared. A prescribed vertical guide keeps the body and the
+receiving layer on opposite sides, with a gravity-driven outlet between
+them. This does not simulate spontaneous oil separation, microscopic
+wetting, a moving solid-liquid contact line or real butter. No food safety
+or physical validation is implied.
+
+Headless commands for a POSIX terminal with a JDK 21
+
+  mkdir classes recordings
+  javac --release 21 -encoding UTF-8 -d classes source/*.java
+  java -Xmx1g -cp classes org.gastronomica.research.Checks checks
+  for shot in First Turn Cool
+  do
+    java -Xmx1g -cp classes org.gastronomica.research.PanRun "$shot.gpan" "$shot"
+    cp "$shot/record.gplate" "recordings/$shot.gplate"
+  done
+  java -Xmx1g -cp classes org.gastronomica.research.PanPlate recordings/First.gplate First.mshot 3840 6 First.png
+
+Optional silent movie with FFmpeg, libx264 and ffprobe
+  bash movie.sh classes recordings . Into-the-Pan.mp4
+
+See Credits.txt for the full study and scientific limitations.

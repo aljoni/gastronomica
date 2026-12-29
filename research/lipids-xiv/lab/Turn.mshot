@@ -1,0 +1,11 @@
+PAN-SHOT-1 REVERSE
+# screen_s physical_s yaw elevation zoom shiftX shiftY field axis keep side title
+0    2   -23 20 1.78 .03 .1  0 1 100 1 Start on a three-degree incline
+2    144  -5 32 1.74 -.012 .07   0 1 100 1 Start on a three-degree incline
+3    200  14 42 1.55 -.03 .075  0 1 100 1 Start on a three-degree incline
+3.1  200  14 42 1.23 .025 0     0 1 100 2 Reverse the slope on the right
+5    260  10 49 1.33 .02 0     0 1 100 2 Reverse the slope on the right
+5.1  260  10 49 1.33 .02 0    10 1 100 2 Compare the two film depths
+7.6  400   0 78 1.46 .035 -.025 10 1 100 2 Compare the two film depths
+7.7  400   0 78 1.46 .035 -.025 11 1 100 2 How much came from the original lower half?
+10   400  -5 63 1.5 .04 0 11 1 100 2 How much came from the original lower half?

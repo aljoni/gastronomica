@@ -1,0 +1,14 @@
+PAN-SHOT-1 FIRST
+# screen_s physical_s yaw elevation zoom shiftX shiftY field axis keep side title
+0    0    29 17 1.86 .10 .15  0 1 100 1 A 20 mm cube on a warming plate
+1.9  98   15 21 1.72 .075 .115 0 1 100 1 A 20 mm cube on a warming plate
+2    98   15 21 1.72 .075 .115 1 1 100 1 Heat enters through the base
+4    180  27 28 1.68 .065 .115 1 1 42  1 Heat enters through the base
+4.5  180  27 28 1.65 .06 .115  1 1 100 1 Heat enters through the base
+4.6  180  27 28 1.65 .06 .115  0 1 100 1 Liquid crosses a guided outlet
+7.4  240  12 41 1.61 .01 .09   0 1 100 1 Liquid crosses a guided outlet
+7.5  240  12 41 1.61 .01 .09   0 1 100 1 The bath turns cold
+8.6  285  22 38 1.09 0 0      0 1 100 1 The bath turns cold
+8.7  285  22 38 1.25 .03 .035      0 1 100 2 One outlet sealed, one open
+11   480  12 45 1.36 .06 .035      0 1 100 2 One outlet sealed, one open
+12   480  10 47 1.36 .06 .035      0 1 100 2 One outlet sealed, one open

@@ -26,6 +26,7 @@ KITS = {
     "research/lipids-xi/downloads/Lipids-XI.zip": "f93c89314c56937e59ebac93bf267a67d5fc709f488298476482a44c83f4ffa9",
     "research/lipids-xii/downloads/Material-Lab.zip": "d7d67266dace001203ac918abda3a81ea9160a707ebd12ed3184605fedb07ee5",
     "research/lipids-xiii/downloads/Matter-Remembers.zip": "6b99bf72ab53c21becb45bbf645d279f532cdf1bd827f35e0a2942ed2856d6a6",
+    "research/lipids-xiv/downloads/Into-the-Pan.zip": "83c8f51c9445954e3e8e90e4f6c8b68d08d91eb9306b836c6a6318b54dc74fc2",
 }
 DISTRIBUTION = "553c78f50dafcd54d65b9a444649057857469edf836431389695608536d6b746"
 # Only manifests whose inputs are present in this public source tree.

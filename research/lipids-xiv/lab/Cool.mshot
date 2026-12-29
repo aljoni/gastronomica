@@ -1,0 +1,13 @@
+PAN-SHOT-1 FREEZE
+# screen_s physical_s yaw elevation zoom shiftX shiftY field axis keep side title
+0    0   28 22 1.6 .1 .115   0 1 100 1 Heat, then cool
+2    240  9 36 1.51 .01 .065  0 1 100 1 Heat, then cool
+2.1  240  9 36 1.28 .03 .035     1 1 100 2 One bath, two phase laws on the plate
+4    360 18 45 1.35 .04 .035      1 1 100 2 One bath, two phase laws on the plate
+4.1  360 18 45 1.35 .04 .035     12 1 100 2 Where does the film turn solid?
+6.3  720  2 63 1.49 .05 0 12 1 100 2 Where does the film turn solid?
+7.3  720  2 63 1.49 .05 0 12 1 100 2 Where does the film turn solid?
+7.4  720  0 61 1.46 .04 .055  0 1 100 1 Rewind the recorded history
+8.4  360 14 39 1.47 .07 .08  0 1 100 1 Rewind the recorded history
+9.4  0   29 17 1.86 .10 .15 0 1 100 1 Rewind the recorded history
+10   0   29 17 1.86 .10 .15 0 1 100 1 Rewind the recorded history
