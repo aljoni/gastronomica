@@ -1,0 +1,28 @@
+Gastronomica · Lipids IX
+Original research software under the repository Apache-2.0 licence. See LICENSE and NOTICE.
+AI assistance in literature review, experimental design, implementation, testing,
+interpretation and visualisation. The investigators remain responsible for qualification.
+
+Data rights are separate. Sources and derivatives of the following numerical data,
+including their graphical representation, carry CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/   No endorsement implied.
+
+Maureen Gerlei et al. (2024). Chemical Composition and Crystallization Behavior of Oil
+and Fat Blends for Spreadable Fat Applications. Foods 13, 3305.
+https://doi.org/10.3390/foods13203305
+Selected points from Tables 3 and 4 converted to fractions, assigned conditional
+heat scales and used in new artificial histories, Cycles and the Return plate.
+No empirical kinetic law or validated use in mixtures.
+
+Jessica Faber, Markus Lorke, Shanice Heidenreich, Anja Bosserhoff, Aldo Boccaccini
+and Silvia Budday (2026). Experimental data of OHA-GEL, ADA-GEL and alginate
+hydrogels for hyperelastic parameter identification. Zenodo v1.
+https://doi.org/10.5281/zenodo.18171138
+Selected axial records, retared, transformed, segmented, resampled, compared
+against fitted laws and rendered in conditioning.html and comparison.svg.
+
+Conveyor uses a manufactured transport experiment. No measured food properties.
+Publication sources for the fractionation checks remain with the original publishers.
+No papers, article illustrations, raw experimental archives or fonts are bundled.
+Methods, source and limitations
+https://github.com/aljoni/gastronomica/tree/research/lipids-ix/research/lipids-ix

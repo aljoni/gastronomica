@@ -1,0 +1,22 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>Gastronomica · Lipids IX</title>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:6vw;max-width:1190px;background:#091723;color:#f7efdf;font:17px/1.55 system-ui}h1,h2{font:clamp(36px,6vw,78px)/1.06 Georgia,serif;letter-spacing:-.02em;margin:35px 0 18px}
+h2{font-size:31px;margin:8px 0 14px}p{max-width:62ch;color:#b9ced7}
+header,b{letter-spacing:.14em;color:#77dccd;font-size:13px;font-weight:600}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:25px;margin:56px 0}a{color:#ffc382}main a{padding:21px 2px;border-top:2px solid #51888c;text-decoration:none}
+main a:hover,main a:focus{border-color:#ffc382;background:#11212d}main p{font-size:16px}footer{border-top:1px solid #304d61;padding-top:20px;font-size:14px}
+</style>
+<header>GASTRONOMICA   &nbsp; / &nbsp;   LIPIDS IX</header>
+<h1>What survives a cycle?</h1>
+<p>Heat, motion and loading can return to their starting conditions while the material keeps a record of what happened. Three ways to test that idea.</p>
+<main>
+<a href="Cycles.html"><b>01 &nbsp; / &nbsp; THERMAL MODEL</b><h2>The return curve</h2>
+<p>Compare two lots in one cell. Change the return law, then inspect how much heat would leave each residue after a selective draw.</p>Explore two cycles →</a>
+<a href="Conveyor.html"><b>02 &nbsp; / &nbsp; NUMERICAL TEST</b><h2>Return passage</h2>
+<p>Reverse the motion on a heated ring. Find liquid assigned to a different source even when the total looks right.</p>Inspect three origins →</a>
+<a href="conditioning.html"><b>03 &nbsp; / &nbsp; PHYSICAL RECORDS</b><h2>After the first load</h2>
+<p>Compare measured hydrogel responses with fitted laws. A smaller second loop can coexist with a missed response during a pause.</p>Compare the fits →</a>
+</main>
+<footer>Offline research instruments &nbsp; · &nbsp; Precomputed histories &nbsp; · &nbsp; No validated culinary prediction or safety guidance<br>
+<a href="Credits.txt">Sources &amp; licences</a> &nbsp; · &nbsp; <a href="SHA256SUMS">File checksums</a></footer></html>

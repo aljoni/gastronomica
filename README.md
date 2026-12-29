@@ -1,5 +1,15 @@
 # Gastronomica · Computational research
 
+## [Lipids IX · What survives a cycle?](research/lipids-ix/README.md)
+
+[![Thermal bands during two cycles](research/lipids-ix/plates/Return.jpg)](research/lipids-ix/plates/Return.png)
+
+A selective withdrawal can leave a signature in a later cooling curve. Explore that conditional prediction alongside two ways a plausible model can fail, including a comparison with physical hydrogel records.
+
+**[Three offline research instruments](https://raw.githubusercontent.com/aljoni/gastronomica/research/lipids-ix/research/lipids-ix/downloads/Lipids-IX.zip)** · [Checksums](research/lipids-ix/downloads/SHA256SUMS) · [Reproduce](research/lipids-ix/README.md#reproduce) · [Evidence and limits](research/lipids-ix/Evidence.md)
+
+Extract and open **Start.html** locally. AI-assisted research. [Sources and terms](research/lipids-ix/Credits.txt). No change to released Studio, independent physical validation or food safety claim.
+
 ## [Lipids VIII · What does a sample remember?](research/lipids-viii/README.md)
 
 [![A memory of heat · current and peak temperatures](research/lipids-viii/plates/Memory.jpg)](research/lipids-viii/plates/Memory.png)

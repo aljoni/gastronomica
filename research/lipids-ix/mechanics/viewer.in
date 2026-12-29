@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After the first load · Lipids IX</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1521;--panel:#0f2130;--ink:#fff2da;--muted:#adc2ce;--line:#2b4352;--sea:#63dfc9;--warm:#ffb07e;--lilac:#cfbff9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:clamp(16px,3.4vw,44px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.tag,.kicker{font-size:12px;font-weight:650;letter-spacing:.13em;text-transform:uppercase;color:var(--sea)}
+.kicker{color:var(--muted);text-transform:none;font-size:14px;letter-spacing:.035em}
+h1{font:normal clamp(39px,5.4vw,72px)/1.05 Georgia,serif;letter-spacing:-.035em;margin:20px 0 10px}
+p{max-width:82ch;color:var(--muted);margin:.6em 0}
+form{display:grid;grid-template-columns:1.2fr 1.3fr 1fr;gap:14px 20px;margin:22px 0}
+select,button{display:block;color:var(--ink);font:inherit;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:9px}
+select{margin-top:5px;width:100%;font-size:15px}
+button{font-size:14px;cursor:pointer;color:var(--sea)}
+:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+label{font-size:13px;color:var(--muted);min-width:0}
+.obs,a{color:var(--sea)}.a{color:var(--warm)}.b{color:var(--lilac)}
+#plot{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.intro,.foot{padding:20px 24px}
+.intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px}
+#question{font:normal 25px Georgia,serif;margin:0}
+.group,.spine{display:grid;grid-template-columns:125px 1fr 92px 92px 92px;gap:10px;align-items:center}
+.group{font:15px ui-monospace,monospace;border-top:1px solid var(--line);padding:12px 24px;font-variant-numeric:tabular-nums}
+.spine{font-size:13px;color:var(--muted);padding:0 24px 10px}
+.group.held{background:#16303b}
+.group small{display:block;color:var(--muted);margin-top:3px;font:12px system-ui,sans-serif}
+.number{text-align:right;white-space:nowrap}
+.axis{display:flex;justify-content:space-between}
+#board svg{width:100%;height:34px;display:block}
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line)}
+.foot p{font-size:14px;margin:.3em 0}
+.foot b{font-size:19px;font-weight:500}
+footer{margin-top:22px;font-size:14px;color:var(--muted)}
+details{margin:16px 0}
+summary{cursor:pointer}
+strong,summary{color:var(--ink)}
+@media(max-width:800px){
+form{grid-template-columns:1fr 1fr}
+.group,.spine{grid-template-columns:1.15fr repeat(3,1fr);gap:5px;padding:12px 14px;font-size:13px}
+.rail,.axis{grid-row:2;grid-column:1/-1}
+.axis{padding-top:8px}
+.intro,.foot{padding:16px}
+.foot b{font-size:16px}
+}
+@media(max-width:500px){
+form{gap:12px 9px}
+select{font-size:14px;padding:8px 4px}
+label{font-size:12px}
+.foot{grid-template-columns:1fr}
+.tag,.kicker{font-size:11px}
+body{font-size:15px}
+}
+</style>
+<main>
+<header><span class="tag">Gastronomica &nbsp; / &nbsp; Lipids IX</span><button id="export">Export CSV</button></header>
+<h1>After the first load</h1>
+<p>Can a gel remember being squeezed? Three cycles on the same cylinder tell different stories. Compare force-derived quantities with two competing models. Start with loop area, then try cycle 1 at the compression pause.</p>
+<form>
+<label>Specimen group<select id="group">
+<option value="0p3">Alginate · 0.3%</option><option value="0p6">Alginate · 0.6%</option><option value="1p2">Alginate · 1.2%</option><option value="OHA">OHA-GEL · D0</option>
+</select></label>
+<label>Diagnostic<select id="field">
+<option value="area">Loop area</option><option value="compression">At max. compression</option>
+<option value="tension">At max. tension</option><option value="compression_hold">Compression pause</option><option value="tension_hold">Tension pause</option>
+</select></label>
+<label>Contrast<select id="contrast">
+<option value="21">Cycle 2 − 1</option><option value="32">Cycle 3 − 2</option><option value="1">Cycle 1</option><option value="2">Cycle 2</option><option value="3">Cycle 3</option>
+</select></label>
+<label class="a">■ &nbsp; Model A<select id="left"></select></label>
+<label class="b">◆ &nbsp; Model B<select id="right"></select></label>
+<label>Fit and scoring<select id="rate"><option value="primary">Every 24th + cuts</option><option value="native">All samples</option></select></label>
+</form>
+<div id="plot">
+<div class="intro"><h2 id="question"></h2><span id="scale" class="kicker"></span></div>
+<div class="spine"><span>Specimen</span><div class="axis"><span id="xmin"></span><span id="xmax"></span></div>
+<span class="number obs">● Data</span><span class="number a">■ A</span><span class="number b">◆ B</span></div>
+<div id="board"></div>
+<div class="foot" aria-live="polite"><div id="m1"></div><div id="m2"></div></div>
+</div>
+<p id="note"></p>
+<details><summary>What was withheld?</summary>
+<p>Three cylinders contributed the first cycle only to each fit. The two shaded rows were withheld in full. The fitted laws share a compression and tension spring pair. In the plot a vertical line marks zero. Stresses are nominal, relative to each cylinder’s initial force. The smaller loop on reloading was already known for alginate. Weakening and parallel time-dependent models were added after inspecting earlier outcomes.</p>
+<p><strong>Slider</strong> allows slip past a yield strain. <strong>Maxwell</strong> relaxes stress with time. <strong>Peak</strong> reduces one spring’s stiffness with maximum strain magnitude. <strong>Weakening</strong> reduces one slider’s contribution with accumulated slip. A branch with zero fitted stiffness has no effect. OHA-GEL fits assign no stiffness to either conditioning mechanism.</p>
+<p>Results share a deposit and are exploratory. They cannot separate fixture motion, flow and material damage. There is no independent physical validation. Values are precomputed at each cadence. The axis spans all five specimens and zero, changing with each selection. Numbers round for display and dashes mark missing support.</p>
+</details>
+<footer>
+<p>Adapted from Jessica Faber, Markus Lorke, Shanice Heidenreich, Anja Bosserhoff, Aldo Boccaccini and Silvia Budday (2026). <a href="https://doi.org/10.5281/zenodo.18171138">Zenodo 18171138</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Selected, resampled, transformed and compared by Gastronomica with AI assistance.</p>
+</footer>
+</main>
+<script>
+'use strict';
+const records=@@DATA@@;
+const $=id=>document.getElementById(id);
+const models={'slider':'Slider','maxwell':'Maxwell','slider-peak':'Slider + peak','maxwell-peak':'Maxwell + peak','slip':'Weakening','dual':'Slider + Maxwell','combined':'Weakening + Maxwell'};
+for (const id of ['left','right']) {
+  for(const [k,v] of Object.entries(models)) $(id).add(new Option(v,k));
+}
+$('left').value='slider';
+$('right').value='slip';
+let csv;
+const fmt=v=>v===null?'—':v.toFixed(2).replace('-', '−');
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+function draw(){
+  const [group,key,contrast,a,b,rate]=['group','field','contrast','left','right','rate'].map(id=>$(id).value);
+  const db=records[rate][group], units=key==='area'?'J/m³':'Pa';
+  const hold=key.endsWith('_hold');
+  const name=$('field').selectedOptions[0].text;
+  const label=$('contrast').selectedOptions[0].text;
+  const value=arr=>{
+    const [i,j]=contrast.split('').map(x=>Number(x)-1);
+    if(arr[i]===null||arr[j]===null)return null;
+    return j===undefined?arr[i]:arr[i]-arr[j];
+  };
+  const rows=Object.entries(db.rows).map(([id,d])=>({id,held:db.held.includes(id),
+    values:['observed',a,b].map(k=>value(d[k][key]))}));
+  const held=rows.filter(r=>r.held&&r.values[0]!==null);
+  const numbers=rows.flatMap(r=>r.values).filter(v=>v!==null);
+  const lo=Math.min(0,...numbers), hi=Math.max(0,...numbers);
+  const map=x=>100*(.035+.93*(x-lo)/(hi-lo||1));
+  $('scale').textContent=label+' · '+units;
+  $('question').textContent=name+(hold?' · stress change':key==='area'?'':' · stress');
+  $('xmin').textContent=fmt(lo);
+  $('xmax').textContent=fmt(hi);
+  $('board').replaceChildren();
+  csv=['group,specimen,partition,cadence,diagnostic,cycle_or_difference,units,derived_from_observation,'+a+'_A,'+b+'_B,source,license'];
+  for (const r of rows){
+    const div=document.createElement('div');
+    div.className='group'+(r.held?' held':'');
+    const [x,y,z]=r.values;
+    const line=x===null?'':`<svg aria-hidden="true">
+    <path d="M0 17 H1000" stroke="#3d545e"/>
+    <line x1="${map(0)}%" x2="${map(0)}%" y1="0" y2="34" stroke="#c1cfda"/>
+    <circle cx="${map(x)}%" cy="7" r="4.7" fill="var(--sea)"/>
+    <rect width="9" height="9" x="${map(y)}%" y="17" transform="translate(-4.5,-4.5)" fill="var(--warm)"/>
+    <svg x="${map(z)}%" y="27" overflow="visible"><path d="M0 -5.5 L5.5 0 L0 5.5 L-5.5 0 Z" fill="var(--lilac)"/></svg>
+    </svg>`;
+    const tag=r.held?'Withheld':'Fit cycle 1';
+    div.innerHTML=`<span>${r.id}<small>${tag}</small></span><span class="rail">${line}</span>
+      <span class="number obs">${fmt(x)}</span><span class="number a">${fmt(y)}</span><span class="number b">${fmt(z)}</span>`;
+    $('board').appendChild(div);
+    csv.push([group,r.id,tag,rate,key,label,units,...r.values,'10.5281/zenodo.18171138','CC BY 4.0'].join(','));
+  }
+  for (const [i,k] of [a,b].entries()){
+    const diagnostic=held.length ? fmt(avg(held.map(r=>Math.abs(r.values[0]-r.values[1+i]))))+' '+units : 'Unavailable';
+    $('m'+(i+1)).innerHTML=`<b class="${i?'b':'a'}">${i?'B':'A'} · ${models[k]}</b>
+      <p>Withheld mean absolute error &nbsp; <strong>${diagnostic}</strong></p>
+      <p>Withheld stress RMSE · all cycles &nbsp; ${fmt(db.stress[k])} Pa</p>`;
+  }
+  let note=hold ? 'Stress change near peak strain, final minus initial 0.25 s within 0.0002 of the extremum. The measured gap can drift.' + (contrast.length>1 ? ' The contrast subtracts the two stress changes.' : '') :
+    key==='area' ? 'Signed loop area includes a closing chord. A negative change means a smaller loop. It does not establish permanent damage.' :
+    'Stress at the largest sampled strain in the selected direction. Compression is positive. The instant of the sampled extremum can shift with cadence.';
+  if(held.length<2) note+=' A third-cycle recording gap in both withheld cylinders prevents a whole-loop comparison.';
+  $('note').textContent=note;
+}
+document.querySelector('form').addEventListener('change',draw);
+$('export').addEventListener('click',()=>{
+  const link=document.createElement('a');
+  link.download='gel-contrast.csv';
+  link.href=URL.createObjectURL(new Blob([csv.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+});
+draw();
+</script>
+</html>

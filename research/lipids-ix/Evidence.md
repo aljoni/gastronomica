@@ -1,0 +1,40 @@
+# Evidence, uncertainty and what a cold start would require
+
+[Opening questions](Notebook.md) · [Fractionation data audit](fractionation/README.md) · [Thermal register](phase/README.md) · [Mechanical register](mechanics/README.md) · [Manufactured transport](adaptive/README.md)
+
+**Decision.** Keep three levels separate. Mass and the chosen enthalpy are conserved quantities. A temperature ramp, draw, geometry and contact protocol are inputs. The spectral split and all kinetic rates are hypotheses. Analytical reconstruction of one apparatus cannot establish their validity in a second apparatus.
+
+| ID | Source and measurement | Application in IX |
+|---|---|---|
+| F1 | [Li et al.](https://doi.org/10.1016/j.fochx.2024.101350), four single-stage 25 °C milk-fat separations, composition in %, DSC temperature contrasts in K. Means and SD, three measurements. | Outlet contrasts and **derived** feed consistency only. The [graph and spread audit](fractionation/reference.json) does not turn inlet reconstruction into a third assay. |
+| F2 | [Chiu et al.](https://doi.org/10.1590/S1516-93322007000300011), rendered poultry fat, feed and two fractions, means, no complete replicate errors. | [External challenge](fractionation/pilot.json) with no fitting of individual species. Nonclosure limits interpretation. F1 and F2 are separate tests, with no joint calibration. |
+| F3 | [IOP (2019), Table 1](https://doi.org/10.1088/1755-1315/260/1/012094), vacuum separation of treated poultry fat, masses in g. | Denominator challenge. Retain unanalysed side streams. Tissue fat, clarified products, tallow, lard and vegetable oils need separate preparation and paired evidence. No extrapolated constants. |
+| H1 | [Gerlei et al.](https://doi.org/10.3390/foods13203305), [paired input and reported spreads](../lipids-viii/phase/material.csv). Indirect p-NMR and DSC at four temperatures between 10 and 35 °C. | Energy proxy for two identified lots. Input uncertainty includes preparation differences. The [VIII blend failure](../lipids-viii/phase/challenge.json) at 10 °C alone is 4.45 pp even before adding the other component's possible solids. A tabulated kinetic half-time of 37.58 min versus a reconstructed 50.45 min with its stated coefficients also argues against uncritical reuse. |
+| H2 | [Buldo, Andersen & Wiking (2013)](https://doi.org/10.1007/s11483-013-9299-y), Tables 1–2, direct p-NMR at 5 °C before and after temperature fluctuations, quadruplicates. Nominal 16% water. | Same-temperature falsification test below. The AMF-based **emulsion** contains buttermilk. None of the three systems is a pure anhydrous-fat kinetic standard. |
+| H3 | [Lopez et al. (2002)](https://doi.org/10.1051/lait:2002013), rapid quench 60→4 °C, crystallisation, diffraction, density and calorimetry. [Prior thermal dossier](../lipids-ii/Thermal-evidence.md). | Multiple timescales, sample form, polymorphic evolution and thermal history matter. No fitted nucleation, crystal-growth or structural strength parameter. One exponential per independent band is a controllable alternative only. |
+| M1 | [Faber et al.](https://doi.org/10.5281/zenodo.18171138), measured cyclic axial loading, original held pairs and eligible newly examined companion group. | [Conditions, sign convention, exclusions, baseline laws, objectives, tolerances and failed hypotheses](mechanics/README.md). Mechanical parameters are fitted. No inference of phase kinetics or oil permeability. |
+| N1 | [Conveyor](adaptive/README.md), synthetic dimensionless material coordinate, mg, J and s. | Manufactured profile and independent quadrature, no empirical parameter. The [active cells and observables](adaptive/summary.csv) depend on the refinement indicator. |
+
+## Same temperature, after a different history
+
+In H2 each system was cold-stored before the programme, then exposed to 25 °C on days 1, 2, 3 and 6 for 30 minutes and day 4 for 90 minutes, otherwise stored at 5 °C. A composition-specific single-valued temperature lookup with unchanged parameters predicts zero change on returning to the same temperature.
+
+| H2 system | Day 8 minus day 0 solid fat, pp | Range using one reported ± on each mean, pp | Authors' time effect |
+|---|---:|---:|---|
+| Butter | −1.37 | −1.79 to −0.95 | Significant |
+| Freeze-dried cream | −1.77 | −2.35 to −1.19 | Significant |
+| AMF-based emulsion | +0.67 | −0.33 to +1.67 | No significant effect |
+
+Arithmetic is subtraction of printed means with summed reported spreads as a sensitivity range. No confidence interval, inferential reanalysis or physical error bound. Ageing and protocol are confounded. The authors describe the changes as small. This challenges a temperature-only assignment, without specifying the mechanism. No pure-fat kinetic trial was fitted to this emulsion experiment. The 5 °C observations are **outside** the 10–35 °C numerical trial.
+
+## The next independent experiment
+
+1. Begin with a sealed, thin, weighed single-lot **anhydrous** sample on an instrumented support, conditioned at 5 °C. Keep a matched specimen at 10 °C. Include an instrument blank and a known sensible-heat reference. Log bath, plate, both sample faces, core, contact force, thickness and net power versus calibrated time. Avoid claiming a uniform sample until lag has been measured.
+2. First raise the support to 20 °C. Repeat at a second controlled rate and with passive recovery, characterising losses separately. Use matched sealed aliquots with the same conditioning for time-resolved p-NMR and DSC, with diffraction or microscopy where available. Measure density, conductivity and sensible capacity versus temperature and phase preparation. Estimate contact independently from the material heat capacity. Hold back a second thickness, a different cooling hold and a complete second lot.
+3. Compare no-return, reversible, delayed return and a simple empirical reference on those held programmes. Score absolute heat, sample temperatures, time-resolved solid fraction and endpoint bias. Record response time, sample variability, synchronisation, evaporation blank, pressure and mass uncertainty. If the lag between instruments approaches the kinetic timescale, response correction or slower experiments must precede parameter fitting.
+4. Only then introduce a controlled expression step with separate accessible-liquid sampling as in [F1–F2](fractionation/README.md). Test the same aliquot and an independent lot on reheating. Measure the cake, retained oil, expressed oil, any co-transported crystals and apparatus holdup. Preserve even unsuccessful balances. Require uncertainty intervals on withheld predictions before increasing the supported range.
+5. Whole butter needs dispersed water, solids, processing state, contact evolution, emulsion breakdown and evaporation energy. Gravity-driven release, accumulation and spreading also need structural, rheological and wetting data. A shared cooking simulation must exchange constituent packets with conserved enthalpy and origin across a documented interface. It must refuse mixtures or phase conversions outside its model contract.
+
+**Historical guard.** The original [Lipids I](../lipids/README.md) 20 g, 30 °C specimen against a 90 °C plate, 10 mm slab, assumed contact 200 W/(m² K), 512 cells and 25 µs steps, accepts step 3301 at 82.525 ms. Step 3302 requests a reconstructed surface of 35.000255 °C. The stop marks the boundary of a particular evidence table. It says nothing about when a piece physically collapses. Later hypothetical extensions do not change that result.
+
+**Readiness.** The immediate use is inspection and designed sensitivity studies. Keep apparatus-specific heating and conservative commanded draws isolated from interactive Kitchen physics. Retain versioned intervention files, per-channel provenance, explicit energy and mass destinations, and the distinction between stored histories and recalculated branches. A numerical section is an array of control volumes. Its colour cannot establish accessibility, crystal shape, dripping, rigidity or viscosity.

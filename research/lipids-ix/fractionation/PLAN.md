@@ -1,0 +1,8 @@
+# Comparison design
+
+Primary study [Li et al. 2024](https://doi.org/10.1016/j.fochx.2024.101350) on four anhydrous milk fats, single 25 °C pressure filtration only. Published treatment and example values already seen. This is a retrospective consistency test, not a blinded prediction. Do not tune to the published solidification or melting endpoints.
+
+* Read liquid yields from the lower-right panel of Fig. 1 against both axis endpoints. Use one pixel uncertainty and a deliberately wider ±6 percentage point sensitivity. Report the corresponding filtrate and cake thermal endpoint contrasts from Table S1. Do not use slip temperature or an onset as a latent heat or accessible mass.
+* Keep fatty acid and triacylglycerol (TAG) assays separate. Use the first 18 individual rows in Table 1 and first six non-overlapping classes in Table 2. Exclude composite totals and the final two nested classes. Check totals before any interpretation. Do not silently renormalise.
+* Evaluate representative bulk removal, the common apparent mass-split constraint, and the fraction inferred by unconstrained least squares for each assay. Transfer the fatty acid estimate unchanged to TAG. Report cross-assay errors and simultaneous feasibility at one and two reported spreads, with printed rounding. Test the minimum amount of selectively retained material needed if the escaping liquid was homogeneous. This is a necessary condition, not a method to infer crystals from the lipid composition alone.
+* Require independent measurements of feed phase partition before distinguishing pre-existing partition from selective flow. Preserve all disagreements. Keep article, figure, supplementary files and measured tables outside the published tree.

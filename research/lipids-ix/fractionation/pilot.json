@@ -1,0 +1,21 @@
+{
+  "DSC_best_abs_gap_J_g": 0.23999999999999488,
+  "DSC_gap_J_g": -1.2613499999999958,
+  "FA_residual_pp": [
+    0.20000000000000007,
+    1.400500000000001,
+    0.4525000000000001,
+    -1.5759999999999996,
+    -0.4580000000000011,
+    0.11300000000000132,
+    -0.132
+  ],
+  "FA_rms_pp": 0.839207917366983,
+  "best_L2_olein": 0.8612986772731477,
+  "best_L2_rms_pp": 0.826381728762,
+  "best_max_error_pp": 1.5117647058823538,
+  "best_max_olein": 0.823529411764706,
+  "extra_box_radius_pp_each": 0.7058823529411768,
+  "inconsistent_even_rounding": 7,
+  "sign": "residuals = reconstructed feed minus reported feed"
+}
