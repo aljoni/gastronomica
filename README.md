@@ -1,5 +1,13 @@
 # Gastronomica · Computational research
 
+## [Lipids XII · The moment it loses its shape](research/lipids-xii/README.md)
+
+[![The same synthetic material under two heating conditions](research/lipids-xii/plates/Shape-10.png)](research/lipids-xii/README.md)
+
+Heat a deformable block, cool it half way through, or reverse gravity's horizontal component over a free liquid. Compare complete histories and inspect individual elements. These separate synthetic models have no independent physical validation as culinary fats.
+
+**[Download the offline Material Lab source kit](https://raw.githubusercontent.com/aljoni/gastronomica/research/lipids-xii/research/lipids-xii/downloads/Material-Lab.zip)** · [Start here](research/lipids-xii/lab/Start.txt) · [Reproduce](research/lipids-xii/README.md#reproduce) · [Checksums](research/lipids-xii/downloads/SHA256SUMS) · [Experiments with real fats](research/lipids-xii/evidence/README.md) · [Limits and verification](research/lipids-xii/Verification.md)
+
 ## [Lipids XI · Where does the liquid go?](research/lipids-xi/README.md)
 
 [![Three-dimensional oil redistribution in a stationary porous cube](research/lipids-xi/plates/Turn.jpg)](research/lipids-xi/plates/Turn.png)

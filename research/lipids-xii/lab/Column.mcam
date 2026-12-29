@@ -1,0 +1,6 @@
+MCAM-1 COLUMN
+0 0 32 24 1 0 1 100 0 Release the column
+3 0.06 22 18 1 0 1 100 0 Into an empty region
+6 0.12 5 13 1 0 1 100 0 Before wall impact
+7 0.12 0 5 1 4 1 50 0 Marker speeds in the far half
+8 0.12 0 5 1 4 1 50 0 Marker speeds in the far half

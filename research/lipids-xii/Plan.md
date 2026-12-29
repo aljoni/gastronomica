@@ -1,0 +1,9 @@
+# Before examining the results
+
+Tests for the first freely moving volumes. Keep the XI scaffold, historic heating guards and their independent experiments intact.
+
+1. Resolve changes in exterior shape with conserved Lagrangian quantities. Separate the free liquid and a deformable material with retained melt. Verify each one before considering inter-model transfers. Document where a proposed experiment is refused. No support for culinary release can follow from passing these tests.
+2. For an alternative pressure-driven release experiment, first recover the exact isothermal drainage limit, enforce nonnegative retained solid, mobile and received inventories, and require absolute mass residual < 1e-12 kg and total energy residual < 1e-8 J at gram scale. Track work separately from thermal supply and test a closed outlet, no melt, removal followed by further heating, and refinement. Do not give two models custody of the same liquid.
+3. Version the input, the restart state and the camera independently. Require exact repeated saved states across a fresh JVM on the tested runtime, with a changed intervention preserving the common prefix. Reject damaged, incompatible or incomplete restores. Test cancellation and resumption. A preview or a reduced table must never be used for continuation.
+4. Check the render against the underlying mesh and marker inventory before lighting or colour. Inspect the frames. For reconstructed outlines disclose volume error, occlusion and any non-physical enlargement. A tilt changes the applied body force. Camera rotation has no place in the calculation.
+5. Compare public and private scientific sources, run the earlier guard and desktop tests, independently restore, then publish only reviewed scientific changes on a fresh branch from public XI. Experimental comparisons on previously inspected specimens remain exploratory.

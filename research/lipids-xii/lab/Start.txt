@@ -1,0 +1,40 @@
+GASTRONOMICA   /   MATERIAL LAB     ·     Lipids XII
+
+Open the folder in a terminal with JDK 21 available.
+On macOS or Linux run sh Explore.command
+On Windows run Explore.cmd
+The scripts compile this source kit locally. They include no runtime, Studio application or network service.
+For manual launch from this kit use a new directory named classes.
+
+  javac --release 21 -encoding UTF-8 -d classes source/*.java
+  java -Xmx1g -cp classes org.gastronomica.research.MaterialLab
+
+Start with the heated block. The two records open at the end. A holds the base at 15 °C. B heats from below at 55 °C.
+Press Play to start from zero. Drag to orbit, Shift-drag to pan, scroll to zoom. Set Melt and cut along Y to 50%.
+Click a cell to read the same material location in both histories. Option or Alt and arrows move through time or IDs.
+Change B while paused before the end and use Branch B here. This restarts B from A at the selected record.
+Parent swaps the last two results. Save before replacing older studies. Only a single decision per pair is supported.
+Save record writes a lossless .gtape. Keep that suffix. Inputs saves .gmat for fresh calculation. Use new filenames.
+CSV exports both histories. Cells exports one complete pair of selected grids or marker sets, even with a cut.
+Input geometry, boundaries and constants belong to this version. Do not edit binary files. File digests check integrity,
+not authorship. Open only trusted studies. For interruption recovery use the command line.
+
+  java -Xmx1g -cp classes org.gastronomica.research.MaterialRun Shape.gmat new-run
+  java -Xmx1g -cp classes org.gastronomica.research.MaterialPlate new-run/record.gtape Shape.mcam 3840 10 still.png
+
+Repeat the first command with the same project and directory to resume a stopped calculation.
+To produce the silent 16-second study with FFmpeg and ffprobe available, run
+  bash movie.sh classes new-run/record.gtape Shape.mcam 60 Shape.mp4
+
+Open Shape.gmat for an 8³ calculation. Camera opens Shape.mcam. Play animates the view of held records.
+Open Cooling.gmat for two histories from a warm base at 120 s. Open Reverse.gmat for a separate liquid,
+then Reverse.mcam. Benchmark.gmat uses 36 column intervals with the decision at 60 ms. COLUMN.gmat uses
+60 intervals and a 36 ms decision. Numerical step subdivision can depend on those physical intervals.
+Film timing, window size and playback controls have no influence on the physical calculation.
+
+These are synthetic verification materials. The solid has a sliding planar base constraint and permanent connectivity.
+Its fusible component stays inside. Pressure is positive in compression. The liquid has no wetting or surface tension.
+Markers have equal mass and their displayed spheres may overlap. Gauge pressure is the incoming grid sample.
+Late impact asymmetry, numerical damping and resolution sensitivity remain open. Colour endpoints saturate.
+No food prediction, physical validation, safety determination, spontaneous drainage or general fracture is implied.
+Research equations, model limitations and numerical receipts are in research/lipids-xii in the source repository.

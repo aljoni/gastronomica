@@ -1,0 +1,10 @@
+Gastronomica    /    Material Lab    /    Lipids XII
+Original research code and presentation under the accompanying repository licence and notices.
+Developed with AI assistance from OpenAI Codex, including implementation, analysis, verification and documentation.
+No measured material constants are assigned to the synthetic specimens.
+The separate soybean analysis in the research repository uses measurements adapted from Marsh and Martini,
+Ag Data Commons v1 (2022), https://doi.org/10.15482/USDA.ADC/1526431 under CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/ . See evidence/Soy.md for transformations. This dataset is
+not in the standalone laboratory. No external images, typefaces, JVM, FFmpeg or Studio binary bundled.
+Scientific sources and limitations
+https://github.com/aljoni/gastronomica/tree/research/lipids-xii/research/lipids-xii

@@ -117,3 +117,42 @@ Permanent scientific benchmarks for multi-material mechanics. The fixed scaffold
 **The S’more Experiment.** Study a heated marshmallow between brittle biscuits alongside chocolate. Investigate radiative and convective input, gas expansion, deformable foam, moisture redistribution, evaporation and temperature-dependent viscoelasticity. Couple interfacial heat exchange to independently characterised chocolate softening and phase change. Allow the investigator to compress, hold, unload and pull components apart. Examine lateral extrusion, adhesion versus cohesion, stretching, necking, separation and possible fracture of either support. Whether a strand, crack or attachment develops is a question for the model. There is no assembly or stretching operator.
 
 Future implementations should admit multiple interacting volumes, disconnected or enclosed regions, moving interfaces and topology changes. Couple fluid and structure only where qualified. Distinguish elastic, plastic, viscoelastic and brittle response, temperature dependence, trapped gas and compressible pore space. Support attachment, detachment, fracture, conservative material transfer and replayable general force or displacement histories. At a split or merger preserve constituent and source balances, energy including mechanical work, and the applicable history of each region. These are future design constraints only. Existing experiments need no new state, dependencies or runtime work.
+
+### Controlled atmospheres, compressible materials and pressure-dependent processing
+
+Permanent research direction recorded after the Lipids XI scientific checkpoint. This entry adds future benchmarks only. All current experiments retain their boundary conditions, model versions, dependencies and numerical costs.
+
+#### The environment is an input
+
+Specify **absolute** pressure in Pa and temperature with units, globally and where needed as local fields. Allow time-dependent boundary histories, pressure ramps, holds and restoration in sealed, vented, pressurised and partially evacuated vessels. Preserve reference pressure for gauge and differential measurements. A prescribed chamber pressure, an internal gas pressure, the pressure across a wall and a liquid storage pressure have distinct meanings. The vented liquid model in Lipids XI cannot predict chamber or trapped-gas dynamics.
+
+Record atmospheric composition, water vapour content, relative humidity and its temperature reference, gas density and movement. State which conditions are prescribed, measured or calculated. Check consistency of dependent humidity and state variables. Account for exchange of gas, vapour, heat and pressure work with reservoirs and equipment. Investigate pressure-dependent phase equilibria and rates for high-altitude cooking, pressure cooking, vacuum processing, freeze-drying, controlled dehydration and modified atmospheres.
+
+#### The Marshmallow Vacuum Experiment
+
+Characterise an ordinary unbranded white marshmallow and its geometry, moisture, temperature and initial gas inventory. Place it in a transparent computational chamber at documented absolute pressure and temperature. Reduce the surrounding pressure, hold it, restore the original pressure and observe recovery. Repeat the cycle. Compare rapid and gradual changes at matched endpoints and dwell times, then vary initial temperature, moisture, geometry and cellular structure independently.
+
+Investigate enclosed gas compression and expansion, open and closed cells, pressure differences across deformable walls, elastic and viscoelastic response, gas permeation and escape, cell rupture, coalescence and irreversible damage. Compare chamber and accessible internal pressures, volume, mass, recovery time and residual strain. Permit limited response, structural failure and incomplete recovery. Expansion and collapse must follow from supported mechanisms.
+
+#### The Marshmallow Compression Experiment
+
+Start from the same characterised material and resettable initial history between two rigid plates. Compare prescribed displacement with force-controlled loading in separate tests. Vary compression rate, hold, unload and record relaxation, expelled gas, structural failure, residual deformation and delayed recovery. Where supported, test one material description against both chamber and plate histories. Measure plate compliance, contact and load independently of gas leakage. Reserve cycles or specimens for assessment before fitting. Avoid silently reusing the damaged state of a specimen as a virgin control.
+
+#### The Freeze-Drying Experiment
+
+Begin with a characterised strawberry and a spatial map of initial water and solids. Vary the freezing schedule and track ice formation and distribution. Reduce chamber pressure and control heat supply. Investigate primary sublimation and vapour removal separately from secondary drying of residual water. Track latent and sensible heat, vapour enthalpy carried away, evolving porosity, permeability, shrinkage and possible collapse. Repressurise under known atmospheric conditions. Measure dry structure, residual moisture and subsequent uptake and deformation during rehydration. Compare specimens subjected to different freezing histories under matched drying conditions. Equal recovered water mass need not imply equal internal structure.
+
+Close constituent and energy balances across specimen, chamber, heat source, exhaust and any collector. Identify material crossing the experimental boundary. Distinguish directly measured pressure, temperature, mass and dimensions from inferred phase inventories and structural states.
+
+#### Future constraints on the architecture
+
+* Permit compressible gas, solid and liquid interactions across moving interfaces. Preserve enclosed inventories, connected and disconnected pores, evolving permeability, pressure-dependent constitutive laws and topology changes. Preserve identity and history on splitting, joining and transfer.
+* Resolve coupled heat, mass and mechanical processes on their relevant timescales. Investigate conservative adaptive resolution with independent error tests for each observable. Record the intervention clock, order of simultaneous events, boundary histories and every material, solver and remapping version needed for repeatability.
+* A **visualisation record** supports the declared display and inspection operations. A **restart state** must additionally reproduce future evolution within specified numerical tolerances. Preserve or deterministically reconstruct the mesh and geometry, constituent and phase energies and inventories, gas connectivity, stresses, irreversible variables, transfer histories, apparatus state, solver state and pending interventions that affect the future. Verify by continuing in a fresh process against an uninterrupted calculation. The [Lipids XI recording comparison](../research/lipids-xi/adaptive/README.md) shows how a compact record can preserve global balances while changing local fluxes. Never silently substitute a display record for a qualified checkpoint.
+* **Name independence.** Changing only an ingredient's display name, brand or recipe label while keeping its physical description, structure, geometry, history and interventions identical must leave the calculation invariant. Make this a future regression test. Introduce the required physical state only where the selected mechanisms need it.
+
+### The Cheese Pull Experiment
+
+Place a characterised deformable specimen between two independently driven rigid surfaces. Establish measured contact, adhesion and dwell before separating the surfaces. Compare initial temperatures, separation velocities, dwell times and contact geometries. Track tensile response, temperature-dependent viscoelasticity, sag under gravity, thinning, necking, possible strand formation, detachment, cohesive rupture and elastic recovery. Inspect the load, work and material remaining on each surface and in any detached regions. Account for every constituent through each change in connectivity.
+
+Start with synthetic verification cases. A heated mozzarella experiment needs its own measured constitutive, adhesion and failure data. Preserve the option of large-strain discretisations with evolving topology and distinct interface and bulk failure laws. Never specify the bridge shape, number of strands or rupture location. The model may also predict separation without a strand. This is a future benchmark. The fixed-connectivity deformation study in Lipids XII cannot establish fracture.

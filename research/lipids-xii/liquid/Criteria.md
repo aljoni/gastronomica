@@ -1,0 +1,19 @@
+# Free liquid • protocol before runs
+
+Target a reproducible, coarse numerical demonstration in the gravity–inertia regime. Test the extent to which a pressure projection can describe motion of a bounded liquid in three dimensions without a porous matrix. No oil-specific measurements, gas pressure dynamics, capillary closure, falling-droplet or contact-line claims.
+
+## Choice of method
+
+* [Harlow & Welch](https://content-animation.org.uk/htmls/harlow_welch.htm) put free boundaries on a staggered marker-and-cell grid. [Bridson & Müller-Fischer](https://www.cs.ubc.ca/~rbridson/fluidsimulation/fluids_notes.pdf) discuss pressure projection, marker classification and velocity extension. A coarse atmospheric face is attractive because an initially horizontal layer exactly aligned with faces admits an analytical discrete hydrostatic solution.
+* [Hirt & Nichols](https://doi.org/10.1016/0021-9991(81)90145-5) evolve volume fractions. Geometric VOF could better resolve volume in cut cells. It requires interface reconstruction and consistent transport of momentum, heat and tracers through the moving cuts. A level set would ease normals and curvature but needs an independent mass constraint or conservative coupling. These are valuable for future capillary work.
+* [Monaghan](https://doi.org/10.1006/jcph.1994.1034) offers meshless moving particles and explicit approximations to incompressibility. Kernel support at walls and free boundaries and the acoustic step restriction add difficulties for the equilibrium benchmark. Material points can also carry stresses where a constitutive model is supported.
+* Choose a particle–grid projection for one constant-density liquid. Equal-mass markers make origin, sensible energy and inventory explicit. [Jiang, Schroeder & Teran](https://arxiv.org/abs/1603.06188) explain the damping and noise trade-off of PIC and FLIP transfers, and why an affine transfer could be better. Compare transfers. We do not assume that a mass-conserving count guarantees the correct volume envelope or that the particle update conserves angular momentum.
+
+## Acceptance and limits
+
+The scope is modest. Predeclare these screens for the default cases. Retain failed or superseded variants.
+
+1. SI lengths and times, gauge pressure in Pa. Zero normal velocity at the containing walls. Horizontal rest with a face-aligned free surface over 0.5 s must have peak speed below 1e−8 m/s and pressure error below 1e−5 Pa against the cell-centre hydrostat at every tested output. No marker may escape. Reject inadmissible states.
+2. Require exact unchanged marker counts and origins. Thermal imbalance < 1e−7 J. Projection divergence < 1e−6 /s. Disclose motion of the discrete boundary and variation of marker density separately. Track the kinetic and gravitational ledger, signs of viscous and projection losses, transfer errors and external work of changes in the imposed gravity direction. Reject a run as quantitatively conservative if unaccounted changes are appreciable. Do not recycle an unexplained residual as heat.
+3. Same pre-intervention states under tilt, then distinguish opposed centre motions. Compare a static analytical inclined plane with the evolving result, and measure remaining transients. Released-column front reaches previously dry space with lateral motion and reflection symmetry. Independently reconstruct the initial acceleration field with a different linear solver and verify projected velocities. Check spatial and temporal sensitivity separately. Report non-monotone results, dissipation, grid bias and limitations on inference. No quantitative claims about impact or film thickness.
+4. A full restart in a fresh process must match the uninterrupted final bytes for the same numerical steps. Distinguish saved observations from solver restarts. Reject corrupted or incompatible data.
