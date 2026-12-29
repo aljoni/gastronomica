@@ -1,0 +1,4 @@
+Gastronomica • Lipids XVII • The Nature of Fat
+Original research software, documentation and graphics under the accompanying project licence and notices. Developed with AI assistance from OpenAI Codex.
+Selected viscosity facts converted from Fasina & Colley (2008), Table 1, DOI 10.1080/10942910701586273. See Guide.md for methods and limitations. No third-party publication, raw data, binary runtime, private application or film included.
+https://github.com/aljoni/gastronomica/tree/research/lipids-xvii/research/lipids-xvii

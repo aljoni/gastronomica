@@ -1,0 +1,3 @@
+0 0 SECTION PRESSURE 0 24 0.94 4 A finite bridge under a closing load
+120 300 PROFILE VISCOSITY 0 24 1 10 Dynamic viscosity through the gap
+240 480 PROFILE VISCOSITY 0 24 1 10 End

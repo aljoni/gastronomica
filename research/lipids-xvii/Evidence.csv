@@ -1,0 +1,14 @@
+id,units,values,status,source,conditions,uncertainty,scope
+FC-O,mPa s,46.29|27.18|18.07,measured stress-rate slopes,https://doi.org/10.1080/10942910701586273,Table 1 olive 35|50|65 degC duplicate concentric cylinder 1-100 per s,individual errors unresolved,liquid viscosity only
+FC-C,mPa s,42.49|25.79|17.21,measured stress-rate slopes,https://doi.org/10.1080/10942910701586273,Table 1 canola same protocol,individual errors unresolved,liquid viscosity only
+FC-S,mPa s,35.27|22.32|14.87,measured stress-rate slopes,https://doi.org/10.1080/10942910701586273,Table 1 safflower same protocol,individual errors unresolved,liquid viscosity only
+curve,Pa s,log linear by interval,interpolated,Bridge.Curve,35-65 degC uniform chemistry,omit 50 degC for shape test,Newtonian assumption down to rest
+mix,mPa s,40.78|24.75|16.47,synthetic,Sweep.java,arithmetic midpoint in viscosity coordinates,no mixture evidence,no phase interactions
+liquid,kg/m3|J/kg/K|W/m/K,900|2000|0.15,assumed,../lipids-xvi/thermal/paths.py,common control across all trials,unknown,constant single liquid
+geometry,mm|um|um|uL,10|200|80|39,synthetic,lab/Olive.dose,radius initial gap stop charge,deterministic,dose sweep 24-60
+lid,J/K|m2 K/W,1.2|0,synthetic,lab/Olive.dose,lumped lid and base resistance,0-0.001 resistance sweep,ideal vented walls
+load,mN|degC,5|38|60,synthetic,lab/Olive.dose,load start bath,2-9 mN sweep,no uplift
+phase,kg|degC,0.001|10-35,proxy plus synthetic kinetics,../lipids-ix/phase/README.md,A isolated milk fat spectrum from Gerlei 2024 previously registered,compare return paths,sensitivity only
+thermal path,W/m2/K,330|1000|1102.5|1875|3000,assumed,Contact.java,static prescribed coverage or contact,compare limiting cases,zero heat storage in gap
+origins,various,see linked register,measured summaries and derived,origin/register.json,sample-specific,see linked register,no free release inference
+surfaces,various,see linked register,primary studies,entry/Evidence.csv,sample-specific,see linked register,no transfer of angles

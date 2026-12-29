@@ -1,0 +1,128 @@
+{
+  "version": "origins-1",
+  "scope": "Retrospective literature comparisons. No protected assessment split. No solver coefficients.",
+  "rights": "Attribution and changes in README.md. Only selected reported facts and summaries. No source files or raw datasets. Article licences are independent of project code.",
+  "studies": {
+    "paired": {
+      "credit": "E. Sevmiş, S. Andiç and Ş. Oğuz (2020)",
+      "url": "https://doi.org/10.29133/yyutbd.717665",
+      "location": "Methods §2.1 and Table 1, pp. 930 and 933",
+      "rights": "CC BY 4.0 indicated by journal on article page",
+      "status": "Reported gravimetric composition summaries",
+      "method": "Ten matched traditional butter and derived butter oil pairs from Hakkari households, refrigerated transit, ISO methods. No controlled processing temperature or measured processing yield available here.",
+      "uncertainty": "SD of three measurements per entry. Ten producer pairs, not thirty independent producers. Cross-sample covariance unavailable.",
+      "limits": "Production conditions vary. Some products fall outside ordinary compositional specifications. Table 1 gives 97.45% dry matter for oil 5, outside the 99.22 to 99.78% interval in the text. Retain row 5. Do not use dry matter to estimate water.",
+      "columns": ["pair", "butter_fat_pct_product", "butter_sd_pp", "oil_fat_pct_product", "oil_sd_pp"],
+      "records": [
+        [1,80.62,0.88,99.24,0.05],
+        [2,80.60,0.84,99.05,0.07],
+        [3,84.50,0.70,99.44,0.22],
+        [4,87.10,0.14,99.17,0.04],
+        [5,79.50,0.70,92.90,0.07],
+        [6,79.62,0.88,99.34,0.08],
+        [7,83.87,0.17,99.33,0.07],
+        [8,83.88,0.17,99.28,0.19],
+        [9,82.60,0.84,99.36,0.19],
+        [10,67.34,0.48,99.12,0.17]
+      ]
+    },
+    "history": {
+      "credit": "A. Declerck, V. Nelis, S. Danthine, K. Dewettinck and P. Van der Meeren (2021)",
+      "url": "https://doi.org/10.3390/foods10030520",
+      "location": "§§2.1 to 2.3, Tables 1, 4 and 5",
+      "rights": "CC BY 4.0",
+      "status": "Reported measurements and peak assessments",
+      "method": "West African prime press cocoa butter. Two separate preparation protocols. Tempering includes 40 h at 26 °C. Cool to 0 °C at 10 K/min, hold 90 min. Common 60 min steps at 5, 15 and 25 °C up to each target, 5 K/min heating. Subsequent DSC scan to 65 °C using 8 to 13 mg sealed samples. XRD assessed separately.",
+      "uncertainty": "Duplicate DSC. Reported plus/minus retained as printed, no distribution assigned. Method and preparation biases not quantified.",
+      "limits": "Bench comparison at 15 and 25 °C only. Preparations differ beyond the hold. The non-tempered DSC sample undergoes repeated cycles. Melting heat per g of sample includes effects of polymorph as well as amount of crystal. Offset is an extrapolated peak metric.",
+      "columns": ["hold_C", "non_tempered_J_g", "spread_J_g", "tempered_J_g", "tempered_spread_J_g", "non_tempered_offset_C", "offset_spread_K", "tempered_offset_C", "tempered_offset_spread_K"],
+      "records": [[15,101.8,0.6,134.1,5.3,30.9,0.3,39.1,0.3],[25,54.7,2.6,129.5,0.9,36.4,0.1,39.9,0.7]]
+    },
+    "loss": {
+      "credit": "M. D. Alvarez, S. Cofrades, M. Espert, A. Salvador and T. Sanz (2021)",
+      "url": "https://doi.org/10.3390/foods10040793",
+      "location": "§§2.2, 2.3, 2.7, Eq. 3, Table 5",
+      "rights": "CC BY 4.0",
+      "status": "Reported binding based on filter mass change",
+      "method": "High oleic refined sunflower oil, hydroxypropyl methylcellulose and water at 47, 1 and 52 wt% before drying at 60 °C for 30 h. Sheared gel. Neat and mixed with cocoa butter. Samples on 125 mm paper, about 10 g. 4 °C storage for 24 h, loss read at 2 and 24 h at room temperature.",
+      "uncertainty": "Mean and SD, n=6 from two batches with three replicates. Covariance unavailable.",
+      "limits": "No exact room temperature, zero of filter uptake relative to cold storage or component-specific loss established here. Eq. 3 omits an explicit factor of 100. Use only the reported percentage convention. Rounded 100% with nonzero dispersion retained.",
+      "columns": ["gel_pct_product", "binding_2h_pct", "sd_2h_pp", "binding_24h_pct", "sd_24h_pp"],
+      "records": [[50,100,0.015,100,0.01],[80,99.0,0.19,94.6,0.35],[100,98.4,0.048,93.4,0.28]]
+    },
+    "market": {
+      "credit": "B. Lapčíková, L. Lapčík, T. Valenta and T. Kučerová (2022)",
+      "url": "https://doi.org/10.3390/foods11213437",
+      "location": "§§2.1, 2.4, 3.3, Tables 1 and 2",
+      "rights": "CC BY 4.0",
+      "status": "Highest-temperature reported heating peak selected per product",
+      "method": "Czech retail sampling in 2018. After one week at 4 ± 1 °C, sealed 15 ± 1 mg DSC, 25 to 70 °C at 10 K/min, hold 5 min, cool to −40 °C at 5 K/min, hold 3 min, reheat at 5 K/min.",
+      "uncertainty": "SD over three batch means, each from triplicates. Products deliberately span diverse formulations.",
+      "limits": "Selected highest listed temperature, not peak area or completion. Table 2 lists 34.12 °C for shortening 10. The prose associates both shortenings with peaks around 37 °C. Keep table coding and show omission sensitivity.",
+      "columns": ["product", "category", "highest_reported_heating_peak_C", "sd_K"],
+      "records": [
+        [1,"B",34.20,0.21],[2,"B",31.55,0.25],[3,"B",31.24,0.12],[4,"B",31.84,0.27],[5,"B",34.38,0.19],
+        [6,"S",44.57,0.23],[7,"S",51.11,0.17],[8,"S",50.83,0.14],[9,"H",50.01,0.19],[10,"H",34.12,0.10]
+      ]
+    },
+    "survey": {
+      "credit": "C. Versteeg, A. Logan and W. Müller (2016)",
+      "url": "https://doi.org/10.3168/jds.2015-10146",
+      "location": "Abstract, Sample Collection, SFC Analyses, Results, Table 3",
+      "correction": "https://doi.org/10.3168/jds.2016-99-6-4997",
+      "rights": "Citation and limited factual summaries only",
+      "status": "Published cross-site extrema",
+      "method": "Australian bulk survey, 19 sites over 1994 and 1995. Extracted milk fat conditioned at 60 °C, then 90 min in ice water. Sequential low-field NMR in 5 K steps from 0 °C with 30 min incubation.",
+      "uncertainty": "Observed ranges across sites and time. Within-month CV below 10% at 20 °C, 22 to 67% at 35 °C. Includes sampling variability.",
+      "limits": "No individual cross-temperature trajectories from extrema. At 20 °C Fig. 3 discussion and results text differ on the lowest site. Use the aggregate only. Exclude Fig. 6.",
+      "columns": ["C", "SFC_min_pct_fat", "SFC_max_pct_fat"],
+      "records": [[5,49.9,66.1],[20,14.6,29.6]]
+    },
+    "cream": {
+      "credit": "S. Rønholt et al. (2012)",
+      "url": "https://doi.org/10.1016/j.foodchem.2012.05.087",
+      "location": "§§2.2, 2.6, 2.7, 3.1, Tables 2 and 4",
+      "rights": "Citation and limited factual summaries only",
+      "status": "Reported sample means and author significance tests",
+      "method": "Laboratory water-in-oil samples. Cream held at 65 °C for 10 min then 0.4 K/min to 10 °C, with or without maturation for 48 h at 5 °C. LR-NMR at 5 °C and separate vane oscillatory test.",
+      "uncertainty": "Triplicate preparations and three runs per method. SFC plus/minus retained as printed. Authors report no significant SFC separation and significant modulus difference.",
+      "limits": "High water content compared with retail butter. G prime is an oscillatory storage modulus, not a yield stress or permeability.",
+      "columns": ["maturation_h", "SFC_pct", "SFC_spread_pp", "storage_modulus_MPa", "water_pct_product"],
+      "records": [[0,50.19,2.18,0.30,27.33],[48,47.75,3.17,0.38,26.39]]
+    },
+    "animal": {
+      "credit": "M. Lessona et al. (2026)",
+      "url": "https://doi.org/10.1002/mnfr.70485",
+      "location": "§§2.1 to 2.3, 3.1 to 3.3, Tables 1 and 3, Fig. 1",
+      "rights": "Citation and limited factual summaries only",
+      "status": "Reported compositional summaries",
+      "method": "Two chicken fat fractions (CF1 and CF2) and beef fat BF1. Liquid chromatography with mass spectrometry for triacylglycerols, pulsed NMR for SFC every 5 K in these samples, scattering at 20 °C after eight months.",
+      "uncertainty": "No biological dispersion or uncertainty interval for these entries established here.",
+      "limits": "Selected fractions, not population estimates. Text and Fig. 1 caption differ on effect of palm addition. No parameters for intact tissue.",
+      "columns": ["fraction", "saturated_FA_g_per_100g_FA", "tri_unsaturated_TAG_g_per_100g_TAG"],
+      "records": [["CF1",29.2,39.7],["CF2",27.2,36.5],["BF1",50.9,7.3]]
+    },
+    "binding": {
+      "credit": "M. A. Marsh et al. (2025)",
+      "url": "https://doi.org/10.1002/aocs.12911",
+      "location": "Methods and Figs. 2, 5 and 6",
+      "rights": "Citation and limited factual summaries only",
+      "status": "Reported rank associations",
+      "method": "Fully hydrogenated palm-kernel fat at 20, 50 or 75 wt% in soybean oil. Cooling at 0.1 or 4.6 K/min with and without ultrasound. TD-NMR, centrifuge (1 g, 9600 relative centrifugal force, 15 min, invert 3 min) or paper (7 days after storage).",
+      "uncertainty": "Triplicate crystallisation experiments and standard errors for physical measurements. No confidence intervals for these pooled correlations used here.",
+      "limits": "Different samples qualify for paper and centrifuge. Composition, storage and processing covary. Associations cannot identify transport parameters.",
+      "columns": ["test", "SFC_binding_Spearman_r"],
+      "records": [["centrifuge",0.912],["paper",0.777]]
+    },
+    "clarification": {
+      "credit": "T. Yokogawa et al. (2020)",
+      "url": "https://doi.org/10.11465/milk.69.146",
+      "location": "English abstract",
+      "rights": "Citation and limited factual summaries only",
+      "status": "Protocol contrast only",
+      "method": "Clarified butter called ghee in this study. Compare initial heating after clarity with reheating after protein removal.",
+      "uncertainty": "No temperature-specific rheology or error model available from abstract.",
+      "limits": "Peroxide response differs for the heating and reheating protocols. No inferred viscosity, SFC, oxidation kinetics or interchangeability of ghee and anhydrous milk fat."
+    }
+  }
+}

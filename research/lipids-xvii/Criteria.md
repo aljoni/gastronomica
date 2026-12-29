@@ -1,0 +1,9 @@
+# The Nature of Fat • qualification contract
+
+Preserve the sealed XVI guide and its test thresholds. First isolate thickness conduction on the original static 200 µm, 60 ms test (also 80–500 µm). Require <0.05 K liquid mean and <0.001 K top discrepancy at 200 µm for a reference calculation against the transient eigenseries. Test the pressure operator separately before interpreting coupled runs. Compare a depth-averaged approximation at matched resolution in time. Report sensitivity of support duration, discharge and exit enthalpy separately. No agreement in temperature alone qualifies the coupling.
+
+Use the volume-limited and area-limited Stefan laws as separate exact isoviscous tests. Require <1e-9 relative in event time, recover force by radial integration, independently check layer mobility, no creation of charge, no negative transfers, <1e-12 kg absolute mass and <1e-8 J absolute energy residual in standard runs. Verify a bridge too small to reach the collector, dry supported null, refusal of a suspended dry piston and overfill, event splitting, zero load and work conversion. No extrapolating viscosity in temperature. Compare spatial and temporal refinement and surface resistance. Keep energy accounting separate from model discrepancy. The assumed boundary and depth closure require experimental testing.
+
+Use one apparatus and identical geometry to exchange viscosity laws only. Check aliases, equal names with different properties, a midpoint curve, interrupted heating and exact restart. Separate identity, temperature, mechanical accessibility and spatial transport. Keep the provenance and contact-line studies independent. Do not infer real self-lift from a supplied pressure or a closing load.
+
+Replay from full state in a fresh process, compare fork with a from-zero alternative. Verify recovered copies before publishing. Studio and film private. No food-safety or predictive whole-food qualification.

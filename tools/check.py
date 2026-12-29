@@ -18,6 +18,7 @@ PINS = {
 }
 # Reviewed, immutable offline research kits. Other archives remain forbidden.
 KITS = {
+    "research/lipids-xvii/downloads/The-Nature-of-Fat.zip": "bdd257d0918b5b36f7fe4b6784dd43ae364f87f81df07f514d94b5b27396a1a9",
     "research/lipids-xvi/downloads/Beneath-the-Surface.zip": "e568df6e2312b4223e1877d49968e6b7382f2f5f243aeea472a23276044328d5",
     "research/lipids-xv/downloads/Breaking-Free.zip": "535f73f6be87c3a6296b47e5621a950ad6cc4800a3c988f150b7a7d509dcc7df",
     "research/lipids-ix/downloads/Lipids-IX.zip": "2f8cb300d295b8505bb8217efd1a8e41aba15c5f57911152fd8afe9fa5ad8bd5",

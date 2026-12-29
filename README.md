@@ -1,5 +1,13 @@
 # Gastronomica · Computational research
 
+## [Lipids XVII · The Nature of Fat](research/lipids-xvii/README.md)
+
+[![Viscosity across a cooling liquid bridge](research/lipids-xvii/plates/Probe.png)](research/lipids-xvii/README.md)
+
+What can a single drop support? Change the temperature under a finite charge, compare three viscosity curves and find out why the collector can give the same answer for two very different pressures.
+
+[Download the offline source lab](https://raw.githubusercontent.com/aljoni/gastronomica/research/lipids-xvii/research/lipids-xvii/downloads/The-Nature-of-Fat.zip) · [Measurements](research/lipids-xvii/origin/README.md) · [Numerical limits](research/lipids-xvii/Verification.md) · [Instructions](research/lipids-xvii/lab/Guide.md)
+
 ## [Lipids XVI · Beneath the Surface](research/lipids-xvi/README.md)
 
 [![Diagnostic pressure beneath a 20 mm guided body](research/lipids-xvi/plates/Pulse-601.png)](research/lipids-xvi/README.md)
