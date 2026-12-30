@@ -5,7 +5,7 @@
 > [!NOTE]
 > **AI-assisted development.** Alex Nicholson conceived and directs Gastronomica. OpenAI Codex and ChatGPT have provided substantial assistance across research, implementation, numerical testing, documentation and cinematic production. [Read the full AI disclosure](docs/AI-DEVELOPMENT.md).
 
-[Download Studio](https://github.com/aljoni/gastronomica/releases/tag/studio-v0.3.0-alpha) · [Scientific research index](docs/RESEARCH.md) · [Offline experiments](docs/REPRODUCE.md) · [Java library](engine/README.md) · [Contribute](CONTRIBUTING.md)
+[Download Studio](https://github.com/aljoni/gastronomica/releases/tag/studio-v0.3.0-alpha) · [Scientific research index](docs/RESEARCH.md) · [Scientific errata](docs/ERRATA.md) · [Offline experiments](docs/REPRODUCE.md) · [Java library](engine/README.md) · [Contribute](CONTRIBUTING.md)
 
 ## What happens when you turn off the heat?
 
@@ -13,7 +13,7 @@
 
 The heater stops halfway through a six-minute experiment. The pan keeps transferring stored heat. In this run, about **70% of the liquid outside the specimen at six minutes** left it after switch-off. The body also became 41% shorter while losing just 4% of its mass. What else changed?
 
-[Watch *Into the Frying Pan*](https://www.youtube.com/watch?v=C9bndMo9qMU) · [Read the Lipids XIX experiment](https://github.com/aljoni/gastronomica/tree/6a712410ecd17d48ebcf6f69a6b5c9adc41b9c0a/research/lipids-xix) · [Examine the volume question in XX](https://github.com/aljoni/gastronomica/tree/c8a9e1a70e81ec42d8f27077b28a5255f0059bbc/research/lipids-xx)
+[Watch *Into the Frying Pan*](https://www.youtube.com/watch?v=C9bndMo9qMU) · [Read the Lipids XIX experiment](https://github.com/aljoni/gastronomica/tree/6a712410ecd17d48ebcf6f69a6b5c9adc41b9c0a/research/lipids-xix) · [Examine the volume question in XX](https://github.com/aljoni/gastronomica/tree/15e7af83fb4d2cc4c378cc5110e0d4206ed1704b/research/lipids-xx)
 
 This is a computational experiment with a synthetic specimen. The result does not establish how commercial butter will behave. **Gastronomica cannot determine food safety.** [Scientific limits](#capabilities-and-limits) · [How to read the evidence](docs/REPRODUCE.md#evidence)
 
@@ -30,7 +30,9 @@ This is a computational experiment with a synthetic specimen. The result does no
 
 Windows and Linux use software graphics. Linux needs glibc, desktop fonts and X11 or XWayland. Leave system protections enabled. See [platform tests and limitations](https://github.com/aljoni/gastronomica/blob/studio-v0.3.0-alpha/studio/release/pan/QA.md) and the [Studio source](https://github.com/aljoni/gastronomica/tree/studio-v0.3.0-alpha/studio).
 
-**Try the film experiment.** Open **Frying pan**. When **Direct** is ready, use **Go to → 180**, choose **Temperature** and press **Play**. At 360 s, compare **Inventory** with the change in height. Rewind to try another intervention. [First six minutes](https://github.com/aljoni/gastronomica/blob/studio-v0.3.0-alpha/studio/release/pan/Start.md) · [What the pan models](https://github.com/aljoni/gastronomica/blob/studio-v0.3.0-alpha/studio/release/pan/SCOPE.md)
+**Reading Studio 0.3.0-alpha.** In the frying pan, **Liquid** shows each cell’s liquid mass fraction. **Inventory** gives the whole specimen. See the [field and scale corrections](docs/ERRATA.md#gs-2026-004) and [updated guides](docs/EDITORIAL.md#studio-guides-and-interface).
+
+**Try the film experiment.** Open **Frying pan**. When **Direct** is ready, use **Go to → 180**, choose **Temperature** and press **Play**. At 360 s, compare **Inventory** with the change in height. Rewind to try another intervention. [First six minutes](https://github.com/aljoni/gastronomica/blob/7f8aff7caa22307a31a63acb4b98a8de881e3577/studio/release/pan/Start.md) · [What the pan models](https://github.com/aljoni/gastronomica/blob/studio-v0.3.0-alpha/studio/release/pan/SCOPE.md)
 
 ## Explore the research
 
@@ -38,12 +40,12 @@ The [research index](docs/RESEARCH.md) follows the project from mixed batches an
 
 | Question | Try it |
 | --- | --- |
-| [XX · What makes a fat melt?](https://github.com/aljoni/gastronomica/tree/c8a9e1a70e81ec42d8f27077b28a5255f0059bbc/research/lipids-xx) | Compare liquid inside a heated column with the amount that actually leaves. |
-| [XXI · What holds a fat together?](https://github.com/aljoni/gastronomica/tree/2a427de123d7bc5fcd380ddd1b60147f146bf259/research/lipids-xxi) | Change when a piston moves. Two specimens can reach the same height yet react differently when the outlet opens. |
+| [XX · What makes a fat melt?](https://github.com/aljoni/gastronomica/tree/15e7af83fb4d2cc4c378cc5110e0d4206ed1704b/research/lipids-xx) | Compare liquid inside a heated column with the amount that actually leaves. |
+| [XXI · What holds a fat together?](https://github.com/aljoni/gastronomica/tree/faa947a59157a64f9e78010c394d3ad0e3a5ee3e/research/lipids-xxi) | Change when a piston moves. Two specimens can reach the same height yet react differently when the outlet opens. |
 
-**[Download both interactive inspectors](https://raw.githubusercontent.com/aljoni/gastronomica/main/docs/Gastronomica-inspectors.zip)** · [Recompute the studies](docs/REPRODUCE.md) · [Publication procedure](docs/PUBLICATION.md)
+**[Download both interactive inspectors · R2](https://raw.githubusercontent.com/aljoni/gastronomica/main/docs/Gastronomica-inspectors-r2.zip)** · [Recompute the studies](docs/REPRODUCE.md) · [Publication procedure](docs/PUBLICATION.md)
 
-Extract the ZIP and open either HTML file in a browser. Each reads recorded observations offline. The research branches contain the solvers and editable inputs. These later experiments are separate from the film and Studio 0.3.0-alpha.
+The [30 December 2026 corrections](docs/ERRATA.md) clarify the labels and preserve the original observations. Extract the ZIP and open either HTML file in a browser. Each reads recorded observations offline. The research branches contain the solvers and editable inputs. These later experiments are separate from the film and Studio 0.3.0-alpha.
 
 ## Build, cite or contribute
 
@@ -55,6 +57,8 @@ Alex Nicholson conceived and directs Gastronomica. OpenAI Codex and ChatGPT cont
 
 <details>
 <summary>Studio · Compare cream timing in Arrangement</summary>
+
+[Watch *Composing a Kitchen*](https://www.youtube.com/watch?v=lUSYr7SVsH4) · [Download the editable Gastronomica Studio experiments](https://github.com/aljoni/gastronomica/releases/download/studio-v0.2.0-alpha/Composing-a-Kitchen-Projects.zip) · [Project guide](https://github.com/aljoni/gastronomica/blob/7f8aff7caa22307a31a63acb4b98a8de881e3577/studio/release/dcw/Projects/README.md)
 
 Open **Explore → Eggs &amp; cream** for the earlier experiment. These illustrations show the original DCW presentation.
 

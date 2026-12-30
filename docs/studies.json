@@ -4,13 +4,21 @@
     "diagram": "Column.svg",
     "title": "What makes a fat melt?",
     "sha256": "a177578d2c95682d56138ed0672964291075df0069b0ab5a2424ca4b7d3fd9f8",
-    "protocol": "Criteria.md"
+    "protocol": "Criteria.md",
+    "r2": {
+      "commit": "15e7af83fb4d2cc4c378cc5110e0d4206ed1704b",
+      "sha256": "ed480ef6f220556f8e8b6f397cfc5ae85c71423d5e5271411321e49e9673802b"
+    }
   },
   "xxi": {
     "commit": "2a427de123d7bc5fcd380ddd1b60147f146bf259",
     "diagram": "Timing.svg",
     "title": "What holds a fat together?",
     "sha256": "eaa439a92c3b0eac6541e661cf83f11e20f3592be6ec0f44494e6f4a45b7798b",
-    "protocol": "Protocol.md"
+    "protocol": "Protocol.md",
+    "r2": {
+      "commit": "faa947a59157a64f9e78010c394d3ad0e3a5ee3e",
+      "sha256": "e732f846de7f9e9d19b8f08d9b4f5de9b8f9d1456f786ed8edd65f14cff1861f"
+    }
   }
 }

@@ -4,6 +4,8 @@ Start with a small, falsifiable question. For example, change the fibre angle in
 
 Use [issues](https://github.com/aljoni/gastronomica/issues) for reproducible problems and proposals. For security concerns use [private reporting](SECURITY.md). Include only contributions you have the right to share under the [Apache License 2.0](LICENSE) for code. Identify any separate terms for other material. Keep privately acquired research data out of commits, issue attachments, logs and screenshots.
 
+See the [scientific errata](docs/ERRATA.md) and [correction procedure](docs/PUBLICATION.md#correct-a-publication) before submitting a correction. Include the original revision and the smallest example that demonstrates the discrepancy.
+
 ## Where a change belongs
 
 | If you are changing… | Start with… |

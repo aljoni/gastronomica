@@ -1,8 +1,8 @@
 # Scientific research index
 
-[Project home](../README.md) · [Reproduce an experiment](REPRODUCE.md) · [Download the offline inspectors](https://raw.githubusercontent.com/aljoni/gastronomica/main/docs/Gastronomica-inspectors.zip) · [Cite a study](REPRODUCE.md#citation)
+[Project home](../README.md) · [Scientific errata](ERRATA.md) · [Editorial changes](EDITORIAL.md) · [Reproduce an experiment](REPRODUCE.md) · [Download the offline inspectors](https://raw.githubusercontent.com/aljoni/gastronomica/main/docs/Gastronomica-inspectors-r2.zip) · [Cite a study](REPRODUCE.md#citation)
 
-**One way through the science.** Start with [the pan](#lipids-xvi-to-xix). Switch off the heater. Liquid keeps arriving outside the specimen. Does its change in height tell us how much escaped? [XX and XXI](#volume-and-confinement) put that interpretation to the test with two different instruments.
+**One way through the science.** Start with [the pan](#lipids-xvi-to-xix). Switch off the heater. Liquid keeps arriving outside the specimen. Does the change in the specimen’s height tell us how much liquid escaped? [XX and XXI](#volume-and-confinement) put that interpretation to the test with two different instruments.
 
 **How to use this index.** Follow each programme in order. Each entry describes a question, the observation and the limit on interpreting it. Use the links under the entry to inspect the publication at the indicated revision. Later experiments can narrow an interpretation while leaving the original calculation available. The absence of independent physical validation matters even when a numerical test passes.
 
@@ -351,17 +351,23 @@ Who carries the load when the pump stops? Both ports read zero gauge pressure at
 
 ### Lipids XVII · The Nature of Fat
 
+**[GS-2026-003](ERRATA.md#gs-2026-003) · 30 December 2026.** Read the radial flow scale as 0–1.6 × mean. [Corrected R2 laboratory](https://raw.githubusercontent.com/aljoni/gastronomica/84072d6b4782db71370fa830fa04c5f61df6d332/research/lipids-xvii/downloads/r2/The-Nature-of-Fat-r2.zip) · [Checksum](https://github.com/aljoni/gastronomica/blob/84072d6b4782db71370fa830fa04c5f61df6d332/research/lipids-xvii/downloads/r2/SHA256SUMS) · [Display test](https://github.com/aljoni/gastronomica/blob/84072d6b4782db71370fa830fa04c5f61df6d332/research/lipids-xvii/Verification.md#r2-display-regression). The study links below preserve the original edition.
+
 Can two devices collect the same amount while supporting different loads? In a clamped gap, only one of two matching delivery histories generates enough pressure force to overcome 5 mN. Both require liquid already in the gap.
 
 [Study and replay](https://github.com/aljoni/gastronomica/blob/6b3fec673ffc15b8fc7a77f56351ce5a5426d79b/research/lipids-xvii/README.md) · [Core](https://github.com/aljoni/gastronomica/blob/6b3fec673ffc15b8fc7a77f56351ce5a5426d79b/engine/core/src/main/java/org/gastronomica/Bridge.java) · [Model](https://github.com/aljoni/gastronomica/blob/6b3fec673ffc15b8fc7a77f56351ce5a5426d79b/research/lipids-xvii/Model.md) · [Checks](https://github.com/aljoni/gastronomica/blob/6b3fec673ffc15b8fc7a77f56351ce5a5426d79b/research/lipids-xvii/Verification.md)
 
 ### Lipids XVIII · Breaking Contact
 
+**[GS-2026-003](ERRATA.md#gs-2026-003) · 30 December 2026.** The radial flow scale ends at 1.6 × mean. [Corrected R2 laboratory](https://raw.githubusercontent.com/aljoni/gastronomica/494283c1cc7b3f5d9ea42a6c191e8540d0f90c12/research/lipids-xviii/downloads/r2/Breaking-Contact-r2.zip) · [Checksum](https://github.com/aljoni/gastronomica/blob/494283c1cc7b3f5d9ea42a6c191e8540d0f90c12/research/lipids-xviii/downloads/r2/SHA256SUMS) · [Display test](https://github.com/aljoni/gastronomica/blob/494283c1cc7b3f5d9ea42a6c191e8540d0f90c12/research/lipids-xviii/Verification.md#r2-display-regression). The study links below preserve the original edition.
+
 Can stored pressure lift a lid? A finite charge lifts a counterbalanced lid about 4.16 µm under a net 5 mN load. A smaller charge reaches the collector without lifting it. The disk starts flooded and the experiment supplies the initial pressure.
 
 [Study and replay](https://github.com/aljoni/gastronomica/blob/01847db7b2be377e8a60c82bac75243a8e33465b/research/lipids-xviii/README.md) · [Core](https://github.com/aljoni/gastronomica/blob/01847db7b2be377e8a60c82bac75243a8e33465b/engine/core/src/main/java/org/gastronomica/Bearing.java) · [Model](https://github.com/aljoni/gastronomica/blob/01847db7b2be377e8a60c82bac75243a8e33465b/research/lipids-xviii/Model.md) · [Checks](https://github.com/aljoni/gastronomica/blob/01847db7b2be377e8a60c82bac75243a8e33465b/research/lipids-xviii/Verification.md)
 
 ### Lipids XIX · Into the Frying Pan
+
+**[GS-2026-004](ERRATA.md#gs-2026-004) · 30 December 2026.** In Studio 0.3.0-alpha the Liquid map shows a cell mass fraction. Use Inventory for the whole specimen. This notice concerns the application display.
 
 The [published film](https://www.youtube.com/watch?v=C9bndMo9qMU) visualises this calculation and its earlier switch-off branch. The later volume and confinement studies use different apparatus.
 
@@ -373,14 +379,32 @@ What continues after switch-off? In Direct, about 70% of the liquid present outs
 
 ### Lipids XX · What makes a fat melt?
 
+**[GS-2026-002](ERRATA.md#gs-2026-002) · 30 December 2026.** Expelled matter carries enthalpy. The bath supplies or removes heat. The links below open R2. The first edition is preserved alongside it.
+
 Height fell in the XIX calculation. Could the cellular inventory still fit? A dense, immobile 900 kg/m³ matrix would overfill some cells even without the convertible material. This rules out that interpretation of the old geometry. In a separate synthetic column, equal-density melting alone leaves the height unchanged. The liquid withdrawal rate here is imposed. Partial cooling can distinguish residues that full cooling cannot.
+
+[Report](https://github.com/aljoni/gastronomica/blob/15e7af83fb4d2cc4c378cc5110e0d4206ed1704b/research/lipids-xx/README.md) · [Guide](https://github.com/aljoni/gastronomica/blob/15e7af83fb4d2cc4c378cc5110e0d4206ed1704b/research/lipids-xx/Guide.md) · [Model](https://github.com/aljoni/gastronomica/blob/15e7af83fb4d2cc4c378cc5110e0d4206ed1704b/research/lipids-xx/Model.md) · [Evidence](https://github.com/aljoni/gastronomica/blob/15e7af83fb4d2cc4c378cc5110e0d4206ed1704b/research/lipids-xx/Evidence.md) · [Criteria](https://github.com/aljoni/gastronomica/blob/15e7af83fb4d2cc4c378cc5110e0d4206ed1704b/research/lipids-xx/Criteria.md) · [Verification](https://github.com/aljoni/gastronomica/blob/15e7af83fb4d2cc4c378cc5110e0d4206ed1704b/research/lipids-xx/Verification.md) · [Reproduce](https://github.com/aljoni/gastronomica/blob/15e7af83fb4d2cc4c378cc5110e0d4206ed1704b/research/lipids-xx/Reproduce.md) · [Inputs](https://github.com/aljoni/gastronomica/blob/15e7af83fb4d2cc4c378cc5110e0d4206ed1704b/research/lipids-xx/Cases.csv) · [Figure](https://github.com/aljoni/gastronomica/blob/15e7af83fb4d2cc4c378cc5110e0d4206ed1704b/research/lipids-xx/figures/Column.svg) · [Core](https://github.com/aljoni/gastronomica/blob/15e7af83fb4d2cc4c378cc5110e0d4206ed1704b/engine/core/src/main/java/org/gastronomica/DenseColumn.java) · [Full study](https://github.com/aljoni/gastronomica/tree/15e7af83fb4d2cc4c378cc5110e0d4206ed1704b/research/lipids-xx)
+
+<details>
+<summary>Original publication and evidence</summary>
 
 [Report](https://github.com/aljoni/gastronomica/blob/c8a9e1a70e81ec42d8f27077b28a5255f0059bbc/research/lipids-xx/README.md) · [Guide](https://github.com/aljoni/gastronomica/blob/c8a9e1a70e81ec42d8f27077b28a5255f0059bbc/research/lipids-xx/Guide.md) · [Model](https://github.com/aljoni/gastronomica/blob/c8a9e1a70e81ec42d8f27077b28a5255f0059bbc/research/lipids-xx/Model.md) · [Evidence](https://github.com/aljoni/gastronomica/blob/c8a9e1a70e81ec42d8f27077b28a5255f0059bbc/research/lipids-xx/Evidence.md) · [Criteria](https://github.com/aljoni/gastronomica/blob/c8a9e1a70e81ec42d8f27077b28a5255f0059bbc/research/lipids-xx/Criteria.md) · [Verification](https://github.com/aljoni/gastronomica/blob/c8a9e1a70e81ec42d8f27077b28a5255f0059bbc/research/lipids-xx/Verification.md) · [Reproduce](https://github.com/aljoni/gastronomica/blob/c8a9e1a70e81ec42d8f27077b28a5255f0059bbc/research/lipids-xx/Reproduce.md) · [Inputs](https://github.com/aljoni/gastronomica/blob/c8a9e1a70e81ec42d8f27077b28a5255f0059bbc/research/lipids-xx/Cases.csv) · [Figure](https://github.com/aljoni/gastronomica/blob/c8a9e1a70e81ec42d8f27077b28a5255f0059bbc/research/lipids-xx/figures/Column.svg) · [Core](https://github.com/aljoni/gastronomica/blob/c8a9e1a70e81ec42d8f27077b28a5255f0059bbc/engine/core/src/main/java/org/gastronomica/DenseColumn.java) · [Full study](https://github.com/aljoni/gastronomica/tree/c8a9e1a70e81ec42d8f27077b28a5255f0059bbc/research/lipids-xx)
 
+</details>
+
 ### Lipids XXI · What holds a fat together?
+
+**[GS-2026-001](ERRATA.md#gs-2026-001) · 30 December 2026.** Closed contains 1.100250 g of liquid at 180 s. Of that, 0.668250 g melted during heating. The links below open R2. The first edition is preserved alongside it.
 
 What happens when a retained liquid shares a load with the surrounding structure? In the matched-stroke control, both columns reach 5.700 mm with 108.000 mg collected. Opening the outlet for 120 s yields another 18.651 or 6.166 mg depending on the loading history. An assumed permanent frame carries stress. A separate receiver test addresses the XX discontinuity. Neither result establishes the formation or failure of a real fat crystal network.
 
+[Report](https://github.com/aljoni/gastronomica/blob/faa947a59157a64f9e78010c394d3ad0e3a5ee3e/research/lipids-xxi/README.md) · [Guide](https://github.com/aljoni/gastronomica/blob/faa947a59157a64f9e78010c394d3ad0e3a5ee3e/research/lipids-xxi/Guide.md) · [Model](https://github.com/aljoni/gastronomica/blob/faa947a59157a64f9e78010c394d3ad0e3a5ee3e/research/lipids-xxi/Model.md) · [Evidence](https://github.com/aljoni/gastronomica/blob/faa947a59157a64f9e78010c394d3ad0e3a5ee3e/research/lipids-xxi/Evidence.md) · [Criteria](https://github.com/aljoni/gastronomica/blob/faa947a59157a64f9e78010c394d3ad0e3a5ee3e/research/lipids-xxi/Protocol.md) · [Verification](https://github.com/aljoni/gastronomica/blob/faa947a59157a64f9e78010c394d3ad0e3a5ee3e/research/lipids-xxi/Verification.md) · [Reproduce](https://github.com/aljoni/gastronomica/blob/faa947a59157a64f9e78010c394d3ad0e3a5ee3e/research/lipids-xxi/Reproduce.md) · [Inputs](https://github.com/aljoni/gastronomica/blob/faa947a59157a64f9e78010c394d3ad0e3a5ee3e/research/lipids-xxi/Cases.csv) · [Figure](https://github.com/aljoni/gastronomica/blob/faa947a59157a64f9e78010c394d3ad0e3a5ee3e/research/lipids-xxi/figures/Timing.svg) · [Core](https://github.com/aljoni/gastronomica/blob/faa947a59157a64f9e78010c394d3ad0e3a5ee3e/engine/core/src/main/java/org/gastronomica/ConfinedBed.java) · [Full study](https://github.com/aljoni/gastronomica/tree/faa947a59157a64f9e78010c394d3ad0e3a5ee3e/research/lipids-xxi)
+
+<details>
+<summary>Original publication and evidence</summary>
+
 [Report](https://github.com/aljoni/gastronomica/blob/2a427de123d7bc5fcd380ddd1b60147f146bf259/research/lipids-xxi/README.md) · [Guide](https://github.com/aljoni/gastronomica/blob/2a427de123d7bc5fcd380ddd1b60147f146bf259/research/lipids-xxi/Guide.md) · [Model](https://github.com/aljoni/gastronomica/blob/2a427de123d7bc5fcd380ddd1b60147f146bf259/research/lipids-xxi/Model.md) · [Evidence](https://github.com/aljoni/gastronomica/blob/2a427de123d7bc5fcd380ddd1b60147f146bf259/research/lipids-xxi/Evidence.md) · [Criteria](https://github.com/aljoni/gastronomica/blob/2a427de123d7bc5fcd380ddd1b60147f146bf259/research/lipids-xxi/Protocol.md) · [Verification](https://github.com/aljoni/gastronomica/blob/2a427de123d7bc5fcd380ddd1b60147f146bf259/research/lipids-xxi/Verification.md) · [Reproduce](https://github.com/aljoni/gastronomica/blob/2a427de123d7bc5fcd380ddd1b60147f146bf259/research/lipids-xxi/Reproduce.md) · [Inputs](https://github.com/aljoni/gastronomica/blob/2a427de123d7bc5fcd380ddd1b60147f146bf259/research/lipids-xxi/Cases.csv) · [Figure](https://github.com/aljoni/gastronomica/blob/2a427de123d7bc5fcd380ddd1b60147f146bf259/research/lipids-xxi/figures/Timing.svg) · [Core](https://github.com/aljoni/gastronomica/blob/2a427de123d7bc5fcd380ddd1b60147f146bf259/engine/core/src/main/java/org/gastronomica/ConfinedBed.java) · [Full study](https://github.com/aljoni/gastronomica/tree/2a427de123d7bc5fcd380ddd1b60147f146bf259/research/lipids-xxi)
+
+</details>
 
 [Back to the index](#scientific-research-index) · [Evidence and reproduction](REPRODUCE.md) · [AI assistance](AI-DEVELOPMENT.md) · [Propose a correction](../CONTRIBUTING.md)

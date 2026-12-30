@@ -54,14 +54,31 @@ def check_local():
         title = item.splitlines()[0]
         require(re.search(r"/(blob|tree)/[0-9a-f]{40}/", item), "Unpinned " + title)
     manifest = json.loads(text("docs/studies.json"))
-    name = "docs/Gastronomica-inspectors.zip"
+    for suffix in ("", "-r2"):
+        check_kit(manifest, suffix, idx)
+    errata = text("docs/ERRATA.md")
+    ids = re.findall(r"^## (GS-[0-9]{4}-[0-9]{3})$", errata, re.M)
+    require(ids and len(ids) == len(set(ids)), "Missing or duplicate correction identifier")
+    require("](docs/ERRATA.md)" in home and "](ERRATA.md)" in idx, "Missing correction register")
+    for code in ids:
+        require(f"ERRATA.md#{code.lower()}" in idx, "Unindexed correction " + code)
+    for md in (idx, home, text("docs/REPRODUCE.md")):
+        require("/docs/Gastronomica-inspectors-r2.zip" in md, "Check default reader edition")
+    compare_observations()
+    print(f"Verified {len(sections)} research entries, release links, citation and offline kit")
+    return home + idx + text("docs/REPRODUCE.md") + text("docs/PUBLICATION.md") + errata + text("docs/EDITORIAL.md")
+
+
+def check_kit(manifest, suffix, idx):
+    name = f"docs/Gastronomica-inspectors{suffix}.zip"
     digest = sha256((ROOT / name).read_bytes()).hexdigest()
-    require(text("docs/inspectors.sha256").strip() == digest + "  " + name, "Offline kit checksum")
+    require(text(f"docs/inspectors{suffix}.sha256").strip() == digest + "  " + name, "Offline kit checksum")
     with zipfile.ZipFile(ROOT / name) as archive:
         require(all(m.file_size <= 16 * 1024 * 1024 for m in archive.infolist()), "Review oversized member")
         expected = {"START.txt", "LICENSE", "NOTICE"}
         for key, spec in manifest.items():
-            sha = spec["commit"]
+            edition = spec["r2"] if suffix else spec
+            sha = edition["commit"]
             require(re.fullmatch("[0-9a-f]{40}", sha), "Study identity")
             base = f"{sha}/research/lipids-{key}/"
             require(f'### Lipids {key.upper()} · {spec["title"]}' in idx, key)
@@ -71,8 +88,9 @@ def check_local():
             require(sha in text("docs/REPRODUCE.md"), "Missing reproduction revision")
             member = "Lipids-" + key.upper() + ".html"
             expected.add(member)
+            require(sha.encode() in archive.read("START.txt"), "Missing study origin")
             data = archive.read(member)
-            require(sha256(data).hexdigest() == spec["sha256"], "Offline inspector " + key)
+            require(sha256(data).hexdigest() == edition["sha256"], "Offline inspector " + key)
             require(b"<script" in data and b"viewport" in data, "Incomplete inspector " + key)
         require(len(expected) == len(archive.namelist()) and expected == set(archive.namelist()), "Kit inventory")
         for member in archive.infolist():
@@ -80,14 +98,30 @@ def check_local():
                     "Review private path in offline archive")
         for filename in ["LICENSE", "NOTICE"]:
             require(archive.read(filename) == (ROOT / filename).read_bytes(), filename)
-    print(f"Verified {len(sections)} research entries, release links, citation and offline kit")
-    return home + idx + text("docs/REPRODUCE.md") + text("docs/PUBLICATION.md")
+
+
+def compare_observations():
+    """The 2026 reader revision must retain the original data byte for byte."""
+    with zipfile.ZipFile(ROOT / "docs/Gastronomica-inspectors.zip") as first, \
+            zipfile.ZipFile(ROOT / "docs/Gastronomica-inspectors-r2.zip") as second:
+        for key, prefix in [("XX", "const [plans,data]="), ("XXI", 'id="records">')]:
+            name = f"Lipids-{key}.html"
+            def payload(kit):
+                encoded = kit.read(name).decode("utf-8").split(prefix, 1)[1]
+                _, end = json.JSONDecoder().raw_decode(encoded)
+                return encoded[:end]
+            require(payload(first) == payload(second), "Changed recorded data in " + name)
 
 
 def history(source):
     # Resolve every repository path locally. Network access is unnecessary in a full clone.
     paths = set()
     for url in links(source):
+        if url.startswith(REPO + "/commit/"):
+            commit = url.rsplit("/", 1)[-1]
+            require(re.fullmatch("[a-f0-9]{40}", commit), "Unpinned commit " + url)
+            git("cat-file", "-e", commit + "^{commit}")
+            continue
         if url.startswith(REPO + "/blob/") or url.startswith(REPO + "/tree/"):
             ref, path = url[len(REPO):].split("/", 3)[2:]
         elif url.startswith("https://raw.githubusercontent.com/aljoni/gastronomica/"):
@@ -97,12 +131,16 @@ def history(source):
                 continue
         else:
             continue
-        require(re.fullmatch(r"[0-9a-f]{40}|studio-v[0-9.]+-alpha", ref), "Review reference " + ref)
+        require(re.fullmatch(r"[0-9a-f]{40}|studio-v[0-9.]+(?:-alpha)?", ref), "Review reference " + ref)
         paths.add((ref, unquote(path)))
     for ref, path in sorted(paths):
         name, _, fragment = path.partition("#")
         git("cat-file", "-e", ref + ":" + name)
-        if fragment:
+        if re.fullmatch(r"L[0-9]+(?:-L[0-9]+)?", fragment):
+            count = len(subprocess.check_output(["git", "show", ref + ":" + name], cwd=ROOT).splitlines())
+            bounds = [int(n) for n in re.findall(r"[0-9]+", fragment)]
+            require(1 <= bounds[0] <= bounds[-1] <= count, "Bad line range " + path)
+        elif fragment:
             titles = re.findall(r"^#+ (.+)$", git("show", ref + ":" + name), re.M)
             require(fragment in [re.sub(r"[^\w -]", "", t.lower()).replace(" ", "-") for t in titles], path)
     refs = git("for-each-ref", "--format=%(refname:short)", "refs/remotes/origin").splitlines()
@@ -112,6 +150,7 @@ def history(source):
             prefix = "Lipids" if m[1] == "lipids" else "British Kitchen"
             require(f"### {prefix} {m[2].upper()} · " in source, "Unindexed " + ref)
     subprocess.run(["python3", "-IB", "tools/offline.py"], check=True, cwd=ROOT)
+    subprocess.run(["python3", "-IB", "tools/offline.py", "--original"], check=True, cwd=ROOT)
     print(f"Verified {len(paths)} distinct Git destinations in the publication guides")
 
 

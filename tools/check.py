@@ -97,6 +97,9 @@ def markdown(files):
     print(f"Checked {len(texts)} documents, {count} local references, {len(media)} gallery assets and Java example")
 
 
+KITS = {"docs/Gastronomica-inspectors.zip", "docs/Gastronomica-inspectors-r2.zip"}
+
+
 def main():
     os.chdir(ROOT)
     files = inventory()
@@ -105,10 +108,10 @@ def main():
         p = Path(name)
         check(p.is_file() and not p.is_symlink(), f"Expected regular file {name}")
         check(p.suffix != ".jar" or name in PINS, f"Unreviewed JAR {name}")
-        check((name == "docs/Gastronomica-inspectors.zip" or p.suffix != ".zip")
+        check((name in KITS or p.suffix != ".zip")
               and p.suffix not in {".class", ".pkg", ".dmg", ".pem", ".key", ".p12", ".log", ".mp4"}
               and not p.name.startswith(".env") and "build" not in p.parts, f"Review unexpected file {name}")
-        if p.suffix not in MAGIC and name not in PINS and name != "docs/Gastronomica-inspectors.zip":
+        if p.suffix not in MAGIC and name not in PINS and name not in KITS:
             check(not re.search(rb"/(?:Users|home|Volumes)/[^/\s]+/|[A-Z]:\\Users\\", p.read_bytes()),
                   f"Review user path in {name}")
     verify_pins(files)

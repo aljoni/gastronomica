@@ -35,14 +35,25 @@ python3 -IB tools/publication.py --history --releases
 
 The existing [verification workflow](../.github/workflows/verify.yml) runs the local checks on Linux. They check links and headings, pinned inputs, common private paths, study sequence, the Core version in the citation, download labels and the exact offline archive inventory. When extending a programme, update the expected series in [publication.py](../tools/publication.py). The full-history option resolves catalogue links in Git, compares the offline files to their source and checks for unindexed numbered research branches. Review new programme names manually. The release option makes read-only requests for public GitHub metadata. Neither option posts files, publishes a branch or authorises a release.
 
+## Correct a publication
+
+1. Reproduce the discrepancy at the original revision. Keep the original records, failed cases, releases, tags and downloads intact. Record the case, time, units and implicated viewers or documents. Check the actual output as well as source strings.
+2. Separate changes in calculation, interpretation and display. A possible solver defect needs its own investigation before changing results. Preserve the original protocol and report whether any conclusion changes. Group routine navigation, grammar and copy edits in [editorial changes](EDITORIAL.md).
+3. For consequential corrections reserve the next unused `GS-YYYY-NNN` heading in [scientific errata](ERRATA.md). Keep it stable. Record date, affected versions and locations, old and revised meaning, evidence, consequences for results and interpretation, remaining affected copies, tests and permanent links to the original and corrective publications. Link the entry from the study in [the index](RESEARCH.md) and from a dated notice in the maintained material.
+4. Regenerate derived readers from the corrected source. Give corrected downloads distinct filenames, digests and edition labels. For visual changes test fractional limits, legends against numerical probes, clipping and representative viewport sizes. Compare recorded data and historical reference digests separately from presentation bytes. For applications distinguish maintenance source from qualified packages.
+5. Follow the publication procedure above, including explicit authorisation, independent review, inspection of the exact staged files and extracted archives, preservation and anonymous verification. Include this record in the check before reusing a figure or field in a future presentation. Only associate a film correction with a verified on-screen or published discrepancy. Give the title, link, timestamp or section, original wording, correction and impact. Preserve the film.
+
 ## Maintain the offline kit
 
-For a study with a self-contained reader, reproduce the HTML and compare it to the committed reader. Enter the public commit, title, protocol filename, figure and reader SHA-256 in [studies.json](studies.json). Use [offline.py](../tools/offline.py) to assemble the archive in a new location. Review all extracted members before updating the tracked ZIP and checksum.
+[studies.json](studies.json) pins each original reader and its R2 counterpart. From a full clone, compare the tracked archives against their respective public source files. To rebuild both in a new location run
 
 ```sh
 out=$(mktemp -d)
-python3 -IB tools/offline.py --write "$out/inspectors.zip"
-unzip -l "$out/inspectors.zip"
+python3 -IB tools/offline.py --original --write "$out/first.zip"
+python3 -IB tools/offline.py --write "$out/r2.zip"
+unzip -l "$out/r2.zip"
+shasum -a 256 -c docs/inspectors.sha256
+shasum -a 256 -c docs/inspectors-r2.sha256
 ```
 
-After review, copy the new kit to `docs/Gastronomica-inspectors.zip`, run `shasum -a 256 docs/Gastronomica-inspectors.zip > docs/inspectors.sha256` and repeat both catalogue checks. Compression-library differences can change ZIP bytes. The comparison checks decompressed files against the originals. Inspect each reader offline with a keyboard and small and large viewports. Ensure the reader identifies the experiment, quantities, units and any interpolation. Keep scientific restart states separate from reader snapshots.
+The two checksum files verify the distributed ZIPs. Compression-library versions can affect regenerated ZIP bytes. The builder verifies the extracted bytes against the pinned readers. The publication check also compares the original and R2 observation payloads directly. For a new edition extend the manifest, versioned filenames, reviewed ZIP list and tests together. Retain previous downloads and digests. Check both readers offline with a keyboard at small and large viewport sizes. Keep restart states separate from reader snapshots.

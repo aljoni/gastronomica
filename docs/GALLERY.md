@@ -45,7 +45,7 @@ The coupled strip turns at 120 simulated seconds. Orange denotes supported regio
 
 ## Baking and cooling
 
-Lab 0.4.0 · Apple Silicon · [Replay the 41 minute session](../labs/macos/examples/bake-cool.json). The oven clock leads the specimen by 60 s. The 300 g preparation includes a separate hour of proof before the loading event. Images use the installed native client, without painted overlays.
+Lab 0.4.0 · Apple Silicon · [Replay the 41-minute session](../labs/macos/examples/bake-cool.json). The oven clock leads the specimen by 60 s. The 300 g preparation includes a separate hour of proof before the loading event. Images use the installed native client, without painted overlays.
 
 | Empty at 210 °C | At insertion |
 |---|---|
@@ -101,7 +101,7 @@ The pan stays at 184 °C. Thin and thick regions heat at different rates. Optica
 
 | Initially flat | Immediately after turning at 120 s |
 |---|---|
-| ![Initial strip geometry on a 170 degree plate](media/bacon-start.jpg) | ![Lifted ends after first inversion](media/bacon-lift.jpg) |
+| ![Initial strip geometry on a plate at 170 °C](media/bacon-start.jpg) | ![Lifted ends after first inversion](media/bacon-lift.jpg) |
 
 | Before the turn | After the turn |
 |---|---|
