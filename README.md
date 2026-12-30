@@ -6,7 +6,7 @@
 
 Can a finite liquid charge lift its own container? Start with the same heating history, change the temperature at three seconds and follow pressure, heat and displacement separately. The calculation starts flooded. Entry into dry contact is a separate experiment.
 
-**[Download the offline source lab](https://raw.githubusercontent.com/aljoni/gastronomica/research/lipids-xviii/research/lipids-xviii/downloads/Breaking-Contact.zip)** · [Start](research/lipids-xviii/lab/Guide.md) · [Ten fats](research/lipids-xviii/origin/README.md) · [What remains uncertain](research/lipids-xviii/Questions.md)
+**[Download the R2 offline source lab](https://raw.githubusercontent.com/aljoni/gastronomica/research/lipids-xviii/research/lipids-xviii/downloads/r2/Breaking-Contact-r2.zip)** · [R2 checksum](research/lipids-xviii/downloads/r2/SHA256SUMS) · [GS-2026-003](https://github.com/aljoni/gastronomica/blob/main/docs/ERRATA.md#gs-2026-003) (30 December 2026, RATE legend) · [Start](research/lipids-xviii/lab/Guide.md) · [Ten fats](research/lipids-xviii/origin/README.md) · [What remains uncertain](research/lipids-xviii/Questions.md)
 
 ## [Lipids XVII · The Nature of Fat](research/lipids-xvii/README.md)
 

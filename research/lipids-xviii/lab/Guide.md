@@ -1,5 +1,10 @@
 # Breaking Contact • offline desk
 
+**30 December 2026 · R2 · [GS-2026-003](https://github.com/aljoni/gastronomica/blob/main/docs/ERRATA.md#gs-2026-003)**
+The [original RATE legend](https://github.com/aljoni/gastronomica/blob/01847db7b2be377e8a60c82bac75243a8e33465b/research/lipids-xviii/lab/LiftView.java#L181) rounded the upper limit to 2 × mean. The colour scale has always saturated at **1.6 × mean**. The calculation, probe values and conclusions are unchanged.
+
+RATE compares each equal-thickness layer’s radial flow density with the depth mean. Halfway along the scale means 0.8 × mean. Read the probe for values at or beyond saturation. The display shows zero for zero outlet flow. The number after the time is the observation tick, starting at zero. One tick spans 0.05 s.
+
 Use JDK 21. Extract the archive before opening Explore.cmd on Windows or running `sh Explore.command` in this directory on macOS or Linux. No network, build service or installed Studio required. This is experimental research. Only macOS has been exercised here.
 
 **Watch the gold stops.** The gap is already full. A finite internal chamber starts at 100 Pa gauge. Heating a separate synthetic insert opens paths from that chamber. Try Play, pause near 3 s and switch between SECTION, PROFILE and BELOW. Pressure selects a radial ring. Heat and viscosity select depth layers, with zero nearest the base. Drag to adjust projection and use the wheel to zoom. Vertical ×72 applies only to the liquid gap and corresponding separation. Supports are schematic. Yaw rotates a reference mark on the axisymmetric base. The upper coloured half-disc is a cutaway field. The map is diagnostic with saturated endpoints, never optical prediction. Pressure runs from navy through teal to cream, heat from indigo through orange to cream. Read the numeric probe for values outside the key.

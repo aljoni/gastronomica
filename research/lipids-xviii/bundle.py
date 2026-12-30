@@ -15,7 +15,7 @@ for path in sorted((here/'lab').glob('Lift*.java')):
 files['source/Bridge.java']=(root/'engine/core/src/main/java/org/gastronomica/Bridge.java').read_bytes()
 files['source/Bearing.java']=(root/'engine/core/src/main/java/org/gastronomica/Bearing.java').read_bytes()
 files['SHA256SUMS']=''.join(sha(files[k])+'  '+k+'\n' for k in sorted(files)).encode()
-dest=out/'Breaking-Contact.zip'
+dest=out/'Breaking-Contact-r2.zip'
 with zipfile.ZipFile(dest,'x') as archive:
     for k in sorted(files):
         z=zipfile.ZipInfo(k,(2000,1,1,0,0,0))

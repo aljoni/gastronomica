@@ -1,5 +1,22 @@
 # Qualification • what holds up
 
+**30 December 2026 · R2 · [GS-2026-003](https://github.com/aljoni/gastronomica/blob/main/docs/ERRATA.md#gs-2026-003)**
+The [original RATE legend](https://github.com/aljoni/gastronomica/blob/01847db7b2be377e8a60c82bac75243a8e33465b/research/lipids-xviii/lab/LiftView.java#L181) rounded the upper limit to 2 × mean. The colour scale has always saturated at **1.6 × mean**. The calculation, probe values and conclusions are unchanged.
+
+## R2 display regression
+
+The key and probe could overlap. R2 reserves separate space for them, marks the observation tick explicitly and displays the graph duration to 0.01 s so that a final 0.05 s interval remains visible. Historical plates and the [original verification record](https://github.com/aljoni/gastronomica/blob/01847db7b2be377e8a60c82bac75243a8e33465b/research/lipids-xviii/Verification.md) remain available. Regenerating a plate with R2 changes its typography.
+
+The [desk test](lab/LiftDeskTest.java) checks the actual rendered key and probe against expected text, verifies the colours at the endpoints and tests fractional and integer labels. For initially uniform viscosity and nonzero radial flow, the analytical profile divided by its depth mean is 6z(1−z) for normalised height z. The test integrates this over each layer and checks the displayed field before rounding. At 3.00 s (tick 60), the Return profile at layer 10 reads 1.49 × mean to two decimals in both editions. Use the [reproduction instructions](README.md) and check the unchanged [numerical hashes](results.sha256).
+
+To see this example after the full run, set `out` to its output directory. From this investigation’s directory, use a fresh shot file and output image.
+
+```sh
+printf '%s\n' '0 60 PROFILE RATE 0 24 1 10 Radial flow density' '1 60 PROFILE RATE 0 24 1 10 End' > "$out/Rate.mshot"
+java -Djava.awt.headless=true -cp "$out/classes" org.gastronomica.research.LiftPlate \
+  "$out/Return/history.lift" "$out/Rate.mshot" 1920 0 "$out/Rate.png"
+```
+
 [Acceptance checks](Criteria.md) · [Model](Model.md) · [Numerical sweep](Sweep.csv) · [Joint refinement](Response.csv) · [Independent references](Continuous.csv) · [Reproduction hashes](results.sha256)
 
 These are original computed results. No physical apparatus was built, no physical coefficients were calibrated and no real material was validated. Timing is wall time on one Apple Silicon M2 Max during development. Floating-point and rendering differences between machines remain possible. Preserve the original records when investigating a disagreement.

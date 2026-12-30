@@ -42,6 +42,13 @@ public final class LiftView {
     static void label(Graphics2D g,String s,int x,int y,int size,Color c){
         g.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,size));g.setColor(c);g.drawString(s,x,y);
     }
+    static String endpoint(double v){
+        return java.math.BigDecimal.valueOf(v).stripTrailingZeros().toPlainString();
+    }
+    static void fit(Graphics2D g,String s,int x,int y,int size,Color c,int width){
+        while(size>1&&g.getFontMetrics(new Font(Font.SANS_SERIF,Font.PLAIN,size)).stringWidth(s)>width)size--;
+        label(g,s,x,y,size,c);
+    }
     static void line(Graphics2D g,int x,int y,int u,int v,Color c){g.setColor(c);g.drawLine(x,y,u,v);}
     static double value(State s,Rig r,Field f,int i,Map m){
         return switch(m){
@@ -146,7 +153,7 @@ public final class LiftView {
         fig.clipRect(26,230,1168,650);scene(fig,r,s,f,c,cell);fig.dispose();
         label(g,"G A S T R O N O M I C A     /     X V I I I           F I N I T E    S U P P L Y      •      "+c.mode,72,72,24,AQUA);
         g.setFont(new Font(Font.SERIF,Font.PLAIN,68));g.setColor(TEXT);g.drawString("Breaking Contact",70,153);
-        label(g,fmt("%06.2f s   /   %d",k*.05,k),878,150,33,TEXT);
+        fit(g,fmt("%.2f s  /  tick %d",k*.05,k),808,150,33,TEXT,392);
         line(g,1220,58,1220,919,new Color(0x324559));
         label(g,fmt("Stop %.0f µm       /       force on stops %.3f mN       /       film %.2f °C",r.stop()*1e6,f.rail()*1e3,s.mean()),76,216,24,MUTE);
         int x=1282;
@@ -172,14 +179,15 @@ public final class LiftView {
         g.setColor(GOLD);g.setStroke(new BasicStroke(4));g.draw(trace);
         g.fill(new Ellipse2D.Double(trace.getCurrentPoint().getX()-6,trace.getCurrentPoint().getY()-6,12,12));
         label(g,fmt("0 s     •     gap %.2f µm",s.gap()*1e6),x,807,25,MUTE);
-        label(g,fmt("%.1f s",j.end()*.05),x+409,807,25,MUTE);
+        fit(g,fmt("%.2f s",j.end()*.05),x+365,807,25,MUTE,160);
         label(g,fmt("%d rings    /    %d layers    /    ≤ %.3g ms",r.rings(),r.n(),50./j.plan().sub()),x,875,25,MUTE);
         Map m=c.field;
-        for(int i=0;i<380;i++){
-            g.setColor(ramp(m.low+(m.high-m.low)*i/379,m));g.fillRect(77+i,897,1,13);
+        int bar=m==Map.RATE||m==Map.LOSS?260:380;
+        for(int i=0;i<bar;i++){
+            g.setColor(ramp(m.low+(m.high-m.low)*i/(bar-1),m));g.fillRect(77+i,897,1,13);
         }
-        label(g,fmt("%s   %.0f – %.0f %s",m.title,m.low,m.high,m.unit),476,912,25,TEXT);
-        label(g,fmt("%s %d    %.2f %s",m==Map.PRESSURE?"Ring":"Layer",cell,value(s,r,f,cell,m),m.unit),877,912,25,GOLD);
+        fit(g,fmt("%s   %s–%s %s",m.title,endpoint(m.low),endpoint(m.high),m.unit),96+bar,912,25,TEXT,760-bar);
+        fit(g,fmt("%s %d    %.2f %s",m==Map.PRESSURE?"Ring":"Layer",cell,value(s,r,f,cell,m),m.unit),877,912,25,GOLD,330);
         label(g,note,73,983,min(34,2620/max(1,note.length())),TEXT);
         label(g,(c.mode==Mode.BELOW?"Through base":"Vertical ×72")+"     /     diagnostic colours    •    10 mm radius   •   primed    •    no capillary traction    •    synthetic, unvalidated",75,1040,24,MUTE);
     }

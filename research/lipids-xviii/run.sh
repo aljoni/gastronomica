@@ -38,9 +38,9 @@ python3 -IB bundle.py "$out"
 python3 -IB - "$out" <<'PY'
 import sys,zipfile
 def kit(p):
-    with zipfile.ZipFile(p+'/Breaking-Contact.zip') as z:
+    with zipfile.ZipFile(p+'/Breaking-Contact-r2.zip') as z:
         return {k:z.read(k) for k in z.namelist()}
-if kit('downloads')!=kit(sys.argv[1]):raise ValueError('Different offline kit')
+if kit('downloads/r2')!=kit(sys.argv[1]):raise ValueError('Different offline kit')
 PY
 sh edge/test.sh
 sh trace/test.sh

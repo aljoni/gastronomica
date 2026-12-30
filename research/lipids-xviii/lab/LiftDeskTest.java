@@ -21,7 +21,52 @@ public final class LiftDeskTest {
         }
         throw new AssertionError("Timed out");
     }
+    // A uniform initial temperature gives a parabolic profile, 6z(1−z) in mean units.
+    static double integral(double z){return z*z*(3-2*z);}
+    static void checkRate(){
+        var j=run(parse(PULSE.replace("THERMAL","OPEN")),null,0,0,k->{});
+        var r=j.plan().rig();
+        var f=j.field(0);
+        Map m=Map.RATE;
+        check(m.low==0&&m.high==1.6);
+        for(int i=0;i<r.n();i++){
+            double expected=r.n()*(integral((i+1.)/r.n())-integral((double)i/r.n()));
+            check(Math.abs(value(j.s(0),r,f,i,m)-expected)<1e-12);
+        }
+        check(ramp(.8,m).getRGB()==new java.awt.Color(RAMP[2]).getRGB());
+        check(ramp(1.6,m).equals(ramp(2,m))&&!ramp(1.5,m).equals(ramp(1.6,m)));
+
+        // Check the text actually painted, using the local font for both masks.
+        BufferedImage panel=new BufferedImage(1920,1080,BufferedImage.TYPE_INT_RGB);
+        var g=panel.createGraphics();
+        paint(g,1920,1080,j,0,new Camera(Mode.PROFILE,m,0,24,1,0),"");
+        g.dispose();
+        BufferedImage key=new BufferedImage(1920,40,BufferedImage.TYPE_INT_RGB);
+        g=key.createGraphics();
+        g.setRenderingHint(java.awt.RenderingHints.KEY_TEXT_ANTIALIASING,java.awt.RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        fit(g,"Radial flow density   0–1.6 × mean",356,27,25,TEXT,500);
+        fit(g,fmt("Layer 0    %.2f × mean",r.n()*integral(1./r.n())),877,27,25,GOLD,330);
+        g.dispose();
+        int ink=0;
+        for(int y=0;y<40;y++)for(int x=350;x<1210;x++){
+            int pixel=key.getRGB(x,y);
+            int actual=panel.getRGB(x,885+y);
+            if(pixel==TEXT.getRGB()||pixel==GOLD.getRGB())ink++;
+            if((pixel==TEXT.getRGB())!=(actual==TEXT.getRGB())||(pixel==GOLD.getRGB())!=(actual==GOLD.getRGB()))
+                throw new AssertionError("RATE legend or probe mismatch");
+        }
+        check(ink>100);
+        check(panel.getRGB(77,903)==ramp(0,m).getRGB());
+        check(panel.getRGB(336,903)==ramp(1.6,m).getRGB());
+        check(endpoint(-.125).equals("-0.125")&&endpoint(3).equals("3"));
+        for(Map field:Map.values()){
+            check(Double.parseDouble(endpoint(field.low))==field.low);
+            check(Double.parseDouble(endpoint(field.high))==field.high);
+        }
+        System.out.println("PASS scale endpoints, RATE colours, rendered key and parabolic layer means");
+    }
     public static void main(String[] args)throws Exception{
+        checkRate();
         Path out=Files.createDirectory(Path.of(args[0]));
         ui(()->lab=new LiftLab(null));ready();
         Journal first=lab.current;

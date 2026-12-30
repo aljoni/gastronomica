@@ -1,4 +1,5 @@
 Gastronomica    /    XVIII    /    Breaking Contact
+Revision 2, 30 December 2026. RATE spans 0–1.6 × mean. See Guide.md for GS-2026-003.
 Extract all files. Use a desktop JDK 21 with javac.
 On Mac or Linux run sh Explore.command from this directory. On Windows use Explore.cmd.
 Try Cool at 3 s, then Play. Compare the gaps and remaining charges at 7 s. See Guide.md for evidence and units.

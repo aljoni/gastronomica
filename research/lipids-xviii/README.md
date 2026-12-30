@@ -1,10 +1,13 @@
 # Lipids XVIII · Breaking Contact
 
+**30 December 2026 · R2 · [GS-2026-003](https://github.com/aljoni/gastronomica/blob/main/docs/ERRATA.md#gs-2026-003)**
+The [original RATE legend](https://github.com/aljoni/gastronomica/blob/01847db7b2be377e8a60c82bac75243a8e33465b/research/lipids-xviii/lab/LiftView.java#L181) rounded the upper limit to 2 × mean. The colour scale has always saturated at **1.6 × mean**. The calculation, probe values and conclusions are unchanged. The original plate below shows gauge pressure, so its key is unaffected. [Original kit](https://github.com/aljoni/gastronomica/blob/01847db7b2be377e8a60c82bac75243a8e33465b/research/lipids-xviii/downloads/Breaking-Contact.zip) · [Original checksum](downloads/SHA256SUMS).
+
 **Can a finite liquid charge lift its own container?** Yes for a prefilled, counterbalanced disk with stored pressure. Under a net 5 mN load the synthetic lid clears its stops by about **4.16 µm** and returns. A smaller charge supplies the collector without ever lifting the lid. Heating changes access to stored liquid. None of the results shows that melting alone creates pressure.
 
 [![Gauge pressure in the flooded disk at 3 seconds](plates/Probe.png)](plates/Probe.png)
 
-[**Download the offline laboratory**](https://raw.githubusercontent.com/aljoni/gastronomica/research/lipids-xviii/research/lipids-xviii/downloads/Breaking-Contact.zip) · [Checksum](downloads/SHA256SUMS) · [Controls and field guide](lab/Guide.md) · [Thirty answers and open questions](Questions.md)
+[**Download the R2 offline laboratory**](https://raw.githubusercontent.com/aljoni/gastronomica/research/lipids-xviii/research/lipids-xviii/downloads/r2/Breaking-Contact-r2.zip) · [R2 checksum](downloads/r2/SHA256SUMS) · [Controls and field guide](lab/Guide.md) · [Thirty answers and open questions](Questions.md)
 
 Extract the whole source kit. With a desktop JDK 21, run `sh Explore.command` from its folder on macOS or Linux, or Explore.cmd on Windows. Try **Cool at 3 s**, then play and pause at 7 s. The heated reference is back on the stops while the cooler branch is still above them. Switch to BELOW for a ring probe, PROFILE for depth temperatures. Use Apparatus to change a property, Raw for stage timing and Branch to keep an earlier calculation intact. This independent research tool requires no Studio installation. There is no application binary or cinematic project in the kit.
 
