@@ -1,5 +1,7 @@
 # Lipids XXI · What holds a fat together?
 
+> **Correction · 30 December 2026** — The guide now separates liquid already present from material melted during heating. The reader labels liquid inventory separately from mobility. Calculations and conclusions are unchanged. [Original wording](https://github.com/aljoni/gastronomica/blob/2a427de123d7bc5fcd380ddd1b60147f146bf259/research/lipids-xxi/README.md) · [GS-2026-001](https://github.com/aljoni/gastronomica/blob/main/docs/ERRATA.md#gs-2026-001)
+
 **The amount of crystal is only part of the answer.** Crystals can form a connected network that carries stress. Their arrangement and the strength of their contacts matter. Liquid can carry part of the load through pressure, even while a network is weak. Whether that liquid can leave depends on routes through the network, driving pressure and the receiver. A hardness test, a thermal scan and a collection vessel observe different parts of this process.
 
 The new Gastronomica Core experiment asks a narrower question. Can we calculate where the mass fits, what carries the load and what crosses the filter, without prescribing a withdrawal rate? In a saturated, laterally confined synthetic bed, **yes**. We impose load or piston speed, heat through the base and calculate each exchange. The pressure-driven trials prescribe no discharge history. The speed trials deliberately prescribe volume change. The permanent frame is an assumption. Its emergence from crystals, connectivity, disappearance and subsequent rebuilding remain open science.
@@ -28,14 +30,14 @@ The illustrated 16-layer experiment begins at 15 °C in a 6 mm cylinder of secti
 | Cooled and unloaded to 1 kPa | 540 | 393.13 | 96.79 | 5.7311 | 15.761 |
 | Reheated and reloaded | 720 | 1011.98 | 152.92 | 5.5752 | 31.698 |
 
-Through the cooling interval the outlet stays available, yet collection stops. The remaining liquid pressure at the outlet is below ambient. Material continues to redistribute internally. Reheating and reloading restore a driving pressure. Already mobile carrier can leave before either transition. With no initial carrier, the first nonzero delivery appears in the step ending at 4.6875 s on this grid. No microscopic onset time is inferred.
+Through the cooling interval the outlet stays available, yet collection stops. The remaining liquid pressure at the outlet is below ambient. Material continues to redistribute internally. Reheating and reloading restore a driving pressure. In Reference, the carrier is liquid from the start and can leave before either transition. With no initial carrier, the first nonzero delivery appears in the step ending at 4.6875 s on this grid. No microscopic onset time is inferred.
 
-[The recorded samples](reference/samples.csv) separate these mechanisms. The controls below change one feature of the reference unless indicated.
+[The recorded samples](reference/samples.csv) separate these mechanisms. For example, Closed and NoPath each contain 1,100.25 mg of liquid at 180 s. This includes 432 mg of carrier present at the start. Neither delivers any liquid. Closed seals the outlet, whereas NoPath keeps it open and sets hydraulic mobility to zero. The controls below change one feature of the reference unless indicated.
 
 | At 720 s, 16 layers and 16 steps/s | Collected mg | What changes |
 |---|---:|---|
 | Reference | 152.916 | Bath 46 → 12 → 46 °C, gauge load 4 → 1 → 4 kPa |
-| Closed, no load or zero mobility | 0 for each | Three distinct ways to prevent flow |
+| Closed, no load or zero mobility | 0 for each | Three distinct ways to prevent discharge |
 | 15 °C bath throughout | 53.034 | Only the carrier leaves |
 | Elastic frame | 129.459 | No permanent set |
 | Fixed 5.5 kPa yield threshold | 129.459 | No yielding reached, indistinguishable from elastic response |

@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'">
 <title>Confined bed · Gastronomica XXI</title>
 <style>
-:root{--ink:#1e322e;--dim:#536761;--line:#d8ded4;--bg:#f2f2eb;--panel:#fffefa;--a:#006860;--b:#b54118;--paper:#e7ede5;--mobile:#16766c;--crystal:#b4c5be;--lost:#ce6532}
+:root{--ink:#1e322e;--dim:#536761;--line:#d8ded4;--bg:#f2f2eb;--panel:#fffefa;--a:#006860;--b:#b54118;--paper:#e7ede5;--liquid:#16766c;--crystal:#b4c5be;--lost:#ce6532}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
 main,header{width:min(1180px,95%);margin:auto}
@@ -193,7 +193,8 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;paddin
     <h1>Inside a confined bed</h1>
     <p class="sub">Follow heat, compaction and oil release through 16 moving layers.</p>
   </div><div id="counts" class="note"></div></div>
-  <noscript>This interactive study needs JavaScript enabled. All measurements are embedded in this file.</noscript>
+  <p class="note">Correction · 30 December 2026 · Liquid includes any carrier already present. Even a liquid-filled layer can have zero hydraulic mobility. <a href="https://github.com/aljoni/gastronomica/blob/2a427de123d7bc5fcd380ddd1b60147f146bf259/research/lipids-xxi/Inspect.html">Original reader</a> · <a href="https://github.com/aljoni/gastronomica/blob/main/docs/ERRATA.md#gs-2026-001">GS-2026-001</a></p>
+  <noscript>This interactive study needs JavaScript enabled. All calculated observations are embedded in this file.</noscript>
   <section class="controls" aria-label="Compared cases">
     <label class="pick"><span class="tag">1</span><select id="left" aria-label="First case"></select><small id="note1"></small></label>
     <button id="swap" aria-label="Swap cases" title="Swap cases">⇄</button>
@@ -238,10 +239,10 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;paddin
   </section>
   <article id="inventory">
     <div class="heading"><h2>Where the lipid is</h2>
-      <div class="legend"><span><i class="dot" style="background:var(--mobile)"></i>Mobile</span><span><i class="dot" style="background:var(--crystal)"></i>Crystalline</span><span><i class="dot" style="background:var(--lost)"></i>Expelled</span></div>
+      <div class="legend"><span><i class="dot" style="background:var(--liquid)"></i>Liquid</span><span><i class="dot" style="background:var(--crystal)"></i>Crystalline</span><span><i class="dot" style="background:var(--lost)"></i>Expelled</span></div>
     </div>
     <div id="mass" class="ledger"></div>
-    <p class="note">All masses in mg. Retained combines mobile and crystalline lipid. Each bar spans the initial 1,404 mg of lipid and excludes the 840 mg frame.</p>
+    <p class="note">All masses in mg. Retained = liquid + crystalline lipid. Liquid includes carrier oil and molten A and B, whether or not they can flow. Each bar spans the initial 1,404 mg of lipid and excludes the 840 mg frame.</p>
   </article>
   <section class="split">
     <article>
@@ -262,7 +263,7 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;paddin
       <p><strong>Recorded states only</strong>Points pair the same second in both whole-bed histories and both layer records. Lines connect samples for orientation. Seek with the slider, arrows or plot. Playback advances one saved state at a time, including the extra observations at 181 and 541 s when available.</p>
       <p><strong>Boundary timing</strong>The temperature and load shown at each nonzero time describe the step just completed. In the reference run the bath changes from 46 to 12 °C after 180 s, then returns to 46 °C after 540 s. Load follows 4, 1 and 4 kPa. At 0 s the bed is unforced. In speed-controlled runs load is a response.</p>
       <p><strong>Material coordinates</strong>Layer numbers track frame material as it compacts. Thicknesses share a vertical scale. Width is schematic. The section is fixed at 400 mm², the piston insulated and the lower outlet one-way when open. Mean temperature and mean set use equal layer weights. Set is the permanent part of compressive strain.</p>
-      <p><strong>Phase and pressure</strong>The carrier stays mobile. A melts at 22 °C and B at 30 °C. A partially melted band can stay at its transition temperature. Mobile fraction uses current bulk volume. Pressure is relative to ambient. Negative gauge pressure does not draw liquid back through the receiver.</p>
+      <p><strong>Phase and pressure</strong>The carrier stays liquid. In No path, hydraulic mobility is zero. A melts at 22 °C and B at 30 °C. A partially melted band can stay at its transition temperature. Liquid volume fraction uses the current bulk volume of the layer. Pressure is relative to ambient. Negative gauge pressure does not draw liquid back through the receiver.</p>
       <p><strong>Interpretation limits</strong>These are synthetic calculations with a saturated frame, equal lipid densities and no gas, gravity, capillarity or phase expansion. Height loss follows discharged volume by construction. The bulk totals stabilised on finer grids. Local transition fractions failed the resolution test even at 256 layers. The 16 layers here are for exploration. Liquid in a layer may have no open path to the receiver.</p>
       <p id="stopInfo"></p>
     </div>
@@ -285,14 +286,14 @@ const option=(node,key,label)=>node.add(new Option(label,key));
 const fields={
  T_C:['Temperature','°C',1,2,12,46,'Band A melts at 22 °C and B at 30 °C. Tap a layer to compare.'],
  p_Pa:['Pore pressure','kPa',.001,3,-4,4,'Gauge pressure equals total load less frame stress. Zero is ambient.'],
- phi:['Mobile volume','%',100,2,0,65,'Liquid volume as a share of current bulk layer volume, including the frame.'],
+ phi:['Liquid volume','%',100,2,0,65,'Liquid volume as a share of current bulk layer volume, including the frame.'],
  e:['Compression','%',100,2,0,20,'Thickness lost as a share of the original layer thickness.'],
  z:['Permanent set','%',100,2,0,20,'Irreversible strain relative to the starting thickness.'],
  frame_Pa:['Frame stress','kPa',.001,3,0,10,'Compressive stress supported by the porous frame.'],
  Y_Pa:['Yield threshold','kPa',.001,3,0,8,'Stress threshold for set when the frame permits irreversible compaction.'],
  H_J:['Layer enthalpy','J',1,3,-1,12,'Sensible and latent energy stored in this layer relative to the 15 °C reference.'],
  dx_m:['Thickness','µm',1e6,2,300,375,'Current layer thickness. All layers started at 375 µm.'],
- mobile:['Mobile mass','mg',1,3,0,90,'Carrier oil plus molten A and B. Some liquid may remain trapped.'],
+ liquid:['Liquid mass','mg',1,3,0,90,'Carrier oil plus molten A and B. Some liquid may remain trapped.'],
  la_kg:['Liquid A','mg',1e6,3,0,55,'Molten A remaining in the layer.'],
  lb_kg:['Liquid B','mg',1e6,3,0,35,'Molten B remaining in the layer.']
 };
@@ -301,7 +302,7 @@ const metrics={
  height_mm:['Bed height','mm',1,3],
  mean_C:['Mean temperature','°C',1,2],
  load_Pa:['Total load','kPa',.001,3],
- in_liquid_g:['Mobile lipid','mg',1000,2],
+ in_liquid_g:['Liquid inside','mg',1000,2],
  retained:['Retained lipid','mg',1,2],
  crystal_g:['Crystalline lipid','mg',1000,2],
  out_oil_g:['Expelled carrier','mg',1000,2],
@@ -325,7 +326,7 @@ for (const [id,r] of Object.entries(runs)){
     state.retained=1000*(state.oil_g+state.a_g+state.b_g);
     state.layers=l.map(row=>{
       const c=obj(db.fields,row);
-      c.mobile=mg(c.oil_kg+c.la_kg+c.lb_kg);
+      c.liquid=mg(c.oil_kg+c.la_kg+c.lb_kg);
       c.retained=mg(c.oil_kg+c.a_kg+c.b_kg);
       return c;
     });
@@ -550,7 +551,7 @@ function drawLocal(){
   $('layerTime').textContent=sec+' s';
   const local=[
     ['Thickness · µm','dx_m',1e6],['Temperature · °C','T_C',1],
-    ['Mobile volume · %','phi',100],['Mobile · mg','mobile',1,3],
+    ['Liquid volume · %','phi',100],['Liquid · mg','liquid',1,3],
     ['Retained · mg','retained',1,3],['Carrier · mg','oil_kg',1e6,3],
     ['Liquid A · mg','la_kg',1e6,3],['Liquid B · mg','lb_kg',1e6,3],
     ['Compression · %','e',100,3],['Set · %','z',100,3],
@@ -569,9 +570,9 @@ function drawMass(){
       ['Band B',1000*h.b_g,sum('lb_kg'),1000*h.out_b_g],
       ['Total',h.retained,1000*h.in_liquid_g,1000*h.total_out_g]];
     const bar=[h.in_liquid_g,h.crystal_g,h.total_out_g].map((v,k)=>
-      `<span style="width:${Math.max(0,100*v/1.404)}%;background:var(--${['mobile','crystal','lost'][k]})"></span>`).join('');
+      `<span style="width:${Math.max(0,100*v/1.404)}%;background:var(--${['liquid','crystal','lost'][k]})"></span>`).join('');
     return `<div>${lab(j,pair[j])}<div class="bar" aria-hidden="true">${bar}</div>
-      <table aria-label="${name(pair[j])} inventory in milligrams"><thead><tr><th>mg</th><th>Retained</th><th>Mobile</th><th>Crystal</th><th>Expelled</th></tr></thead>
+      <table aria-label="${name(pair[j])} inventory in milligrams"><thead><tr><th>mg</th><th>Retained</th><th>Liquid</th><th>Crystal</th><th>Expelled</th></tr></thead>
       <tbody>${rows.map(([key,r,m,o])=>`<tr><th scope="row">${key}</th>${[r,m,r-m,o].map(v=>'<td>'+f(v,2)+'</td>').join('')}</tr>`).join('')}</tbody></table></div>`;
   }).join('');
 }
@@ -579,12 +580,12 @@ function draw(){
   drawPlot();drawLocal();drawMass();
   table($('whole'),[
     ['Bath · °C','bath',1,0],['Load · kPa','load_Pa',.001,3],['Mean · °C','mean_C'],
-    ['Height · mm','height_mm',1,3],['Mobile · mg','in_liquid_g',1000],['Expelled · mg','total_out_g',1000]
+    ['Height · mm','height_mm',1,3],['Liquid · mg','in_liquid_g',1000],['Expelled · mg','total_out_g',1000]
   ]);
   $('energyTime').textContent=sec+' s';
   table($('energy'),[
     ['Net bath heat · J','bath_J',1,4],['Piston work · mJ','work_J',1000,5],
-    ['Stored enthalpy · J','thermal_J',1,4],['Exported · J','out_J',1,4],
+    ['Stored enthalpy · J','thermal_J',1,4],['Exported enthalpy · J','out_J',1,4],
     ['Elastic · mJ','elastic_J',1000,5],['Hydraulic heat · mJ','hydraulic_J',1000,5],
     ['Set heat · mJ','plastic_J',1000,5],['Residual · J',r=>r.error_J.toExponential(2)],
   ]);

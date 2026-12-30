@@ -2,6 +2,8 @@
 
 ## [Lipids XXI · What holds a fat together?](research/lipids-xxi/README.md)
 
+> **Correction · 30 December 2026** — The liquid inventory includes carrier oil. Flow depends on hydraulic mobility. [Original wording](https://github.com/aljoni/gastronomica/blob/2a427de123d7bc5fcd380ddd1b60147f146bf259/research/lipids-xxi/README.md) · [GS-2026-001](https://github.com/aljoni/gastronomica/blob/main/docs/ERRATA.md#gs-2026-001)
+
 Two columns have the same height and collected mass. Open the outlet. Why does one deliver three times as much again? Inspect a synthetic pressure and stress experiment, including the cases that failed.
 
 [![Two piston schedules, their internal stresses and subsequent release](research/lipids-xxi/figures/Timing.svg)](research/lipids-xxi/Guide.md)

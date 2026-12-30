@@ -28,6 +28,13 @@ el('prev').click();
 check(el('seconds').innerText==='180 s','return');
 check(el('bed').querySelectorAll('[data-i]').length>=32,'cells');
 check(el('whole').innerText.includes('96.79'),'inventory');
+change('right','NoPath');
+change('field','liquid');
+change('metric','in_liquid_g');
+check(el('whole').innerText.includes('1100.25'),'retained liquid');
+check(el('note2').innerText.includes('zero hydraulic mobility'),'no hydraulic path');
+check(el('mass').innerText.includes('Liquid') && !document.body.innerText.toLowerCase().includes('mobile'),'phase labels');
+check(el('readout').innerText.includes('1100.25'),'trajectory inventory');
 document.title='PASS browser '+window.innerWidth+' width '+document.documentElement.scrollWidth;
 })();
 </script>"""
