@@ -19,5 +19,7 @@ document.querySelector('[data-t="540"]').click();
 need(el("bb").textContent.includes("0.425 g") && el("bb").textContent.includes("0.000 g"));
 document.querySelector('[data-t="180"]').click();
 need(el("bb").textContent.includes("0.670 g") && document.documentElement.scrollWidth<=innerWidth);
+need(el("bb").textContent.includes("Net bath heat 150.510 J"));
+need(el("bb").textContent.includes("Exported enthalpy 20.626 J"));
 document.title="PASS 98 selections"
 </script></html>'''))
