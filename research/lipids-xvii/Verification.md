@@ -1,5 +1,22 @@
 # What survived the tests
 
+**30 December 2026 · R2 · [GS-2026-003](https://github.com/aljoni/gastronomica/blob/main/docs/ERRATA.md#gs-2026-003)**
+The [original RATE legend](https://github.com/aljoni/gastronomica/blob/6b3fec673ffc15b8fc7a77f56351ce5a5426d79b/research/lipids-xvii/lab/DoseView.java#L167) rounded the upper limit to 2 × mean. The colour scale has always saturated at **1.6 × mean**. The calculation, probe values and conclusions are unchanged.
+
+## R2 display regression
+
+The key and probe could overlap. R2 reserves separate space for them, marks the observation tick explicitly and displays the graph duration to 0.01 s so that a final 0.05 s interval remains visible. The gap history axis also preserves fractional initial clearances. Historical plates and the [original verification record](https://github.com/aljoni/gastronomica/blob/6b3fec673ffc15b8fc7a77f56351ce5a5426d79b/research/lipids-xvii/Verification.md) remain available. Regenerating a plate with R2 changes its typography.
+
+The [desk test](lab/DoseDeskTest.java) checks the actual rendered key and probe against expected text, verifies the colours at the endpoints and tests fractional and integer labels. For initially uniform viscosity and nonzero radial flow, the analytical profile divided by its depth mean is 6z(1−z) for normalised height z. The test integrates this over each layer and checks the displayed field before rounding. At 3.00 s (tick 60), the Cool profile at layer 10 reads 1.37 × mean to two decimals in both editions. Use the [reproduction instructions](README.md) and check the unchanged [numerical hashes](results.sha256).
+
+To see this example after the full run, set `out` to its output directory. From this investigation’s directory, use a fresh shot file and output image.
+
+```sh
+printf '%s\n' '0 60 PROFILE RATE 0 24 1 10 Radial flow density' '1 60 PROFILE RATE 0 24 1 10 End' > "$out/Rate.mshot"
+java -Djava.awt.headless=true -cp "$out/classes" org.gastronomica.research.DosePlate \
+  "$out/Cool/history.bridge" "$out/Rate.mshot" 1920 0 "$out/Rate.png"
+```
+
 [Acceptance contract](Criteria.md) · [Thermal comparison](slab.csv) · [52 coupled cases](Sweep.csv) · [270 heat-path observations](Contact.csv) · [Independent checks](verify.py) · [Replay hashes](results.sha256)
 
 ## Thermal resolution before viscosity

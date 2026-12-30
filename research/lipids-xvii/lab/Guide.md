@@ -1,5 +1,10 @@
 # The finite bridge laboratory
 
+**30 December 2026 · R2 · [GS-2026-003](https://github.com/aljoni/gastronomica/blob/main/docs/ERRATA.md#gs-2026-003)**
+The [original RATE legend](https://github.com/aljoni/gastronomica/blob/6b3fec673ffc15b8fc7a77f56351ce5a5426d79b/research/lipids-xvii/lab/DoseView.java#L167) rounded the upper limit to 2 × mean. The colour scale has always saturated at **1.6 × mean**. The calculation, probe values and conclusions are unchanged.
+
+RATE compares each equal-thickness layer’s radial flow density with the depth mean. Halfway along the scale means 0.8 × mean. Read the probe for values at or beyond saturation. The display shows zero when the gap stops closing. The number after the time is the observation tick, starting at zero. One tick spans 0.05 s.
+
 Open the extracted directory with a desktop JDK 21 on the path. Use `sh Explore.command` on macOS or Linux or `Explore.cmd` on Windows. The launchers compile the included Java sources into a new temporary directory. This is a separate offline research instrument. The calculation and software were developed with AI assistance. Verification on Apple Silicon. Other platforms still need interaction checks.
 
 ### First five minutes
@@ -35,6 +40,7 @@ java -cp classes org.gastronomica.research.DoseRun Olive.dose Warm
 java -cp classes org.gastronomica.research.DoseRun Cool.dose Cold Warm/history.bridge 60
 java -cp classes org.gastronomica.research.DoseRun Cool.dose Direct
 cmp Cold/history.bridge Direct/history.bridge
+java -Xmx768m -Djava.awt.headless=true -cp classes org.gastronomica.research.DoseDeskTest Test
 java -cp classes org.gastronomica.research.DosePlate Cold/history.bridge Probe.mshot 3840 120 Probe.png
 ```
 

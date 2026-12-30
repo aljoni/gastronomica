@@ -6,7 +6,7 @@
 
 What can a single drop support? Change the temperature under a finite charge, compare three viscosity curves and find out why the collector can give the same answer for two very different pressures.
 
-[Download the offline source lab](https://raw.githubusercontent.com/aljoni/gastronomica/research/lipids-xvii/research/lipids-xvii/downloads/The-Nature-of-Fat.zip) · [Measurements](research/lipids-xvii/origin/README.md) · [Numerical limits](research/lipids-xvii/Verification.md) · [Instructions](research/lipids-xvii/lab/Guide.md)
+[Download the R2 offline source lab](https://raw.githubusercontent.com/aljoni/gastronomica/research/lipids-xvii/research/lipids-xvii/downloads/r2/The-Nature-of-Fat-r2.zip) · [R2 checksum](research/lipids-xvii/downloads/r2/SHA256SUMS) · [GS-2026-003](https://github.com/aljoni/gastronomica/blob/main/docs/ERRATA.md#gs-2026-003) (30 December 2026, RATE legend) · [Measurements](research/lipids-xvii/origin/README.md) · [Numerical limits](research/lipids-xvii/Verification.md) · [Instructions](research/lipids-xvii/lab/Guide.md)
 
 ## [Lipids XVI · Beneath the Surface](research/lipids-xvi/README.md)
 

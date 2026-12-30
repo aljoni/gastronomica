@@ -1,10 +1,13 @@
 # The Nature of Fat · Lipids XVII
 
+**30 December 2026 · R2 · [GS-2026-003](https://github.com/aljoni/gastronomica/blob/main/docs/ERRATA.md#gs-2026-003)**
+The [original RATE legend](https://github.com/aljoni/gastronomica/blob/6b3fec673ffc15b8fc7a77f56351ce5a5426d79b/research/lipids-xvii/lab/DoseView.java#L167) rounded the upper limit to 2 × mean. The colour scale has always saturated at **1.6 × mean**. The calculation, probe values and conclusions are unchanged. The original plate below shows viscosity, so its key is unaffected. [Original kit](https://github.com/aljoni/gastronomica/blob/6b3fec673ffc15b8fc7a77f56351ce5a5426d79b/research/lipids-xvii/downloads/The-Nature-of-Fat.zip) · [Original checksum](downloads/SHA256SUMS).
+
 **Can two devices deliver exactly the same liquid and disagree about who carries the weight?**
 
 Yes. In two controlled calculations the collector reads the same at every instant. With the gap clamped, one pressure field could overcome a 5 mN load and the other could not. Both require a film that is already there. We still need to measure how a specimen could provide that liquid and pressure.
 
-[**Download the offline source laboratory**](https://raw.githubusercontent.com/aljoni/gastronomica/research/lipids-xvii/research/lipids-xvii/downloads/The-Nature-of-Fat.zip) · [Start](lab/Start.txt) · [Guide](lab/Guide.md) · [Checksum](downloads/SHA256SUMS)
+[**Download the R2 offline source laboratory**](https://raw.githubusercontent.com/aljoni/gastronomica/research/lipids-xvii/research/lipids-xvii/downloads/r2/The-Nature-of-Fat-r2.zip) · [Start](lab/Start.txt) · [Guide](lab/Guide.md) · [R2 checksum](downloads/r2/SHA256SUMS)
 
 [![Viscosity through the finite bridge after the cooling intervention](plates/Probe.png)](lab/Guide.md)
 

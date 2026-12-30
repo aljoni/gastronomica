@@ -14,7 +14,7 @@ for path in sorted((here/'lab').glob('Dose*.java')):
     files['source/'+path.name]=path.read_bytes()
 files['source/Bridge.java']=(root/'engine/core/src/main/java/org/gastronomica/Bridge.java').read_bytes()
 files['SHA256SUMS']=''.join(sha(files[k])+'  '+k+'\n' for k in sorted(files)).encode()
-dest=out/'The-Nature-of-Fat.zip'
+dest=out/'The-Nature-of-Fat-r2.zip'
 with zipfile.ZipFile(dest,'x') as archive:
     for k in sorted(files):
         z=zipfile.ZipInfo(k,(2000,1,1,0,0,0))
