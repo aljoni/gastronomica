@@ -26,8 +26,12 @@ public final class Studio {
     Studio watching;
     boolean replaying(){return viewer!=null;}
     ReplayBlade.Stroke replayStroke(){return viewer==null?null:viewer.blade();}
-    final Btn arrange=btn("Arrangement","Compose this Full recording on a timeline · ⌘J",()->Arrangement.fromKitchen(this));
-    final Btn replay=btn("Replay","Watch the Full journal from the beginning (⌘R)",this::watch);
+    // Kitchen and Replay bind Meta directly. Only Arrangement maps Meta to Ctrl.
+    static String macHint(String key){
+        return System.getProperty("os.name").startsWith("Mac")?" · ⌘"+key:"";
+    }
+    final Btn arrange=btn("Arrangement","Compose this Full recording on a timeline"+macHint("J"),()->Arrangement.fromKitchen(this));
+    final Btn replay=btn("Replay","Watch the Full journal from the beginning"+macHint("R"),this::watch);
     void watch(){
         if(replaying()||watching!=null)return;
         pause();
@@ -222,8 +226,8 @@ public final class Studio {
         var p=panel(new BorderLayout(10,0),BG,0,0);
         var title=panel(new FlowLayout(FlowLayout.LEFT,8,0),BG,0,0);
         var brand=label("Gastronomica",23,INK,true);brand.setFont(display(27));title.add(brand);
-        title.add(btn("Frying pan","Inspect a finite pan and compare heating histories · ⌘P",()->{pause();PanStudio.open(Studio::returnToKitchen);}).primary());
-        title.add(btn("Explore","Open the experiment collection · ⌘E",()->{pause();WorkspaceIndex.show(frame);}));
+        title.add(btn("Frying pan","Inspect a finite pan and compare heating histories"+macHint("P"),()->{pause();PanStudio.open(Studio::returnToKitchen);}).primary());
+        title.add(btn("Explore","Open the experiment collection"+macHint("E"),()->{pause();WorkspaceIndex.show(frame);}));
         p.add(title,BorderLayout.WEST);
         var tools=panel(new FlowLayout(FlowLayout.RIGHT,6,0),BG,0,0);
         for(var a:List.of(btn("New","New empty kitchen",this::newSession),btn("Open","Restore a kitchen or replay a TSV",this::openDialog),
@@ -339,7 +343,7 @@ public final class Studio {
             arrange.setEnabled(!session.extended());
             replay.setEnabled(!session.extended()&&!session.log().isEmpty());
             replay.setToolTipText(session.extended()?"Extended stores the current state only. Full recording is required for playback.":
-                replay.isEnabled()?"Watch this experiment in simulated time (⌘R)":"Record an action to enable replay.");
+                replay.isEnabled()?"Watch this experiment in simulated time"+macHint("R"):"Record an action to enable replay.");
             extendBtn.setEnabled(session.allowsExtended());
             extendBtn.setText(session.extended()?"Extended":"Extend…");
             exportBtn.setEnabled(!session.extended());
@@ -587,12 +591,12 @@ public final class Studio {
     }
     void guide(){
         pause();card("Studio 0.3.0 Alpha   /   Experimental kitchen","""
-            Frying pan (⌘P) opens a separate finite-metal experiment. Let Direct finish, then press Play. Try Section and Temperature. Use Inventory for hidden liquid, Branch for alternative heating, and Director to arrange shots. The specimen is synthetic. Explore (⌘E) groups earlier studies. Neither changes the current Kitchen. Milk fat is available with ⌘L.
+            Frying pan opens a separate finite-metal experiment. Let Direct finish, then press Play. Try Section and Temperature. Use Inventory for hidden liquid, Branch for alternative heating, and Director to arrange shots. The specimen is synthetic. Explore groups earlier studies. Neither changes the current Kitchen.
 
-            Arrangement or ⌘J opens a separate editable timeline of this Full kitchen. Choose Demo for a camera and timing comparison. In Arrangement, Kitchen opens an independent editable state at the playhead.
+            Arrangement opens a separate editable timeline of this Full kitchen. Choose Demo for a camera and timing comparison. In Arrangement, Kitchen opens an independent editable state at the playhead.
 
             Replay a Full experiment
-            Replay or ⌘R opens a separate viewer from the beginning. Time advances in simulated seconds. Use Play, Pause, Restart or the timeline. Click an event to pause immediately before it. After shows the result of just that event. Branch here creates a separate unsaved editor. Return restores the original, paused, including unsaved edits. The original stays available when you branch.
+            Replay opens a separate viewer from the beginning. Time advances in simulated seconds. Use Play, Pause, Restart or the timeline. Click an event to pause immediately before it. After shows the result of just that event. Branch here creates a separate unsaved editor. Return restores the original, paused, including unsaved edits. The original stays available when you branch.
 
             The blade follows the recorded straight path over 0.9 s, then clears for 0.1 s. Only its position is animated. The food and measurements update at whole seconds. Stir is a recorded bulk treatment with no tool path. Camera motion, deliberation and pointer previews were never recorded. Full files retain the 0.1.7 numerical format.
 
@@ -611,7 +615,7 @@ public final class Studio {
             Mix a wet batch in Bowl with Stir and advance time. Move 40–150 g to Pan. Save before using Spread in Kitchen for a bulk comparison. Apply a pan temperature up to 220 °C. Run, then click Spatula to pause and frame the pan. Drag at least 5 mm inside the ring. Release advances all stations by one second. The cursor shows the blade footprint on the pan floor. Esc puts the spatula down. Mesh shows the numerical parcels instead of the illustrative surface. Inspect opens plan strokes, probes and To board. The grid stays fixed.
 
             Start anywhere
-            Select an object or label in Kitchen. Drag to orbit and scroll to zoom. Prepare adds ingredients or changes heat. Move & inspect gives transfer, stir and division. Inspect opens the scientific view. Esc returns to the room. Option 1 to 6 selects worktop, board, bowl, pan, oven or tin.
+            Select an object or label in Kitchen. Drag to orbit and scroll to zoom. Prepare adds ingredients or changes heat. Move & inspect gives transfer, stir and division. Inspect opens the scientific view. Esc returns to the room. Option (Mac) or Alt with 1 to 6 selects worktop, board, bowl, pan, oven or tin.
 
             Choose a material, grams and °C, then Add. The pan and oven each have a separate Apply button. Both begin at room temperature. Try 100 g of egg on the worktop, move to Pan, apply 160 °C and run. Pause to inspect. Move to Bowl to cool.
 
@@ -631,7 +635,10 @@ public final class Studio {
 
             Save As creates a branch. Open restores and verifies a trusted kitchen or replays an exported TSV. In Full, Verify compares the current checkpoint to action replay. Only complete simulated seconds are recorded. Each kitchen supports 24 simulated hours and 512 operations excluding clock advances.
 
+            Mac shortcuts for Kitchen
             ⌘N new    ⌘O open    ⌘S save    ⇧⌘S branch    ⌘Return run or pause
+            ⌘P frying pan    ⌘E explore    ⌘L milk fat    ⌘J arrangement    ⌘R replay
+            On Windows and Linux, use the labelled Kitchen and Replay controls.
 
             Modelled indices and temperatures cannot establish food safety or suitability for consumption.
             """);

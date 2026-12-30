@@ -2,15 +2,17 @@
 
 [Get Studio](https://github.com/aljoni/gastronomica/releases/tag/studio-v0.3.0-alpha) · [Install](studio/release/pan/INSTALL.md) · [First experiment](studio/release/pan/Start.md) · [Model limits](studio/release/pan/SCOPE.md) · [Verification](studio/release/pan/QA.md) · [Rebuild](studio/release/pan/README.md)
 
+> **30 December 2026 · Source corrections.** This maintenance branch updates labels and guides for review. See the [liquid mass fraction](https://github.com/aljoni/gastronomica/blob/main/docs/ERRATA.md#gs-2026-004) and [radial flow scale](https://github.com/aljoni/gastronomica/blob/main/docs/ERRATA.md#gs-2026-003) corrections and the [source checks](studio/release/pan/README.md). The published [0.3.0-alpha source](https://github.com/aljoni/gastronomica/tree/studio-v0.3.0-alpha), downloads, calculations and qualification records are unchanged.
+
 **The heat source stops at three minutes. What happens over the next three?** Open **Frying pan**, let **Direct** finish and seek to 180 seconds. Watch the temperature change as stored energy moves through the pan. Branch at the same instant, leave the heater on and compare the two histories.
 
-The specimen is synthetic. Shape, mass and the visible liquid footprint are separate measurements. The software makes no prediction about commercial butter or food safety.
+The specimen is synthetic. Shape, mass and the visible liquid footprint describe different aspects of the calculated state. The software makes no prediction about commercial butter or food safety.
 
 Studio runs offline on **macOS Apple Silicon, Windows x86-64, Linux x86-64 and Linux ARM64**. Each download includes a runtime. Mac uses Metal and has an ad hoc signature without notarisation. Windows and Linux use software rendering. The Windows launcher is unsigned. Leave system protections enabled.
 
 ## Previous Studio release · 0.2.0-alpha
 
-**0.2.0 experimental alpha** · [Download Studio](https://github.com/aljoni/gastronomica/releases/tag/studio-v0.2.0-alpha) · [Installation and platform checks](studio/release/dcw/INSTALL.md) · [User guide](studio/README.md) · [Stable Core, CLI and Lab](https://github.com/aljoni/gastronomica/tree/main)
+**0.2.0-alpha** · [Download Studio](https://github.com/aljoni/gastronomica/releases/tag/studio-v0.2.0-alpha) · [Installation and platform checks](studio/release/dcw/INSTALL.md) · [0.2.0-alpha user guide](https://github.com/aljoni/gastronomica/blob/studio-v0.2.0-alpha/studio/README.md) · [Stable Core, CLI and Lab](https://github.com/aljoni/gastronomica/tree/main)
 
 [Editable Composing a Kitchen projects](https://github.com/aljoni/gastronomica/releases/download/studio-v0.2.0-alpha/Composing-a-Kitchen-Projects.zip) · [Scientific views and camera controls](studio/DCW.md)
 

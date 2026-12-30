@@ -21,7 +21,7 @@ final class Director extends JComponent {
         setMinimumSize(new Dimension(310,140));
         setPreferredSize(new Dimension(720,320));
         setOpaque(true);
-        setToolTipText("Orbit by dragging · Shift-drag tracks · Scroll to dolly · Option-scroll varies lens · Double-click follows the track");
+        setToolTipText("Orbit by dragging · Shift-drag tracks · Scroll to dolly · Option-scroll (Mac) or Alt-scroll changes lens · Double-click follows the track");
         var mouse=new MouseAdapter(){
             public void mousePressed(MouseEvent e){mx=e.getX();my=e.getY();requestFocusInWindow();}
             public void mouseClicked(MouseEvent e){if(e.getClickCount()==2)set(null);}

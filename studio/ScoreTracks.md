@@ -15,7 +15,7 @@ Open the demonstration and click the cream event in **Ingredients**. Drag its ti
 | Duplicate, disable, delete | Right-click the event. Commands target the indicated ID. The probe has a single configuration. |
 | Loop | Shift-drag across lanes or ruler. The range includes the start and excludes the end. Toggle **Loop** to keep the range without repeating it. The context menu can also set a boundary. |
 | Snap | Choose 1, 2, 5, 10, 15, 30 or 60 s. This changes the editing grid, with no change to solver fidelity or existing cue times. |
-| Zoom and scroll | Use **−**, **+** or **Fit** around the playhead. Option-scroll zooms around the pointer. Shift-scroll moves horizontally. In the focused timeline use minus, equals or 0. |
+| Zoom and scroll | Use **−**, **+** or **Fit** around the playhead. Option-scroll on macOS or Alt-scroll on Windows and Linux zooms around the pointer. Shift-scroll moves horizontally. In the focused timeline use minus, equals or 0. |
 
 The ruler always shows **simulated time**. A scientific view may also have a presentation offset. Several views during one held second share a pin. Move the anchor on the physical timeline and edit the offset in its properties. A moving cut during a hold explores one fixed state.
 

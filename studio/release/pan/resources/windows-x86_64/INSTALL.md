@@ -37,4 +37,4 @@ For an optional replay check in the same PowerShell window, run
 
 Choose **Frying pan**, wait for **Ready** and press **Play**. Follow [Start.md](Start.md) to compare what happens after the simulated heater switches off. [SCOPE.md](SCOPE.md) explains the synthetic materials and scientific limits.
 
-Save copies to a new working folder outside the application. Open trusted projects only. Keep each Director project beside its matching pan histories. Preserve originals when troubleshooting. [QA.md](QA.md) describes reproducibility, runtime notices and limitations.
+Save copies to a new working folder outside the application. Open trusted projects only. Keep each Director project beside its matching pan histories. Preserve originals when troubleshooting. [QA.md](../linux-arm64/QA.md) describes reproducibility, runtime notices and limitations.

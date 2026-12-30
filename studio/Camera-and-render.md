@@ -2,7 +2,7 @@
 
 ## Practical controls
 
-Use a station preset to frame a subject. Drag to orbit, Shift-drag to move the target, scroll to dolly and Option-scroll to vary the lens angle. Double-click to follow the programmed camera again. Record a key before rendering a manual move. The export uses the programmed track in arrangement A. The comparison monitor and any unsaved view override are excluded.
+Use a station preset to frame a subject. Drag to orbit, Shift-drag to move the target, scroll to dolly and vary the lens angle with Option-scroll on macOS or Alt-scroll on Windows and Linux. Double-click to follow the programmed camera again. Record a key before rendering a manual move. The export uses the programmed track in arrangement A. The comparison monitor and any unsaved view override are excluded.
 
 Choose the two ends of a range on the experiment timeline. In the render sheet, **Selection** maps the range to presentation seconds. **Entire score** includes every programmed hold, including one at the end. The two text boxes accept a sub-second trim in presentation time. The out point is exclusive. For example, the range 2.5 to 3.5 at 60 fps contains 60 images, starting at 2.5 and ending at 3.483333… seconds. Allow a new file name for MP4 or the name of a new directory for PNG. Existing targets are refused. The image sequence starts with frame-00000000.png.
 

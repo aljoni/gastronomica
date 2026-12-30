@@ -1,10 +1,16 @@
 # Gastronomica Studio · Digital Culinary Workstation
 
-**0.2.0 experimental alpha** · [Downloads](https://github.com/aljoni/gastronomica/releases/tag/studio-v0.2.0-alpha) · [Install and verify](release/dcw/INSTALL.md) · [Arrangement guide](DCW.md) · [Track controls](ScoreTracks.md) · [Camera and rendering](Camera-and-render.md)
+**Studio 0.3.0-alpha** · [Downloads](https://github.com/aljoni/gastronomica/releases/tag/studio-v0.3.0-alpha) · [Install and verify](release/pan/INSTALL.md) · [Frying pan walkthrough](release/pan/Start.md) · [Scientific limits](release/pan/SCOPE.md) · [Corrections](https://github.com/aljoni/gastronomica/blob/main/docs/ERRATA.md)
+
+Choose **Frying pan** to investigate the finite metal pan. Choose **Arrangement → Demo** for the earlier egg and cream experiment. These experiments use different thermal boundaries and separate histories.
+
+## Kitchen and Arrangement
+
+[Arrangement guide](DCW.md) · [Track controls](ScoreTracks.md) · [Camera and rendering](Camera-and-render.md)
 
 **Kitchen** lets you perform an experiment. **Replay** lets you watch it again. **Arrangement** lets you change the conditions, compare the results and decide how to present them. Each workspace uses Gastronomica Core.
 
-Choose the package for your desktop and check its checksum before extraction. The macOS Apple Silicon, Windows x86-64 and Linux x86-64 packages include a Java runtime. Keep previous versions and personal projects outside the installation folder. Open trusted files only. Review the [platform notes](release/dcw/INSTALL.md) for installation steps, system requirements and the checks performed on each target.
+Choose the package for your desktop and check its checksum before extraction. The macOS Apple Silicon, Windows x86-64, Linux x86-64 and Linux ARM64 packages include a Java runtime. Keep previous versions and personal projects outside the installation folder. Open trusted files only. Review the [platform notes](release/pan/INSTALL.md) for installation steps, system requirements and the checks performed on each target.
 
 ## Start with one decision
 
@@ -48,9 +54,9 @@ Alex Nicholson conceived and directs Gastronomica. OpenAI Codex and ChatGPT assi
 
 ## Kitchen reference inherited from Studio 0.1.7
 
-The following material preserves the original controls and protocols. For current DCW installation and package checks use the [0.2.0 instructions](release/dcw/INSTALL.md). The [previous release](https://github.com/aljoni/gastronomica/releases/tag/studio-v0.1.7) remains separate.
+The following material preserves the original controls and protocols. For earlier versions use the [0.2.0-alpha instructions](release/dcw/INSTALL.md) or the [0.1.7 instructions](INSTALL.md).
 
-**Experimental alpha.** See the [installation guide](INSTALL.md) before use. Save to a new location outside the application. Preserve previous versions and use copies of older experiments. This application cannot assess food safety.
+**Historical 0.1.7 reference.** Save to a new location outside the application. Preserve previous versions and use copies of older experiments. This application cannot assess food safety.
 
 ## At the hob
 
@@ -143,7 +149,7 @@ The bulk stations hold five simultaneous homogeneous batches alongside the optio
 
 ## Earlier 0.1.7 source and verification
 
-Build from the repository root with an arm64 JDK 21 including jpackage, Apple command line tools and iconutil. Use a new absolute target on a volume with space. No third-party UI libraries, assets or downloaded content are required.
+Start with the [0.1.7 source](https://github.com/aljoni/gastronomica/tree/studio-v0.1.7). Build from the repository root with an arm64 JDK 21 including jpackage, Apple command line tools and iconutil. Use a new absolute target on a volume with space. No third-party UI libraries, assets or downloaded content are required.
 
 ~~~sh
 export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
@@ -167,8 +173,8 @@ The packaged launcher accepts --check-metal for a runtime compilation, draw and 
 
 For a reproducible issue, keep an unchanged copy of the last good .gstudio, its exported TSV if available, the attempted operation, target and simulated time, error message, operating system version and the application checksum. Analysis should distinguish rejected unsupported interactions, numerical warnings and UI failures. Session files include experiment inputs. Review them before sharing.
 
-Studio includes a Java runtime with its own notices. The Mac application is ad hoc signed and unnotarised. Follow the [platform instructions](INSTALL.md) and keep system protections enabled. Save experiments outside the installation directory.
+Studio includes a Java runtime with its own notices. The Mac application is ad hoc signed and unnotarised. Follow the [0.1.7 platform instructions](INSTALL.md) and keep system protections enabled. Save experiments outside the installation directory.
 
 Conceived and directed by Alex Nicholson. Developed with substantial AI assistance from OpenAI Codex and ChatGPT. Project source under Apache 2.0. See LICENSE, NOTICE and THIRD_PARTY.md.
 
-[Download the editable Composing a Kitchen projects](https://github.com/aljoni/gastronomica/releases/download/studio-v0.2.0-alpha/Composing-a-Kitchen-Projects.zip) · [Rebuild and qualify](release/dcw/README.md)
+[Download the editable Composing a Kitchen projects](https://github.com/aljoni/gastronomica/releases/download/studio-v0.2.0-alpha/Composing-a-Kitchen-Projects.zip) · [Rebuild and qualify 0.2.0-alpha](release/dcw/README.md)

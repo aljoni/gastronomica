@@ -130,8 +130,13 @@ final class Arrangement implements ScoreTracks.Listener {
         });
         top.setMinimumSize(new Dimension(360,195));bottom.setMinimumSize(new Dimension(305,145));return p;
     }
+    static String keyNames(String text){
+        if(System.getProperty("os.name").startsWith("Mac"))return text;
+        return text.replace("⇧⌘","Ctrl+Shift+").replace("⌘Return","Ctrl+Enter")
+                   .replace("⌘","Ctrl+").replace("⌥","Alt+").replace("Option-scroll","Alt-scroll");
+    }
     Btn button(String text,String tip,Runnable fn){
-        var b=new Btn(text,tip);b.setBorder(BorderFactory.createEmptyBorder(6,9,6,9));
+        var b=new Btn(text,keyNames(tip));b.setBorder(BorderFactory.createEmptyBorder(6,9,6,9));
         b.addActionListener(e->attempt(fn));return b;
     }
     void attempt(Runnable r){try{r.run();}catch(RuntimeException e){message(e.getMessage(),true);}}
@@ -455,18 +460,18 @@ final class Arrangement implements ScoreTracks.Listener {
         area.setCaretPosition(0);JOptionPane.showMessageDialog(frame,new JScrollPane(area),title,JOptionPane.PLAIN_MESSAGE);
     }
     void guide(){
-        pause();note("Arrangement   /   first experimental alpha","""
+        pause();note("Arrangement   /   experimental alpha",keyNames("""
                 Choose Demo for a shared experiment with two cream timings. Select a key, change its fields and press Apply. Unapplied text is a draft. Drag keys in whole seconds or choose a new operation with +. Undo with ⌘Z. Pin A as B to preserve a reference before editing A.
 
-                The tracks show simulation seconds. Drag the Show ruler for presentation time, including the violet holds. Drag green keys to retime a field. Double-click the Views rail to add one. Select Show to toggle Sim playback. Shift-drag a ruler region to loop. Space or ⌘Return plays. Stop rewinds. ⌥← / → steps between intervention times.
+                The tracks show simulation seconds. Drag the Show ruler for presentation time, including the violet holds. Drag green keys to retime a field. Double-click the Views rail to add one. Select Show to toggle Sim playback. Shift-drag a ruler region to loop. Space or ⌘Return plays. Stop rewinds. ⌥← and ⌥→ step between intervention times.
 
                 Drag the monitor to orbit. Shift-drag tracks the target. Scroll to dolly. Option-scroll changes the lens. Key pose saves the current pose. Click Free to resume programmed shots. Dolly pair makes a matched move. Clean hides all overlays. Render exports A from its programmed camera, independent of monitor speed.
 
-                Add a View key with a show offset to reveal measured model fields during a hold. A Flow map is depth-averaged. A tin represents a vertical column. The side panel can show sampled values and A minus B. Blank readings indicate unsupported or unsampled data.
+                Add a View key with a show offset to reveal calculated model fields during a hold. A Flow map is depth-averaged. A tin represents a vertical column. The side panel can show sampled values and A minus B. Blank readings indicate unsupported or unsampled data.
 
                 Kitchen ↗ creates a new editor at a completed tick. Perform additional actions, then choose Arrangement again. The original stays intact. Extended saves have no complete timeline.
 
                 Only applied instructions are stored. Resolve red conflicts before saving. This is a computational experiment, with no independent physical validation or food safety assessment.
-                """);
+                """));
     }
 }

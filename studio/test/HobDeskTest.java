@@ -95,6 +95,31 @@ public final class HobDeskTest {
             app.time.setValue(266);press("Close");
         });
         output("direct.png");
+        edt(()->press("Liquid"));
+        output("liquid.png");
+        edt(()->{
+            var state=app.view.left.s();
+            var body=state.rig.body();
+            var label=HobView.key(HobView.Field.Liquid,state);
+            check(label.equals("Cell liquid mass fraction   0 – 20%") && app.view.left.field()==HobView.Field.Liquid,
+                  "Local fraction legend");
+            var phase=body.phase();
+            var taken=body.withdrawal();
+            double min=1,max=0;
+            for(int i=0;i<phase.length;i++){
+                // Independent mass ratio from phase and withdrawal in this 20% active material.
+                double ratio=.2*(phase[i]-taken[i])/(1-.2*taken[i]);
+                min=Math.min(min,ratio);max=Math.max(max,ratio);
+                String reading=HobView.probe(state,HobView.SPEC+i,HobView.Field.Liquid);
+                check(reading.contains(HobLab.fmt("liquid %.5f %%",100*ratio)),"Local fraction at "+i);
+            }
+            check(max-min>1e-3,"Need a nonuniform field to distinguish local and whole-body fractions");
+            System.out.println(HobLab.fmt("Local liquid fractions %.5f to %.5f %% at %d s",100*min,100*max,state.tick));
+            resize(1024,768);
+        });
+        output("liquid-compact.png");
+        edt(()->{resize(1300,800);press("Culinary");});
+        ready();
         edt(()->{
             click(HobView.SPEC,Integer.MAX_VALUE,"Element");
             click(HobView.FILM,HobView.SPEC,"Deposit");

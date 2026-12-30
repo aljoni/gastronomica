@@ -431,7 +431,7 @@ final class ScoreTracks extends JPanel {
         private void clearHover(){hoverId=NO_ID;hoverX=hoverY=-1;message();repaint();}
         @Override public String getToolTipText(MouseEvent e){
             var r=line(e.getY());
-            if(r==null)return "Click or drag to seek. Shift-drag sets a loop. Option-scroll zooms. Shift-scroll moves horizontally.";
+            if(r==null)return "Click or drag to seek. Shift-drag sets a loop. Option-scroll (Mac) or Alt-scroll zooms. Shift-scroll moves horizontally.";
             int tick=tick(e.getX());
             if(r.plot!=null){
                 if(e.getX()<head())tick=(int)at;

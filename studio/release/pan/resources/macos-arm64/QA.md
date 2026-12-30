@@ -8,6 +8,6 @@ The Direct example contains 361 states at one-second intervals. The heater suppl
 
 The historical references in THIRD_PARTY.md are relative to the project source tree. Some describe components of earlier applications. See [the repository](https://github.com/aljoni/gastronomica) for project context. This package carries its own LICENSE, NOTICE, Credits.txt, PROVENANCE.txt and RUNTIME.txt. Preserve them with the application.
 
-Two documentation files inside the signed bundle retain their original build-stage wording. Follow the outer installation and usage guides. The runtime notices are in the application's Contents/runtime/Contents/Home/legal directory.
+The signed 0.3.0-alpha bundle used build-stage wording in two internal notices. Its external RUNTIME.txt and USING.txt describe that release. The runtime notices are in the application's Contents/runtime/Contents/Home/legal directory.
 
 The matching OpenJDK source companion is `OpenJDK21U-jdk-sources_21.0.13.1_2.tar.gz`. Keep it available alongside the software. It has separate licence terms and is unnecessary for ordinary use. RUNTIME.txt identifies the original runtime, source and checksums.

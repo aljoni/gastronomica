@@ -35,8 +35,8 @@ final class ReplayPlayer {
 
     ReplayPlayer(Studio original,Studio view,ReplayTimeline film){
         this.original=original;this.view=view;this.film=film;
-        play=view.btn("Pause","Play or pause · ⌘Return",this::toggle).primary();
-        restart=view.btn("Restart","Play again from the start · ⌘R",this::restart);
+        play=view.btn("Pause","Play or pause"+Studio.macHint("Return"),this::toggle).primary();
+        restart=view.btn("Restart","Play again from the start"+Studio.macHint("R"),this::restart);
         back=view.btn("Return to original","Close the viewer and restore your paused editor",view::close);
         branch=view.btn("Branch here","Open an independent editable kitchen at the displayed whole second",this::branch);
         previous=view.btn("−1 s","Go back one simulated second",()->seek(second()-1));

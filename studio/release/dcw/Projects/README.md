@@ -13,12 +13,14 @@ For camera playback, choose **Show**, switch **Clean** off for the charts and pl
 
 ## Which experiment am I looking at?
 
+The names *Compose*, *Discover*, *Change*, *Reveal* and *Direct* identify sequences in the film. They are editorial labels. Open the files below in Gastronomica Studio. The download contains native experiment projects and recordings, with no video-editing timeline or soundtrack.
+
 | File | Role |
 |---|---|
-| Cream-timing.dcw | Original 100 s A/B example from the alpha. Change starts with A moved to 51 s and ends at the supplied comparison. Discover also moves A to 51 s and retimes a view key in the running app. |
+| Cream-timing.dcw | Original 100 s A/B example from the alpha. The *Change* sequence starts with A moved to 51 s and ends at the supplied comparison. The *Discover* sequence also moves A to 51 s and retimes a view key in the running app. |
 | Tin-section.dcw | Original 160 s tin example from the alpha. The science and orbit plates use separate camera arrangements of this calculation. |
-| Kitchen.gstudio, Kitchen.tsv | Full 82 s Compose recording before the ramp edit. Both contain the same action record. Open either in Kitchen or import it via Arrangement. Neither requires the other. |
-| Ramp.dcw | Saved 82 s Compose edit. The pan boundary ramps from 145 °C to 120 °C over 40 s. The kitchen applies the ramp on discrete simulated ticks. This is a different experiment from the 100 s comparison. |
+| Kitchen.gstudio, Kitchen.tsv | Full 82 s recording from *Compose* before the ramp edit. Both contain the same action record. Open either in Kitchen or import it via Arrangement. Neither requires the other. |
+| Ramp.dcw | Saved 82 s edit from *Compose*. The pan boundary ramps from 145 °C to 120 °C over 40 s. The kitchen applies the ramp on discrete simulated ticks. This is a different experiment from the 100 s comparison. |
 
 The interface recordings use scripted interactions in the running application. They include temporary camera poses, selections and edits. The saved projects provide the starting or end states indicated here.
 
@@ -28,10 +30,10 @@ The table uses **project Show seconds**, with the end point excluded. These are 
 
 | Project | Show interval | Use |
 |---|---:|---|
-| Opening-plate.dcw | 0–38 | Final opening. The 51 s state holds from Show 30 to 44. Reveal begins at Show 38. |
+| Opening-plate.dcw | 0–38 | Final opening. The 51 s state holds from Show 30 to 44. The *Reveal* sequence begins at Show 38. |
 | Pan-fields.dcw | 51–61 | Flow temperature, moisture, emulsion and matrix setting. |
 | Layers.dcw | 100–111 | Moving tin section, temperature and moisture at a fixed simulated 100 s. |
-| Dolly-zoom.dcw | 51–59 | Programmed dolly zoom during a hold. Direct also uses this project and records a temporary pose at 46 s. |
+| Dolly-zoom.dcw | 51–59 | Programmed dolly zoom during a hold. The *Direct* sequence also uses this project and records a temporary pose at 46 s. |
 | Tin-orbit.dcw | 100–104 | Clean tin orbit. |
 | Worktop.dcw | 0–5 | Beef on the board and milk in the bowl. The marbling is illustrative. |
 | Egg-return.dcw | 26–32 | Second sweep, pause and camera move. The editorial rewind then samples this project at decreasing Show times from 32 towards 0. It does not integrate the physics backwards. |

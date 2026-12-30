@@ -1,4 +1,10 @@
-# Install and verify Studio 0.1.7
+# Install Gastronomica Studio
+
+[Studio 0.3.0-alpha downloads](https://github.com/aljoni/gastronomica/releases/tag/studio-v0.3.0-alpha) · [0.3.0-alpha installation and verification](https://github.com/aljoni/gastronomica/blob/studio-v0.3.0-alpha/studio/release/pan/INSTALL.md) · [Earlier 0.2.0-alpha instructions](https://github.com/aljoni/gastronomica/blob/studio-v0.2.0-alpha/studio/release/dcw/INSTALL.md)
+
+## Historical installation and verification for Studio 0.1.7
+
+The remaining instructions apply only to the 0.1.7 packages.
 
 [Release downloads and tested environments](https://github.com/aljoni/gastronomica/releases/tag/studio-v0.1.7) · [Operator guide](README.md) · [Equations](Incorporation.md)
 
@@ -33,7 +39,7 @@ Keep personal experiments outside the extracted folder. To uninstall, retain you
 
 ### Building from source
 
-For Linux and Windows see the [CI build recipe](release/README.md). On Apple Silicon use an arm64 JDK 21, Xcode command line tools, Python 3 and a Metal-capable session. Follow the [source guide](README.md) for the initial compilation. For a redistributable runtime use the pinned Temurin arm64 JDK archive described in [the runtime record](release/mac/RUNTIME.txt). With the compiled output in `$out`, run this from the source root.
+Start from the [0.1.7 tag](https://github.com/aljoni/gastronomica/tree/studio-v0.1.7). On Linux and Windows, open BUILD.md in the extracted package or see the [CI build recipe](https://github.com/aljoni/gastronomica/blob/studio-v0.1.7/studio/release/README.md). On Apple Silicon use an arm64 JDK 21, Xcode command line tools, Python 3 and a Metal-capable session. Follow the [0.1.7 source guide](https://github.com/aljoni/gastronomica/blob/studio-v0.1.7/studio/README.md) for the initial compilation. For a redistributable runtime use the pinned Temurin arm64 JDK archive described in [the runtime record](https://github.com/aljoni/gastronomica/blob/studio-v0.1.7/studio/release/mac/RUNTIME.txt). With the compiled output in `$out`, run this from the source root.
 
 ~~~sh
 bash studio/release/mac/package.sh "$PWD" "$out" "$jdk_archive" "$PWD/../studio-017-public"

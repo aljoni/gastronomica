@@ -1,6 +1,6 @@
 # Your first six minutes at the hob
 
-Follow the [platform instructions](INSTALL.md) to launch the application. Use Command in place of Ctrl on Mac where shown in the controls. Choose **Frying pan**. The first calculation, Direct, runs in the background. When its status says Ready, press **Play**. Speed changes how quickly you visit the stored seconds. You can pause at any time.
+Follow the [platform instructions](INSTALL.md) to launch the application. For the frying pan’s **Go to**, **Save** and **Open** shortcuts, use Command on macOS and Ctrl on Windows or Linux. Choose **Frying pan**. The first calculation, Direct, runs in the background. When its status says Ready, press **Play**. Speed changes how quickly you visit the stored seconds. You can pause at any time.
 
 ## Heat off, experiment running
 
@@ -12,9 +12,11 @@ Follow the [platform instructions](INSTALL.md) to launch the application. Use Co
 
 ## Look more closely
 
+> **30 December 2026 · [GS-2026-004](https://github.com/aljoni/gastronomica/blob/main/docs/ERRATA.md#gs-2026-004).** The [original guide](https://github.com/aljoni/gastronomica/blob/studio-v0.3.0-alpha/studio/release/pan/Start.md#L16) could suggest one percentage for the whole specimen. The colours have always shown local values.
+
 * **Native** shows calculated elements. **Reconstructed** estimates the top and eligible film slopes, retaining volume. It can leave real steps between columns. With no supported surface it stays native. **Mesh** shows computational edges. **Neutral** removes illustrative material colours where compatible. Diagnostics take priority.
-* **Transition** is an index of progress. **Liquid** is the fraction of current body mass that is liquid. **Stress** shows axial compression and **Shift** vertical displacement. **Depth** applies to external film, **Viscosity** to the oil trial. Colours saturate at the legend limits. Click in the current image to inspect a cell or ring. **History** follows its index through recorded seconds.
-* Linux uses software graphics. **Automatic** isolates the pan when the camera passes room limits. **Kitchen** holds at an obstruction. **Detail** is the isolated diagnostic environment. Choose **Section** in Detail or Automatic. The default even body grid supports a central section. Both views use the same observations.
+* **Transition** is an index of progress. **Liquid** shows the liquid mass in each specimen cell divided by that cell’s current mass (0–20%). **Inventory** reports the retained liquid for the whole specimen. Liquid can remain inside a cell without an escape route. **Stress** shows axial compression and **Shift** vertical displacement. **Depth** applies to external film, **Viscosity** to the oil trial. Colours saturate at the legend limits. Click in the current image to inspect a cell or ring. **History** follows its index through recorded seconds.
+* Windows and Linux use software graphics. **Automatic** isolates the pan when the camera passes room limits. **Kitchen** holds at an obstruction. **Detail** is the isolated diagnostic environment. Choose **Section** in Detail or Automatic. The default even body grid supports a central section. Both views use the same observations.
 * **Run** starts the selected preset. **Edit** and **Advanced** act on the current calculation. Try **Reverse** to explore a liquid with a change of slope in pan coordinates, **Closed** to keep the active material inside, or **Release** to use the insert. An oil name selects viscosity data only.
 * **Explore** groups other laboratories by question. Choose **Eggs & cream** for the earlier Arrangement demonstration. Pan and Kitchen have independent scientific records. Kitchen uses a prescribed thermal boundary. Direct uses a finite metal surface in its own experiment.
 

@@ -143,7 +143,7 @@ public final class HobView {
     static int heat(double t){return ramp((t-10)/70,HEAT);}
     static String key(Field f,State s){
         return switch(f){
-            case Liquid -> "Body liquid mass     0 – 20%";
+            case Liquid -> "Cell liquid mass fraction   0 – 20%";
             case Stress -> "Axial compression     −100 – 200 Pa";
             case Shift -> "Vertical shift     −20 – 20 mm";
             case Culinary -> "True scale   /   illustrative finish";

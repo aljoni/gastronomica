@@ -1,6 +1,6 @@
 # Gastronomica Studio · Digital Culinary Workstation
 
-Experimental alpha 0.2.0 · Kitchen and Arrangement
+Kitchen and Arrangement · Studio 0.2.0-alpha and 0.3.0-alpha
 
 ## Try two timings
 
@@ -20,7 +20,8 @@ Experimental alpha 0.2.0 · Kitchen and Arrangement
 - **Kitchen ↗** creates an independent editable recording through the selected whole tick. Add more interventions in Kitchen, then open a new arrangement from it. Keep the parent project for its original future actions, timing and cameras. There is no automatic merge of these tracks into the new performance.
 - Choose a viewpoint, drag to orbit, Shift-drag to track, scroll to dolly and Option or Alt-scroll to change lens. **Key pose** records the current view. Double-click to return to programmed camera motion. Use a matched dolly pair for a constant apparent target size. **Clean** hides the blade, labels and scientific graphics. **Expand** enlarges the monitor.
 - Use **Render** to export the programmed A camera with or without its annotations. A free preview pose must be keyed first. Confirm presentation range and choose a new path. PNG needs no external encoder. Video requires local FFmpeg with libx264. The export is silent. Check disk capacity first.
-- On Mac, Command with J opens Arrangement from Kitchen. In Arrangement use Command with S, Shift-S, O, Z, Shift-Z, Return, K, D or E for save, save as, open, undo, redo, play, pose, duplicate or export. On other systems use Ctrl for Arrangement shortcuts. Use Option or Alt with left and right arrows to jump between event times. Keyboard focus in text fields and buttons takes priority.
+- In Kitchen choose **Arrangement** (⌘J on Mac). In Arrangement, use Command on Mac or Ctrl on Windows and Linux with S, Shift+S, O, Z, Shift+Z, Return/Enter, K, D or E for save, save as, open, undo, redo, play, pose, duplicate or export. Option (Mac) or Alt with the left and right arrows jumps between event times. Text fields and buttons can take keyboard focus. In Kitchen and Replay, use the labelled controls outside macOS.
+- In the 0.2.0-alpha and 0.3.0-alpha Arrangement guides, “measured model fields” refers to calculated fields. **Measurements** samples the simulation. It does not read a physical instrument.
 
 ## Interpretation and scope
 
