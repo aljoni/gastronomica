@@ -1,6 +1,8 @@
 # Director’s guide · Can we tell what melted from a silhouette?
 
-Open the local copy of [Inspect.html](Inspect.html), or generate it with the [reproduction commands](README.md). The exercises use the same numbers as the [report](README.md). They do not require any application installation.
+> **Correction · 30 December 2026** — The reader now labels enthalpy carried by the liquid separately from bath heat. [Original wording](https://github.com/aljoni/gastronomica/blob/70b03454189b5aa9bfc598d3ea28ddb39cdfe367/research/lipids-xx/Guide.md) · [GS-2026-002](https://github.com/aljoni/gastronomica/blob/main/docs/ERRATA.md#gs-2026-002)
+
+Open the local copy of [Inspect.html](Inspect.html), or generate it with the [reproduction commands](Reproduce.md). The exercises use the same numbers as the [report](README.md). They do not require any application installation.
 
 ## 1. A shape is a constraint on the accounting
 
@@ -38,7 +40,7 @@ Try **180 s** in the inspector. In the 32-layer Metered • reference arm (case 
 
 Temperature tells us which way heat will flow. It is a poor account of how much energy a material carries as it changes phase. We use enthalpy H, in joules, for a system held at constant external pressure. It includes the displacement work associated with volume in this ideal setting. A change of one degree Celsius is a change of one kelvin.
 
-At 25 °C and before withdrawal, an initially 7.2 g sample has 1.44 g convertible mass. Half is liquid by assumption. Relative to an all-solid sample at 15 °C the sensible part is 7.2 × 1 × 10 = 72 J. The conversion part is 0.72 × 75 = 54 J. Total 126 J. Withdraw 0.36 g at 25 °C. The parcel takes 0.36 × (10 + 75) = **30.6 J**. Inside there are now 6.84 g at the same temperature, 0.36 g of them liquid. That gives 68.4 + 27 = **95.4 J**. Adding the parcel back into the ledger gives 126 J. Subtracting another latent term would double charge the export.
+At 25 °C and before withdrawal, an initially 7.2 g sample has 1.44 g convertible mass. Half is liquid by assumption. Relative to an all-solid sample at 15 °C the sensible part is 7.2 × 1 × 10 = 72 J. The conversion part is 0.72 × 75 = 54 J. Total 126 J. Withdraw 0.36 g at 25 °C. The parcel carries 0.36 × (10 + 75) = **30.6 J** of enthalpy out of the sample. This transfer occurs because matter leaves. Heat crosses the bath boundary because of a temperature difference. Inside there are now 6.84 g at the same temperature, 0.36 g of them liquid. That gives 68.4 + 27 = **95.4 J**. Adding the parcel back into the ledger gives 126 J. Subtracting another latent term would double charge the export.
 
 The calculation heats each layer by the energy its neighbours lose to it. A conductive resistance in K/W gives a heat rate when a temperature difference is divided by it. Multiplying that rate by the timestep gives joules. A thinner layer changes its resistance. Each step solves the energy equation for temperature, checks the phase bounds and meters the draw. A step large enough to overshoot the local sensible capacity is refused. The [mathematical account](Model.md) gives the exact rule and limitations.
 

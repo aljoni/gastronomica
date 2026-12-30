@@ -2,6 +2,8 @@
 
 ## [Lipids XX · What makes a fat melt?](research/lipids-xx/README.md)
 
+> **Correction · 30 December 2026** — The inspector distinguishes bath heat from enthalpy carried out with liquid. [Original wording](https://github.com/aljoni/gastronomica/blob/70b03454189b5aa9bfc598d3ea28ddb39cdfe367/research/lipids-xx/README.md) · [GS-2026-002](https://github.com/aljoni/gastronomica/blob/main/docs/ERRATA.md#gs-2026-002)
+
 Can a shrinking specimen still hold all the material inside it? Measure how much space each constituent needs, then compare two withdrawals that look the same until cooling.
 
 [![Calculated phase inventories and withdrawals in the synthetic column](research/lipids-xx/figures/Column.svg)](research/lipids-xx/Guide.md)
